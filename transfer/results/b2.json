@@ -1,0 +1,333 @@
+{
+  "across_strict_pass_tasks_unique_batched_action_sequences": 28,
+  "across_strict_pass_tasks_unique_batched_tool_sequences": 28,
+  "counts": {
+    "ack_equals_characters": 191,
+    "ack_equals_utf8_bytes": 0,
+    "artifact_count": 391,
+    "assistant_turns": 4503,
+    "batched_turns": 1165,
+    "calls/bash": 3800,
+    "calls/edit": 26,
+    "calls/glob": 190,
+    "calls/grep": 12,
+    "calls/read": 1445,
+    "calls/write": 192,
+    "calls_in_strict_pass/bash": 424,
+    "calls_in_strict_pass/edit": 9,
+    "calls_in_strict_pass/glob": 28,
+    "calls_in_strict_pass/grep": 1,
+    "calls_in_strict_pass/read": 222,
+    "calls_in_strict_pass/write": 31,
+    "calls_matched": 5665,
+    "docx_basic_ok": 213,
+    "empty_preview": 2,
+    "ends_on_tool_receipt": 3,
+    "file_references": 1471,
+    "missing_reported_turns": 3,
+    "no_terminal_assistant_text": 6,
+    "objects_verified": 1471,
+    "preview_1000_chars": 2474,
+    "repeat_other_checkpoint_strict_pass": 27,
+    "strict_pass_turns": 547,
+    "write_ack_and_artifact_calls": 171,
+    "write_ack_path": 191,
+    "write_explicit_error": 1
+  },
+  "dataset": {
+    "archive_sha256_from_manifest": "a80966d105c1d0139f07299f02c121f6ad65175f1bc7acd4a54c784e6b7443a8",
+    "permission": "Ivo MIT + Harvey LAB MIT per card. Harvey notice reconstructed in archive.",
+    "repo": "ivo-ai-labs/ivo-sage-training-artifacts",
+    "rev": "5a49594085dcabe34a381c2964d65577063b2d68",
+    "run": "run_16x8_v12",
+    "split": "validation",
+    "step": 65
+  },
+  "distinct_tasks": 180,
+  "endings": {
+    "ok": 172,
+    "overflow": 3,
+    "truncated": 5
+  },
+  "episode_bound_weight_hash": null,
+  "full_receipts_available": false,
+  "full_states_available": false,
+  "generator_sha256": "744302acfeac415a7d45d0ce290f73c39a61c96619f36053b51dd7478a3713e7",
+  "groups": {
+    "all": {
+      "failed": 152,
+      "strict_pass": 28,
+      "tasks": 180
+    },
+    "basic_docx_check": {
+      "failed": 147,
+      "strict_pass": 28,
+      "tasks": 175
+    },
+    "lane/contracts": {
+      "failed": 46,
+      "strict_pass": 9,
+      "tasks": 55
+    },
+    "lane/general": {
+      "failed": 106,
+      "strict_pass": 19,
+      "tasks": 125
+    },
+    "later_shell_after_error_marker": {
+      "failed": 73,
+      "strict_pass": 12,
+      "tasks": 85
+    },
+    "listed_read": {
+      "failed": 152,
+      "strict_pass": 28,
+      "tasks": 180
+    },
+    "listed_read_bare": {
+      "failed": 14,
+      "strict_pass": 3,
+      "tasks": 17
+    },
+    "listed_read_prefixed": {
+      "failed": 138,
+      "strict_pass": 26,
+      "tasks": 164
+    },
+    "multiple_listed_reads": {
+      "failed": 150,
+      "strict_pass": 28,
+      "tasks": 178
+    },
+    "shell_error_marker": {
+      "failed": 73,
+      "strict_pass": 12,
+      "tasks": 85
+    },
+    "tool/bash": {
+      "failed": 152,
+      "strict_pass": 28,
+      "tasks": 180
+    },
+    "tool/edit": {
+      "failed": 9,
+      "strict_pass": 4,
+      "tasks": 13
+    },
+    "tool/glob": {
+      "failed": 152,
+      "strict_pass": 28,
+      "tasks": 180
+    },
+    "tool/grep": {
+      "failed": 8,
+      "strict_pass": 1,
+      "tasks": 9
+    },
+    "tool/read": {
+      "failed": 152,
+      "strict_pass": 28,
+      "tasks": 180
+    },
+    "tool/write": {
+      "failed": 144,
+      "strict_pass": 28,
+      "tasks": 172
+    },
+    "write_ack_and_artifact": {
+      "failed": 143,
+      "strict_pass": 28,
+      "tasks": 171
+    }
+  },
+  "identical_task_multiple_observed_paths": 0,
+  "local_weight_pins": {
+    "base": {
+      "manifest_permission": "MIT",
+      "repo": "deepseek-ai/DeepSeek-V4-Flash-0731",
+      "rev": "7872f01b1d1fe23eabc4c98b48bffcef5a386062"
+    },
+    "ivo": {
+      "manifest_permission": "MIT",
+      "repo": "ivo-ai-labs/Ivo-Sage",
+      "rev": "cadc1cce01470cb90e2673ba3e4962cd7f09a83d"
+    }
+  },
+  "metrics_model_labels": {
+    "deepseek-ai/DeepSeek-V4-Flash-0731": 180
+  },
+  "next_batch_task_counts": {
+    "bash/other/bash": {
+      "failed": 151,
+      "strict_pass": 28,
+      "tasks": 179
+    },
+    "bash/other/edit": {
+      "failed": 5,
+      "strict_pass": 4,
+      "tasks": 9
+    },
+    "bash/other/glob": {
+      "failed": 6,
+      "strict_pass": 0,
+      "tasks": 6
+    },
+    "bash/other/no_call": {
+      "failed": 74,
+      "strict_pass": 13,
+      "tasks": 87
+    },
+    "bash/other/read": {
+      "failed": 152,
+      "strict_pass": 28,
+      "tasks": 180
+    },
+    "bash/other/write": {
+      "failed": 133,
+      "strict_pass": 25,
+      "tasks": 158
+    },
+    "edit/Error_prefix/bash": {
+      "failed": 0,
+      "strict_pass": 1,
+      "tasks": 1
+    },
+    "edit/Error_prefix/edit": {
+      "failed": 1,
+      "strict_pass": 0,
+      "tasks": 1
+    },
+    "edit/other/bash": {
+      "failed": 8,
+      "strict_pass": 3,
+      "tasks": 11
+    },
+    "edit/other/edit": {
+      "failed": 1,
+      "strict_pass": 0,
+      "tasks": 1
+    },
+    "edit/other/no_call": {
+      "failed": 1,
+      "strict_pass": 0,
+      "tasks": 1
+    },
+    "glob/other/bash": {
+      "failed": 52,
+      "strict_pass": 8,
+      "tasks": 60
+    },
+    "glob/other/glob": {
+      "failed": 5,
+      "strict_pass": 0,
+      "tasks": 5
+    },
+    "glob/other/read": {
+      "failed": 150,
+      "strict_pass": 25,
+      "tasks": 175
+    },
+    "grep/other/bash": {
+      "failed": 8,
+      "strict_pass": 1,
+      "tasks": 9
+    },
+    "grep/other/grep": {
+      "failed": 1,
+      "strict_pass": 0,
+      "tasks": 1
+    },
+    "grep/other/read": {
+      "failed": 1,
+      "strict_pass": 0,
+      "tasks": 1
+    },
+    "read/Error_prefix/bash": {
+      "failed": 5,
+      "strict_pass": 0,
+      "tasks": 5
+    },
+    "read/empty/bash": {
+      "failed": 2,
+      "strict_pass": 0,
+      "tasks": 2
+    },
+    "read/other/bash": {
+      "failed": 150,
+      "strict_pass": 28,
+      "tasks": 178
+    },
+    "read/other/edit": {
+      "failed": 0,
+      "strict_pass": 1,
+      "tasks": 1
+    },
+    "read/other/glob": {
+      "failed": 4,
+      "strict_pass": 0,
+      "tasks": 4
+    },
+    "read/other/grep": {
+      "failed": 8,
+      "strict_pass": 1,
+      "tasks": 9
+    },
+    "read/other/no_call": {
+      "failed": 3,
+      "strict_pass": 0,
+      "tasks": 3
+    },
+    "read/other/read": {
+      "failed": 142,
+      "strict_pass": 27,
+      "tasks": 169
+    },
+    "read/other/write": {
+      "failed": 13,
+      "strict_pass": 7,
+      "tasks": 20
+    },
+    "write/Error_prefix/write": {
+      "failed": 1,
+      "strict_pass": 0,
+      "tasks": 1
+    },
+    "write/other/bash": {
+      "failed": 70,
+      "strict_pass": 13,
+      "tasks": 83
+    },
+    "write/other/edit": {
+      "failed": 4,
+      "strict_pass": 0,
+      "tasks": 4
+    },
+    "write/other/no_call": {
+      "failed": 79,
+      "strict_pass": 17,
+      "tasks": 96
+    },
+    "write/other/read": {
+      "failed": 1,
+      "strict_pass": 0,
+      "tasks": 1
+    },
+    "write/other/write": {
+      "failed": 2,
+      "strict_pass": 0,
+      "tasks": 2
+    }
+  },
+  "private_sha256": {
+    "Harvey-MIT.txt": "f92627d2ebe80fc0add3b171b2d7eee5e28a98dd0d0a4a5ee5829314243bb3b9",
+    "Ivo-MIT.txt": "361b7720fbd46fbe9df7f940bb439eeed623b6f698a6c8f8c4c9cee35cf683a8",
+    "dataset-card.md": "85d60958b431534c8b196a5ad5187a0e58f0894dd374f0e81ad976d52c764c2f",
+    "outcomes.jsonl": "5c047495ca3612a4f7ef5974eeaf07267b17b65ab6b8e930bcad6ecf965cb265",
+    "paths.jsonl": "867b97ef8eede23a0c9de9eaa5c7580ac9d8e6c2fec8a51a62ac14cea2ff354b"
+  },
+  "scope": "retrospective evaluation only, no training or execution",
+  "source_episode_sha256": "991729ba191e3af06b364af835831d10bc82e2eccfce06a4a5a416d1829186e6",
+  "source_manifest": "7b942f0f5e32b1790642d60b043f64663c526893ecb42832782f4d5f9dec368a",
+  "source_pin_sha256": "f397d62bae92ac5407bb5fedcc9404195e628b8df8d387bb4314ccd1718dd4be",
+  "tasks_strict_at_multiple_steps_5_to_65": 45
+}
