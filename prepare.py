@@ -38,7 +38,7 @@ def prepare(archive, work):
     cols = list(dict.fromkeys(v['headings'] + list(v['methods'].values()) + v['operands']))
     i = k['words'].index
     reduced = {key:{q:{x:k[key][i(q)][i(x)] for x in cols} for q in rows}
-               for key in ('compiled','input','stationary','shift')}
+               for key in ('compiled','input','stationary','shift','legal','base')}
     for mode, file in [('compiled','small_cross'),('input','small')]:
         tab = json.loads((work/(file+'_exact.json')).read_bytes())
         if any(reduced[mode][q][a] != val for q,row in zip(tab['q'],tab['codes'],strict=True)

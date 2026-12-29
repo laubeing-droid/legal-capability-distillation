@@ -22,7 +22,9 @@ def stage(work, base, group):
     if len(old)!=146:
         raise ValueError('archive input drift')
     jobs=[]
-    if group=='M':
+    if group=='T':
+        jobs=[dict(title=r['title'],kind='cite') for r in old]
+    elif group=='M':
         jobs=[dict(title=r['title'],kind='fee') for r in old]
     elif group=='R':
         for row in old:

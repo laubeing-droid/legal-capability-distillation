@@ -8,7 +8,7 @@ from docx.oxml.ns import qn
 
 from field_legacy import filter_numbers
 from run import LABELS, J, F, H, dumps, sections, source, dates, amounts, statute
-from policy import plan, rank, M
+from policy import plan, intervention, DIAGNOSTICS, M
 from money import estimate
 from agenda import search, combine
 from transitions import REVISED, recover_numbers, repair_dates, period
@@ -17,7 +17,7 @@ CODE = '中华人民共和国民法典'
 PDF = Path('data/official/code.pdf')
 PDF_SHA = 'ca57d778725a918472cc5f1a5b9b7f86ab8ed829401ace44388a14ea58d05e56'
 MODES = ('compiled','input','stationary','chars','order','shift','fixed','no_repair',
-         'no_projection','no_guard','no_verify','alternative','no_calculator','fee_fix','join_only','local_only','reverse_ready','no_search_retry')+REVISED
+         'no_projection','no_guard','no_verify','alternative','no_calculator','fee_fix','join_only','local_only','reverse_ready','no_search_retry')+REVISED+tuple(DIAGNOSTICS)
 BUDGET = 18
 
 def digest(x):
@@ -49,7 +49,7 @@ class Port:
 class Trace:
     def __init__(self, job, mode, limit):
         self.mode=mode
-        self.key=mode if mode in MODES[:6] else 'compiled'
+        self.key=DIAGNOSTICS.get(mode,mode if mode in MODES[:6] else 'compiled')
         self.left=limit
         self.events=[]
         self.used=set()
@@ -74,7 +74,7 @@ class Trace:
         return e['receipt']
 
     def select(self, gap, names, exclusions=None):
-        ordered=rank(self.key,gap,names)
+        ordered=intervention(self.mode,self.key,gap,names)
         if not ordered:
             raise Hold('no_enabled_action')
         action=ordered[0][1]
