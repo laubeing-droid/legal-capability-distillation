@@ -14,7 +14,7 @@ def guard(out):
                 raise PermissionError('outside execution copy')
     sys.addaudithook(hook)
 
-NEEDS={'period':['公布及施行日'],'law':['法条引用清单'],'review':['提取文书案号','生效裁判结论','裁判主旨'],
+NEEDS={'fee':['生效裁判结论'],'period':['公布及施行日'],'law':['法条引用清单'],'review':['提取文书案号','生效裁判结论','裁判主旨'],
        'date':['案情梗概','提取文书案号'],'cite':['提取文书案号','裁判主旨','法条引用清单']}
 
 if __name__=='__main__':

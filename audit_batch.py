@@ -3,7 +3,7 @@ from pathlib import Path
 from hashlib import sha256
 import argparse, json, os, subprocess, time
 from collections import Counter
-from audit import check, lawcheck, hcheck, period
+from audit import check, lawcheck, hcheck, period, fee
 
 def encode(x):
     return json.dumps(x,sort_keys=True,ensure_ascii=False,separators=(',',':'))
@@ -53,9 +53,11 @@ def audit(row,folder,work,proc):
             require({z['role']:z['iso'] for z in fields}=={'公布':a['start_date'],'施行':a['end_date']},'role_binding')
         elif op=='date':
             require([a['start_date'],a['end_date']]==events[i-1]['receipt'],'date_binding')
+        if op=='execution':
+            require(events[i-1]['op']=='money' and {z[1] for z in events[i-1]['receipt']}=={a['amount_yuan']},'amount_binding')
         if op=='read':
             require(a['url']==events[i-1]['receipt'][0]['url']==r['url'],'search_binding')
-        if op in ('vector','overlap','bm25','references','ordinal','scan','date','difference','verify','check','readback'):
+        if op in ('vector','overlap','bm25','references','ordinal','scan','date','difference','execution','verify','check','readback'):
             proc.stdin.write(encode(dict(op=op,p=a))+'\n')
             proc.stdin.flush()
             replay=json.loads(proc.stdout.readline())
@@ -77,6 +79,9 @@ def audit(row,folder,work,proc):
     if row['job']['kind']=='period':
         require(any(e['op']=='calendar_shift' and e['receipt']==p['anniversary'] for e in events),'anniversary')
         require(any((e['op']=='date' and e['receipt']==p['dates']['days']) or (e['op']=='difference' and e['receipt']['days']==p['dates']['days']) for e in events),'period')
+    if row['job']['kind']=='fee':
+        require(any(e['op']=='execution' and e['args']=={'amount_yuan':p['fee']['amount_yuan']} and
+                    e['receipt']['total_yuan']==p['fee']['total_yuan'] for e in events),'fee_binding')
     if row['job']['kind']=='date':
         require(any(e['op']=='date' and e['receipt']==p['dates']['days'] for e in events),'days')
 
@@ -97,7 +102,7 @@ def run(work,out,report):
                 row=json.loads(line)
                 folder=out/str(i)
                 require(job=={k:row['job'][k] for k in job} and row['mode']==cost['mode'],'job')
-                mod={'law':lawcheck,'review':hcheck,'period':period}.get(job['kind'],check)
+                mod={'law':lawcheck,'review':hcheck,'period':period,'fee':fee}.get(job['kind'],check)
                 support=mod.check_source(job,work)
                 try:
                     audit(row,folder,work,proc)

@@ -21,6 +21,7 @@ const routes = {
   scan: p=>[...extractCaseNumbers(p.text)],
   references: p=>extractLawReferences(p.text),
   ordinal: p=>chineseArticleNoToIndex(p.articleNo),
+  execution: p=>calculatePure('court_fee.execution',p),
   difference: p=>calculatePure('date.difference',p),
   date: p=>daysBetween(p.start_date,p.end_date),
   verify: p=>verifyCitation(p.ref,{lookup:async ref=>{

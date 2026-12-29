@@ -9,13 +9,14 @@ from docx.oxml.ns import qn
 from field_legacy import filter_numbers
 from run import LABELS, J, F, H, dumps, sections, source, dates, amounts, statute
 from policy import plan, rank, M
+from money import estimate
 from transitions import REVISED, recover_numbers, repair_dates, period
 
 CODE = '中华人民共和国民法典'
 PDF = Path('data/official/code.pdf')
 PDF_SHA = 'ca57d778725a918472cc5f1a5b9b7f86ab8ed829401ace44388a14ea58d05e56'
 MODES = ('compiled','input','stationary','chars','order','shift','fixed','no_repair',
-         'no_projection','no_guard','no_verify','alternative')+REVISED
+         'no_projection','no_guard','no_verify','alternative','no_calculator')+REVISED
 BUDGET = 18
 
 def digest(x):
@@ -303,6 +304,8 @@ def write_doc(p, dest):
     normal.font.size=Pt(11)
     normal._element.get_or_add_rPr().rFonts.set(qn('w:eastAsia'),'宋体')
     title='公布与施行日期核对单' if 'anniversary' in p else ('引条定位核对单' if 'dockets' not in p else '案例资料核对单')
+    if 'fee' in p:
+        title='执行申请费条件试算单'
     d.add_heading(title,0)
     d.add_paragraph(p['title'])
     d.add_paragraph('待律师复核，未签发。仅核对所附材料，不认定案件事实、法律效力、期间起算或适用结论。')
@@ -312,6 +315,11 @@ def write_doc(p, dest):
     d.add_heading(p.get('heading','引文所在行'),2)
     for line in p['quote'].splitlines():
         d.add_paragraph(line)
+    if 'fee' in p:
+        f=p['fee']
+        d.add_heading('条件与试算结果',2)
+        d.add_paragraph(f"原文金额为“{f['raw']}”。假设以 {f['amount_yuan']}元作为唯一执行标的，按存档工具试算，执行申请费为 {f['total_yuan']}元。")
+        d.add_paragraph('未核实履行情况、申请范围及适用版本。请律师另核实际执行标的和收费依据。')
     if 'result' in p:
         d.add_heading('施行记录' if 'anniversary' in p else '结果摘录',2)
         for line in p['result'].splitlines():
@@ -359,7 +367,7 @@ def execute(t,b,idx,pages,root):
            decision='unsigned_review_candidate')
     deps=[(di,['source_sha'],'source_sha','identity'),(di,['url'],'url','identity')]
     proof=[]
-    if kind not in ('law','period'):
+    if kind not in ('law','period','fee'):
         goal='案情梗概' if kind=='date' else '裁判主旨'
         qi=required(goal,'quote')
         p.update(heading=readings[goal][1],quote=t.get(qi))
@@ -373,7 +381,12 @@ def execute(t,b,idx,pages,root):
                 raise Hold('missing_docket')
         p['dockets']=z
         deps.append((si,[],'dockets','B4 filter' if t.mode!='no_guard' else 'year prefix'))
-    if kind=='review':
+    if kind=='fee':
+        qi=required('生效裁判结论','quote')
+        p.update(heading=readings['生效裁判结论'][1],quote=t.get(qi))
+        deps.append((qi,[],'quote','identity'))
+        estimate(t,b,qi,p,deps,proof,Hold)
+    elif kind=='review':
         ri=required('生效裁判结论','quote')
         p['result']=t.get(ri)
         p['result_heading']=readings['生效裁判结论'][1]
@@ -423,6 +436,8 @@ def execute(t,b,idx,pages,root):
         anchors.extend([x['start_date'],x['end_date'],f"{x['days']}天"])
     if 'anniversary' in p:
         anchors.append(p['anniversary'])
+    if 'fee' in p:
+        anchors.extend([p['fee'][k]+'元' for k in ('amount_yuan','total_yuan')]+['假设','执行申请费'])
     args={'entries':[dict(value=v,quote=t.get(rd)) for v in anchors]}
     last=t.step('check',args,[(rd,[],'entries.quote','docxToText'),(draft,[],'entries.value','draft fields'),*deps],
                 lambda:b.call('check',**args))
