@@ -25,7 +25,7 @@ def features(row, family, kernel):
     n = len(xs)
     result = []
     for i in range(n):
-        x = xs[(i + (family == 'shift')) % n]
+        x = xs[(i + (family in ('shift', 'shift_action'))) % n]
         pair = key(goal, x)
         jac = len(set(goal) & set(x)) / len(set(goal) | set(x))
         if family == 'uniform':
@@ -38,10 +38,12 @@ def features(row, family, kernel):
             f = {'p'+str(i): 1, 'n%d.%d' % (n, i): 1}
             if family != 'position':
                 f['o'+key(x)] = 1
-            if family in ('full', 'shift', 'no_layer'):
+            if family == 'char_main':
+                f['J'] = jac
+            if family in ('full', 'shift', 'no_layer', 'shift_action'):
                 f['t'+pair] = 1
                 f['J'] = jac
-                if family != 'no_layer':
+                if family in ('full', 'shift'):
                     f['K'] = kernel[pair]
                     f['R'] = max(0., kernel[pair])
         result.append(f)

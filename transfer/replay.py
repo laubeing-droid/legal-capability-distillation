@@ -52,6 +52,10 @@ def replay(b4, fitted, private):
     teacher = read(b4,'observed/native/base_logits.choices')
     dump(out/'teacher.choices',[dict(choice=t['choice'],ms=t['ms']) for t in teacher])
     modes = [s+'_'+f for s in ['case','goal'] for f in METHODS]
+    invoke(b4,fitted,private,engine,audit,out,context,modes,{'teacher':('observed/native/','base_logits')})
+
+
+def invoke(b4,fitted,private,engine,audit,out,context,modes,archives):
     for name in modes:
         x = load(fitted/(name+'.indices'))
         check(len(x['indices'])==len(x['ns'])==40,'missing decision')
@@ -68,12 +72,11 @@ def replay(b4, fitted, private):
                            stdout=log,stderr=subprocess.STDOUT,check=True)
     verdict = load(out/'verdict.json')
     times, results, lines = {}, {}, []
-    for name in ['teacher']+modes:
+    for name in list(archives)+modes:
         runs = load(out/(name+'.run'))
         check(len(runs)==10, 'count')
-        if name in ('teacher','case_char'):
-            prefix = 'observed/native/' if name=='teacher' else 'observed/finalfresh/'
-            mode = 'base_logits' if name=='teacher' else 'direct_string'
+        if name in archives or name=='case_char':
+            prefix,mode = archives.get(name,('observed/finalfresh/','direct_string'))
             old = read(b4,prefix+mode+'.run')
             check(list(map(strip_times,runs))==list(map(strip_times,old)),name+' events')
             check(verdict[name]['verdicts']==read(b4,prefix+'verdict.json')[mode]['verdicts'],name+' verdict')
