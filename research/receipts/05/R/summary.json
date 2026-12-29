@@ -1,0 +1,171 @@
+{
+  "revised": {
+    "audit_s": 12.423593317999803,
+    "cost": {
+      "jobs": 292,
+      "mode": "revised",
+      "node_cpu_s": 3.854962,
+      "node_maxrss_kib": 96776,
+      "python_cpu_s": 10.561577,
+      "python_maxrss_kib": 131744,
+      "setup_s": 0.7622892890003641,
+      "wall_s": 13.86819118700032
+    },
+    "trace_sha": "15a783f320f4d64be4abc48245ac0b392867cae74a7509534545c550b829760b",
+    "groups": {
+      "cite": {
+        "total": 146,
+        "passed": 16,
+        "stopped": 130,
+        "stopped_sufficient": 0,
+        "rejected": 0,
+        "issue_then_pass": 14,
+        "steps": 867,
+        "read_bytes": 1169668,
+        "statuses": {
+          "no_explicit_reference": 123,
+          "draft": 16,
+          "missing_docket": 4,
+          "unresolved_docket": 3
+        },
+        "verdicts": {
+          "stop": 130,
+          "pass": 16
+        }
+      },
+      "date": {
+        "total": 146,
+        "passed": 95,
+        "stopped": 50,
+        "stopped_sufficient": 0,
+        "rejected": 1,
+        "issue_then_pass": 11,
+        "steps": 1223,
+        "read_bytes": 1169668,
+        "statuses": {
+          "draft": 96,
+          "missing_dates": 43,
+          "missing_docket": 4,
+          "unresolved_docket": 3
+        },
+        "verdicts": {
+          "pass": 95,
+          "stop": 50,
+          "docket_type_or_source": 1
+        }
+      }
+    }
+  },
+  "without_date_fix": {
+    "audit_s": 9.173898269999881,
+    "cost": {
+      "jobs": 292,
+      "mode": "without_date_fix",
+      "node_cpu_s": 3.60388,
+      "node_maxrss_kib": 85220,
+      "python_cpu_s": 9.389127,
+      "python_maxrss_kib": 131888,
+      "setup_s": 0.5141521089999515,
+      "wall_s": 12.587629401999948
+    },
+    "trace_sha": "02e94433aa0e6f6b8c6276d1417c2ede76a75b947bde172302bb9dde74d6e4f4",
+    "groups": {
+      "cite": {
+        "total": 146,
+        "passed": 16,
+        "stopped": 130,
+        "stopped_sufficient": 0,
+        "rejected": 0,
+        "issue_then_pass": 14,
+        "steps": 867,
+        "read_bytes": 1169668,
+        "statuses": {
+          "no_explicit_reference": 123,
+          "draft": 16,
+          "missing_docket": 4,
+          "unresolved_docket": 3
+        },
+        "verdicts": {
+          "stop": 130,
+          "pass": 16
+        }
+      },
+      "date": {
+        "total": 146,
+        "passed": 86,
+        "stopped": 59,
+        "stopped_sufficient": 9,
+        "rejected": 1,
+        "issue_then_pass": 2,
+        "steps": 1169,
+        "read_bytes": 1169668,
+        "statuses": {
+          "draft": 87,
+          "missing_dates": 52,
+          "missing_docket": 4,
+          "unresolved_docket": 3
+        },
+        "verdicts": {
+          "pass": 86,
+          "stop": 59,
+          "docket_type_or_source": 1
+        }
+      }
+    }
+  },
+  "without_number_fix": {
+    "audit_s": 10.535682057000031,
+    "cost": {
+      "jobs": 292,
+      "mode": "without_number_fix",
+      "node_cpu_s": 3.8203259999999997,
+      "node_maxrss_kib": 106540,
+      "python_cpu_s": 10.436977,
+      "python_maxrss_kib": 131764,
+      "setup_s": 0.8390034379999634,
+      "wall_s": 13.816301810999903
+    },
+    "trace_sha": "43402c69792474430a4298f7144aacd4c251349feaf1859adf40c8ad60cdddb0",
+    "groups": {
+      "cite": {
+        "total": 146,
+        "passed": 16,
+        "stopped": 130,
+        "stopped_sufficient": 0,
+        "rejected": 0,
+        "issue_then_pass": 14,
+        "steps": 856,
+        "read_bytes": 1169668,
+        "statuses": {
+          "no_explicit_reference": 119,
+          "draft": 16,
+          "missing_docket": 11
+        },
+        "verdicts": {
+          "stop": 130,
+          "pass": 16
+        }
+      },
+      "date": {
+        "total": 146,
+        "passed": 93,
+        "stopped": 52,
+        "stopped_sufficient": 2,
+        "rejected": 1,
+        "issue_then_pass": 9,
+        "steps": 1198,
+        "read_bytes": 1169668,
+        "statuses": {
+          "draft": 94,
+          "missing_dates": 41,
+          "missing_docket": 11
+        },
+        "verdicts": {
+          "pass": 93,
+          "stop": 52,
+          "docket_type_or_source": 1
+        }
+      }
+    }
+  }
+}

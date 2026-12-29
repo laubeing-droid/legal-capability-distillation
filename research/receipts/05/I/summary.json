@@ -1,0 +1,258 @@
+{
+  "alternative": {
+    "audit_s": 0.6300375810001242,
+    "cost": {
+      "jobs": 14,
+      "mode": "alternative",
+      "node_cpu_s": 0.29545699999999997,
+      "node_maxrss_kib": 53168,
+      "python_cpu_s": 1.229238,
+      "python_maxrss_kib": 91180,
+      "setup_s": 0.40358849899985216,
+      "wall_s": 1.3769350789998498
+    },
+    "trace_sha": "7f3a39b04f02d53accb28f8b363aa67310a60f7cb5578c5a39c689004270d6aa",
+    "groups": {
+      "period": {
+        "total": 14,
+        "passed": 14,
+        "stopped": 0,
+        "stopped_sufficient": 0,
+        "rejected": 0,
+        "issue_then_pass": 0,
+        "steps": 126,
+        "read_bytes": 155780,
+        "statuses": {
+          "draft": 14
+        },
+        "verdicts": {
+          "pass": 14
+        }
+      }
+    }
+  },
+  "chars": {
+    "audit_s": 0.784249995999744,
+    "cost": {
+      "jobs": 14,
+      "mode": "chars",
+      "node_cpu_s": 0.419712,
+      "node_maxrss_kib": 52884,
+      "python_cpu_s": 1.40491,
+      "python_maxrss_kib": 91184,
+      "setup_s": 0.5054359760001716,
+      "wall_s": 1.5463402100003805
+    },
+    "trace_sha": "6c1006c4b98eea2b04ddf39bcacbf9cb308811acd174c430366387394c866265",
+    "groups": {
+      "period": {
+        "total": 14,
+        "passed": 14,
+        "stopped": 0,
+        "stopped_sufficient": 0,
+        "rejected": 0,
+        "issue_then_pass": 0,
+        "steps": 126,
+        "read_bytes": 155780,
+        "statuses": {
+          "draft": 14
+        },
+        "verdicts": {
+          "pass": 14
+        }
+      }
+    }
+  },
+  "compiled": {
+    "audit_s": 0.8227315320000343,
+    "cost": {
+      "jobs": 14,
+      "mode": "compiled",
+      "node_cpu_s": 0.44625399999999993,
+      "node_maxrss_kib": 52976,
+      "python_cpu_s": 2.065384,
+      "python_maxrss_kib": 91048,
+      "setup_s": 1.0420872509998844,
+      "wall_s": 2.209171361999779
+    },
+    "trace_sha": "de067829f6af367644bc4837ece29de2288c41921a3d541d4652fda03c9ba236",
+    "groups": {
+      "period": {
+        "total": 14,
+        "passed": 14,
+        "stopped": 0,
+        "stopped_sufficient": 0,
+        "rejected": 0,
+        "issue_then_pass": 0,
+        "steps": 126,
+        "read_bytes": 155780,
+        "statuses": {
+          "draft": 14
+        },
+        "verdicts": {
+          "pass": 14
+        }
+      }
+    }
+  },
+  "fixed": {
+    "audit_s": 0.4716915069998322,
+    "cost": {
+      "jobs": 14,
+      "mode": "fixed",
+      "node_cpu_s": 0.419419,
+      "node_maxrss_kib": 53064,
+      "python_cpu_s": 1.607814,
+      "python_maxrss_kib": 90928,
+      "setup_s": 0.6842921569996179,
+      "wall_s": 1.8266579749997618
+    },
+    "trace_sha": "2a578069ba26b07b8748f483ea69ccc559e36764fb7053c97061ed4106cf62ea",
+    "groups": {
+      "period": {
+        "total": 14,
+        "passed": 14,
+        "stopped": 0,
+        "stopped_sufficient": 0,
+        "rejected": 0,
+        "issue_then_pass": 0,
+        "steps": 126,
+        "read_bytes": 155780,
+        "statuses": {
+          "draft": 14
+        },
+        "verdicts": {
+          "pass": 14
+        }
+      }
+    }
+  },
+  "input": {
+    "audit_s": 1.0638133040001776,
+    "cost": {
+      "jobs": 14,
+      "mode": "input",
+      "node_cpu_s": 0.437169,
+      "node_maxrss_kib": 53120,
+      "python_cpu_s": 1.523006,
+      "python_maxrss_kib": 91180,
+      "setup_s": 0.5209042240003328,
+      "wall_s": 1.7079650840000795
+    },
+    "trace_sha": "d5c3ea8334a399e429a05526abc54d71e8c8fc79972a9ce075f289cb748ef21d",
+    "groups": {
+      "period": {
+        "total": 14,
+        "passed": 14,
+        "stopped": 0,
+        "stopped_sufficient": 0,
+        "rejected": 0,
+        "issue_then_pass": 0,
+        "steps": 126,
+        "read_bytes": 155780,
+        "statuses": {
+          "draft": 14
+        },
+        "verdicts": {
+          "pass": 14
+        }
+      }
+    }
+  },
+  "order": {
+    "audit_s": 0.4001774359999217,
+    "cost": {
+      "jobs": 14,
+      "mode": "order",
+      "node_cpu_s": 0.281553,
+      "node_maxrss_kib": 49324,
+      "python_cpu_s": 0.693973,
+      "python_maxrss_kib": 51628,
+      "setup_s": 0.6072490379997362,
+      "wall_s": 0.7763360559997636
+    },
+    "trace_sha": "c395a6fddf4797cab3222d64c4a1a87b1f10f709e65b499e1ea8b511025a6a7d",
+    "groups": {
+      "period": {
+        "total": 14,
+        "passed": 0,
+        "stopped": 14,
+        "stopped_sufficient": 14,
+        "rejected": 0,
+        "issue_then_pass": 0,
+        "steps": 53,
+        "read_bytes": 155780,
+        "statuses": {
+          "date_order": 14
+        },
+        "verdicts": {
+          "stop": 14
+        }
+      }
+    }
+  },
+  "shift": {
+    "audit_s": 0.17719595200014737,
+    "cost": {
+      "jobs": 14,
+      "mode": "shift",
+      "node_cpu_s": 0.211151,
+      "node_maxrss_kib": 49328,
+      "python_cpu_s": 0.715954,
+      "python_maxrss_kib": 51632,
+      "setup_s": 0.5987473659997704,
+      "wall_s": 0.6881599879998248
+    },
+    "trace_sha": "db75dce2c3005b6ecc650f280b4b0c35570dacc86897df4d31d361394a6dc515",
+    "groups": {
+      "period": {
+        "total": 14,
+        "passed": 0,
+        "stopped": 14,
+        "stopped_sufficient": 14,
+        "rejected": 0,
+        "issue_then_pass": 0,
+        "steps": 42,
+        "read_bytes": 155780,
+        "statuses": {
+          "wrong_calculator_signature": 14
+        },
+        "verdicts": {
+          "stop": 14
+        }
+      }
+    }
+  },
+  "stationary": {
+    "audit_s": 0.6199395120002009,
+    "cost": {
+      "jobs": 14,
+      "mode": "stationary",
+      "node_cpu_s": 0.5784069999999999,
+      "node_maxrss_kib": 53068,
+      "python_cpu_s": 2.0492660000000003,
+      "python_maxrss_kib": 91052,
+      "setup_s": 0.8078846810003597,
+      "wall_s": 2.2031737400002385
+    },
+    "trace_sha": "a5847c7b578f12802a9ba982c342175152c25e523013937f8a147d533e19aa38",
+    "groups": {
+      "period": {
+        "total": 14,
+        "passed": 14,
+        "stopped": 0,
+        "stopped_sufficient": 0,
+        "rejected": 0,
+        "issue_then_pass": 0,
+        "steps": 126,
+        "read_bytes": 155780,
+        "statuses": {
+          "draft": 14
+        },
+        "verdicts": {
+          "pass": 14
+        }
+      }
+    }
+  }
+}
