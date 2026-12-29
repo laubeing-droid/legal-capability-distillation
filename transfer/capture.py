@@ -42,7 +42,8 @@ def read_request(raw):
     if not isinstance(m,list) or not m or m[-1]['role'] not in ('tool','user'):
         raise ValueError('last observation must be user or tool')
     if any(x['role'] not in ('system','user','assistant','tool') or
-           not isinstance(x.get('content',''),str) or
+           not (isinstance(x.get('content'),str) or
+                (x['role']=='assistant' and x.get('tool_calls') and x.get('content') is None)) or
            set(x)-{'role','content','tool_calls','tool_call_id','name'} for x in m):
         raise ValueError('text messages with past tool calls and receipts only')
     if any(t.get('type')!='function' or not t['function']['name'] or
@@ -83,7 +84,7 @@ def capture(snapshot,source,out,limit,threads):
         states.append(args[0][0,-1].detach().float().clone())
 
     hook = head.register_forward_pre_hook(collect)
-    meta = dict(source_sha256=digest(source) if source else None,teacher=SPEC,
+    meta = dict(mode='batch' if source else 'stream',source_sha256=digest(source) if source else None,teacher=SPEC,
                 head_shape=list(head.weight.shape),head_dtype=str(head.weight.dtype),
                 tied=head.weight.data_ptr()==model.get_input_embeddings().weight.data_ptr(),
                 torch=torch.__version__,
@@ -126,26 +127,31 @@ def capture(snapshot,source,out,limit,threads):
                 details.append(dict(token=token,logit=float(scores[token]),logsumexp=float(lse),
                                     direct_fp32_logits=reconstructed.tolist(),max_head_error=delta,
                                     top_ids=ix.tolist(),top_logits=values.tolist()))
-            log.write(encode(dict(row=n,input_sha256=hashlib.sha256(line).hexdigest(),
+            decoded = tok.decode(ids,skip_special_tokens=False)
+            identity = dict(row=n,input_sha256=hashlib.sha256(line).hexdigest(),
+                            output_sha256=hashlib.sha256(decoded.encode()).hexdigest())
+            log.write(encode(dict(**identity,
                                   prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest(),
                                   activation_file=state_file.name,activation_sha256=digest(state_file),
                                   activation_shape=list(hidden.shape),prompt_ids=inp.input_ids[0].tolist(),
                                   tokens=details,
-                                  raw=tok.decode(ids,skip_special_tokens=False),
+                                  raw=decoded,
                                   at_limit=len(ids)==limit,generate_with_prompt_s=took,
                                   cpu_with_scoring_s=time.process_time()-c,
                                   rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss))+'\n')
             log.flush()
             if source is None:
                 # The host owns parsing, permission, idempotency and actual dispatch.
-                print(encode(dict(row=n,raw=tok.decode(ids,skip_special_tokens=False),
+                print(encode(dict(**identity,raw=decoded,
                                   at_limit=len(ids)==limit)),flush=True)
             n += 1
             del y
     hook.remove()
     if not n or (source and digest(out/'inputs.jsonl')!=meta['source_sha256']) or set(check_assets(local).values())!={'verified'}:
         raise ValueError('empty or changed source')
-    (out/'complete.json').write_text(encode(dict(rows=n,inputs_sha256=digest(out/'inputs.jsonl'),private_sha256=digest(out/'private.jsonl'))))
+    (out/'complete.json').write_text(encode(dict(rows=n,meta_sha256=digest(out/'meta.json'),
+                                                 inputs_sha256=digest(out/'inputs.jsonl'),
+                                                 private_sha256=digest(out/'private.jsonl'))))
 
 
 def main():
