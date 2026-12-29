@@ -9,12 +9,13 @@ from docx.oxml.ns import qn
 from field_legacy import filter_numbers
 from run import LABELS, J, F, H, dumps, sections, source, dates, amounts, statute
 from policy import plan, rank, M
+from transitions import REVISED, recover_numbers, repair_dates, period
 
 CODE = '中华人民共和国民法典'
 PDF = Path('data/official/code.pdf')
 PDF_SHA = 'ca57d778725a918472cc5f1a5b9b7f86ab8ed829401ace44388a14ea58d05e56'
 MODES = ('compiled','input','stationary','chars','order','shift','fixed','no_repair',
-         'no_projection','no_guard','no_verify')
+         'no_projection','no_guard','no_verify','alternative')+REVISED
 BUDGET = 18
 
 def digest(x):
@@ -111,7 +112,7 @@ class Trace:
 
 def read_record(row, kind):
     url=row['url']
-    if kind in ('law','review'):
+    if kind in ('law','review','period'):
         p=Path('data/statutes')/(H(url.encode())[:16]+'.txt')
         raw=p.read_bytes()
         if sha1(b'blob %d\0'%len(raw)+raw).hexdigest()!=row['git_blob']:
@@ -138,7 +139,8 @@ def read_record(row, kind):
 def find_source(t,b,idx):
     excluded={}
     for _ in range(3):
-        op=t.select('重新检索' if excluded else '标题相似案例检索',
+        initial='按案名查找' if t.job['kind']=='period' else '标题相似案例检索'
+        op=t.select('重新检索' if excluded else initial,
                     [x for x in ('vector','overlap','bm25') if x not in excluded],excluded.copy())
         query=t.job['title']
         i=t.step(op,{'query':query},[],lambda:b.call(op,query=query))
@@ -272,6 +274,8 @@ def reference(t,b,di,ri,pages):
 def elapsed(t,b,qi):
     i=t.step('dates',dict(text=t.get(qi)),[(qi,[],'text','identity')],
              lambda:[x.isoformat() for x in dates(t.get(qi))])
+    if len(t.get(i))<2:
+        i=repair_dates(t,qi,i)
     vals=t.get(i)
     if len(vals)!=2:
         raise Hold('missing_dates')
@@ -298,7 +302,8 @@ def write_doc(p, dest):
     normal.font.name="宋体"
     normal.font.size=Pt(11)
     normal._element.get_or_add_rPr().rFonts.set(qn('w:eastAsia'),'宋体')
-    d.add_heading('引条定位核对单' if 'dockets' not in p else '案例资料核对单',0)
+    title='公布与施行日期核对单' if 'anniversary' in p else ('引条定位核对单' if 'dockets' not in p else '案例资料核对单')
+    d.add_heading(title,0)
     d.add_paragraph(p['title'])
     d.add_paragraph('待律师复核，未签发。仅核对所附材料，不认定案件事实、法律效力、期间起算或适用结论。')
     if 'dockets' in p:
@@ -308,7 +313,7 @@ def write_doc(p, dest):
     for line in p['quote'].splitlines():
         d.add_paragraph(line)
     if 'result' in p:
-        d.add_heading('结果摘录',2)
+        d.add_heading('施行记录' if 'anniversary' in p else '结果摘录',2)
         for line in p['result'].splitlines():
             d.add_paragraph(line)
     if 'citation' in p:
@@ -318,7 +323,12 @@ def write_doc(p, dest):
         d.add_paragraph(c['text'])
         d.add_paragraph('仅定位主条。款项、完整条文与当时适用版本须另核。')
         d.add_paragraph('PDF SHA256  '+c['pdf_sha'])
-    if 'dates' in p:
+    if 'anniversary' in p:
+        x=p['dates']
+        d.add_heading('日历核对',2)
+        d.add_paragraph(f"公布日 {x['start_date']} 至施行日 {x['end_date']} 相隔 {x['days']}天。")
+        d.add_paragraph(f"按公历推算，公布一周年为 {p['anniversary']}。不作为办案期限。")
+    elif 'dates' in p:
         x=p['dates']
         d.add_heading('文内日期间隔',2)
         d.add_paragraph(f"本栏先出现的两个不同完整日期按时间排序为 {x['start_date']} 和 {x['end_date']}，相隔 {x['days']}天。此数不代表诉讼期限。")
@@ -340,7 +350,7 @@ def execute(t,b,idx,pages,root):
         raise Hold('permission_or_input')
     di=find_source(t,b,idx)
     body=t.get(di)
-    readings=routes(t,di,b)
+    readings=routes(t,di,b) if kind!='period' else {}
     def required(goal,op):
         if goal not in readings or readings[goal][2]!=op:
             raise Hold('missing_type_'+op)
@@ -349,7 +359,7 @@ def execute(t,b,idx,pages,root):
            decision='unsigned_review_candidate')
     deps=[(di,['source_sha'],'source_sha','identity'),(di,['url'],'url','identity')]
     proof=[]
-    if kind!='law':
+    if kind not in ('law','period'):
         goal='案情梗概' if kind=='date' else '裁判主旨'
         qi=required(goal,'quote')
         p.update(heading=readings[goal][1],quote=t.get(qi))
@@ -358,7 +368,9 @@ def execute(t,b,idx,pages,root):
         nums=t.get(si)
         z=filter_numbers(nums) if t.mode!='no_guard' else [n for n in nums if n.startswith('(')]
         if not z:
-            raise Hold('missing_docket')
+            z,si=recover_numbers(t,b,di,si,body['text'],Hold)
+            if not z:
+                raise Hold('missing_docket')
         p['dockets']=z
         deps.append((si,[],'dockets','B4 filter' if t.mode!='no_guard' else 'year prefix'))
     if kind=='review':
@@ -367,6 +379,8 @@ def execute(t,b,idx,pages,root):
         p['result_heading']=readings['生效裁判结论'][1]
         deps.append((ri,[],'result','identity'))
         proof.append(p['result'])
+    elif kind=='period':
+        period(t,b,di,p,deps,proof,Hold)
     elif kind=='date':
         t.gaps=['两个日期相隔多少天']
         ci,p['dates']=elapsed(t,b,qi)
@@ -407,6 +421,8 @@ def execute(t,b,idx,pages,root):
     if 'dates' in p:
         x=p['dates']
         anchors.extend([x['start_date'],x['end_date'],f"{x['days']}天"])
+    if 'anniversary' in p:
+        anchors.append(p['anniversary'])
     args={'entries':[dict(value=v,quote=t.get(rd)) for v in anchors]}
     last=t.step('check',args,[(rd,[],'entries.quote','docxToText'),(draft,[],'entries.value','draft fields'),*deps],
                 lambda:b.call('check',**args))

@@ -26,11 +26,12 @@ def stage(work, base, group):
         for row in old:
             for kind in ('date','cite'):
                 jobs.append(dict(title=row['title'],kind=kind))
-    elif group in ('G','H'):
-        prefix='' if group=='G' else 'case_'
+    elif group in ('G','H','I'):
+        prefix={'G':'','H':'case_','I':'period_'}[group]
         meta=(base/(prefix+'metadata.json')).read_bytes()
+        lock='period.sha256' if group=='I' else 'catalog.sha256'
         expected=dict(line.strip().split()[::-1] for line in
-                      (Path(__file__).parent/'research/locks/catalog.sha256').read_text().splitlines())
+                      (Path(__file__).parent/'research/locks'/lock).read_text().splitlines())
         if h(meta)!=expected['../b5-sources/'+prefix+'metadata.json']:
             raise ValueError('unfrozen catalogue')
         new=json.loads(meta)
@@ -41,7 +42,7 @@ def stage(work, base, group):
             name=h(row['url'].encode())[:16]+'.txt'
             shutil.copyfile(base/'text'/name,folder/name)
             rows.append(row)
-            jobs.append(dict(title=row['title'],kind='law' if group=='G' else 'review'))
+            jobs.append(dict(title=row['title'],kind={'G':'law','H':'review','I':'period'}[group]))
     else:
         raise ValueError(group)
     index.write_text(json.dumps(rows,ensure_ascii=False))

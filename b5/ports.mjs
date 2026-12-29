@@ -3,6 +3,7 @@ import * as rank from './data/legal/lib/case-research-scoring.js'
 import {extractCaseNumbers} from './data/legal/case-source-guard.js'
 import {extractLawReferences} from './data/legal/verify/lawReferenceExtractor.shared.js'
 import {chineseArticleNoToIndex} from './data/legal/lib/article-parsers.js'
+import {calculatePure} from './data/legal/calc/calculators.js'
 import {daysBetween} from './data/legal/calc/upstream/exec-finance-ref/interest-calc.js'
 import {verifyCitation} from './data/legal/citation-verify.js'
 import {docxToText} from './data/workspace/materials-lib/extract-ooxml.mjs'
@@ -20,6 +21,7 @@ const routes = {
   scan: p=>[...extractCaseNumbers(p.text)],
   references: p=>extractLawReferences(p.text),
   ordinal: p=>chineseArticleNoToIndex(p.articleNo),
+  difference: p=>calculatePure('date.difference',p),
   date: p=>daysBetween(p.start_date,p.end_date),
   verify: p=>verifyCitation(p.ref,{lookup:async ref=>{
     // The injected port only attests a literal heading in the fixed PDF.
