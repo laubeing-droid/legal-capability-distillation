@@ -1,0 +1,19 @@
+{
+  "branch": "research/b4-receipts",
+  "base": "448fe3a5b26b3ec0cd2ca9d17b80332b27642ad9",
+  "files_at_base": [
+    "README.md"
+  ],
+  "remote_heads": [
+    "448fe3a5b26b3ec0cd2ca9d17b80332b27642ad9\trefs/heads/main"
+  ],
+  "mounted_file_counts": {
+    "/workspace/library-files": 0,
+    "/workspace/shared/downloads": 0,
+    "/workspace/scratch": 0
+  },
+  "archive": "missing",
+  "verify.py": "not_run",
+  "fork_b4.py": "not_run",
+  "B4_tasks_executed": 0
+}

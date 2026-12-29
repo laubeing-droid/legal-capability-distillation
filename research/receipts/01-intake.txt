@@ -1,0 +1,16 @@
+test_duplicate (test_intake.IntakeTests.test_duplicate) ... ok
+test_existing_destination_untouched (test_intake.IntakeTests.test_existing_destination_untouched) ... ok
+test_extraction_does_not_execute_or_modify_source (test_intake.IntakeTests.test_extraction_does_not_execute_or_modify_source) ... ok
+test_missing_handoff (test_intake.IntakeTests.test_missing_handoff) ... ok
+test_symlink (test_intake.IntakeTests.test_symlink) ... ok
+test_unsafe_paths (test_intake.IntakeTests.test_unsafe_paths) ... ok
+test_wrong_digest (test_intake.IntakeTests.test_wrong_digest) ... ok
+test_wrong_size (test_intake.IntakeTests.test_wrong_size) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.029s
+
+OK
+34ea0e31a6a9906c569405809ab30454868ad9099cc5486ce2847c75134dd452  intake.py
+0f9b78c9860d86f8ecbc6b50b413732f8982545610bead1f1d9c1b472a2b2ba2  tests/test_intake.py
+cc9fcbbbebfb508393ce32b1a0f2bbf6c2cc2665ac13e1ba090e5322146daebb  research/receipts/00-source.json
