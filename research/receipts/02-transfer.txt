@@ -1,0 +1,33 @@
+Actual input: ZIP attachment reference received. No original bytes available in workspace.
+Executor failure: file exceeds the executor transfer limit of 32 MiB
+Google Drive connection: CONNECT 403 from proxy. No private document transmitted.
+Browser test initial failure: direct file:// navigation ERR_BLOCKED_BY_ADMINISTRATOR.
+Retest: in-memory localhost responses in offline Chromium, no live server.
+Synthetic tests only. Positive test substitutes fixture SHA in memory and keeps the real byte count.
+test_duplicate (test_intake.IntakeTests.test_duplicate) ... ok
+test_existing_destination_untouched (test_intake.IntakeTests.test_existing_destination_untouched) ... ok
+test_extraction_does_not_execute_or_modify_source (test_intake.IntakeTests.test_extraction_does_not_execute_or_modify_source) ... ok
+test_missing_handoff (test_intake.IntakeTests.test_missing_handoff) ... ok
+test_symlink (test_intake.IntakeTests.test_symlink) ... ok
+test_unsafe_paths (test_intake.IntakeTests.test_unsafe_paths) ... ok
+test_wrong_digest (test_intake.IntakeTests.test_wrong_digest) ... ok
+test_wrong_size (test_intake.IntakeTests.test_wrong_size) ... ok
+test_existing_file_and_git_tree (test_join_b4.JoinTests.test_existing_file_and_git_tree) ... ok
+test_reject_bad_crc_with_correct_payload (test_join_b4.JoinTests.test_reject_bad_crc_with_correct_payload) ... ok
+test_reject_extra_member (test_join_b4.JoinTests.test_reject_extra_member) ... ok
+test_reject_invalid_parts (test_join_b4.JoinTests.test_reject_invalid_parts) ... ok
+test_reverse_input_order_and_permissions (test_join_b4.JoinTests.test_reverse_input_order_and_permissions) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.070s
+
+OK
+Original page rejected wrong digest at correct size
+B4-part-1.zip 19821834 bytes
+B4-part-2.zip 19821833 bytes
+Synthetic round trip byte-identical, SHA256 f1be6d03720b8a2db6a2a67e2e1e39a438b6e19fff2011081a72328c6d247c55 network requests 0
+Wrong size rejected and prior download links cleared
+1ecdf9169aac1c3556e42781f94eb481d84f8f7259a7309381f7a69c3e986659  B4-split.html
+397bbefdfffb48a488e027b3da1419277e33b99ac080444bf17fbab888859c87  join_b4.py
+69c0bdef884a263c2ea4383161f8c49cf84b2e32dee4cb7d3f0dfb3d78056ed2  tests/test_join_b4.py
+f5e54589f117ba44b90c208a3d29aaa368f9b974d2c03fe54fa8c9c23a397d43  tests/check_split.py

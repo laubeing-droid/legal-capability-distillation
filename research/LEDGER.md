@@ -30,3 +30,16 @@ python3 -B intake.py /workspace/library-files/B1-B4_法律能力提取_Codex迁�
 ```
 
 本轮仅通过 8 项合成 ZIP 接收测试，见 receipts/01-intake.txt。第二条实际返回 2（文件不存在），未创建目标目录，原件 SHA、内容、算法均未核验。缺少原件，无法检查其中是否包含正式工具契约。下一次从原件接收处续接。
+
+## 02 原件已附到对话，传入执行环境时触及 32 MiB 限制
+
+本轮已有附件标识。执行环境拒绝传入原 ZIP，未得到原件字节。Google Drive 没有连接器，云端代理拒绝访问。原件校验、verify.py、fork_b4.py、NEXT.md 和研究验收仍未执行。不得将传输测试计作 B4 成绩。见 receipts/02-transfer.txt。
+
+仓库根目录的 B4-split.html 供离线打开，先核长度和原件 SHA256，再将原始字节分成两份，分别以单成员 ZIP 保存。未加密，两份与原件同等保密。独立运行 python3 -B -m unittest discover -s tests -v 和 python3 -B tests/check_split.py 可复验。后者需 Chromium、Playwright，受管理浏览器禁止 file:// 直开，改为内存提供页面，离线测试同尺寸合成 ZIP、拒绝错误 SHA 和逐字节还原。
+
+两份传入后在仓库外私有目录存放。以下命令在仓库根目录执行，按收到文件的真实路径传参。先校验外包 CRC、长度和合并 SHA，随后独立核验与安全解包，再按第 00 节操作。若原 ZIP 已可直接读取则跳过合并。
+
+```sh
+python3 -B join_b4.py /workspace/b4-inbox/B4-part-1.zip /workspace/b4-inbox/B4-part-2.zip /workspace/b4-inbox/original.zip
+python3 -B intake.py /workspace/b4-inbox/original.zip /workspace/b4-original
+```
