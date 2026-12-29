@@ -52,7 +52,7 @@ class Trace:
         self.key=DIAGNOSTICS.get(mode,mode if mode in MODES[:6] else 'compiled')
         self.left=limit
         self.events=[]
-        self.used=set()
+        self.used={}
         self.dead=set()
         self.gaps=list(job['need'])
         self.job=job
@@ -65,13 +65,22 @@ class Trace:
                 self.dead.add(e['id'])
 
     def get(self, i):
-        if i in self.dead or not 0 <= i < len(self.events):
-            raise Hold('stale_dependency')
-        e=self.events[i]
-        if digest(e['receipt'])!=e['sha']:
-            self.invalidate(i)
-            raise Hold('changed_receipt')
-        return e['receipt']
+        # Validate the entire reachable ancestry, including dependencies shared by branches.
+        pending=[i]
+        checked=set()
+        while pending:
+            j=pending.pop()
+            if j in checked:
+                continue
+            if j in self.dead or not 0 <= j < len(self.events):
+                raise Hold('stale_dependency')
+            e=self.events[j]
+            if digest(e['receipt'])!=e['sha']:
+                self.invalidate(j)
+                raise Hold('changed_receipt')
+            checked.add(j)
+            pending.extend(x['event'] for x in e['from'])
+        return self.events[i]['receipt']
 
     def select(self, gap, names, exclusions=None):
         ordered=intervention(self.mode,self.key,gap,names)
@@ -92,11 +101,17 @@ class Trace:
                 x=x[key]
             parents.append(dict(event=i,path=src,arg=target,via=via,sha=digest(x)))
         h=digest([op,args])
-        if h in self.used:
-            raise Hold('unchanged_repeat')
+        previous=self.used.get(h)
+        if previous is not None:
+            # An explicitly revoked proof and a new live parent are both required.
+            # Do not reuse revoked data or retry writes. Each recheck consumes budget.
+            live={x['event'] for x in parents}
+            if (op not in {'references','ordinal','pdf','verify'} or previous not in self.dead
+                    or not live or max(live)<=previous or live & self.dead):
+                raise Hold('unchanged_repeat')
         if not self.left:
             raise Hold('budget')
-        self.used.add(h)
+        self.used[h]=len(self.events)
         self.left-=1
         t=time.monotonic_ns()
         try:
@@ -107,6 +122,8 @@ class Trace:
            'receipt':v,'sha':digest(v),'ns':time.monotonic_ns()-t,'remaining':self.left,
            'gaps':self.gaps.copy(),'menu':self.menu}
         self.menu=[]
+        if previous is not None:
+            e['revalidates']=previous
         self.events.append(e)
         if isinstance(v,dict) and 'error' in v:
             raise Hold('failed_'+op)

@@ -44,8 +44,18 @@ def check(b):
                 raise
             y=str(e)
         result=dict(source=t.get(di)['source_sha'],goal=digest(t.job),start=start,first=x,second=y,
-                    old_proof_blocked=True,source_retained=True,actions=[e['op'] for e in t.events],
+                    old_proof_blocked=True,source_retained=True,
+                    rechecks=[[e['id'],e['revalidates']] for e in t.events if 'revalidates' in e],actions=[e['op'] for e in t.events],
                     receipts=[e['sha'] for e in t.events])
+        if isinstance(y,int):
+            t.events[suffix]['receipt']['text']=''
+            try:
+                t.get(w)
+            except Hold as err:
+                assert str(err)=='changed_receipt' and w in t.dead
+            else:
+                raise AssertionError('parent tamper missed')
+            result['transitive_tamper_blocked']=True
         reports.append(result)
     assert any(isinstance(r['second'],int) and r['second']!=r['first'] for r in reports)
     return reports
