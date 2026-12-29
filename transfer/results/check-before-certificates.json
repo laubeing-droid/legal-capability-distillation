@@ -1,0 +1,67 @@
+{
+  "archive_manifest": "7b942f0f5e32b1790642d60b043f64663c526893ecb42832782f4d5f9dec368a",
+  "verified_before_after": true,
+  "stages": {
+    "logits": {
+      "wall_s": 0.7840971089999584,
+      "cpu_s": 0.778471,
+      "rss_kib": 25216
+    },
+    "replay": {
+      "wall_s": 2.0613044819992865,
+      "cpu_s": 2.25515,
+      "rss_kib": 50608
+    },
+    "act": {
+      "wall_s": 1.451143640999362,
+      "cpu_s": 1.43865,
+      "rss_kib": 23664
+    },
+    "action_replay": {
+      "wall_s": 5.45245147300011,
+      "cpu_s": 6.232208,
+      "rss_kib": 50680
+    },
+    "ops": {
+      "wall_s": 0.6320752360006736,
+      "cpu_s": 0.623752,
+      "rss_kib": 27904
+    },
+    "prepare": {
+      "wall_s": 0.27415796400055115,
+      "cpu_s": 0.267681,
+      "rss_kib": 25020
+    },
+    "project": {
+      "wall_s": 0.36937080299958325,
+      "cpu_s": 0.362579,
+      "rss_kib": 21120
+    },
+    "held": {
+      "wall_s": 0.37741872500009777,
+      "cpu_s": 0.37580899999999995,
+      "rss_kib": 24956
+    },
+    "b2": {
+      "wall_s": 3.830554903999655,
+      "cpu_s": 3.810741,
+      "rss_kib": 67448
+    },
+    "b3": {
+      "wall_s": 4.4571315579996735,
+      "cpu_s": 4.40681,
+      "rss_kib": 36524
+    },
+    "independent": {
+      "wall_s": 0.3107224280001901,
+      "cpu_s": 0.298741,
+      "rss_kib": 24444
+    }
+  },
+  "independent": {
+    "checked": 19,
+    "byte_identical": 19,
+    "scores_checked": 80,
+    "max_kl_discrepancy": 2.275957200481571e-15
+  }
+}
