@@ -16,7 +16,7 @@ CODE = '中华人民共和国民法典'
 PDF = Path('data/official/code.pdf')
 PDF_SHA = 'ca57d778725a918472cc5f1a5b9b7f86ab8ed829401ace44388a14ea58d05e56'
 MODES = ('compiled','input','stationary','chars','order','shift','fixed','no_repair',
-         'no_projection','no_guard','no_verify','alternative','no_calculator')+REVISED
+         'no_projection','no_guard','no_verify','alternative','no_calculator','fee_fix','join_only','local_only')+REVISED
 BUDGET = 18
 
 def digest(x):
