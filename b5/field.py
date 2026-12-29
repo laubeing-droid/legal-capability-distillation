@@ -10,13 +10,14 @@ from field_legacy import filter_numbers
 from run import LABELS, J, F, H, dumps, sections, source, dates, amounts, statute
 from policy import plan, rank, M
 from money import estimate
+from agenda import search, combine
 from transitions import REVISED, recover_numbers, repair_dates, period
 
 CODE = '中华人民共和国民法典'
 PDF = Path('data/official/code.pdf')
 PDF_SHA = 'ca57d778725a918472cc5f1a5b9b7f86ab8ed829401ace44388a14ea58d05e56'
 MODES = ('compiled','input','stationary','chars','order','shift','fixed','no_repair',
-         'no_projection','no_guard','no_verify','alternative','no_calculator','fee_fix','join_only','local_only')+REVISED
+         'no_projection','no_guard','no_verify','alternative','no_calculator','fee_fix','join_only','local_only','reverse_ready','no_search_retry')+REVISED
 BUDGET = 18
 
 def digest(x):
@@ -113,7 +114,7 @@ class Trace:
 
 def read_record(row, kind):
     url=row['url']
-    if kind in ('law','review','period'):
+    if kind in ('law','review','period','joint'):
         p=Path('data/statutes')/(H(url.encode())[:16]+'.txt')
         raw=p.read_bytes()
         if sha1(b'blob %d\0'%len(raw)+raw).hexdigest()!=row['git_blob']:
@@ -217,7 +218,7 @@ def explicit(text,rec,kind):
 
 def reference(t,b,di,ri,pages):
     text=t.get(di)['text']
-    pos,group,j,raw=explicit(text,t.get(ri),t.job['kind'])
+    pos,group,j,raw=explicit(text,t.get(ri),'law' if t.job['kind']=='joint' else t.job['kind'])
     src=[group,j]
     row=t.get(ri)[group][j]
     if group=='unsupportedFormats' or row['lawName']!=CODE:
@@ -306,6 +307,8 @@ def write_doc(p, dest):
     title='公布与施行日期核对单' if 'anniversary' in p else ('引条定位核对单' if 'dockets' not in p else '案例资料核对单')
     if 'fee' in p:
         title='执行申请费条件试算单'
+    if 'cite_line' in p:
+        title='司法文件日期与民法典引条核对单'
     d.add_heading(title,0)
     d.add_paragraph(p['title'])
     d.add_paragraph('待律师复核，未签发。仅核对所附材料，不认定案件事实、法律效力、期间起算或适用结论。')
@@ -324,6 +327,9 @@ def write_doc(p, dest):
         d.add_heading('施行记录' if 'anniversary' in p else '结果摘录',2)
         for line in p['result'].splitlines():
             d.add_paragraph(line)
+    if 'cite_line' in p:
+        d.add_heading('引文所在行',2)
+        d.add_paragraph(p['cite_line'])
     if 'citation' in p:
         c=p['citation']
         d.add_heading('民法典条首定位',2)
@@ -356,18 +362,22 @@ def execute(t,b,idx,pages,root):
     kind=job['kind']
     if job.get('operation','draft')!='draft' or not job['title'].strip():
         raise Hold('permission_or_input')
-    di=find_source(t,b,idx)
+    title=job['title']
+    if kind=='joint':
+        di,title,hit=search(t,b,idx,read_record,Hold)
+    else:
+        di=find_source(t,b,idx)
     body=t.get(di)
-    readings=routes(t,di,b) if kind!='period' else {}
+    readings=routes(t,di,b) if kind not in ('period','joint') else {}
     def required(goal,op):
         if goal not in readings or readings[goal][2]!=op:
             raise Hold('missing_type_'+op)
         return readings[goal][0]
-    p=dict(title=job['title'],url=body['url'],source_sha=body['source_sha'],
+    p=dict(title=title,url=body['url'],source_sha=body['source_sha'],
            decision='unsigned_review_candidate')
     deps=[(di,['source_sha'],'source_sha','identity'),(di,['url'],'url','identity')]
     proof=[]
-    if kind not in ('law','period','fee'):
+    if kind not in ('law','period','fee','joint'):
         goal='案情梗概' if kind=='date' else '裁判主旨'
         qi=required(goal,'quote')
         p.update(heading=readings[goal][1],quote=t.get(qi))
@@ -381,7 +391,10 @@ def execute(t,b,idx,pages,root):
                 raise Hold('missing_docket')
         p['dockets']=z
         deps.append((si,[],'dockets','B4 filter' if t.mode!='no_guard' else 'year prefix'))
-    if kind=='fee':
+    if kind=='joint':
+        deps.append((hit,[0,'title'],'title','identity'))
+        combine(t,b,di,p,deps,proof,pages,reference,Hold)
+    elif kind=='fee':
         qi=required('生效裁判结论','quote')
         p.update(heading=readings['生效裁判结论'][1],quote=t.get(qi))
         deps.append((qi,[],'quote','identity'))

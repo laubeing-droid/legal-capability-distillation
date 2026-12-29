@@ -28,10 +28,10 @@ def stage(work, base, group):
         for row in old:
             for kind in ('date','cite'):
                 jobs.append(dict(title=row['title'],kind=kind))
-    elif group in ('G','H','I'):
-        prefix={'G':'','H':'case_','I':'period_'}[group]
+    elif group in ('G','H','I','P'):
+        prefix={'G':'','H':'case_','I':'period_','P':'joined_'}[group]
         meta=(base/(prefix+'metadata.json')).read_bytes()
-        lock='period.sha256' if group=='I' else 'catalog.sha256'
+        lock={'P':'joined.sha256','I':'period.sha256'}.get(group,'catalog.sha256')
         expected=dict(line.strip().split()[::-1] for line in
                       (Path(__file__).parent/'research/locks'/lock).read_text().splitlines())
         if h(meta)!=expected['../b5-sources/'+prefix+'metadata.json']:
@@ -44,6 +44,10 @@ def stage(work, base, group):
             name=h(row['url'].encode())[:16]+'.txt'
             shutil.copyfile(base/'text'/name,folder/name)
             rows.append(row)
+            if group=='P':
+                topic=row['title'].removeprefix('最高人民法院关于审理').split('案件')[0]
+                jobs.append(dict(title=topic,kind='joint'))
+                continue
             jobs.append(dict(title=row['title'],kind={'G':'law','H':'review','I':'period'}[group]))
     else:
         raise ValueError(group)

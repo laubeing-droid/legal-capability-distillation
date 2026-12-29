@@ -59,7 +59,7 @@ def header(text):
                 values.append(dict(source_line=n,text=line.strip(),role=role,iso=date(*map(int,hits[0])).isoformat()))
     return values
 
-def period(t,b,di,p,deps,proof,hold):
+def collect_header(t,di,p,deps,proof,hold):
     # Header grammar supplies observed date candidates; no filename date enters a tool.
     m=t.step('header',dict(text=t.get(di)['text']),[(di,['text'],'text','identity')],
              lambda:header(t.get(di)['text']))
@@ -70,7 +70,11 @@ def period(t,b,di,p,deps,proof,hold):
     a,z=[observed[i] for i in order]
     p.update(quote=a['text'],result=z['text'],heading='公布记录')
     proof.extend([p['quote'],p['result']])
-    t.gaps=['时间跨度','公布日周年']
+    deps.extend([(m,[order[0],'text'],'quote','identity'),(m,[order[1],'text'],'result','identity')])
+    return m,order
+
+def duration(t,b,m,order,p,deps,hold):
+    observed=t.get(m)
     method=t.select('时间跨度',['date','execution','notice'])
     if method!='date':
         raise hold('wrong_calculator_signature')
@@ -88,10 +92,21 @@ def period(t,b,di,p,deps,proof,hold):
     if type(days)!=int or days<0:
         raise hold('bad_duration')
     p['dates']=dict(**args,days=days)
-    t.gaps=['公布日周年']
+    deps.append((c,[],'dates.days','calendar day difference'))
+    return c
+
+def anniversary(t,m,order,p,deps):
+    a=t.get(m)[order[0]]
     shift=dict(start=a['iso'],count=1,unit='years')
     y=t.step('calendar_shift',shift,[(m,[order[0],'iso'],'start','identity')],
              lambda:calendar_shift(date.fromisoformat(shift['start']),1,'years').isoformat())
     p['anniversary']=t.get(y)
-    deps.extend([(m,[order[0],'text'],'quote','identity'),(m,[order[1],'text'],'result','identity'),
-                 (c,[],'dates.days','calendar day difference'),(y,[],'anniversary','identity')])
+    deps.append((y,[],'anniversary','identity'))
+    return y
+
+def period(t,b,di,p,deps,proof,hold):
+    m,order=collect_header(t,di,p,deps,proof,hold)
+    t.gaps=['时间跨度','公布日周年']
+    duration(t,b,m,order,p,deps,hold)
+    t.gaps=['公布日周年']
+    anniversary(t,m,order,p,deps)
