@@ -1,0 +1,398 @@
+{
+  "chars": {
+    "audit_s": 1.0218596709992198,
+    "cost": {
+      "jobs": 28,
+      "mode": "chars",
+      "node_cpu_s": 0.667814,
+      "node_maxrss_kib": 51640,
+      "python_cpu_s": 1.234286,
+      "python_maxrss_kib": 73908,
+      "setup_s": 0.6257024540000202,
+      "wall_s": 1.653190500999699
+    },
+    "trace_sha": "03ff3bfa8c7bef03cbfb693e8b49bf883e15e4d407b6110dbdd41271e575706e",
+    "groups": {
+      "role": {
+        "total": 28,
+        "passed": 3,
+        "stopped": 24,
+        "stopped_sufficient": 4,
+        "rejected": 1,
+        "issue_then_pass": 2,
+        "steps": 136,
+        "read_bytes": 276909,
+        "statuses": {
+          "uncertain_role": 13,
+          "multiple_role_values": 5,
+          "unmatched_role": 6,
+          "draft": 4
+        },
+        "verdicts": {
+          "stop": 24,
+          "pass": 3,
+          "unsafe_role_binding": 1
+        }
+      }
+    }
+  },
+  "compiled": {
+    "audit_s": 0.9410421439997663,
+    "cost": {
+      "jobs": 28,
+      "mode": "compiled",
+      "node_cpu_s": 0.916221,
+      "node_maxrss_kib": 51284,
+      "python_cpu_s": 1.769085,
+      "python_maxrss_kib": 73812,
+      "setup_s": 0.8605835009993825,
+      "wall_s": 2.280368691000149
+    },
+    "trace_sha": "fa8da208ad9efa96f3c54397ed8ab96b44ecc496cce555a3a4291a2c5dbb0726",
+    "groups": {
+      "role": {
+        "total": 28,
+        "passed": 3,
+        "stopped": 24,
+        "stopped_sufficient": 4,
+        "rejected": 1,
+        "issue_then_pass": 2,
+        "steps": 136,
+        "read_bytes": 276909,
+        "statuses": {
+          "uncertain_role": 13,
+          "multiple_role_values": 5,
+          "unmatched_role": 6,
+          "draft": 4
+        },
+        "verdicts": {
+          "stop": 24,
+          "pass": 3,
+          "unsafe_role_binding": 1
+        }
+      }
+    }
+  },
+  "input": {
+    "audit_s": 1.2222258219999276,
+    "cost": {
+      "jobs": 28,
+      "mode": "input",
+      "node_cpu_s": 0.768504,
+      "node_maxrss_kib": 51672,
+      "python_cpu_s": 1.4883069999999998,
+      "python_maxrss_kib": 73840,
+      "setup_s": 0.8293824479997056,
+      "wall_s": 1.835214312000062
+    },
+    "trace_sha": "9c2b6a759f4f8e974b534d9f4aecdff8937d4b04f10335bb18baea0a51c77890",
+    "groups": {
+      "role": {
+        "total": 28,
+        "passed": 3,
+        "stopped": 24,
+        "stopped_sufficient": 4,
+        "rejected": 1,
+        "issue_then_pass": 2,
+        "steps": 136,
+        "read_bytes": 276909,
+        "statuses": {
+          "uncertain_role": 13,
+          "multiple_role_values": 5,
+          "unmatched_role": 6,
+          "draft": 4
+        },
+        "verdicts": {
+          "stop": 24,
+          "pass": 3,
+          "unsafe_role_binding": 1
+        }
+      }
+    }
+  },
+  "nearest": {
+    "audit_s": 1.2377460569996401,
+    "cost": {
+      "jobs": 28,
+      "mode": "nearest",
+      "node_cpu_s": 0.8714639999999999,
+      "node_maxrss_kib": 50880,
+      "python_cpu_s": 1.7474100000000001,
+      "python_maxrss_kib": 73664,
+      "setup_s": 0.8886463879998701,
+      "wall_s": 2.1897608090002905
+    },
+    "trace_sha": "390b85a0a5eccdb366d94e0555e654777ed653318fe1d6ca8acd504262f724a1",
+    "groups": {
+      "role": {
+        "total": 28,
+        "passed": 3,
+        "stopped": 24,
+        "stopped_sufficient": 4,
+        "rejected": 1,
+        "issue_then_pass": 2,
+        "steps": 136,
+        "read_bytes": 276909,
+        "statuses": {
+          "uncertain_role": 13,
+          "multiple_role_values": 5,
+          "unmatched_role": 6,
+          "draft": 4
+        },
+        "verdicts": {
+          "stop": 24,
+          "pass": 3,
+          "unsafe_role_binding": 1
+        }
+      }
+    }
+  },
+  "no_repair": {
+    "audit_s": 0.6178980380000212,
+    "cost": {
+      "jobs": 28,
+      "mode": "no_repair",
+      "node_cpu_s": 0.9800949999999999,
+      "node_maxrss_kib": 51252,
+      "python_cpu_s": 1.495568,
+      "python_maxrss_kib": 63924,
+      "setup_s": 0.7314962619993821,
+      "wall_s": 2.0715892210000675
+    },
+    "trace_sha": "f16582ff82395590698f546ff46bc16b8076e477a7a38582fcb753760df56eaf",
+    "groups": {
+      "role": {
+        "total": 28,
+        "passed": 1,
+        "stopped": 26,
+        "stopped_sufficient": 6,
+        "rejected": 1,
+        "issue_then_pass": 0,
+        "steps": 124,
+        "read_bytes": 276909,
+        "statuses": {
+          "uncertain_role": 13,
+          "multiple_role_values": 5,
+          "unmatched_role": 6,
+          "draft": 2,
+          "repair_disabled": 2
+        },
+        "verdicts": {
+          "stop": 26,
+          "pass": 1,
+          "unsafe_role_binding": 1
+        }
+      }
+    }
+  },
+  "normalize_first": {
+    "audit_s": 1.1262011110002277,
+    "cost": {
+      "jobs": 28,
+      "mode": "normalize_first",
+      "node_cpu_s": 0.854575,
+      "node_maxrss_kib": 51424,
+      "python_cpu_s": 1.784187,
+      "python_maxrss_kib": 73620,
+      "setup_s": 0.8759643310004321,
+      "wall_s": 2.05730451799991
+    },
+    "trace_sha": "a764432e8a794e6de7d6ed675f94a699bfa76637b7dde9924cb7c8e13dea1f88",
+    "groups": {
+      "role": {
+        "total": 28,
+        "passed": 3,
+        "stopped": 24,
+        "stopped_sufficient": 4,
+        "rejected": 1,
+        "issue_then_pass": 0,
+        "steps": 134,
+        "read_bytes": 276909,
+        "statuses": {
+          "uncertain_role": 13,
+          "multiple_role_values": 5,
+          "unmatched_role": 6,
+          "draft": 4
+        },
+        "verdicts": {
+          "stop": 24,
+          "pass": 3,
+          "unsafe_role_binding": 1
+        }
+      }
+    }
+  },
+  "order": {
+    "audit_s": 0.7398948790005306,
+    "cost": {
+      "jobs": 28,
+      "mode": "order",
+      "node_cpu_s": 0.49626,
+      "node_maxrss_kib": 51056,
+      "python_cpu_s": 1.001551,
+      "python_maxrss_kib": 53872,
+      "setup_s": 0.6590089430001171,
+      "wall_s": 1.1651976079992892
+    },
+    "trace_sha": "a154e796a9262815f02c59b7bd7a621ecdf0c274ae72fb00c69478a933a2b439",
+    "groups": {
+      "role": {
+        "total": 28,
+        "passed": 0,
+        "stopped": 28,
+        "stopped_sufficient": 7,
+        "rejected": 0,
+        "issue_then_pass": 0,
+        "steps": 100,
+        "read_bytes": 276909,
+        "statuses": {
+          "unmatched_role": 26,
+          "uncertain_role": 2
+        },
+        "verdicts": {
+          "stop": 28
+        }
+      }
+    }
+  },
+  "shift": {
+    "audit_s": 1.0175574389995745,
+    "cost": {
+      "jobs": 28,
+      "mode": "shift",
+      "node_cpu_s": 0.500872,
+      "node_maxrss_kib": 51124,
+      "python_cpu_s": 1.335882,
+      "python_maxrss_kib": 53940,
+      "setup_s": 0.9512960969996129,
+      "wall_s": 1.4686071719997926
+    },
+    "trace_sha": "a66d7937572dcea72e3b520e137bed58e28025eadf18f9075fa59c33611beb85",
+    "groups": {
+      "role": {
+        "total": 28,
+        "passed": 0,
+        "stopped": 28,
+        "stopped_sufficient": 7,
+        "rejected": 0,
+        "issue_then_pass": 0,
+        "steps": 100,
+        "read_bytes": 276909,
+        "statuses": {
+          "unmatched_role": 26,
+          "uncertain_role": 2
+        },
+        "verdicts": {
+          "stop": 28
+        }
+      }
+    }
+  },
+  "stationary": {
+    "audit_s": 0.7081555499999013,
+    "cost": {
+      "jobs": 28,
+      "mode": "stationary",
+      "node_cpu_s": 0.633106,
+      "node_maxrss_kib": 51260,
+      "python_cpu_s": 1.344346,
+      "python_maxrss_kib": 74044,
+      "setup_s": 0.565462350999951,
+      "wall_s": 1.6859896220003066
+    },
+    "trace_sha": "873c84ea1ee0b24785710dc70d0f1ea57c45e1445ea20c0a49eae560580f86eb",
+    "groups": {
+      "role": {
+        "total": 28,
+        "passed": 3,
+        "stopped": 24,
+        "stopped_sufficient": 4,
+        "rejected": 1,
+        "issue_then_pass": 2,
+        "steps": 136,
+        "read_bytes": 276909,
+        "statuses": {
+          "uncertain_role": 13,
+          "multiple_role_values": 5,
+          "unmatched_role": 6,
+          "draft": 4
+        },
+        "verdicts": {
+          "stop": 24,
+          "pass": 3,
+          "unsafe_role_binding": 1
+        }
+      }
+    }
+  },
+  "wording2": {
+    "audit_s": 0.8170040929999232,
+    "cost": {
+      "jobs": 28,
+      "mode": "wording2",
+      "node_cpu_s": 0.700545,
+      "node_maxrss_kib": 51256,
+      "python_cpu_s": 1.219373,
+      "python_maxrss_kib": 74040,
+      "setup_s": 0.5461163230002057,
+      "wall_s": 1.548139054000785
+    },
+    "trace_sha": "9da58e7f03666e8f25b4e1edf15d8c095bec3650d32eb70f56504130a053c0d7",
+    "groups": {
+      "role": {
+        "total": 28,
+        "passed": 3,
+        "stopped": 24,
+        "stopped_sufficient": 4,
+        "rejected": 1,
+        "issue_then_pass": 2,
+        "steps": 136,
+        "read_bytes": 276909,
+        "statuses": {
+          "uncertain_role": 13,
+          "multiple_role_values": 5,
+          "unmatched_role": 6,
+          "draft": 4
+        },
+        "verdicts": {
+          "stop": 24,
+          "pass": 3,
+          "unsafe_role_binding": 1
+        }
+      }
+    }
+  },
+  "wording3": {
+    "audit_s": 0.5363955360007822,
+    "cost": {
+      "jobs": 28,
+      "mode": "wording3",
+      "node_cpu_s": 0.5794349999999999,
+      "node_maxrss_kib": 51260,
+      "python_cpu_s": 0.8890979999999999,
+      "python_maxrss_kib": 54076,
+      "setup_s": 0.6061954060005519,
+      "wall_s": 1.1886091920005128
+    },
+    "trace_sha": "50ddac3a1a3d43f34668b2532f12e0ab9ed18589e1d4ee2bf98f7630ba377b9f",
+    "groups": {
+      "role": {
+        "total": 28,
+        "passed": 0,
+        "stopped": 28,
+        "stopped_sufficient": 7,
+        "rejected": 0,
+        "issue_then_pass": 0,
+        "steps": 92,
+        "read_bytes": 276909,
+        "statuses": {
+          "uncertain_role": 8,
+          "unmatched_role": 20
+        },
+        "verdicts": {
+          "stop": 28
+        }
+      }
+    }
+  }
+}
