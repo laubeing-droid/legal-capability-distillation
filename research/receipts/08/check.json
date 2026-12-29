@@ -1,0 +1,128 @@
+{
+  "summary": {
+    "P": {
+      "counts": {
+        "stop": 8,
+        "pass": 4
+      },
+      "trace": "373cd24c6654233d7e40e937329297b830d97e36db5382d859300ed897c2509d",
+      "cost": {
+        "jobs": 12,
+        "mode": "compiled",
+        "node_cpu_s": 0.688692,
+        "node_maxrss_kib": 50364,
+        "python_cpu_s": 1.4440270000000002,
+        "python_maxrss_kib": 66748,
+        "setup_s": 0.7627726459995756,
+        "wall_s": 1.674197047999769
+      },
+      "audit_s": 0.8823416109999016,
+      "docx_matches": 4,
+      "all_outcomes_equal": 12
+    },
+    "G": {
+      "counts": {
+        "pass": 9
+      },
+      "trace": "2096c5e62d4f717f12312dca8800173c2365bacb50c0c80fc025128a85531736",
+      "cost": {
+        "jobs": 9,
+        "mode": "compiled",
+        "node_cpu_s": 0.643378,
+        "node_maxrss_kib": 52872,
+        "python_cpu_s": 1.688299,
+        "python_maxrss_kib": 76604,
+        "setup_s": 0.5652066330003436,
+        "wall_s": 1.951403386000493
+      },
+      "audit_s": 0.6416665360002298,
+      "docx_matches": 9,
+      "all_outcomes_equal": 9
+    },
+    "I": {
+      "counts": {
+        "pass": 14
+      },
+      "trace": "e2e79d962ad86c19c7233d140f6e2fb5512143ae9b5350fdef30d8325599bb12",
+      "cost": {
+        "jobs": 14,
+        "mode": "compiled",
+        "node_cpu_s": 0.304916,
+        "node_maxrss_kib": 52756,
+        "python_cpu_s": 1.353493,
+        "python_maxrss_kib": 91584,
+        "setup_s": 0.4105319709997275,
+        "wall_s": 1.4999013779997767
+      },
+      "audit_s": 0.5107439299999896,
+      "docx_matches": 14,
+      "all_outcomes_equal": 14
+    },
+    "H": {
+      "counts": {
+        "pass": 2
+      },
+      "trace": "eaceebea713e58310fc60309a7c2091947675a02256fbf7b34294b7f71d846fa",
+      "cost": {
+        "jobs": 2,
+        "mode": "compiled",
+        "node_cpu_s": 0.431755,
+        "node_maxrss_kib": 50364,
+        "python_cpu_s": 1.151488,
+        "python_maxrss_kib": 62652,
+        "setup_s": 0.9183931160005159,
+        "wall_s": 1.1847184590005782
+      },
+      "audit_s": 0.4113414619996547,
+      "docx_matches": 2,
+      "all_outcomes_equal": 2
+    },
+    "M": {
+      "counts": {
+        "stop": 114,
+        "pass": 32
+      },
+      "trace": "56063103a272a5bdbbb62e04ad0f4fe0b2ceb85cc2026b88ae2655b398bf1c94",
+      "cost": {
+        "jobs": 146,
+        "mode": "fee_fix",
+        "node_cpu_s": 1.7242810000000002,
+        "node_maxrss_kib": 70556,
+        "python_cpu_s": 3.985629,
+        "python_maxrss_kib": 97084,
+        "setup_s": 0.5592421639994427,
+        "wall_s": 5.388487835999513
+      },
+      "audit_s": 3.212096604999715,
+      "docx_matches": 32,
+      "all_outcomes_equal": 146
+    },
+    "R": {
+      "counts": {
+        "pass": 111,
+        "stop": 180,
+        "docket_type_or_source": 1
+      },
+      "trace": "6354b1c5bbda655185c24a4ff9e37ef596d30f26c3d62fc9b54f172c63e7ca7d",
+      "cost": {
+        "jobs": 292,
+        "mode": "revised",
+        "node_cpu_s": 3.9776369999999996,
+        "node_maxrss_kib": 103508,
+        "python_cpu_s": 11.200031000000001,
+        "python_maxrss_kib": 132280,
+        "setup_s": 0.7353299360001984,
+        "wall_s": 14.619617633000416
+      },
+      "audit_s": 9.277896495999812,
+      "docx_matches": 111,
+      "all_outcomes_equal": 292
+    }
+  },
+  "totals": {
+    "attempts": 475,
+    "passed": 172
+  },
+  "zip_sha256": "e33680652987c438077f7834efb5a0c32412d6ccf043e4240943155b0e45cbd9",
+  "size": 7228522
+}

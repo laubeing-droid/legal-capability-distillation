@@ -1,0 +1,23 @@
+test_duplicate (test_intake.IntakeTests.test_duplicate) ... ok
+test_existing_destination_untouched (test_intake.IntakeTests.test_existing_destination_untouched) ... ok
+test_extraction_does_not_execute_or_modify_source (test_intake.IntakeTests.test_extraction_does_not_execute_or_modify_source) ... ok
+test_missing_handoff (test_intake.IntakeTests.test_missing_handoff) ... ok
+test_symlink (test_intake.IntakeTests.test_symlink) ... ok
+test_unsafe_paths (test_intake.IntakeTests.test_unsafe_paths) ... ok
+test_wrong_digest (test_intake.IntakeTests.test_wrong_digest) ... ok
+test_wrong_size (test_intake.IntakeTests.test_wrong_size) ... ok
+test_existing_file_and_git_tree (test_join_b4.JoinTests.test_existing_file_and_git_tree) ... ok
+test_reject_bad_crc_with_correct_payload (test_join_b4.JoinTests.test_reject_bad_crc_with_correct_payload) ... ok
+test_reject_extra_member (test_join_b4.JoinTests.test_reject_extra_member) ... ok
+test_reject_invalid_parts (test_join_b4.JoinTests.test_reject_invalid_parts) ... ok
+test_reverse_input_order_and_permissions (test_join_b4.JoinTests.test_reverse_input_order_and_permissions) ... ok
+test_changed_evidence (test_receipts.Receipts.test_changed_evidence) ... ok
+test_integrity (test_receipts.Receipts.test_integrity) ... ok
+test_no_retroactive_replacement (test_receipts.Receipts.test_no_retroactive_replacement) ... ok
+test_same_product_different_route (test_receipts.Receipts.test_same_product_different_route) ... ok
+test_score_interchange (test_receipts.Receipts.test_score_interchange) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.729s
+
+OK
