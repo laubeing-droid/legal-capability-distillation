@@ -1,0 +1,12 @@
+{
+  "eye.py": "aaf31425e36212a04ccd9fda86853b1a501a83f67a54bc53cc2ba6b7f17ed8ec",
+  "train.py": "75c4c8c998cbcbe3e14c22dca06693bc88e84e9029275d825872d1ff18f5037a",
+  "fresh_model.py": "c7e41bde3321420176640948936e8be5160357cd0cd03d4a4aee0ccf5d76c4bf",
+  "logs/environment.json": "05aded7bfdfd03e93205821aa692f86fe1c191a33830d4d816eab4758ad899eb",
+  "notices/Qwen3.5-LICENSE.txt": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+  "observed/finalfresh/before.choices": "6131a5604b12d7c86808c70b8f5e94c322ae5ac7f339ebd58a614282a297212e",
+  "observed/finalfresh/after.choices": "d84ca1886655507e6c70e0a9dfbda4667455e24477ef3404a62791b61c67b98a",
+  "observed/finalfresh/before.run": "61c006b07086cff19408cfeb46fcc0426a2da487357d02bc3014a1e63e1dd7e8",
+  "observed/finalfresh/after.run": "4dba708defa4cc8e6e11f80771c33619ffcb5edc0af5c2004b90a759bc925676",
+  "observed/finalfresh/model_cost.json": "cf081a6a90743d372756ac85a6526dd05e570e69c82576fce2fcf4b4d42420ac"
+}
