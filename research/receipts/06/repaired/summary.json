@@ -1,0 +1,104 @@
+{
+  "fee_fix": {
+    "audit_s": 3.0062395360000664,
+    "cost": {
+      "jobs": 146,
+      "mode": "fee_fix",
+      "node_cpu_s": 1.776901,
+      "node_maxrss_kib": 68852,
+      "python_cpu_s": 3.682082,
+      "python_maxrss_kib": 91696,
+      "setup_s": 0.6778009949998705,
+      "wall_s": 5.060557977999906
+    },
+    "trace_sha": "4dd36f64c24482c225bd949b295bebda646620bc5067b9caa32692bccb0a137f",
+    "groups": {
+      "fee": {
+        "total": 146,
+        "passed": 32,
+        "stopped": 114,
+        "stopped_sufficient": 0,
+        "rejected": 0,
+        "issue_then_pass": 4,
+        "steps": 750,
+        "read_bytes": 1169668,
+        "statuses": {
+          "no_single_amount": 114,
+          "draft": 32
+        },
+        "verdicts": {
+          "stop": 114,
+          "pass": 32
+        }
+      }
+    }
+  },
+  "join_only": {
+    "audit_s": 3.407757550000042,
+    "cost": {
+      "jobs": 146,
+      "mode": "join_only",
+      "node_cpu_s": 1.7326229999999998,
+      "node_maxrss_kib": 68700,
+      "python_cpu_s": 4.022093,
+      "python_maxrss_kib": 91556,
+      "setup_s": 1.0334883170003195,
+      "wall_s": 5.40074735799999
+    },
+    "trace_sha": "e2526c4dca26fb06058c8bd7da0dda1e2cb9a6d9925d4b458b8a432ed18f536e",
+    "groups": {
+      "fee": {
+        "total": 146,
+        "passed": 30,
+        "stopped": 116,
+        "stopped_sufficient": 2,
+        "rejected": 0,
+        "issue_then_pass": 2,
+        "steps": 740,
+        "read_bytes": 1169668,
+        "statuses": {
+          "no_single_amount": 116,
+          "draft": 30
+        },
+        "verdicts": {
+          "stop": 116,
+          "pass": 30
+        }
+      }
+    }
+  },
+  "local_only": {
+    "audit_s": 2.650492148000012,
+    "cost": {
+      "jobs": 146,
+      "mode": "local_only",
+      "node_cpu_s": 1.262035,
+      "node_maxrss_kib": 66636,
+      "python_cpu_s": 2.749923,
+      "python_maxrss_kib": 91312,
+      "setup_s": 0.39894680699990204,
+      "wall_s": 3.8002853299999515
+    },
+    "trace_sha": "b1cf44a9067dfea293207b7d9f885299fe25fd5a1cbbc6f5fe994f77e706cef5",
+    "groups": {
+      "fee": {
+        "total": 146,
+        "passed": 29,
+        "stopped": 117,
+        "stopped_sufficient": 3,
+        "rejected": 0,
+        "issue_then_pass": 1,
+        "steps": 729,
+        "read_bytes": 1169668,
+        "statuses": {
+          "no_single_amount": 117,
+          "draft": 29
+        },
+        "verdicts": {
+          "stop": 117,
+          "pass": 29
+        }
+      }
+    }
+  }
+}
