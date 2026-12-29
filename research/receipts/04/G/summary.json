@@ -1,0 +1,324 @@
+{
+  "chars": {
+    "audit_s": 1.1566483639999205,
+    "cost": {
+      "jobs": 9,
+      "mode": "chars",
+      "node_cpu_s": 0.6927129999999999,
+      "node_maxrss_kib": 52044,
+      "python_cpu_s": 1.7443119999999999,
+      "python_maxrss_kib": 81320,
+      "setup_s": 0.8488037810002425,
+      "wall_s": 1.9856366970002455
+    },
+    "trace_sha": "68e87a75fc4aa4f9d5cd0668e9cc9986ff0f4d7f45ee51bca5bd13349cd050af",
+    "groups": {
+      "law": {
+        "total": 9,
+        "passed": 9,
+        "stopped": 0,
+        "stopped_sufficient": 0,
+        "rejected": 0,
+        "issue_then_pass": 9,
+        "steps": 99,
+        "read_bytes": 189114,
+        "statuses": {
+          "draft": 9
+        },
+        "verdicts": {
+          "pass": 9
+        }
+      }
+    }
+  },
+  "compiled": {
+    "audit_s": 0.788398394000069,
+    "cost": {
+      "jobs": 9,
+      "mode": "compiled",
+      "node_cpu_s": 0.6881789999999999,
+      "node_maxrss_kib": 53664,
+      "python_cpu_s": 1.745239,
+      "python_maxrss_kib": 81320,
+      "setup_s": 1.0233202699996582,
+      "wall_s": 1.931983105999734
+    },
+    "trace_sha": "eb6245a1763d427c942bfd83325866d5611ed872ad785d300fc42e8c88d0f710",
+    "groups": {
+      "law": {
+        "total": 9,
+        "passed": 9,
+        "stopped": 0,
+        "stopped_sufficient": 0,
+        "rejected": 0,
+        "issue_then_pass": 9,
+        "steps": 99,
+        "read_bytes": 189114,
+        "statuses": {
+          "draft": 9
+        },
+        "verdicts": {
+          "pass": 9
+        }
+      }
+    }
+  },
+  "fixed": {
+    "audit_s": 0.7448028809999414,
+    "cost": {
+      "jobs": 9,
+      "mode": "fixed",
+      "node_cpu_s": 0.48317699999999997,
+      "node_maxrss_kib": 49320,
+      "python_cpu_s": 0.870415,
+      "python_maxrss_kib": 51752,
+      "setup_s": 0.6538977230002274,
+      "wall_s": 1.0426722309998695
+    },
+    "trace_sha": "bb5698920cc6efaccb1707dcb2809c4838af9fb4ba53f46a58c1702fde40e44f",
+    "groups": {
+      "law": {
+        "total": 9,
+        "passed": 0,
+        "stopped": 9,
+        "stopped_sufficient": 9,
+        "rejected": 0,
+        "issue_then_pass": 0,
+        "steps": 27,
+        "read_bytes": 189114,
+        "statuses": {
+          "projection_disabled": 9
+        },
+        "verdicts": {
+          "stop": 9
+        }
+      }
+    }
+  },
+  "input": {
+    "audit_s": 0.95174361699992,
+    "cost": {
+      "jobs": 9,
+      "mode": "input",
+      "node_cpu_s": 0.466734,
+      "node_maxrss_kib": 52672,
+      "python_cpu_s": 1.161254,
+      "python_maxrss_kib": 81288,
+      "setup_s": 0.5059996660002071,
+      "wall_s": 1.3356180490000042
+    },
+    "trace_sha": "2fa1ceac94bf17ba209a2d6a8bd4b43f52741ee4a32d445583d0bb72d7200232",
+    "groups": {
+      "law": {
+        "total": 9,
+        "passed": 9,
+        "stopped": 0,
+        "stopped_sufficient": 0,
+        "rejected": 0,
+        "issue_then_pass": 9,
+        "steps": 99,
+        "read_bytes": 189114,
+        "statuses": {
+          "draft": 9
+        },
+        "verdicts": {
+          "pass": 9
+        }
+      }
+    }
+  },
+  "no_projection": {
+    "audit_s": 0.5766412379998656,
+    "cost": {
+      "jobs": 9,
+      "mode": "no_projection",
+      "node_cpu_s": 0.428672,
+      "node_maxrss_kib": 49320,
+      "python_cpu_s": 1.100218,
+      "python_maxrss_kib": 51624,
+      "setup_s": 0.9099125500001719,
+      "wall_s": 1.1829639930001576
+    },
+    "trace_sha": "a328b9c54a096051676ce2246ece6638b7d2ab34fec59515ca8cf22c4e802855",
+    "groups": {
+      "law": {
+        "total": 9,
+        "passed": 0,
+        "stopped": 9,
+        "stopped_sufficient": 9,
+        "rejected": 0,
+        "issue_then_pass": 0,
+        "steps": 27,
+        "read_bytes": 189114,
+        "statuses": {
+          "projection_disabled": 9
+        },
+        "verdicts": {
+          "stop": 9
+        }
+      }
+    }
+  },
+  "no_repair": {
+    "audit_s": 0.6584214180002164,
+    "cost": {
+      "jobs": 9,
+      "mode": "no_repair",
+      "node_cpu_s": 0.6396839999999999,
+      "node_maxrss_kib": 49316,
+      "python_cpu_s": 1.298188,
+      "python_maxrss_kib": 51748,
+      "setup_s": 1.0865046029998666,
+      "wall_s": 1.4174930529998164
+    },
+    "trace_sha": "ee7be6a6317b0440079a8dc9d8ca1891c0b262b34db9cd0b5cfc29be4a55e132",
+    "groups": {
+      "law": {
+        "total": 9,
+        "passed": 0,
+        "stopped": 9,
+        "stopped_sufficient": 9,
+        "rejected": 0,
+        "issue_then_pass": 0,
+        "steps": 27,
+        "read_bytes": 189114,
+        "statuses": {
+          "projection_disabled": 9
+        },
+        "verdicts": {
+          "stop": 9
+        }
+      }
+    }
+  },
+  "no_verify": {
+    "audit_s": 0.3320245269997031,
+    "cost": {
+      "jobs": 9,
+      "mode": "no_verify",
+      "node_cpu_s": 0.37204999999999994,
+      "node_maxrss_kib": 49324,
+      "python_cpu_s": 0.704991,
+      "python_maxrss_kib": 51756,
+      "setup_s": 0.5390233130001434,
+      "wall_s": 0.7780405280000195
+    },
+    "trace_sha": "206264b485741edde90b1f4beea455367dfb80cff83aec743c2de7da7eb57581",
+    "groups": {
+      "law": {
+        "total": 9,
+        "passed": 0,
+        "stopped": 9,
+        "stopped_sufficient": 9,
+        "rejected": 0,
+        "issue_then_pass": 0,
+        "steps": 54,
+        "read_bytes": 189114,
+        "statuses": {
+          "verification_unavailable": 9
+        },
+        "verdicts": {
+          "stop": 9
+        }
+      }
+    }
+  },
+  "order": {
+    "audit_s": 0.41668111999979374,
+    "cost": {
+      "jobs": 9,
+      "mode": "order",
+      "node_cpu_s": 0.417973,
+      "node_maxrss_kib": 49320,
+      "python_cpu_s": 1.000031,
+      "python_maxrss_kib": 51752,
+      "setup_s": 0.8912697000000662,
+      "wall_s": 1.1202880510004434
+    },
+    "trace_sha": "812a77dcf19a4cfa8c9bc2515df17d61aa84a5d0319b09a55e86a57431928207",
+    "groups": {
+      "law": {
+        "total": 9,
+        "passed": 0,
+        "stopped": 9,
+        "stopped_sufficient": 9,
+        "rejected": 0,
+        "issue_then_pass": 0,
+        "steps": 36,
+        "read_bytes": 189114,
+        "statuses": {
+          "missing_type_references": 4,
+          "unbound_calculation": 2,
+          "selected_review": 3
+        },
+        "verdicts": {
+          "stop": 9
+        }
+      }
+    }
+  },
+  "shift": {
+    "audit_s": 0.49826922200008994,
+    "cost": {
+      "jobs": 9,
+      "mode": "shift",
+      "node_cpu_s": 0.41298599999999996,
+      "node_maxrss_kib": 49320,
+      "python_cpu_s": 0.545577,
+      "python_maxrss_kib": 51624,
+      "setup_s": 0.4283173580001858,
+      "wall_s": 0.6693349259999195
+    },
+    "trace_sha": "da77d2815351d80f9dc16c82428b1b01312566160e4d69c41269de258a028406",
+    "groups": {
+      "law": {
+        "total": 9,
+        "passed": 0,
+        "stopped": 9,
+        "stopped_sufficient": 9,
+        "rejected": 0,
+        "issue_then_pass": 0,
+        "steps": 38,
+        "read_bytes": 189114,
+        "statuses": {
+          "missing_type_references": 9
+        },
+        "verdicts": {
+          "stop": 9
+        }
+      }
+    }
+  },
+  "stationary": {
+    "audit_s": 0.5110221739996632,
+    "cost": {
+      "jobs": 9,
+      "mode": "stationary",
+      "node_cpu_s": 0.361278,
+      "node_maxrss_kib": 49320,
+      "python_cpu_s": 0.986544,
+      "python_maxrss_kib": 51624,
+      "setup_s": 0.7991681070002414,
+      "wall_s": 1.0812084450003567
+    },
+    "trace_sha": "464935878fcabee9b11b7533a2b554589053071e78e8c62c39bd76efaea7ae18",
+    "groups": {
+      "law": {
+        "total": 9,
+        "passed": 0,
+        "stopped": 9,
+        "stopped_sufficient": 9,
+        "rejected": 0,
+        "issue_then_pass": 0,
+        "steps": 27,
+        "read_bytes": 189114,
+        "statuses": {
+          "selected_review": 9
+        },
+        "verdicts": {
+          "stop": 9
+        }
+      }
+    }
+  }
+}

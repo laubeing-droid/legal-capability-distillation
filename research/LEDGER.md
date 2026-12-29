@@ -47,3 +47,9 @@ python3 -B intake.py /workspace/b4-inbox/original.zip /workspace/b4-original
 ## 03 已接手原包，00–02 的传输阻碍解除
 
 两份附件合并至仓外 /workspace/b4-inbox/original.zip，39,643,447 字节和完整摘要匹配。解包于 /workspace/b4-original，sha256sum --quiet -c SHA256SUMS、python3 -B verify.py 全过。python3 -B handoff/fork_b4.py ../b4-work 生成执行副本 184 项，无验收器和历史答案。核读 README.md、handoff/NEXT.md、人工核验贡献.md、B4/README.md、field.py、B3 反例，原件回执见 receipts/03-archive.txt。上述 B4、B3 反例与档案一致，未重跑。历史网页 146 份仅回归，任何新业务分开计。LegalOne 模型卡许可标记有冲突，本轮只在私有环境使用迁移包冻结分数，不分发权重、依赖、原文或原始回执。Juscite 局部函数与宿主服务分列。首阶段尚未通过。
+
+## 04 首次冻结执行，原始回执与全部失败保留
+
+冻结提交 fccee4141464abc51b00ef0c7a623d53eeb886d1。先锁 11 项未载入正文的 Git blob，后取 G 189114 字节、H 19073 字节，实测取数 5.427、1.643 秒（缓存已有 Git 目录）。运行 run_group.sh，R 与部分 G、H 同时执行。仓外 /workspace/b5-lab/frozen/{G,H,R}/模式/{trace.jsonl,序号/product.json,序号/candidate.docx} 为私有原始结果。仓内 research/receipts/04 有逐次摘要与语义结果，G、H、R 分别 90、18、2920 条。R 使用 gzip -n -9。核对见 probes.py 的 9 个真实索引、缺回执及失效干预，非独立新任务。耗时、文档路径及机器差异会影响原始轨迹摘要，独立验收和 product_sha 可复算。无原材料进入 Git。
+
+新材料 G 跨层 9/9，输入层与字符也均为 9/9；底座跨层停止 9 份，关闭别名重试为 0/9。H 两份同一家族，跨层 2/2、底座和固定顺序也 2/2，字符 1/2 且一件错栏目仍产稿。R 主条件日期 84/146，1 件海事案号被拒，11 份具备证据仍停止；法条 16/146 中 14 份由真 not_found 恢复，输入层和无重试各仅 2 件。R 归档反例未改分。下一项整改是分行日期漏读、旧式文书编号丢失、绑定参数和失败恢复的泛化。未通过全阶段验收，不做微调。
