@@ -3,6 +3,7 @@ import * as rank from './data/legal/lib/case-research-scoring.js'
 import {extractCaseNumbers} from './data/legal/case-source-guard.js'
 import {extractLawReferences} from './data/legal/verify/lawReferenceExtractor.shared.js'
 import {chineseArticleNoToIndex} from './data/legal/lib/article-parsers.js'
+import {parseYuanToCents,centsToYuanString} from './data/legal/calc/arithmetic.js'
 import {calculatePure} from './data/legal/calc/calculators.js'
 import {daysBetween} from './data/legal/calc/upstream/exec-finance-ref/interest-calc.js'
 import {verifyCitation} from './data/legal/citation-verify.js'
@@ -18,6 +19,15 @@ const rankers = {
 }
 const pdfHash='ca57d778725a918472cc5f1a5b9b7f86ab8ed829401ace44388a14ea58d05e56'
 const routes = {
+  passages: p=>rank.selectRelevantPassages(p),
+  currency: p=>p.values.map(raw=>{
+    try {
+      const cents=parseYuanToCents(raw,'人民币')
+      return {accepted:true,cents:String(cents),yuan:centsToYuanString(cents)}
+    } catch(e) {
+      return {accepted:false,reason:e.message}
+    }
+  }),
   scan: p=>[...extractCaseNumbers(p.text)],
   references: p=>extractLawReferences(p.text),
   ordinal: p=>chineseArticleNoToIndex(p.articleNo),

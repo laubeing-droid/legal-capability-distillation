@@ -9,6 +9,7 @@ from docx.oxml.ns import qn
 from field_legacy import filter_numbers
 from run import LABELS, J, F, H, dumps, sections, source, dates, amounts, statute
 from policy import plan, intervention, DIAGNOSTICS, M
+import register
 from money import estimate
 from agenda import search, combine
 from transitions import REVISED, recover_numbers, repair_dates, period
@@ -17,7 +18,7 @@ CODE = '中华人民共和国民法典'
 PDF = Path('data/official/code.pdf')
 PDF_SHA = 'ca57d778725a918472cc5f1a5b9b7f86ab8ed829401ace44388a14ea58d05e56'
 MODES = ('compiled','input','stationary','chars','order','shift','fixed','no_repair',
-         'no_projection','no_guard','no_verify','alternative','no_calculator','fee_fix','join_only','local_only','reverse_ready','no_search_retry')+REVISED+tuple(DIAGNOSTICS)
+         'no_projection','no_guard','no_verify','alternative','no_calculator','fee_fix','join_only','local_only','reverse_ready','no_search_retry','normalize_first','nearest','wording2','wording3')+REVISED+tuple(DIAGNOSTICS)
 BUDGET = 18
 
 def digest(x):
@@ -131,7 +132,7 @@ class Trace:
 
 def read_record(row, kind):
     url=row['url']
-    if kind in ('law','review','period','joint'):
+    if kind in ('law','review','period','joint','inventory'):
         p=Path('data/statutes')/(H(url.encode())[:16]+'.txt')
         raw=p.read_bytes()
         if sha1(b'blob %d\0'%len(raw)+raw).hexdigest()!=row['git_blob']:
@@ -139,6 +140,10 @@ def read_record(row, kind):
         text=raw.decode('utf-8-sig')
         heads={}
         current=None
+        if kind=='inventory':
+            text=text.replace('\r\n','\n')
+            heads=register.sections(text,row,Hold)
+            return dict(text=text,headings=heads,source_sha=F(p),url=url,official=row['official'])
         if kind=='review':
             for line in text.splitlines():
                 label=line.strip('>*_` \t#*【】[]：:。　')
@@ -326,15 +331,29 @@ def write_doc(p, dest):
         title='执行申请费条件试算单'
     if 'cite_line' in p:
         title='司法文件日期与民法典引条核对单'
+    if 'points' in p:
+        title='裁判要点与金额逐笔核对单'
     d.add_heading(title,0)
     d.add_paragraph(p['title'])
     d.add_paragraph('待律师复核，未签发。仅核对所附材料，不认定案件事实、法律效力、期间起算或适用结论。')
     if 'dockets' in p:
         d.add_heading('文中出现的诉讼案号候选',2)
         d.add_paragraph('、'.join(p['dockets']))
+    if 'points' in p:
+        d.add_heading(p['points_heading'],2)
+        for line in p['points'].splitlines():
+            d.add_paragraph(line)
     d.add_heading(p.get('heading','引文所在行'),2)
     for line in p['quote'].splitlines():
         d.add_paragraph(line)
+    if 'items' in p:
+        d.add_heading('金额核对',2)
+        if 'role' in p:
+            d.add_paragraph('核对项目为'+p['role']+'。以下试算仅演示指定数额，未核定任何款项应当申请执行。')
+            d.add_paragraph(p['passage'])
+        d.add_paragraph('按材料原文保留各次出现的金额。重复、被撤销或未获支持的金额不得相加或据以主张权利。')
+        for line in register.lines(p):
+            d.add_paragraph(line)
     if 'fee' in p:
         f=p['fee']
         d.add_heading('条件与试算结果',2)
@@ -365,6 +384,10 @@ def write_doc(p, dest):
         d.add_paragraph(f"本栏先出现的两个不同完整日期按时间排序为 {x['start_date']} 和 {x['end_date']}，相隔 {x['days']}天。此数不代表诉讼期限。")
     d.add_heading('复核来源',2)
     d.add_paragraph('第三方转录，非官网。尚需对照官方发布文本。' if 'github.com' in p['url'] else '归档网页，未核现行版本。')
+    if 'official' in p:
+        d.add_paragraph('官网目录所列原件地址')
+        d.add_paragraph(p['official'])
+        d.add_paragraph('本次实际读取的转录版本')
     d.add_paragraph(p['url'])
     d.add_paragraph('来源 SHA256  '+p['source_sha'])
     buffer=io.BytesIO()
@@ -385,7 +408,7 @@ def execute(t,b,idx,pages,root):
     else:
         di=find_source(t,b,idx)
     body=t.get(di)
-    readings=routes(t,di,b) if kind not in ('period','joint') else {}
+    readings=routes(t,di,b) if kind not in ('period','joint','role','inventory') else {}
     def required(goal,op):
         if goal not in readings or readings[goal][2]!=op:
             raise Hold('missing_type_'+op)
@@ -394,7 +417,7 @@ def execute(t,b,idx,pages,root):
            decision='unsigned_review_candidate')
     deps=[(di,['source_sha'],'source_sha','identity'),(di,['url'],'url','identity')]
     proof=[]
-    if kind not in ('law','period','fee','joint'):
+    if kind not in ('law','period','fee','joint','inventory','role'):
         goal='案情梗概' if kind=='date' else '裁判主旨'
         qi=required(goal,'quote')
         p.update(heading=readings[goal][1],quote=t.get(qi))
@@ -408,7 +431,9 @@ def execute(t,b,idx,pages,root):
                 raise Hold('missing_docket')
         p['dockets']=z
         deps.append((si,[],'dockets','B4 filter' if t.mode!='no_guard' else 'year prefix'))
-    if kind=='joint':
+    if kind in ('role','inventory'):
+        register.register(t,b,di,p,deps,proof,Hold)
+    elif kind=='joint':
         deps.append((hit,[0,'title'],'title','identity'))
         combine(t,b,di,p,deps,proof,pages,reference,Hold)
     elif kind=='fee':
@@ -466,6 +491,9 @@ def execute(t,b,idx,pages,root):
         anchors.extend([x['start_date'],x['end_date'],f"{x['days']}天"])
     if 'anniversary' in p:
         anchors.append(p['anniversary'])
+    if 'items' in p:
+        anchors.extend(register.lines(p))
+        anchors.append(p.get('official') or p['role'])
     if 'fee' in p:
         anchors.extend([p['fee'][k]+'元' for k in ('amount_yuan','total_yuan')]+['假设','执行申请费'])
     args={'entries':[dict(value=v,quote=t.get(rd)) for v in anchors]}

@@ -47,7 +47,10 @@ if __name__=='__main__':
         setup=time.monotonic()-start
         with (out/'trace.jsonl').open('x') as f:
             for j,job in enumerate(jobs):
-                job=dict(job,need=NEEDS[job['kind']])
+                if 'questions' in job:
+                    job=dict(job,need=job['questions'])
+                else:
+                    job=dict(job,need=NEEDS[job['kind']])
                 r=work(job,b,idx,pages,out/str(j),a.mode)
                 print(dumps(r),file=f,flush=True)
     finally:
