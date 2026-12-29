@@ -19,7 +19,7 @@ import sys,json
 path=Path(sys.argv[1])/'jobs.local.json'
 jobs=json.loads(path.read_bytes())
 for task in jobs:
-    q=QUESTIONS[{'wording2':1,'wording3':2}.get(sys.argv[2],0)]
+    q=QUESTIONS[{'wording2':1,'wording3':2,'bounded_plain':1,'bounded_short':2}.get(sys.argv[2],0)]
     task['questions']=q[:len(task['questions'])]
 path.write_text(json.dumps(jobs,ensure_ascii=False))
 PY

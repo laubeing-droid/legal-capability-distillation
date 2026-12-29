@@ -14,11 +14,12 @@ QUESTIONS=[['请核对法院最终处理的结果','请摘录本案裁判的核�
            ['请按生效裁判的结论核对各笔给付款','请摘录法院的裁判主旨'],
            ['判决最后怎么处理','法院裁判的核心观点是什么']]
 
-def cohort(base):
+def cohort(base,group='U'):
     raw=(base/'metadata.json').read_bytes()
     if h(raw)!=CAT:
         raise ValueError('unlocked metadata')
-    return [row for row in json.loads(raw) if row['family'] in FAMILIES]
+    keep={'U':FAMILIES,'V':{'知识产权与竞争','商事','保险'}}[group]
+    return [row for row in json.loads(raw) if row['family'] in keep]
 
 def question(path):
     root=html.fromstring(path.read_text())
@@ -33,9 +34,9 @@ def stage(work,base,group):
         raise ValueError('fresh B4 execution copy required')
     rows=json.loads(idx.read_bytes())
     jobs=[]
-    if group=='U':
-        records=cohort(base)
-        if len(records)!=39:
+    if group in ('U','V'):
+        records=cohort(base,group)
+        if len(records)!={'U':39,'V':28}[group]:
             raise ValueError('cohort count')
         directory=work/'data/statutes'
         directory.mkdir()
@@ -65,6 +66,6 @@ def stage(work,base,group):
 
 if __name__=='__main__':
     if sys.argv[1]=='list':
-        print(' '.join(str(r['no']) for r in cohort(Path(sys.argv[2]))))
+        print(' '.join(str(r['no']) for r in cohort(Path(sys.argv[2]),*sys.argv[3:])))
     else:
         stage(Path(sys.argv[1]),Path(sys.argv[2]),sys.argv[3])

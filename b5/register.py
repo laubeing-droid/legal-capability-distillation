@@ -3,7 +3,7 @@ from decimal import Decimal
 import re,unicodedata
 import yaml
 from run import LABELS
-from open_headings import collect
+from open_headings import collect,BOUNDED
 
 def compact(s):
     return ''.join(unicodedata.normalize('NFKC',s).split())
@@ -67,7 +67,7 @@ def convert(t,b,mi,hold):
     converted=[decimal_form(x) for x in raw]
     if None in converted:
         raise hold('subcent_or_excess_length')
-    direct=t.mode=='normalize_first'
+    direct=t.mode in ('normalize_first','bounded_direct')
     vals=converted if direct else raw
     ci=t.step('currency',dict(values=vals),
               [(mi,['rows',i,'raw'],f'values.{i}','convert unit' if direct else 'identity') for i in range(len(rows))],
@@ -76,7 +76,7 @@ def convert(t,b,mi,hold):
     bad=[i for i,r in enumerate(t.get(ci)) if not r['accepted']]
     if bad:
         t.events[ci]['issue']='rejected_currency_syntax'
-        if direct or t.mode in ('no_repair','fixed'):
+        if direct or t.mode in ('no_repair','fixed','bounded_no_repair'):
             raise hold('repair_disabled')
         t.gaps=['人民币金额']
         t.select('人民币金额',['money','hold'],{'currency':'raw form rejected'})
@@ -113,7 +113,20 @@ def pinpoint(t,b,qi,role,hold):
     for j,passage in enumerate(results):
         segment=compact(passage)
         m=re.search(re.escape(role)+r'(?:为|共计|计|共|:|合计|款|人民币|损失|各|费){0,3}([0-9][0-9,.]*[万亿]?元)',segment)
-        if not m or re.search(r'合计|共计|及|以及|等费用|[至到约余多]|以上|以下',segment[max(0,m.start()-8):m.end()+2]):
+        if not m:
+            raise hold('uncertain_role')
+        if (t.mode in BOUNDED or t.mode in ('scoped','inside_only')) and re.match(
+                r'(?:\(|,|，)?(?:含|已含|内含|其中|包含|包括|共计|合计)',segment[m.end():]):
+            raise hold('inclusive_amount')
+        if t.mode in BOUNDED or t.mode in ('scoped','scope_only'):
+            # Qualifiers belong to a numeric argument, never to a substring in a role.
+            left=segment[:m.start()]
+            bridge=segment[m.start()+len(role):m.start(1)]
+            tail=segment[m.end():]
+            if (re.search(r'与$|和$|、$|及$|以及$|约$|至少$|不超过$|共计$|合计$',left)
+                or re.search(r'共计|合计|各',bridge) or re.match(r'以上|以下|左右|[余多至到]',tail)):
+                raise hold('uncertain_role')
+        elif re.search(r'合计|共计|及|以及|等费用|[至到约余多]|以上|以下',segment[max(0,m.start()-8):m.end()+2]):
             raise hold('uncertain_role')
         spans0=spans(passage).get('rows',[])
         if len(spans0)!=1 or compact(spans0[0]['raw'])!=m[1]:

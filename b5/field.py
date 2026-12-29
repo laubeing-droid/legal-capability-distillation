@@ -10,6 +10,7 @@ from field_legacy import filter_numbers
 from run import LABELS, J, F, H, dumps, sections, source, dates, amounts, statute
 from policy import plan, intervention, DIAGNOSTICS, M
 import register
+from open_headings import BOUNDED
 from money import estimate
 from agenda import search, combine
 from transitions import REVISED, recover_numbers, repair_dates, period
@@ -18,7 +19,7 @@ CODE = '中华人民共和国民法典'
 PDF = Path('data/official/code.pdf')
 PDF_SHA = 'ca57d778725a918472cc5f1a5b9b7f86ab8ed829401ace44388a14ea58d05e56'
 MODES = ('compiled','input','stationary','chars','order','shift','fixed','no_repair',
-         'no_projection','no_guard','no_verify','alternative','no_calculator','fee_fix','join_only','local_only','reverse_ready','no_search_retry','normalize_first','nearest','wording2','wording3')+REVISED+tuple(DIAGNOSTICS)
+         'no_projection','no_guard','no_verify','alternative','no_calculator','fee_fix','join_only','local_only','reverse_ready','no_search_retry','normalize_first','nearest','wording2','wording3')+REVISED+tuple(DIAGNOSTICS)+tuple(sorted(BOUNDED))+('scope_only','inside_only','scoped')
 BUDGET = 18
 
 def digest(x):
@@ -51,6 +52,7 @@ class Trace:
     def __init__(self, job, mode, limit):
         self.mode=mode
         self.key=DIAGNOSTICS.get(mode,mode if mode in MODES[:6] else 'compiled')
+        self.key={'bounded_chars':'chars','bounded_input':'input','bounded_base':'stationary'}.get(mode,self.key)
         self.left=limit
         self.events=[]
         self.used={}
@@ -351,6 +353,7 @@ def write_doc(p, dest):
         if 'role' in p:
             d.add_paragraph('核对项目为'+p['role']+'。以下试算仅演示指定数额，未核定任何款项应当申请执行。')
             d.add_paragraph(p['passage'])
+            d.add_paragraph('原文可能同时记载不同审级、撤销或驳回的情形。此处仅按文字定位，不表示该项判决仍然有效。')
         d.add_paragraph('按材料原文保留各次出现的金额。重复、被撤销或未获支持的金额不得相加或据以主张权利。')
         for line in register.lines(p):
             d.add_paragraph(line)

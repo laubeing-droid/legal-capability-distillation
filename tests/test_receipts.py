@@ -26,12 +26,12 @@ def passed(folder,mode,kind=None):
 
 class Receipts(unittest.TestCase):
     def test_integrity(self):
-        n=0
+        counts=Counter()
         for path in ROOT.glob('*/*/summary.json'):
             folder=str(path.parent.relative_to(ROOT))
             groups=defaultdict(list)
             for r in rows(folder):
-                n+=1
+                counts[folder]+=1
                 groups[r['mode'],r['kind']].append(r)
                 ops=r['steps']
                 self.assertLessEqual(len(ops),18)
@@ -55,7 +55,9 @@ class Receipts(unittest.TestCase):
                     self.assertEqual(sum(len(x['steps']) for x in items),s['steps'])
                     self.assertEqual(sum(x['bytes_read'] for x in items),s['read_bytes'])
             self.assertFalse(groups)
-        self.assertEqual(n,6484)
+        self.assertEqual(sum(n for k,n in counts.items() if k[:2] in ('04','05','06','07')),6484)
+        self.assertEqual(counts['09/U'],429)
+        self.assertEqual(counts['09/N'],308)
 
     def test_score_interchange(self):
         for m,n in [('compiled','swap_to_cross'),('input','swap_to_input')]:
