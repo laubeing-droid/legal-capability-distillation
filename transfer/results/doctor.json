@@ -1,0 +1,21 @@
+{
+  "cpu_runtime": {
+    "torch": "2.8.0+cpu",
+    "torchvision": "0.23.0+cpu",
+    "transformers": "5.7.0",
+    "tokenizers": "0.22.2",
+    "huggingface-hub": "1.33.0",
+    "safetensors": "0.8.0",
+    "Pillow": "13.0.0"
+  },
+  "python": "3.12.14",
+  "processor": "AutoProcessor",
+  "class_name": "Qwen3_5ForConditionalGeneration",
+  "implementation_sha256": "eff35b5e7039ffdfa1c01ec30a58f50c4279a5ae6d2eb159eb23c64dd7c02422",
+  "generated_logits_supported": true,
+  "model_loaded": false,
+  "inference_executed": false,
+  "urls": 9,
+  "official_receipt_sha256": "2474b21a7cc7fc3c34c0f68be8349af340e6aa2ed7cbca1ef535469c5c752591",
+  "verified_files_in_manifest": 9
+}

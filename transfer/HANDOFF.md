@@ -22,7 +22,7 @@
 
 ## 就地采集入口
 
-无需向聊天、Git 或公共服务传送权重、凭证或案卷。仅在授权本机经审核的快照目录运行。保留相同 CLI 的输入 JSONL 原文件。每行只允许 messages 和 tools，内容取自主机真实前缀，最后一条为用户或工具，工具为主机提供的 function 声明。采集器不做协议转换，不能为缺失的工具编造 schema。原环境依赖按 B4/logs/environment.json 与 B4/vision-requirements.txt，Python 3.12、torch 2.8.0 CPU、torchvision 0.23.0、transformers 5.7.0、tokenizers 0.22.2。此入口是纯文本新条件采集，不重演历史菜单。已测试缺件拒绝和输入限制；尚无实重加载、生成或宿主联调结果。
+无需向聊天、Git 或公共服务传送权重、凭证或案卷。仅在授权本机经审核的快照目录运行。保留相同 CLI 的输入 JSONL 原文件。每行只允许 messages 和 tools，内容取自主机真实前缀，最后一条为用户或工具，工具为主机提供的 function 声明。采集器不做协议转换，不能为缺失的工具编造 schema。原环境依赖按 B4/logs/environment.json 与 B4/vision-requirements.txt，Python 3.12、torch 2.8.0 CPU、torchvision 0.23.0、transformers 5.7.0、tokenizers 0.22.2。此入口是纯文本新条件采集，不重演历史菜单。已测试缺件拒绝和输入限制。尚无实重加载、生成或宿主联调结果。
 
 ~~~sh
 python3 -B transfer/capture.py "$QWEN_SNAPSHOT"
