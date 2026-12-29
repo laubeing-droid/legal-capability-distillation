@@ -1,0 +1,25 @@
+payload 2944 original members 1266 asset rows 66
+B1 archived comparisons 62
+B2 historical episodes 180 strict passes 28 calls 5665 members 1471
+B3 indexed histories 1545 messages 101544 assistant steps 50318 calls 64066
+B4 paired records 286 checkpoint entries 895
+B4 source pages 146 attempts 2582 integer tables 2 LoRA scalars 36864
+OK  Offline archive integrity only. No inference or experiment rerun.
+Copied 184 verified inputs and sources. No verdicts, traces, training examples or adapters.
+Edit /workspace/b4-work/field.py in work(). The archived cases are regression inputs only.
+8bdde518e09b30b03dceb3e855cf497d7ad607481b9dd52e85545a435afad310  ../b4-inbox/original.zip
+7b942f0f5e32b1790642d60b043f64663c526893ecb42832782f4d5f9dec368a  SHA256SUMS
+8ff2f7b84526a8097eac71cbde55ed3b5ebd904d7296a5da69373f9b09511b97  B4/field.py
+4c0ada1065711cd6c2bee9864a4d95f85795c819170a3d0618637e553ff3576c  B4/pocket.py
+608009df66828ccc0e7be48ce958f2567e4a93862f366934e2b95774f6c8946e  B4/small.json
+d39d01633a8c0a483f2350250ddff9030d0c01b3f4d1ba579d6adb1fa0295da4  B4/small_cross.json
+ee803399ba169114961d52a6b10962cc0f1d24e323204a65be96bd8e728b1601  B4/kernel/kernel.json
+150a11d2f51e186270c48cf915b1d0747ea930e2a2f4099020afd200aaea2341  B4/bridge.mjs
+0c08029470aec7156f6fbaf6f60e2058ba2c00c062ca932bd19eac0d2353f9ce  B4/index.json
+2937d3bbcabdf2507382aefe050c502995141d658a7907ac36c6cc0b83fe3a18  B4/tools.json
+6a9261a70186cf9988cf09f148f7825f1120f37e1050358af24ea2c0c9c3fb86  B4/moretools.json
+867b71037924166b9623c93766bce5302d0a311dd64d735c24ac1752a78703da  B4/rules.json
+66ac09845a435fc645e6b41c187f90c89536f73261d90bfa27e7becda8135da2  B4/pdf.json
+4eab362abe40a025d5b2395e38ad51a9e8baf0d30181f5a49269f5c238db5390  B4/adapter/adapter_model.safetensors
+Python 3.12.14
+v24.22.3

@@ -43,3 +43,7 @@ python3 -B intake.py /workspace/library-files/B1-B4_法律能力提取_Codex迁�
 python3 -B join_b4.py /workspace/b4-inbox/B4-part-1.zip /workspace/b4-inbox/B4-part-2.zip /workspace/b4-inbox/original.zip
 python3 -B intake.py /workspace/b4-inbox/original.zip /workspace/b4-original
 ```
+
+## 03 已接手原包，00–02 的传输阻碍解除
+
+两份附件合并至仓外 /workspace/b4-inbox/original.zip，39,643,447 字节和完整摘要匹配。解包于 /workspace/b4-original，sha256sum --quiet -c SHA256SUMS、python3 -B verify.py 全过。python3 -B handoff/fork_b4.py ../b4-work 生成执行副本 184 项，无验收器和历史答案。核读 README.md、handoff/NEXT.md、人工核验贡献.md、B4/README.md、field.py、B3 反例，原件回执见 receipts/03-archive.txt。上述 B4、B3 反例与档案一致，未重跑。历史网页 146 份仅回归，任何新业务分开计。LegalOne 模型卡许可标记有冲突，本轮只在私有环境使用迁移包冻结分数，不分发权重、依赖、原文或原始回执。Juscite 局部函数与宿主服务分列。首阶段尚未通过。
