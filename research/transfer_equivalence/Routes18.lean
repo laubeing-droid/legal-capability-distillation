@@ -70,7 +70,7 @@ theorem replay (h : Finite.Link d q) (fresh : Enabled reg q) (p : Reader) (ok : 
   | succ n ih =>
     have eq : Repair.old d s = select q (Finite.view s) :=
       Interpreter.equivalent _ _ (Finite.implements d q h) s
-    rw [Repair.traces, Repair.traces d (Repair.old d), locked c reg d q h fresh p ok s rs, eq]
+    rw [Repair.traces, Repair.traces, locked c reg d q h fresh p ok s rs, eq]
     cases sel : select q (Finite.view s) with
     | none => rfl
     | some i =>
