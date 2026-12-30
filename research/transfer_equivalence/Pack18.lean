@@ -69,8 +69,8 @@ theorem preserve (f : Origin.Image) (xs us : List Int)
     have target : zs[port l ds i.val]? = some us[i.val] := same _ mem _ atI
     have addr : ds[i.val]? = some i.val := by
       rw [show ds = List.range f.code.length ++ extra from rfl,
-        List.getElem?_append_left (by simpa using hi)]
-      simp [List.getElem?_range,hi]
+        List.getElem?_append_left (by simp [hi])]
+      simp [hi]
     change (((ds.map (port l ds)).map (fun j => (zs[j]?).getD 0))[i.val]?).getD 0 =
       (us[i.val]?).getD 0
     simp only [List.getElem?_map,addr,Option.map_some,target,atI,Option.getD_some]
