@@ -143,7 +143,8 @@ theorem transfer [DecidableEq J] {g : Panel.Registry f Y} {F E : Int} {x : State
   obtain ⟨z,m,eq,frontEq,_⟩ := hit.witness
   have hz := ok.1.2 z m
   simp only [row,Bool.and_eq_true,List.all_eq_true,decide_eq_true_eq] at hz
-  have raw : z.val.raw = x.1.val.raw := congrArg Origin.Packet.raw eq
+  have raw := congrArg Origin.Packet.raw eq
+  change z.val.raw = x.1.val.raw at raw
   obtain ⟨y,ym,ky⟩ := List.mem_map.mp (cover (key c b) c.rows z m)
   have pair := hz.2 y ym
   simp only [Bool.or_eq_true,Bool.and_eq_true,List.all_eq_true,decide_eq_true_eq] at pair
@@ -255,5 +256,41 @@ theorem projectionGap (k : Int) (nz : k ≠ 0) :
     dot2 (first w) x ≠ dot2 w x ∧
     (∀ a : Int, dot2 (a,0) x = dot2 w x ↔ a = k) := by
   simp [dot2,first,Ne.symm nz]
+
+-- A checked reader of the selected rows. Lookup does not use the audit label.
+def locate (tag : X → Record) (r : Record) : List X → Option X
+  | [] => none
+  | x::l => if tag x = r then some x else locate tag r l
+
+private theorem lookup (tag : X → Record) (r : Record) (l : List X)
+    (ok : (l.map tag).Nodup) (x : X) (m : x ∈ l) (e : tag x = r) :
+    locate tag r l = some x := by
+  induction l with
+  | nil => simp at m
+  | cons y l ih =>
+    have h := List.nodup_cons.mp (show (tag y :: l.map tag).Nodup from ok)
+    rcases List.mem_cons.mp m with eq | mem
+    · subst y
+      rw [locate,if_pos e]
+    · have no : tag y ≠ r := fun k => h.1 (List.mem_map.mpr ⟨x,mem,e.trans k.symm⟩)
+      rw [locate,if_neg no]
+      exact ih h.2 mem
+
+def recover (r : Record) :=
+  (locate (key c b) r (selected c b)).map (fun y => (state c b y,front y))
+
+theorem restored {x : Input f} (g : Guarantee d a c b x) :
+    recover c b (key c b x) = some (state c b x,front x) := by
+  obtain ⟨y,mem,_,k,s,v⟩ := g.sample
+  unfold recover selected
+  rw [lookup _ _ _ (once _ _) y mem k]
+  change some (state c b y,front y) = some (state c b x,front x)
+  rw [s,v]
+
+theorem sufficient {x y : Input f} (gx : Guarantee d a c b x) (gy : Guarantee d a c b y)
+    (e : key c b x = key c b y) : state c b x = state c b y ∧ front x = front y := by
+  have h := restored d a c b gx
+  rw [e,restored d a c b gy] at h
+  exact Prod.mk.inj (Option.some.inj h).symm
 
 end Meaning

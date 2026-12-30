@@ -3,7 +3,7 @@ set -euo pipefail
 umask 077
 cd "$(dirname "$0")"
 echo '303c9f85a3abe3cbea4614f833ac4ced8cebe3dca5351fa200a252cc642fb859  ../transfer_sparse/check.sh' | sha256sum -c
-modules=(Fitting Journeys Kernel17 Meaning Repair)
+modules=(Fitting Journeys Kernel17 Meaning Repair Bandwidth)
 test "$(find . -maxdepth 1 -name '*.lean' | wc -l)" = "${#modules[@]}"
 base=$(mktemp -d)
 cp -R ../controlled ../capacity ../transfer_math ../transfer_refinement ../transfer_compact ../transfer_sparse "$base/"

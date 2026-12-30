@@ -327,8 +327,10 @@ theorem scaledDot (r : Row f) (x : Ports f) (c : Column f)
     | nil =>
       intro _
       have pos := Int.lt_trans scale.1 scale.2
-      simp only [binaryDot,dot,span,decide_eq_true_eq]
-      omega
+      refine ⟨rfl,?_⟩
+      change span r.width 0 = true
+      rw [span,decide_eq_true_eq]
+      exact ⟨by omega,pos⟩
     | cons e l ih =>
       obtain ⟨q,k⟩ := e
       intro testOK

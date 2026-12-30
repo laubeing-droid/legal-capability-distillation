@@ -71,8 +71,10 @@ theorem baseline (n : Nat) (s : List X) (x : X) :
   | zero => rfl
   | succ n ih =>
     rw [traces,walk]
-    unfold old
-    cases a : action (Finite.machine f) s <;> simp only [ih] <;> rfl
+    unfold old at ih ⊢
+    cases a : action (Finite.machine f) s with
+    | none => rfl
+    | some i => simp only [ih] <;> rfl
 
 def decideEdit (approval : Bool) (n : Nat) :=
   approval && !f.initial.isEmpty && f.initial.all (test f (patch f g e) n f.initial)
