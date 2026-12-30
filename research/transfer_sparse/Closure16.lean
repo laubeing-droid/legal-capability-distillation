@@ -1,4 +1,5 @@
 import Saving
+import Balance
 import Replay
 import Closure15
 import Blind
@@ -87,6 +88,10 @@ theorem joint
         Shadow.Route q models index w.fuel q.start x t post z) ∧
     (tree fmt (fields k) q w.fuel x).length ≤ (max fan 1)^w.fuel ∧
     Price.visits (Finite.machine backend) backend.env w.fuel backend.initial x ≤ Price.nodes fan w.fuel ∧
+    (∀ size, Balance.Data d a chart qs ed reg init B E F A w.fuel fan backend.initial.length
+       failures paid b.total size →
+       paid + b.total + Invoice.reserve d a chart qs ed w.fuel +
+       Attach.extra d a chart qs reg init B E F A w.fuel fan backend.initial.length failures ≤ size^79) ∧
     ∀ t l z, (t,l,z) ∈ tree fmt (fields k) q w.fuel x →
       l.length ≤ backend.initial.length * fan^t.length ∧
       paid + (b.reader + Meter.spent fmt (fields k) q x t) +
@@ -131,7 +136,9 @@ theorem joint
     Tickets.audited d a B frontOK ticket perm,back,
     Cut.realized d a chart ed cutOK hd,?_,Veto.determined,Cursor.registered,?_,cert,protect,?_,?_,
     Shadow.treeRoutes q (Tickets.frozen a).c (Panel.index a chart q) _ near gap cert hx,
-    ?_,paths.1,paths.2,?_⟩
+    ?_,paths.1,paths.2,
+    fun _ items => Balance.total d a chart qs ed reg init B _ F A w.fuel fan
+      backend.initial.length failures paid b.total items,?_⟩
   · simp only [Cut.test,Bool.and_eq_true] at cutOK
     exact Prune.minimal _ cutOK.1.2
   · intro z j

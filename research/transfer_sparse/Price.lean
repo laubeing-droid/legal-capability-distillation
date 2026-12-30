@@ -192,9 +192,9 @@ structure Sizes (s : Nat) : Prop where
   audit : a.auditWork ≤ s
   checks : d.evidence.checks.sum ≤ s
 
-private theorem atom {s x : Nat} (h : x ≤ s) : x ≤ s^1 := by simpa using h
+theorem atom {s x : Nat} (h : x ≤ s) : x ≤ s^1 := by simpa using h
 
-private theorem plus {s x y i j : Nat} (two : 2 ≤ s)
+theorem plus {s x y i j : Nat} (two : 2 ≤ s)
     (a : x ≤ s^i) (b : y ≤ s^j) : x+y ≤ s^(max i j + 1) := by
   have h : 0 < s := by omega
   have l := Nat.le_trans a (Nat.pow_le_pow_right h (Nat.le_max_left i j))
@@ -203,7 +203,7 @@ private theorem plus {s x y i j : Nat} (two : 2 ≤ s)
   have u := Nat.mul_le_mul_left (s^(max i j)) two
   omega
 
-private theorem times {s x y i j : Nat} (a : x ≤ s^i) (b : y ≤ s^j) :
+theorem times {s x y i j : Nat} (a : x ≤ s^i) (b : y ≤ s^j) :
     x*y ≤ s^(i+j) := by
   rw [Nat.pow_add]
   exact Nat.mul_le_mul a b
