@@ -187,7 +187,7 @@ theorem dotIntChecked_some_implies (ws : List Int) :
         have hinj : w * x + rest = v := Option.some.inj h
         obtain ⟨hlen, hval⟩ := ih xsTail rest hrec
         simp only [List.length_cons, hlen, dotInt_cons, ← hinj, hval]
-        exact ⟨rfl, rfl⟩
+        exact ⟨trivial, trivial⟩
 
 theorem dotIntChecked_mismatch_none (ws xs : List Int) (hne : ws.length ≠ xs.length) :
     dotIntChecked ws xs = none := by
@@ -363,7 +363,6 @@ theorem effScale19_one : effScale19 1 = 1 := rfl
 theorem effScale19_succ (n : Nat) : effScale19 (n + 1) = Cell18.den n := by
   unfold effScale19 Cell18.den
   simp
-  omega
 
 /-- Piecewise-linear evaluator bridging `MultiOp19.pwlUnary` directly to `Cell18`. -/
 def evalPWL19 (scaleDiv : Nat) (bias : Int) (knots : Cell18.Knots) (x : Int) : Int :=
@@ -678,7 +677,7 @@ private theorem isTopoFrom19_iff (base : Nat) (g : MultiDAG19) :
     · intro _ k _ hk
       cases k <;> contradiction
     · intro _
-      rfl
+      trivial
   | cons hd tl ih =>
     simp only [isTopoFrom19, Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq, ih (base + 1)]
     constructor
@@ -1148,20 +1147,18 @@ private theorem evalMultiLoop19_mkInputNodes19 (inputs suffix : List Int) :
   induction suffix with
   | nil =>
     intro acc heq
-    simp only [List.length_nil, mkInputNodes19, evalMultiLoop19_nil]
+    simp only [mkInputNodes19, evalMultiLoop19_nil]
     rw [heq, List.append_nil]
   | cons x xs ih =>
     intro acc heq
-    simp only [List.length_cons, mkInputNodes19, evalMultiLoop19_cons]
+    simp only [mkInputNodes19, evalMultiLoop19_cons]
     have hhit : inputs[acc.length]? = some x := by
       rw [heq]
       exact getElem?_append_at acc x xs
     have hstep : evalMultiStep19 inputs acc
         { parents := [], op := .inputSlot acc.length, domainBox := [],
           localDef := 0, jacobian := [], hessian2 := 0 } = acc ++ [x] := by
-      unfold evalMultiStep19 evalMultiOp19
-      rw [hhit]
-      rfl
+      simp [evalMultiStep19, evalMultiOp19, hhit]
     rw [hstep]
     have hlen : (acc ++ [x]).length = acc.length + 1 := by
       simp
@@ -1390,11 +1387,7 @@ def evalMultiArray19 (g : MultiDAG19) (inputs : Array Int) : Array Int :=
 private theorem gatherParentsArray19_eq_toList (acc : Array Int) (parents : List Nat) :
     gatherParentsArray19 acc parents =
       parents.map (fun p => (acc.toList[p]?).getD 0) := by
-  unfold gatherParentsArray19
-  induction parents with
-  | nil => rfl
-  | cons p ps ih =>
-    simp only [List.map_cons, ih, match_opt_zero_eq_getD, array_getElem?_eq_toList]
+  simp only [gatherParentsArray19, match_opt_zero_eq_getD, array_getElem?_eq_toList]
 
 theorem evalMultiStepArray19_toList (inputs acc : Array Int) (node : MultiNode19) :
     (evalMultiStepArray19 inputs acc node).toList =
@@ -1415,7 +1408,6 @@ theorem evalMultiArray19_toList_eq (g : MultiDAG19) (inputs : Array Int) :
     (evalMultiArray19 g inputs).toList = evalMulti19 g inputs.toList := by
   unfold evalMultiArray19 evalMulti19
   rw [evalMultiLoopArray19_toList]
-  rfl
 
 @[simp]
 theorem evalMultiArray19_size (g : MultiDAG19) (inputs : Array Int) :
@@ -1976,20 +1968,19 @@ private theorem evalMultiLoopChecked19_sound (inputs : List Int) (g : MultiDAG19
           contradiction
         | some pVals =>
           rw [hg] at hstep
+          dsimp only at hstep
           have hpEq := gatherParentsChecked19_some_implies acc node.parents hg
           cases hbox : checkDomainBoxes19 node.domainBox pVals with
           | false =>
-            rw [hbox] at hstep
-            contradiction
+            simp [hbox] at hstep
           | true =>
-            rw [hbox] at hstep
-            simp only [↓reduceIte] at hstep
+            rw [hbox, if_pos rfl] at hstep
             cases hop : evalMultiOpChecked19 inputs node.op pVals with
             | none =>
-              rw [hop] at hstep
-              contradiction
+              simp [hop] at hstep
             | some val =>
               rw [hop] at hstep
+              dsimp only at hstep h
               have hnext : acc ++ [val] = accNext := Option.some.inj hstep
               have hvalEq := evalMultiOpChecked19_some_eq inputs node.op pVals hop
               have haccEq : accNext = evalMultiStep19 inputs acc node := by
@@ -2047,20 +2038,23 @@ private theorem evalMultiStepArrayChecked19_toList (inputs acc : Array Int) (nod
     Option.map (fun a => a.toList) (evalMultiStepArrayChecked19 inputs acc node) =
       evalMultiStepChecked19 inputs.toList acc.toList node := by
   unfold evalMultiStepArrayChecked19 evalMultiStepChecked19
-  rw [gatherParentsArrayChecked19_eq_toList, evalMultiOpArrayChecked19_eq_toList]
+  rw [gatherParentsArrayChecked19_eq_toList]
   by_cases hjac : node.jacobian.length = node.parents.length
   · rw [if_pos hjac, if_pos hjac]
     cases gatherParentsChecked19 acc.toList node.parents with
     | none => rfl
     | some pVals =>
+      dsimp only
+      rw [evalMultiOpArrayChecked19_eq_toList]
       cases checkDomainBoxes19 node.domainBox pVals with
       | false => rfl
       | true =>
-        simp only [↓reduceIte]
+        rw [if_pos rfl, if_pos rfl]
         cases evalMultiOpChecked19 inputs.toList node.op pVals with
         | none => rfl
         | some val =>
-          simp only [Option.map_some, array_push_toList]
+          dsimp only
+          rw [Option.map_some, array_push_toList]
   · rw [if_neg hjac, if_neg hjac]
     rfl
 
@@ -2202,7 +2196,8 @@ theorem dotInt_iabs_le_mul19 (ws pVals : List Int) (M : Nat)
       have htail2 := (iabs_le_iff (dotInt wrest vrest) ((wrest.length * M * M : Nat) : Int)).mp htail
       have hlen : (wrest.length + 1) * M * M = M * M + wrest.length * M * M := by
         rw [Nat.add_mul, Nat.add_mul]
-        have h1 : 1 * M * M = M * M := by omega
+        have h1 : 1 * M = M := by omega
+        rw [h1]
         omega
       simp only [dotInt_cons, List.length_cons, hlen]
       apply (iabs_le_iff _ _).mpr
@@ -2223,7 +2218,8 @@ theorem affineDot_accum_iabs_le19 (bias : Int) (ws pVals : List Int) (bw : Nat)
   have hlen : (ws.length + 1) * (2 ^ bw) * (2 ^ bw) =
       (2 ^ bw) * (2 ^ bw) + ws.length * (2 ^ bw) * (2 ^ bw) := by
     rw [Nat.add_mul, Nat.add_mul]
-    have h1 : 1 * (2 ^ bw) * (2 ^ bw) = (2 ^ bw) * (2 ^ bw) := by omega
+    have h1 : 1 * (2 ^ bw) = 2 ^ bw := by omega
+    rw [h1]
     omega
   rw [hlen]
   apply (iabs_le_iff _ _).mpr
@@ -2313,9 +2309,10 @@ private theorem evalMultiOpChecked19_some_bounds (inputs pVals : List Int) (bw :
         iabs (x * y) ≤ (((2 ^ bw) * (2 ^ bw) : Nat) : Int)) := by
   refine ⟨?_, ?_⟩
   · intro scaleDiv bias ws heq
+    unfold checkNodeBoxesAndParamsBounded19 at hbound
     rw [heq] at hop hbound
-    simp only [checkNodeBoxesAndParamsBounded19, Bool.and_eq_true,
-      List.all_eq_true, decide_eq_true_eq] at hbound
+    dsimp only at hbound
+    simp only [Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq] at hbound
     simp only [evalMultiOpChecked19] at hop
     by_cases hs : scaleDiv = 0
     · rw [if_pos hs] at hop
@@ -2323,8 +2320,7 @@ private theorem evalMultiOpChecked19_some_bounds (inputs pVals : List Int) (bw :
     · rw [if_neg hs] at hop
       cases hd : dotIntChecked ws pVals with
       | none =>
-        rw [hd] at hop
-        contradiction
+        simp [hd] at hop
       | some prod =>
         obtain ⟨hlen, _⟩ := dotIntChecked_some_implies ws pVals prod hd
         exact ⟨hlen, affineDot_accum_iabs_le19 bias ws pVals bw hbound.2.1 hbound.2.2 hp⟩
@@ -2397,19 +2393,18 @@ private theorem evalMultiLoopChecked19_node_bounded (inputs : List Int) (bw : Na
             contradiction
           | some pVals =>
             rw [hg] at hstep
+            dsimp only at hstep
             cases hbox : checkDomainBoxes19 hd.domainBox pVals with
             | false =>
-              rw [hbox] at hstep
-              contradiction
+              simp [hbox] at hstep
             | true =>
-              rw [hbox] at hstep
-              simp only [↓reduceIte] at hstep
+              rw [hbox, if_pos rfl] at hstep
               cases hop : evalMultiOpChecked19 inputs hd.op pVals with
               | none =>
-                rw [hop] at hstep
-                contradiction
+                simp [hop] at hstep
               | some val =>
                 rw [hop] at hstep
+                dsimp only at hstep hloop
                 have hnext : acc ++ [val] = accNext := Option.some.inj hstep
                 obtain ⟨_, hvalsEq⟩ := evalMultiLoopChecked19_sound inputs rest accNext vals hloop
                 have hlt : ∀ p ∈ hd.parents, p < acc.length :=
@@ -2441,10 +2436,7 @@ private theorem evalMultiLoopChecked19_node_bounded (inputs : List Int) (bw : Na
 
 private theorem map_array_getD_eq_toList (arr : Array Int) (ps : List Nat) :
     ps.map (fun p => (arr[p]?).getD 0) = ps.map (fun p => (arr.toList[p]?).getD 0) := by
-  induction ps with
-  | nil => rfl
-  | cons p rest ih =>
-    simp only [List.map_cons, array_getElem?_eq_toList, ih]
+  simp only [array_getElem?_eq_toList]
 
 /-- Checked-path intermediate magnitude certificate: whenever `evalMultiArrayChecked19 g inputs`
     succeeds with `some outArr` and all node domain boxes & weights/biases are bounded by `2 ^ bw`,
@@ -2521,19 +2513,18 @@ private theorem evalMultiLoopChecked19_parents_box_bounded (inputs : List Int) (
             contradiction
           | some pVals =>
             rw [hg] at hstep
+            dsimp only at hstep
             cases hbox : checkDomainBoxes19 hd.domainBox pVals with
             | false =>
-              rw [hbox] at hstep
-              contradiction
+              simp [hbox] at hstep
             | true =>
-              rw [hbox] at hstep
-              simp only [↓reduceIte] at hstep
+              rw [hbox, if_pos rfl] at hstep
               cases hop : evalMultiOpChecked19 inputs hd.op pVals with
               | none =>
-                rw [hop] at hstep
-                contradiction
+                simp [hop] at hstep
               | some val =>
                 rw [hop] at hstep
+                dsimp only at hstep hloop
                 have hnext : acc ++ [val] = accNext := Option.some.inj hstep
                 obtain ⟨_, hvalsEq⟩ := evalMultiLoopChecked19_sound inputs rest accNext vals hloop
                 have hlt : ∀ p ∈ hd.parents, p < acc.length :=
@@ -2672,7 +2663,7 @@ private theorem dotInt_replicate_neg_one (ys : List Int) :
   induction ys with
   | nil => rfl
   | cons y rest ih =>
-    simp only [List.length_cons, List.replicate, dotInt_cons, ih, listSumInt_cons]
+    simp only [List.replicate, dotInt_cons, ih, listSumInt_cons]
     omega
 
 private theorem dotInt_centeringWeightsAux19 (kVal : Int) (ys : List Int) :
@@ -2689,12 +2680,12 @@ private theorem dotInt_centeringWeightsAux19 (kVal : Int) (ys : List Int) :
     | zero =>
       have hy : y = yi := Option.some.inj h
       subst hy
-      simp only [List.length_cons, centeringWeightsAux19, dotInt_cons,
+      simp only [centeringWeightsAux19, dotInt_cons,
         dotInt_replicate_neg_one, listSumInt_cons]
       rw [Int.sub_mul, Int.one_mul]
       omega
     | succ iNext =>
-      simp only [List.length_cons, centeringWeightsAux19, dotInt_cons,
+      simp only [centeringWeightsAux19, dotInt_cons,
         ih h, listSumInt_cons]
       omega
 
@@ -2873,14 +2864,19 @@ def fullLayerNormVarNat19 (xs : List Int) : Nat :=
     would be exponential in `bw` whereas `intSqrtFast19` finishes in `accBits` halving steps. -/
 theorem layerNormTwoCoordVar19_eq_four_mul_sq (M : Nat) :
     fullLayerNormVarNat19 [0, (M : Int)] = 4 * (M * M) := by
-  unfold fullLayerNormVarNat19 centerVec19 centerCoord19 listSumInt sumSqInt19
-  simp only [List.length_cons, List.length_nil, List.map_cons, List.map_nil]
-  have hneg : ((1 + 1 : Nat) : Int) * 0 - (0 + ((M : Int) + 0)) = -(M : Int) := by omega
-  have hpos : ((1 + 1 : Nat) : Int) * (M : Int) - (0 + ((M : Int) + 0)) = (M : Int) := by omega
-  rw [hneg, hpos, Int.neg_mul_neg, ← nat_mul_cast_int M M]
-  have hsum : ((M * M : Nat) : Int) + (((M * M : Nat) : Int) + 0) =
-      ((2 * (M * M) : Nat) : Int) := by omega
-  rw [hsum]
+  have hc0 : centerCoord19 [0, (M : Int)].length (listSumInt [0, (M : Int)]) 0 = -(M : Int) := by
+    dsimp only [centerCoord19, listSumInt, List.length]
+    omega
+  have hc1 : centerCoord19 [0, (M : Int)].length (listSumInt [0, (M : Int)]) (M : Int) = (M : Int) := by
+    dsimp only [centerCoord19, listSumInt, List.length]
+    omega
+  have hcv : centerVec19 [0, (M : Int)] = [-(M : Int), (M : Int)] := by
+    unfold centerVec19
+    rw [List.map_cons, List.map_cons, List.map_nil, hc0, hc1]
+  unfold fullLayerNormVarNat19
+  rw [hcv]
+  dsimp only [List.length, sumSqInt19]
+  rw [Int.neg_mul_neg, ← nat_mul_cast_int M M]
   omega
 
 /-- Full integer square-root radicand `k * sum_j c_j(x)^2 + f^2` (`f = max(1, epsFloor)`). -/
@@ -3008,6 +3004,7 @@ theorem fullLayerNormVec19_shift_invariant (scaleDiv epsFloor : Nat) (gamma beta
       apply congrArg (fun h => h :: rest.map (fullLayerNormCoord19 scaleDiv epsFloor gamma beta xs))
       unfold fullLayerNormCoord19
       rw [hlen, hsum, hsig]
+      dsimp only
       have hcenter : centerCoord19 xs.length (listSumInt xs + (xs.length : Int) * delta) (y + delta) =
           centerCoord19 xs.length (listSumInt xs) y := by
         unfold centerCoord19
@@ -3077,8 +3074,7 @@ theorem centerCoord19_iabs_le19 (xs : List Int) (M : Nat) (xi : Int)
   rw [Int.mul_neg] at hlo
   rw [← nat_mul_cast_int xs.length M] at hhi hlo
   have h2 : 2 * xs.length * M = xs.length * M + xs.length * M := by
-    rw [Nat.add_mul]
-    have h1 : 1 + 1 = 2 := rfl
+    rw [Nat.mul_assoc]
     omega
   unfold centerCoord19
   rw [h2]
@@ -3176,8 +3172,9 @@ theorem fullLayerNormRadicand19_lt_accBits_sq19 (xs : List Int) (bw kBits epsFlo
     (heps : epsFloor ≤ 2 ^ (bw + 2 * kBits + 1)) :
     fullLayerNormRadicand19 epsFloor xs <
       (2 ^ layerNormAccBits19 bw kBits) * (2 ^ layerNormAccBits19 bw kBits) := by
-  have hvar := fullLayerNormVarNat19_le_four_pow19 xs bw kBits hk hcoords
   let H := 2 ^ (bw + 2 * kBits + 1)
+  have hvar : fullLayerNormVarNat19 xs ≤ H * H :=
+    fullLayerNormVarNat19_le_four_pow19 xs bw kBits hk hcoords
   have hHpos : 1 ≤ H := Nat.pow_pos (by decide)
   have hHsqPos : 1 ≤ H * H := by
     have hm := Nat.mul_le_mul hHpos hHpos
@@ -3197,7 +3194,7 @@ theorem fullLayerNormRadicand19_lt_accBits_sq19 (xs : List Int) (bw kBits epsFlo
     omega
   have haccSq : (2 ^ layerNormAccBits19 bw kBits) * (2 ^ layerNormAccBits19 bw kBits) =
       H * H + H * H + H * H + H * H := by
-    rw [haccEq, Nat.add_mul, Nat.mul_add, Nat.mul_add]
+    rw [haccEq, Nat.add_mul, Nat.mul_add]
     omega
   unfold fullLayerNormRadicand19
   dsimp only
@@ -3372,11 +3369,12 @@ private theorem pieces_stepKnots_bracket19 (stride n : Nat) (hstride : 0 < strid
   | zero =>
     intro jPred hlo hhi
     have hstep : (jPred + 1 + 0) * stride = jPred * stride + stride := by
-      rw [Nat.add_mul]
+      have h0 : jPred + 1 + 0 = jPred + 1 := by omega
       have h1 : 1 * stride = stride := by omega
-      omega
+      rw [h0, Nat.add_mul, h1]
     rw [hstep] at hhi
-    dsimp only [buildSqrtStepKnotsFrom19, Cell18.pieces]
+    dsimp only
+    simp only [buildSqrtStepKnotsFrom19, Cell18.pieces]
     omega
   | succ k ih =>
     intro jPred hlo hhi
@@ -3440,7 +3438,8 @@ theorem evalPWL19_buildSqrtStepKnots19_error_bound (stride numSteps n : Nat)
   have hbr := pieces_stepKnots_bracket19 stride n hstride numSteps 0 (by simp) hhi
   dsimp only at hbr
   have hz : ((0 * stride : Nat) : Int) = 0 := by simp
-  rw [hz] at hbr
+  have h01 : 0 + 1 = 1 := rfl
+  rw [hz, h01] at hbr
   simp only [evalPWL19, effScale19_one, nearest_one, Int.zero_add, buildSqrtStepKnots19]
   apply (iabs_le_iff _ _).mpr
   omega
@@ -3637,6 +3636,7 @@ theorem leCostVec19_antisymm {a b : CostVec19}
     cases b with
     | mk b1 b2 b3 b4 b5 b6 b7 =>
       unfold leCostVec19 at hab hba
+      dsimp only at hab hba
       have h1 : a1 = b1 := by omega
       have h2 : a2 = b2 := by omega
       have h3 : a3 = b3 := by omega
@@ -3650,7 +3650,9 @@ theorem leCostVec19_antisymm {a b : CostVec19}
 theorem leCostVec19_add {a1 a2 b1 b2 : CostVec19}
     (h1 : leCostVec19 a1 b1) (h2 : leCostVec19 a2 b2) :
     leCostVec19 (CostVec19.add a1 a2) (CostVec19.add b1 b2) := by
-  unfold leCostVec19 CostVec19.add at h1 h2 ⊢
+  unfold leCostVec19 at h1 h2
+  unfold leCostVec19 CostVec19.add
+  dsimp only
   omega
 
 /-- Concrete per-node resource accounting bound directly to `evalMultiArrayChecked19`:
@@ -3745,8 +3747,10 @@ theorem dagArrayExecCost19_append (bitWidth : Nat) (g1 g2 : MultiDAG19) :
       CostVec19.add (dagArrayExecCost19 bitWidth g1) (dagArrayExecCost19 bitWidth g2) := by
   induction g1 with
   | nil =>
+    change dagArrayExecCost19 bitWidth g2 =
+      CostVec19.add CostVec19.zero (dagArrayExecCost19 bitWidth g2)
     cases dagArrayExecCost19 bitWidth g2
-    simp [dagArrayExecCost19, CostVec19.zero, CostVec19.add]
+    simp only [CostVec19.zero, CostVec19.add, Nat.zero_add]
   | cons node rest ih =>
     simp only [List.cons_append, dagArrayExecCost19_cons, ih]
     cases multiNodeArrayExecCost19 bitWidth node
