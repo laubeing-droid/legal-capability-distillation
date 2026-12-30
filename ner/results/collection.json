@@ -1,0 +1,23 @@
+{
+  "codec": "4012af36cec727b2a2fb08bb47e8f00c13fb565dac0b9e411a18f2ef02a3a032",
+  "cpu": 395.735696193,
+  "data": {
+    "dev": {
+      "queries": 8,
+      "rows": 192,
+      "sha256": "8e51c1ad87f9b49e9a9f069787d47dabeb5266d7afc7ba20ad0865c3f6df2928",
+      "tokens": 7532,
+      "wall_cumulative": 9.781093612000404
+    },
+    "silver": {
+      "queries": 42,
+      "rows": 4096,
+      "sha256": "f5641a45a54a1dc1b6f2336a3b0cbdf63f3fe48ba6e05ecaee0c11e52a1352f3",
+      "tokens": 173248,
+      "wall_cumulative": 163.93283055900247
+    }
+  },
+  "generator": "abbeeda066f9f83775d77cf87c39610575f30f0a82fd4d961ed3e77d605e8031",
+  "rss_kib": 359788,
+  "teacher": "22182b3d3b7230ddd0a52eb4762a091466ca0493caa6e4547b465d43fde0546f"
+}
