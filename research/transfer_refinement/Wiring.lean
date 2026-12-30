@@ -46,7 +46,7 @@ def substExpr (v : I → Expr I) : Expr I → Expr I
 theorem substitution (x : I → Int) (v : I → Expr I) (u : I → Int)
     (eq : ∀ i, eval true x (v i) = u i) (e : Expr I) :
     eval true x (substExpr v e) = eval true u e := by
-  induction e <;> simp only [substExpr,eval,eq,*]
+  induction e <;> simp only [substExpr,eval, *]
 
 def inputs (v : I → Expr I) (w : I → Int) : List I → Expr I
   | [] => .bias (fun _ => 0)
