@@ -181,4 +181,30 @@ theorem stable (x : X) (s : Tape) (exactRun : evaluate s = fresh x) : Robust x s
       simp <;> omega
     · simp [decideGap, pos, neg]
 
+open LegalAnonymizer.Spec.DistillationBound
+
+/-- Joint certificate for any family of affine readers of one shared scalar.
+    Cancel the shared part before bounding the adverse margin change. -/
+theorem sharedWinner {I : Type} (legal : I → Prop) (base w err radius : I → Int)
+    (h dh e : Int) (picked : I) (ok : legal picked)
+    (localBounds : ∀ i, legal i → iabs (err i) ≤ radius i)
+    (sharedBound : iabs dh ≤ e)
+    (strict : ∀ i, legal i → i ≠ picked →
+      radius picked + radius i + iabs (w picked - w i) * e <
+        (base picked + w picked * h) - (base i + w i * h)) :
+    ∀ i, legal i → i ≠ picked →
+      base i + err i + w i * (h + dh) <
+        base picked + err picked + w picked * (h + dh) := by
+  intro i hi ne
+  have a := (iabs_le_iff _ _).mp (localBounds picked ok)
+  have b := (iabs_le_iff _ _).mp (localBounds i hi)
+  have gapBound := strict i hi ne
+  have raw : iabs ((w picked - w i) * dh) ≤ iabs (w picked - w i) * e := by
+    rw [iabs_mul]
+    exact Int.mul_le_mul_of_nonneg_left sharedBound (iabs_nonneg _)
+  have drift := (iabs_le_iff _ _).mp raw
+  rw [Int.sub_mul] at drift
+  rw [Int.mul_add, Int.mul_add]
+  omega
+
 end Joint

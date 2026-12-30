@@ -12,10 +12,18 @@ def expand (i : Fin 8192) : X :=
    (i.val / 289 : Nat) - (8 : Int)⟩
 
 theorem roundtrip (x : X) (hx : inside x) : expand (pack x) = x := by
+  have fit : digits x < 8192 := by
+    simp only [inside] at hx
+    unfold digits
+    omega
+  simp only [expand, pack, Nat.mod_eq_of_lt fit]
   cases x
   simp only [inside] at hx
-  simp only [expand, pack, digits, X.mk.injEq]
+  simp only [digits, X.mk.injEq]
   omega
+
+theorem bothReads (x : X) (hx : inside x) :
+    ask (expand (pack x)) = ask x := congrArg ask (roundtrip x hx)
 
 def absGap (x : Int) : Int := if x < 0 then -x else x
 def loss (x : X) (z : Int × Int) := 2 * absGap (gap z - gap (fresh x))
