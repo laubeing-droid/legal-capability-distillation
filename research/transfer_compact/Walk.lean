@@ -1,4 +1,4 @@
-import Bridge
+import Requests
 import Shadow
 
 namespace Walk
@@ -10,12 +10,12 @@ abbrev Log (f : Origin.Image) (Y : Type) := History (Reg f) Int (State f Y)
 def pair (z : Input f) (i : Reg f) (b : Bool) :=
   debit d z i ((execute d z i b).getD (0,0)).2
 
-def overhead := (a.c.fuel+1)*Surface.unitFee a.c
+def overhead := Requests.extra d a + 2*(a.c.fuel+2)*Surface.unitFee a.c
 
 def usage (z : Input f) (i : Reg f) :=
-  (pair d z i true).work + (pair d z i false).work + overhead a
+  (pair d z i true).work + (pair d z i false).work + overhead d a
 
-def reserve := d.ceiling.work + d.ceiling.work + overhead a
+def reserve := d.ceiling.work + d.ceiling.work + overhead d a
 def budget := a.c.heads.length * reserve d a
 def bill (z : Input f) := (a.c.heads.map (usage d a z)).sum
 

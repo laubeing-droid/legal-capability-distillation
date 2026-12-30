@@ -39,6 +39,7 @@ theorem joint
       fitCost (skeleton (Bind.bindCase p init)) c ∧
     Surface.calls a.c < a.c.n+1 ∧
     Surface.calls a.c ≤ 2*(a.c.width*(a.c.width+1))+a.c.heads.length*(a.c.width+1) ∧
+    Requests.Verified d a B ∧
     (∀ j, (j,Surface.extract a.c j) ∈ Surface.book a.c) ∧
     (∀ (z : Input f) (j : Reg f), ∃ t, (memory z)[j.val]? = some (t,front z j) ∧
       t.version = f.version ∧ t.site+j.val+1 = f.code.length) ∧
@@ -75,6 +76,7 @@ theorem joint
   have selected := Shadow.stable q a.c (Couple.index a q) _ near gap
   have cost := queryCap a domain.sparse
   refine ⟨descent,kept,attempts,price,zero,ops,minCost,cost.1,cost.2,
+    Requests.confirm d a frontOK domain.docket,
     Surface.published a.c _ domain.surface,Cursor.registered,?_,cert,protect,?_,
     Shadow.treeRoutes q a.c (Couple.index a q) _ near gap cert hx,?_⟩
   · intro z j

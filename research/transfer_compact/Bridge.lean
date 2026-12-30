@@ -62,14 +62,24 @@ theorem certified {B : Int} (ok : Check d) (z : Input f) (i : Reg f) (h : Local 
   exact ⟨r,run,eq,Nat.le_trans fee.1 h.room.1,Nat.le_trans fee.2 h.room.2⟩
 
 -- A legal calibration slice is separate from the extraction algorithm.
--- Its coordinate is read from a designated public field only.
 structure Slice (f : Origin.Image) where
   c : Surface.Setup (Reg f)
   axis : Nat → Input f
   coordinate : Nat
+  allowed : Input f → Reg f → Prop
+  readings : List (Nat × Reg f × Int)
+  auditWork : Nat
+
+def zig (x : Int) := if x < 0 then 2*(-x).toNat-1 else 2*x.toNat
+
+def digits (r : Nat) : List Int → Nat
+  | [] => 0
+  | x::xs => 1+zig x+r*digits r xs
 
 def pos (a : Slice f) (z : Input f) : Nat :=
-  ((z.val.seen.reverse[a.coordinate]?).getD ((z.val.raw[a.coordinate]?).getD 0)).toNat
+  match z.val.seen with
+  | [] => ((z.val.raw[0]?).getD 0).toNat
+  | l => digits (2^a.coordinate) l
 
 def response (a : Slice f) (t : Nat) := score d (a.axis t)
 

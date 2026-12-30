@@ -11,6 +11,8 @@ def index (q : Clocked.Task f Y K) (s : State f Y → Prop) := pos a (q.encode s
 structure Domain (q : Clocked.Task f Y K) (B : Int) : Prop where
   surface : Surface.Auth a.c (response d a)
   sparse : thin a
+  docket : Requests.Docket d a B
+  menus : ∀ s, Reach q s → (Flow.menu q s).length ≤ a.c.heads.length
   coordinates : ∀ s, Reach q s → ∀ x, s x →
     pos a x.1 ≤ a.c.n ∧ a.axis (pos a x.1) = x.1
   localRuns : ∀ s, Reach q s → ∀ x, s x → ∀ i, Local d B x.1 i
