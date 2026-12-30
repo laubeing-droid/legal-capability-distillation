@@ -1,0 +1,2 @@
+Static forbidden-token check passed.
+NOT CHECKED: no Lean executable on PATH.

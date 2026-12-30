@@ -1,0 +1,46 @@
+{
+  "LCA": {
+    "commit": "d00f7a3f72add414946a770724993a7ca4ad2f58",
+    "files": {
+      "research/distillation/20261124_数学产出3-模型精简提效方案.md": "b5b1485bc40b31b0ddb00afbb25cc115d8ab02201b837f97d65c28ec6aef61b3",
+      "research/distillation/20261129_蒸馏线施工方案-v1.md": "e74f9476482b3a02afd806b7eb1da12f6e860e70c63db0f26931c4df7450126e",
+      "research/math-verify/lean/AnonMathVerify/DistillationBound.lean": "8f07121a7e27a7dc7c9bae610859750225aa374c578fc7e076b5a2deb81f88a1",
+      "research/math-verify/lean/build.log": "d67f76e900d6524af4a777ba80931c3e1310d5fecf6e738a4fa5016ca598713b",
+      "research/math-verify/lean/lean-toolchain": "54727eec5cba149c18842e6deb5c41b369d66455c93ce135d7d5347c782b2325"
+    }
+  },
+  "frozen": {
+    "commit": "2f75acb1cbff22f880ac4d61d8a7c2471aa1c56b",
+    "files": {
+      "ner/REFERENCE.md": "5fee82dc6c2e3c0ed9a6c211ac2e2343389e0a620e2a69e651ebee402c6df0b9",
+      "ner/results/tune/manifest.json": "51368da05555846b740ea2da5d7e0a54caa47bc601fb7e70dcbb2b971c653c62",
+      "ner/viterbi.ts": "88951c02d798434cb0c6f4c450215fb1aa3188c8d5609e8c8c0a2bcc5c188872",
+      "ner4/REPORT.md": "36c2f7c221f9cb8d0db566eebc5b68f955f95e1a614bff28f21e5c5450c2a409",
+      "ner4/results/blind/summary.json": "687757c6c6c5dc6a874a69bd3af0ed6669632a07ac6cab56149dee69ab772113",
+      "ner4/results/diagnosis.json": "691539a5b8ef11e36a4039122621e37168861b0eaa8ef21b0391a3db25deb2c7",
+      "ner4/results/lex-8/manifest.json": "05c879e7f86cbbf35aa3a16429240e4eb5616d13f8c62c63a060bfd7a6a08092",
+      "ner4/results/long-8/manifest.json": "484ccb1a20a7b147542b143f31f630ce00a090b0e88265076b1119aa2e9fff99",
+      "ner4/results/receipts.zip": "bb7035e69e9102ca0ff7a7cf1f4a7dca609ea8c649d200b8d4ba64b55f8b0635",
+      "ner4/results/wide-8/manifest.json": "5ef97ad363343eb4c4296f342745ae88d942b3a929a5ff286876544f439f1b53",
+      "ner4/review/pending.jsonl": "da29082f3b426fc1700848d290f2b21e380b8cf362cbb6a9475694b187d88193"
+    }
+  },
+  "legal-math-modeling": {
+    "commit": "806f60d020e53120e5c47ceae3738b72d0e0cd1f",
+    "files": {
+      "proofs/lean/juris_lean/JurisLean/Candidates/Final20261021/Representation.lean": "7efed1d990620b372012b1fec4f26b797d448fb26fe69351200c2e3bb33029aa",
+      "proofs/lean/juris_lean/JurisLean/Candidates/LearningFiniteClass20261027.lean": "7e58a4329ef7dc1bc450572a691e650ba9cd678820a1dd9acec7985102379e2d",
+      "proofs/lean/juris_lean/JurisLean/Candidates/LearningRisk20261027.lean": "3ce4768676de75a5f2d32173bb2500c8d0763bed9027c979cfb78c796efe945e",
+      "proofs/lean/juris_lean/JurisLean/Candidates/SourceRepresentation20261027.lean": "40607d55d0912d6f5b135c13efc874c1f432a2899db5060a85c7f132a6d2c207",
+      "proofs/lean/juris_lean/JurisLean/Candidates/U06_4ConditionalInformation20261031.lean": "1130f2f2da61bd55353e8c2a0843712d6ee4ab21ee6d46f5c0ee80e419598362",
+      "proofs/lean/juris_lean/JurisLean/FullMath/Representation/FiniteCertificates.lean": "95e14a7a9f542d5a0dec83f787a2fecfd23c64da1c7b56acf97b5c9f53b9ccd5",
+      "proofs/lean/juris_lean/JurisLean/Genealogy/TSpectrum/Batch2.lean": "5781dd3e90f893aa8b91d9316c56ea3aea6fb9e1725369f82c7a284c31716d16",
+      "proofs/lean/juris_lean/JurisLean/Genealogy/TSpectrum/Batch4.lean": "a12fc2350b567ea1d4572d3a09bfc62c7edfe653d41831171922865ef13f003c",
+      "proofs/lean/juris_lean/JurisLean/Mandate/ReLUApprox.lean": "e4e01e7734f9be0807c2737a25897c89356ff14376fe0066738b04bddf778f25",
+      "proofs/lean/juris_lean/JurisLean/Mandate/ReLUFamily.lean": "ad85ab3225f41da3f536f2ccbdc879035a1eb428435cfe33ecc64559d3d28223",
+      "proofs/lean/juris_lean/JurisLean/TrainedDecisionRealization.lean": "9c2226c33a5b729b67bc7649db292e1866049040d7f5895f639355283fbd0ef2",
+      "proofs/lean/juris_lean/JurisLean/UnifiedOntology2026/V16UnifiedKernel.lean": "0d2d7f44eac21c5938bced8dcecea403122466645cd38f842c8e9fe050f2c759",
+      "proofs/lean/juris_lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+    }
+  }
+}

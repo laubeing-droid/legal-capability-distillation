@@ -1,0 +1,99 @@
+{
+  "active": 910,
+  "hyperplane": {
+    "determinant": 1447924773413996072115044987919844326720268184509334378312064040960,
+    "dual_sign_patterns": 64,
+    "exact_radius": "20093992767117264565610648517910490444830342922485/15554746446918313809396682236902508627046791380992",
+    "indices": [
+      0,
+      81,
+      230,
+      89,
+      788,
+      121,
+      736
+    ],
+    "integer_scale": 8589934592,
+    "shared_affine_width_for_strictly_smaller_error": 6
+  },
+  "partition": [
+    {
+      "code_range": [
+        910,
+        910
+      ],
+      "cover_error": "0",
+      "epsilon": "0",
+      "fixed_bits": 10,
+      "minimum_separation": "1647769/16777216",
+      "pairs": 413595
+    },
+    {
+      "code_range": [
+        910,
+        910
+      ],
+      "cover_error": "0",
+      "epsilon": "1/64",
+      "fixed_bits": 10,
+      "minimum_separation": "1647769/16777216",
+      "pairs": 413595
+    },
+    {
+      "code_range": [
+        814,
+        814
+      ],
+      "cover_error": "130735/1048576",
+      "epsilon": "1/8",
+      "fixed_bits": 10,
+      "minimum_separation": "262263/1048576",
+      "pairs": 330891
+    },
+    {
+      "code_range": [
+        421,
+        444
+      ],
+      "cover_error": "4190779/16777216",
+      "epsilon": "1/4",
+      "fixed_bits": 9,
+      "minimum_separation": "16785989/33554432",
+      "pairs": 88410
+    },
+    {
+      "code_range": [
+        135,
+        161
+      ],
+      "cover_error": "2096381/4194304",
+      "epsilon": "1/2",
+      "fixed_bits": 8,
+      "minimum_separation": "8409355/8388608",
+      "pairs": 9045
+    },
+    {
+      "code_range": [
+        47,
+        51
+      ],
+      "cover_error": "2096731/2097152",
+      "epsilon": "1",
+      "fixed_bits": 6,
+      "minimum_separation": "67664849/33554432",
+      "pairs": 1081
+    },
+    {
+      "code_range": [
+        17,
+        18
+      ],
+      "cover_error": "16772137/8388608",
+      "epsilon": "2",
+      "fixed_bits": 5,
+      "minimum_separation": "135216059/33554432",
+      "pairs": 136
+    }
+  ],
+  "teacher_dev_sha256": "df32f95601617bbb3199a6c0cde6eb7c9c3d22def91a66f44aba726f90977133"
+}
