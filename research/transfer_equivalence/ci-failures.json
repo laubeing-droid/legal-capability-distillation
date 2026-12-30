@@ -1,0 +1,94 @@
+[
+  {
+    "commit": "a4a6acdd475d9ae137094c1c5d0a43558b36d4f6",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52723549906/job/163175064110",
+    "compiler": [
+      {
+        "title": "Lean Compare18",
+        "message": "Compare18.lean:144:4: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  o ≥ 0\n  n ≥ 0\n  m ≥ 0\n  l ≥ 0\n  l + m - n - o ≥ 1\n  j ≥ 0\n  i ≥ 0\n  g ≥ 0\n  f ≥ 0\n  f + g - i - j ≥ 0\n  e ≥ 0\n  d ≥ 0\n  d - e ≥ 1\nwhere\n d := ↑(c k)\n e := ↑(a k)\n f := ↑(c k) * ↑(high b k).succ\n g := ↑(a k) * ↑(r k).succ\n i := ↑(c k) * ↑(r k).succ\n j := ↑(a k) * ↑(high b k).succ\n l := ↑(a k) * ↑(high b k + 1)\n m := ↑(c k) * ↑(r k + 1)\n n := ↑(a k) * ↑(r k + 1)\n o := ↑(c k) * ↑(high b k + 1)"
+      }
+    ]
+  },
+  {
+    "commit": "63a5d36a4b06f2368ef692c76a34c007a0e4feaf",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52723753728/job/163175748250",
+    "compiler": [
+      {
+        "title": "Lean Compare18",
+        "message": "Compare18.lean:144:4: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  o ≥ 0\n  n ≥ 0\n  m ≥ 0\n  l ≥ 0\n  l + m - n - o ≥ 1\n  j ≥ 0\n  i ≥ 0\n  g ≥ 0\n  f ≥ 0\n  f + g - i - j ≥ 0\n  e ≥ 0\n  d ≥ 0\n  d - e ≥ 1\nwhere\n d := ↑(c k)\n e := ↑(a k)\n f := ↑(c k) * ↑(high b k).succ\n g := ↑(a k) * ↑(r k).succ\n i := ↑(c k) * ↑(r k).succ\n j := ↑(a k) * ↑(high b k).succ\n l := ↑(a k) * ↑(high b k + 1)\n m := ↑(c k) * ↑(r k + 1)\n n := ↑(a k) * ↑(r k + 1)\n o := ↑(c k) * ↑(high b k + 1)"
+      }
+    ]
+  },
+  {
+    "commit": "0eca8aa4cd58fad6fa44be684ed9b88d0f524dd7",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52724001288/job/163176572575",
+    "compiler": [
+      {
+        "title": "Lean Graph18",
+        "message": "Graph18.lean:44:9: error: typeclass instance problem is stuck\n  GetElem? (List Band) ?m.3 Band (?m.26 i p)\n\nNote: Lean will not try to resolve this typeclass instance problem because the second type argument to `GetElem?` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.\n\nHint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.\nGraph18.lean:46:59: error: Application type mismatch: The argument\n  m\nhas type\n  Sem X\nbut is expected to have type\n  List ?m.1\nin the application\n  encloses m\nGraph18.lean:47:52: error: Application type mismatch: The argument\n  m\nhas type\n  Sem X\nbut is expected to have type\n  List ?m.4\nin the application\n  encloses m\nGraph18.lean:47:55: error: Application type mismatch: The argument\n  x\nhas type\n  X\nbut is expected to have type\n  Band\nin the application\n  List.cons x\nGraph18.lean:48:8: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce\n\nX : Type\nm : Sem X\nxs : List X\ns : List Band\nh : sorry\nx : X\np : Band\na : close m x p\n⊢ sorry\nGraph18.lean:59:55: error: Application type mismatch: The argument\n  m\nhas type\n  Sem X\nbut is expected to have type\n  List ?m.2\nin the application\n  encloses m\nGraph18.lean:63:61: error: Application type mismatch: The argument\n  m\nhas type\n  Sem X\nbut is expected to have type\n  List ?m.27\nin the application\n  encloses m\nGraph18.lean:79:17: error: Tactic `rcases` failed: `x✝ : Prop` is not an inductive datatype"
+      }
+    ]
+  },
+  {
+    "commit": "33b466d3d68987b924e3d7cd43b9c2b520c3a441",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52724573206/job/163178521659",
+    "compiler": [
+      {
+        "title": "Lean Heads18",
+        "message": "Heads18.lean:85:27: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  DecidableEq J\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\nHeads18.lean:89:9: error: Tactic `rcases` failed: `x✝ : ?m.29` is not an inductive datatype"
+      }
+    ]
+  },
+  {
+    "commit": "3cd4c1fb87882adeeebd5cbcd0cabd261f98abb0",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52725533729/job/163181769552",
+    "compiler": [
+      {
+        "title": "Lean Routes18",
+        "message": "Routes18.lean:73:23: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but\n  Repair.traces d (Repair.old d) ?a✝ ?a✝ ?a✝\nis a value of type\n  List (EndToEnd.History (Reg f) Int (State f Y) × List (State f Y) × State f Y)"
+      }
+    ]
+  },
+  {
+    "commit": "1cdc46bd84f91e3305a79d733fdb785e953f8649",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52726318880/job/163184440419",
+    "compiler": [
+      {
+        "title": "Lean Delivery18",
+        "message": "Delivery18.lean:51:10: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce\n\nf : Origin.Image\nX Y K : Type\nc : Window.Chart f\nreg : Panel.Registry f Y\nd : Backend f Y K\nq : Clocked.Task f Y K\nu : Interfaces.Task (State f Y) K\nx : State f Y\nfuel : Nat\nm : Sem X\nsens : Origin.Packet → List X\ng : Graph\nextra : List Nat\nlink : Finite.Link d q\nv : Verifier q u\nkeep : conserved q u\nhx : x ∈ d.initial\nπ : Bool\n⊢ Rescue18.Guarantee d (choose c reg d (Pack18.exec (Pack18.pack f extra g)))\n      (choose c reg d (Choice18.teacher m sens g)) π fuel ∧\n    (Rescue18.classify d (choose c reg d (Pack18.exec (Pack18.pack f extra g)))\n            (choose c reg d (Choice18.teacher m sens g)) π fuel =\n          Rescue18.Mode.independent →\n        Finished d q u x fuel (choose c reg d (Pack18.exec (Pack18.pack f extra g)))) ∧\n      (Rescue18.classify d (choose c reg d (Pack18.exec (Pack18.pack f extra g)))\n            (choose c reg d (Choice18.teacher m sens g)) π fuel =\n          Rescue18.Mode.assisted →\n        Finished d q u x fuel (choose c reg d (Choice18.teacher m sens g)))"
+      }
+    ]
+  },
+  {
+    "commit": "969499e7d945bae4da866abefb3f294ec2e2b1fc",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52727120764/job/163187094589",
+    "compiler": [
+      {
+        "title": "Lean Closure18",
+        "message": "Closure18.lean:1:0: error: unknown module prefix 'Prune18'\n\nNo directory 'Prune18' or file 'Prune18.olean' in the search path entries:\n/tmp/tmp.P6etmgtXcp\n/home/runner/work/_temp/lean-4.30.0-linux/lib/lean"
+      },
+      {
+        "title": "Lean Prune18",
+        "message": "Prune18.lean:29:25: error: Application type mismatch: The argument\n  a\nhas type\n  (if w✝.natAbs ≤ cut then\n          { src := r.src, code := Code.constant 0, left := r.left, right := r.right, defect := r.defect + w✝.natAbs }\n        else r).left.covers\n    (m.project x)\nbut is expected to have type\n  r.left.covers (m.project x)\nin the application\n  ok x y a\nPrune18.lean:34:34: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  j ≥ 0\n  i ≥ 0\n  g - i ≥ 1\n  e - j ≤ 0\n  d + e - f ≥ 0\n  c ≥ 0\n  c - d ≥ 0\nwhere\n c := ↑r.defect\n d := iabs (m.project (m.atom r.src x y) - w)\n e := iabs (w - 0)\n f := iabs (m.project (m.atom r.src x y) - 0)\n g := ?m.148\n i := ↑(if w✝.natAbs ≤ cut then\n      { src := r.src, code := Code.constant 0, left := r.left, right := r.right, defect := r.defect + w✝.natAbs }\n    else r).defect\n j := w\nPrune18.lean:35:6: error: Type mismatch\n  ok\nhas type\n  Local m r\nbut is expected to have type\n  Local m\n    (if w.natAbs ≤ cut then\n      { src := r.src, code := Code.constant 0, left := r.left, right := r.right, defect := r.defect + w.natAbs }\n    else r)"
+      }
+    ]
+  },
+  {
+    "commit": "ca7dfc153c76d9f634e06afa814cae33c0b42c53",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52727470371/job/163188268442",
+    "compiler": [
+      {
+        "title": "Lean Closure18",
+        "message": "Closure18.lean:1:0: error: unknown module prefix 'Delivery18'\n\nNo directory 'Delivery18' or file 'Delivery18.olean' in the search path entries:\n/tmp/tmp.x9lqjPwy6H\n/home/runner/work/_temp/lean-4.30.0-linux/lib/lean"
+      },
+      {
+        "title": "Lean Delivery18",
+        "message": "Delivery18.lean:1:0: error: unknown module prefix 'Protected18'\n\nNo directory 'Protected18' or file 'Protected18.olean' in the search path entries:\n/tmp/tmp.x9lqjPwy6H\n/home/runner/work/_temp/lean-4.30.0-linux/lib/lean"
+      },
+      {
+        "title": "Lean Protected18",
+        "message": "Protected18.lean:14:44: error: unexpected identifier; expected ','\nProtected18.lean:37:10: error: No goals to be solved"
+      }
+    ]
+  }
+]
