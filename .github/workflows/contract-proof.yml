@@ -1,0 +1,51 @@
+name: Controlled task verification
+on:
+  push:
+    branches: [research/conditional-transfer]
+    paths:
+      - 'research/capacity/**'
+      - 'research/controlled/**'
+      - 'research/transfer_math/**'
+      - 'research/transfer_refinement/**'
+      - 'research/transfer_compact/**'
+      - 'research/transfer_sparse/**'
+      - 'research/transfer_contract/**'
+      - '.github/workflows/contract-proof.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify official Lean 4.30.0 runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.30.0-linux.tar.zst"
+          curl --fail --location --retry 2 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.30.0/lean-4.30.0-linux.tar.zst
+          echo "4dad74141c2c119ca1aa626656be83b8e14238afba97271fd7bf1eb3f081b319  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          lean="$RUNNER_TEMP/lean-4.30.0-linux/bin/lean"
+          "$lean" --version | grep -E 'version 4\.30\.0([ ,)]|$)'
+          echo "LEAN_BIN=$lean" >> "$GITHUB_ENV"
+      - name: Compile original dependency and capacity statements
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LCA="$RUNNER_TEMP/lca-source"
+          mkdir -p "$LCA/research/math-verify/lean/AnonMathVerify"
+          curl --fail --location --retry 2 --output "$LCA/research/math-verify/lean/AnonMathVerify/DistillationBound.lean" https://raw.githubusercontent.com/laubeing-droid/legal-cn-anonymizer/d00f7a3f72add414946a770724993a7ca4ad2f58/research/math-verify/lean/AnonMathVerify/DistillationBound.lean
+          bash research/capacity/check_lean.sh
+      - name: Compile controlled-network statements
+        if: ${{ always() && env.LEAN_BIN != '' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash research/controlled/check_lean.sh
+      - name: Check transfer and refinement proofs with all dependencies
+        if: ${{ always() && env.LEAN_BIN != '' }}
+        shell: bash
+        run: bash research/transfer_contract/check.sh
