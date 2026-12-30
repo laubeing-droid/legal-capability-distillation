@@ -1,0 +1,32 @@
+{
+  "after": [
+    4,
+    0
+  ],
+  "before": [
+    0,
+    1
+  ],
+  "conflict_graph_colors": 1,
+  "hinge_normal": [
+    1,
+    -1,
+    0,
+    0
+  ],
+  "jump_coefficients": [
+    2,
+    -1
+  ],
+  "kind": "paper construction only",
+  "minimum_acceptable_messages": 2,
+  "protected_edit": [
+    "5",
+    "0"
+  ],
+  "rank_now": 2,
+  "rank_one_step": 3,
+  "rational_grid_points": 2401,
+  "three_by_three_det": 1,
+  "unit_rounding_max_abs_on_grid": "4"
+}

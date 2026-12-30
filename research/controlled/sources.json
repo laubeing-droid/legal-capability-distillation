@@ -1,0 +1,49 @@
+{
+  "LCA": {
+    "commit": "d00f7a3f72add414946a770724993a7ca4ad2f58",
+    "files": {
+      "research/distillation/20261124_数学产出3-模型精简提效方案.md": "b5b1485bc40b31b0ddb00afbb25cc115d8ab02201b837f97d65c28ec6aef61b3",
+      "research/distillation/20261129_蒸馏线施工方案-v1.md": "e74f9476482b3a02afd806b7eb1da12f6e860e70c63db0f26931c4df7450126e",
+      "research/math-verify/lean/AnonMathVerify/DistillationBound.lean": "8f07121a7e27a7dc7c9bae610859750225aa374c578fc7e076b5a2deb81f88a1",
+      "research/math-verify/lean/build.log": "d67f76e900d6524af4a777ba80931c3e1310d5fecf6e738a4fa5016ca598713b",
+      "research/math-verify/lean/lean-toolchain": "54727eec5cba149c18842e6deb5c41b369d66455c93ce135d7d5347c782b2325"
+    }
+  },
+  "frozen": {
+    "commit": "f5a29c94401f4fa633f2169b0ff3ca3f1ecffe5b",
+    "files": {
+      "b5/field.py": "9f0b3cac74da637f8dc9de3fa65d328771bb730e69d1c2e8f028ae10a3b5842b",
+      "ner/HOST.md": "9497507e17c1b20e5256fc59f564235837fe7430c33f921d9ccc365493a1e59e",
+      "ner/REFERENCE.md": "5fee82dc6c2e3c0ed9a6c211ac2e2343389e0a620e2a69e651ebee402c6df0b9",
+      "ner/check_host.ts": "087b1a2617778dfafcf1d20d41cb8c927c5962b84bf61b213eebc1f88570c28c",
+      "ner/results/probe.json": "9ede897a897d5f8ff0ba02c62c9bc4aabd481ac6269e5f44da911750a05d571e",
+      "ner/results/tensor-index.json": "fa7f3b1385484f16341727c7849b61da51b8a72e85d6c515c710441a6232eb58",
+      "ner/viterbi.ts": "88951c02d798434cb0c6f4c450215fb1aa3188c8d5609e8c8c0a2bcc5c188872",
+      "ner4/REPORT.md": "36c2f7c221f9cb8d0db566eebc5b68f955f95e1a614bff28f21e5c5450c2a409",
+      "ner4/results/dev/disagreement.json": "b05072794bd68c95dc36bee9082b97856e2d8c2fdd0c06a2cbd0daa2d7e69bf5",
+      "ner4/results/host-check.json": "3d52128cfb475c7f43766ba6607d9b441d89fc1306719a84ea3300c089105053",
+      "ranges.py": "739594e628fbe332c303b7dbe7cdf2febc778a803fd09c8dbb1a11fd0457a31d",
+      "research/capacity/Capacity.lean": "02700bb821101cac5e5790de04f835ee759da1652f26ca48a6537168349dc900",
+      "research/capacity/REPORT.md": "36ce5303e55e5e2c8c2b22ae7dd4d9261dbbcd3e26c4727bf9b02d5b30c1b94e",
+      "research/capacity/SHA256SUMS": "1809fb62cb84cca8c78d86fc4dde63f80f439236bd43cc078384011f3fbbe1ea",
+      "research/capacity/sources.json": "8961f7bc869db7750d19184cadda4733d2ed20ad78037f5309fe0c281bb28606",
+      "research/capacity/verification.txt": "4ed1f3909cc4c60dacf4f91ae089e78e2b65215005dea67214a73c601293d875",
+      "transfer/README.md": "b858f460536f3487a095e52d609a79bae7beb32d84e8921ce5a18c0441106d72",
+      "transfer/assets.json": "6082798a190bf957413883d0b94a4b607e0a707455d4c046b2ca190471d91ba7"
+    }
+  },
+  "legal-math-modeling": {
+    "commit": "806f60d020e53120e5c47ceae3738b72d0e0cd1f",
+    "files": {
+      "proofs/lean/juris_lean/JurisLean/Candidates/Final20261021/RSI.lean": "9a5bc5e53c8e4d12a4bc4006d637f063ccf835165f3c3b8f3b5fa11d4fa7ac8e",
+      "proofs/lean/juris_lean/JurisLean/Candidates/LearningRisk20261027.lean": "3ce4768676de75a5f2d32173bb2500c8d0763bed9027c979cfb78c796efe945e",
+      "proofs/lean/juris_lean/JurisLean/Candidates/ProtectedFeedback20261027.lean": "b30de94e97790acfcb028b92416219fef1cb609689fcecd1761bae7114a170c8",
+      "proofs/lean/juris_lean/JurisLean/Candidates/RSIScopedCondition20261106.lean": "afe08b1495985ea0da56d68b389659ed823c68799246d9d8396915de165b4586",
+      "proofs/lean/juris_lean/JurisLean/Mandate/ReLUFamily.lean": "ad85ab3225f41da3f536f2ccbdc879035a1eb428435cfe33ecc64559d3d28223",
+      "proofs/lean/juris_lean/JurisLean/ProposalNoninterference.lean": "0d22de56ce9b5fd5c6adf96cad02dd4e67deb445593bb8962b77b3ef7b5ea9a3",
+      "proofs/lean/juris_lean/JurisLean/SequentialFeedback.lean": "1b7cfea0d36ee8a60614da8250e6d86101591b1123c03bc53dfeff7d834af7f8",
+      "proofs/lean/juris_lean/JurisLean/UnifiedOntology2026/V16UnifiedKernel.lean": "0d2d7f44eac21c5938bced8dcecea403122466645cd38f842c8e9fe050f2c759",
+      "proofs/lean/juris_lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+    }
+  }
+}

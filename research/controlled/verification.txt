@@ -1,0 +1,9 @@
+MATCH prior research manifest and frozen local references
+MATCH example.json a3c8dfce4d3826b92aa5fd3c624eed647f6b8fb1a26995a7912cceef8eea9299
+MATCH trace_result.json c9036e7b80ac4c3088e174a81d42ded2347fb0e8df3633992c7ab2f719804e8a
+MATCH risk arithmetic and prior decoder receipts only
+PASS arithmetic constraints on stored certificates
+MATCH qwen.json af974fdbeb90006abe75d3312b5cff55416b74835999a9cfbd59231eb755d024
+MATCH head.json f40b8cb96287dca6dc8ebb4ab10ec69fe6be841e185b7274206c835919d050bc
+MATCH sources.json 77bace759de1d87690ab0fda629d44b0f4fa16e322e501c5dd3a28fa821ad36e
+Lean is separate. No compiled proof is asserted.

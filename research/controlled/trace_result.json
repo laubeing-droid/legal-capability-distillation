@@ -1,0 +1,83 @@
+{
+  "B4": {
+    "gained_after": 1,
+    "goals": 10,
+    "lost_after": 4,
+    "passed": {
+      "after": 1,
+      "before": 4,
+      "case_no_layer_before": 0
+    }
+  },
+  "G": {
+    "changed_parameter": 8,
+    "duplicate_block_then_revalidated": 1,
+    "goal_source_side": {
+      "codes_for_zero_error": 2,
+      "fixed_bits": 1,
+      "min_mistakes_by_bits_from_zero": [
+        8,
+        0
+      ]
+    },
+    "linked_original_pdf_calls": 9,
+    "no_side": {
+      "codes_for_zero_error": 17,
+      "fixed_bits": 5,
+      "min_mistakes_by_bits_from_zero": [
+        16,
+        15,
+        13,
+        9,
+        1,
+        0
+      ]
+    },
+    "ordinal_receipt_checks": 18,
+    "ordinal_side": {
+      "codes_for_zero_error": 1,
+      "fixed_bits": 0,
+      "min_mistakes_by_bits_from_zero": [
+        0
+      ]
+    },
+    "pairs": 9
+  },
+  "P": {
+    "accepted_goals": 4,
+    "attempts": 132,
+    "goals": 12,
+    "goals_by_distinct_precheck_graph_count": {
+      "2": 4
+    },
+    "passes": {
+      "alternative": 4,
+      "chars": 4,
+      "compiled": 4,
+      "fixed": 0,
+      "input": 4,
+      "no_projection": 0,
+      "no_search_retry": 2,
+      "order": 0,
+      "reverse_ready": 4,
+      "shift": 0,
+      "stationary": 0
+    },
+    "same_product_and_docx_goals_by_op_sequence_count": {
+      "5": 4
+    },
+    "stops_with_same_prefix_on_accepted_goals": {
+      "projection_disabled": 4,
+      "search_failed": 2
+    }
+  },
+  "sha256": {
+    "research/receipts/04/G/attempts.jsonl": "d5e1094db30d3f4b940e484a17901f168697dc154aecfc313cb7f489187d17cc",
+    "research/receipts/06/P/attempts.jsonl": "48a466c82e0f8156d37923177694d1e0acb73473d79d53fc6555bde2e66a1f6d",
+    "research/receipts/07/ranges.json": "4d7bd2ac67d4f5c17284c6296160dd6164732f8de2214b8c09fd735fba821df9",
+    "research/receipts/07/rebound.json": "149c6f4dbd7f2817d2126c626d388ce1ea75ed4a4f2397ff302fabaf6678adc2",
+    "research/receipts/08/check.json": "f972d612ce80c8afdc38d4963e9575ddad0a554b2927722d17692420482dd7fb",
+    "transfer/results/act/receipts.jsonl": "4e484747207b9c45f059920d429e4d3b16da5bc5839ae14b1f5542a3a9f91f12",
+    "transfer/results/act/replay.json": "e36dd6fa3bd046b41cb228ecb09f79064589bf77f4627041ffb1704ba45b6412"
+  }
+}
