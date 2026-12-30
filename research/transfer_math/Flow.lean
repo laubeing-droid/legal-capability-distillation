@@ -41,9 +41,9 @@ def ready (s : X → Prop) := (obs p).goal s
 def next (s : X → Prop) (a : I) (o : O) := post (world p) s a o
 
 inductive Reach : (X → Prop) → Prop where
-  | start : (∃ x, p.start x) → Reach p p.start
-  | advance {s a o} : Reach p s → (obs p).legal s a →
-      (obs p).possible s a o → Reach p (next p s a o)
+  | start : (∃ x, p.start x) → Reach p.start
+  | advance {s a o} : Reach s → (obs p).legal s a →
+      (obs p).possible s a o → Reach (next p s a o)
 
 omit [DecidableEq I] in
 theorem inhabited {s : X → Prop} (h : Reach p s) : ∃ x, s x := by
@@ -103,6 +103,7 @@ theorem calibrated (h : Inputs p) {s : X → Prop} (hs : Reach p s) (f : funds p
   have right := (p.fit.sound i).1 (p.encode s) (p.raw x)
   rw [(p.fit.cost i).sym] at right
   have delta := h.sensing s hs x hx i
+  dsimp only at left right
   have a : iabs (teacher p x i - p.fit.teacher (p.encode s) i) ≤ p.blur s i := by
     apply (iabs_le_iff _ _).mpr
     unfold teacher
