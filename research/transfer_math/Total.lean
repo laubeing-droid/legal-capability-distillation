@@ -28,7 +28,7 @@ structure Certified : Prop where
   link : Finite.Link (data f delta q) (f.vm (load f delta q))
 
 omit [DecidableEq O] in
-theorem unseal : load f delta q = Assets.fields f.shared ++ Assets.image q delta := by
+theorem unpackImage : load f delta q = Assets.fields f.shared ++ Assets.image q delta := by
   let u := Assets.fields f.shared ++ Assets.image q delta
   have h := Assets.wireSize u
   change Assets.unpack (Assets.pack u).length (Assets.pack u) = u
@@ -37,7 +37,7 @@ theorem unseal : load f delta q = Assets.fields f.shared ++ Assets.image q delta
 omit [DecidableEq O] in
 theorem connect (l : Certified f delta q) : Finite.Link (data f delta q) q := by
   have h := l.link
-  rw [unseal f delta q,l.readBack] at h
+  rw [unpackImage f delta q,l.readBack] at h
   exact ⟨h.initial,h.full,h.plan,h.options,h.allow,h.protect,h.right,h.obligations,
     h.test,h.price,h.maximum,h.moves⟩
 
