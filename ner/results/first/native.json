@@ -1,0 +1,35 @@
+{
+  "mask": {
+    "disDocs": 40,
+    "divergent": 75,
+    "docs": 59,
+    "node": "v24.22.3",
+    "orphans": 75,
+    "rss_kib": 72912,
+    "spans": 156,
+    "tokenizeAndBothDecodersP50Ms": 0.3992789999999786,
+    "tokens": 2726
+  },
+  "mix": {
+    "disDocs": 45,
+    "divergent": 102,
+    "docs": 59,
+    "node": "v24.22.3",
+    "orphans": 103,
+    "rss_kib": 72332,
+    "spans": 206,
+    "tokenizeAndBothDecodersP50Ms": 0.40053100000000086,
+    "tokens": 2726
+  },
+  "teacher": {
+    "disDocs": 7,
+    "divergent": 16,
+    "docs": 59,
+    "node": "v24.22.3",
+    "orphans": 14,
+    "rss_kib": 72688,
+    "spans": 112,
+    "tokenizeAndBothDecodersP50Ms": 0.3290930000000003,
+    "tokens": 2726
+  }
+}
