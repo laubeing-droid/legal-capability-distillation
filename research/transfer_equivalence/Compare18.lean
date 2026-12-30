@@ -139,9 +139,9 @@ private theorem atom (b : Band) (a c : Usage) (r : Rate) (hr : InBand b r) (k : 
   · rename_i h
     exact rearrange _ _ _ _ h (Nat.succ_le_succ (hr k).1)
   · rename_i h
-    have z := rearrange _ _ _ _ (Nat.le_of_lt (Nat.lt_of_not_ge h))
+    rw [Nat.add_comm (a k * (high b k + 1)),Nat.add_comm (a k * (r k + 1))]
+    exact rearrange _ _ _ _ (Nat.le_of_lt (Nat.lt_of_not_ge h))
       (Nat.succ_le_succ (hr k).2)
-    omega
 
 private theorem margin (b : Band) (a c : Usage) (r : Rate) (hr : InBand b r)
     (l : List Kind) :
