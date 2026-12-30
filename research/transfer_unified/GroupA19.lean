@@ -116,7 +116,7 @@ theorem partialSpec_allows_invalid_output_but_contract19_blocks :
     ¬ SatisfiesContract19 totalSpec (fun x => .inr (if 0 ≤ x then 1 else 999)) := by
   refine ⟨?_, ?_⟩
   · intro x hx
-    simp [hx]
+    change 0 ≤ x at hx; change (if 0 ≤ x then (1 : Int) else 999) = 1; rw [if_pos hx]
   · intro hSat
     have hNot : ¬ (0 ≤ (-1 : Int)) := by omega
     have hNo := contract19_failClosed_no_masquerade _ _ hSat (-1) hNot
@@ -151,7 +151,7 @@ theorem kleisliCompose19_sound {A B C E1 E2 : Type}
     have hOk2 : c2.postOk y z := r2.2.1 y z hPre2 hOkImpl2
     refine ⟨z, ?_, ⟨y, hOk1, hPre2, hOk2⟩⟩
     unfold kleisliCompose19
-    rw [hfy, hgz]
+    rw [hfy]; dsimp only; rw [hgz]
   · intro x hNotPre1
     obtain ⟨e1, hComp, hRef1⟩ := hShort x hNotPre1
     exact ⟨.inl e1, hComp, hRef1⟩
@@ -250,15 +250,15 @@ theorem revoked_parent_invalidates_child19 (ledger : List EvidenceItem19)
   | zero => rfl
   | succ f =>
     unfold ancestorValidAux19
-    rw [hParent]
+    rw [hParent]; dsimp only
     cases hFind : findEvById19 pid ledger with
     | none =>
-      simp
+      dsimp only; cases locallyCitable19 expectedStamp revokedIds transferOnlyIds cutoffTime e <;> rfl
     | some parentEv =>
-      obtain ⟨_, hPidEq⟩ := findEvById19_some_mem hFind
+      dsimp only; obtain ⟨_, hPidEq⟩ := findEvById19_some_mem hFind
       cases f with
       | zero =>
-        simp [ancestorValidAux19]
+        dsimp only [ancestorValidAux19]; cases locallyCitable19 expectedStamp revokedIds transferOnlyIds cutoffTime e <;> rfl
       | succ _ =>
         have hParFalse : locallyCitable19 expectedStamp revokedIds transferOnlyIds cutoffTime parentEv = false := by
           unfold locallyCitable19
@@ -266,7 +266,7 @@ theorem revoked_parent_invalidates_child19 (ledger : List EvidenceItem19)
           have hDec : decide (pid ∈ revokedIds) = true := decide_eq_true_eq.mpr hRevoked
           rw [hDec]
           simp
-        simp [ancestorValidAux19, hParFalse]
+        unfold ancestorValidAux19; rw [hParFalse]; cases locallyCitable19 expectedStamp revokedIds transferOnlyIds cutoffTime e <;> rfl
 
 /-- Independent-path survival theorem:
     if an independent evidence path `e` does not include excluded node `badId` in its
@@ -312,7 +312,7 @@ theorem independent_path_survives_exclusion19 (ledger : List EvidenceItem19)
     | none =>
       rfl
     | some pid =>
-      cases hFind : findEvById19 pid ledger with
+      dsimp only; cases hFind : findEvById19 pid ledger with
       | none =>
         rfl
       | some parentEv =>
@@ -320,9 +320,9 @@ theorem independent_path_survives_exclusion19 (ledger : List EvidenceItem19)
           intro hIn
           apply hDisj
           unfold chainIdsAux19
-          rw [hp, hFind]
+          rw [hp]; dsimp only; rw [hFind]; dsimp only
           exact List.mem_cons.mpr (Or.inr hIn)
-        rw [ih parentEv hSub]
+        dsimp only; rw [ih parentEv hSub]
 
 /-- Observational bundle entering Breakpoint 2 (`Information -> Identification`). -/
 structure RawObservation19 (f : Origin.Image) where
@@ -1455,7 +1455,7 @@ theorem worstCase_family_zeroExcess_iff_taskEquiv {X Z Action : Type} [Decidable
           (scale : Int) * wcLoss x (pickAt x0) - (scale : Int) * wcLoss x b := by
       rw [← Int.mul_sub, ← Int.mul_sub, hDiff]
     have h0 := hOpt0 b hb0
-    omega
+    change (scale : Int) * wcLoss x (pickAt x0) + tariff (pickAt x0) ≤ (scale : Int) * wcLoss x b + tariff b; omega
 
 /-- Exact denominator-cleared integer-weighted conditional loss `∑_{y ∈ outcomes} w(x, y) * loss(a, y)`. -/
 def weightedOutcomeLoss19 {Action Outcome : Type}
@@ -1549,7 +1549,7 @@ theorem bayes_weighted_dpi19 {X Z Action Outcome : Type}
   refine (rate_total_le_and_eq_iff xs
     (fun x => listMinMenu19 (fun a => weightedOutcomeLoss19 (w x) loss a outcomes) (legal x))
     (fun x => weightedOutcomeLoss19 (w x) loss (dec (T x)) outcomes) ?_).1
-  intro x hx
+  intro x hx; dsimp only
   by_cases hPos : 0 < sampleMass19 (w x) outcomes
   · exact listMinMenu19_le _ _ (hLegal x hx hPos)
   · have hMass0 : sampleMass19 (w x) outcomes = 0 := by omega
@@ -1593,7 +1593,7 @@ theorem bayes_weighted_zeroExcess_iff {X Z Action Outcome : Type}
         exact Int.le_refl 0
     have hAllEq : ∀ x ∈ xs, condLoss x (dec (T x)) = optLoss x :=
       (rate_total_le_and_eq_iff xs optLoss (fun x => condLoss x (dec (T x))) hPointwiseLe).2.mp
-        (by omega)
+        (by have hEq' : Rate.total xs (fun x => condLoss x (dec (T x))) = Rate.total xs optLoss := hEqSum; omega)
     refine ⟨dec z, ?_⟩
     intro x hx hTx hPos
     rw [← hTx]
@@ -1636,7 +1636,7 @@ theorem bayes_weighted_zeroExcess_iff {X Z Action Outcome : Type}
           fun a => weightedOutcomeLoss19_eq_zero_of_mass_zero (w x) loss a outcomes hMass0
         dsimp only [optLoss]
         rw [listMinMenu19_eq_zero_of_const_zero _ _ hZeroAll, hZeroAll]
-    omega
+    change Rate.total xs (fun x => condLoss x (dec (T x))) = Rate.total xs optLoss; omega
 
 /-- Separation between decision sufficiency (polyhedral Bayes risk) and full posterior
     sufficiency (strictly proper Brier scoring rule, even-sum witness `(s, p1, p2, r) = (20, 12, 18, 15)`):
@@ -1910,7 +1910,7 @@ theorem fieldName_safe_still_smuggles_gold (t : Nat) :
     · refine ⟨by decide, by decide, by decide, by decide,
               by decide, by decide, by decide, by decide, ?_⟩
       intro _ _
-      exact ⟨by decide, by decide⟩
+      exact ⟨fun h => by cases h, fun h => by cases h⟩
     · cases hNil
   · intro w
     exact Closure18.framed semInt id (fun _ => rfl) (smuggledRawPacket19 w)
@@ -1918,7 +1918,7 @@ theorem fieldName_safe_still_smuggles_gold (t : Nat) :
     exact hBenignNe (hNC w0 w1 hSame)
   · intro hNC
     have hEq := hNC w0 w1 hSame
-    rw [hLoad0, hLoad1] at hEq
+    dsimp only at hEq; rw [hLoad0, hLoad1] at hEq
     cases hEq
 
 /-! ## 5. Multi-Trajectory Viability, Unknown Legal Receipts, Viable-Set Margin & Teacher Error -/
@@ -2144,8 +2144,8 @@ theorem panel_separate_overstrong_counterexample19 (f : Origin.Image) (a : Bridg
     change -1 ≤ scores r1 - Panel.value a j ⟨1, _⟩ ∧ scores r1 - Panel.value a j ⟨1, _⟩ ≤ 1 at h1
     rw [v0] at h0
     rw [v1] at h1
-    unfold Swap17.ballot Rate.pick
     have hNotLe : ¬ (-scores r1 ≤ -scores r0) := by omega
+    change some (if -scores r1 ≤ -scores r0 then r1 else r0) = some r0
     rw [if_neg hNotLe]
 
 /-- **Viable-Set vs Non-Viable-Set Necessary AND Sufficient (`↔`) Margin Theorem**:
@@ -2199,7 +2199,7 @@ theorem viableSet_margin_iff19 {Action : Type} [DecidableEq Action]
         intro v hv
         rw [hMenuEq] at hv
         have hNeg := hPick.2 v hv
-        omega
+        change -muHat uMax ≤ -muHat v at hNeg; omega
       have huMaxViable : uMax ∈ viable :=
         hRobust muHat hPerturb uMax huMaxMenu huMaxTop
       have huMaxNeB : uMax ≠ b := fun hEq => hbNotViable (hEq ▸ huMaxViable)

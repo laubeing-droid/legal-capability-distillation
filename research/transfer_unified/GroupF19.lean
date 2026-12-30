@@ -327,9 +327,9 @@ private theorem dotChecked19_eq_dotInt :
     | none => simp [dotChecked19, hSub] at h
     | some acc =>
       simp only [dotChecked19, hSub, Option.some.injEq] at h
-      obtain ⟨hLen, hDot⟩ := dotChecked19_eq_dotInt ws xs acc rfl
-      refine ⟨by simp [hLen], ?_⟩
-      simp only [dotInt_cons, hDot]
+      obtain ⟨hLen, hDot⟩ := dotChecked19_eq_dotInt ws xs acc hSub
+      refine ⟨by rw [List.length_cons, List.length_cons, hLen], ?_⟩
+      rw [dotInt_cons, hDot]
       exact h
   | [], _ :: _, _, h => by simp [dotChecked19] at h
   | _ :: _, [], _, h => by simp [dotChecked19] at h
@@ -352,27 +352,32 @@ private theorem lookupCheckedList19_sound (xs : List Int) :
       | some tailVs =>
         simp only [lookupCheckedList19, hAt, hRest, Option.some.injEq] at h
         subst h
-        obtain ⟨hBounds, hMap⟩ := lookupCheckedList19_sound xs rest tailVs rfl
+        obtain ⟨hBounds, hMap⟩ := lookupCheckedList19_sound xs rest tailVs hRest
         have hIdxLt : idx < xs.length := by
           revert idx
           induction xs with
           | nil =>
             intro idx hNone
-            cases idx <;> contradiction
+            cases idx <;> cases hNone
           | cons _ tl ih =>
             intro idx hSome
             cases idx with
-            | zero => simp
+            | zero =>
+              simp only [List.length_cons]
+              omega
             | succ idx' =>
               simp only [List.length_cons]
               have hSub := ih idx' hSome
               omega
         refine ⟨?_, ?_⟩
         · intro j hj
-          rcases List.mem_cons.mp hj with rfl | hInRest
-          · exact hIdxLt
+          rcases List.mem_cons.mp hj with hEq | hInRest
+          · rw [hEq]
+            exact hIdxLt
           · exact hBounds j hInRest
-        · simp [hAt, hMap]
+        · rw [List.map_cons, hAt]
+          dsimp only
+          rw [hMap]
 
 private theorem evalOpStrict19_eq_evalMultiOp19 (inputs : List Int) (op : MultiOp19)
     (pVals : List Int) (outVal : Int)
@@ -405,48 +410,60 @@ private theorem evalOpStrict19_eq_evalMultiOp19 (inputs : List Int) (op : MultiO
         have hEq := (dotChecked19_eq_dotInt weights pVals dv hDot).2
         simp [evalMultiOp19, hEq, hStrict]
   | elemMul scaleDiv =>
+    unfold evalOpStrict19 at hStrict
     by_cases hZero : scaleDiv = 0
-    · simp [evalOpStrict19, hZero] at hStrict
-    · rw [evalOpStrict19, if_neg hZero] at hStrict
+    · rw [if_pos hZero] at hStrict
+      cases hStrict
+    · rw [if_neg hZero] at hStrict
       cases pVals with
-      | nil => simp at hStrict
+      | nil => cases hStrict
       | cons x tail1 =>
         cases tail1 with
-        | nil => simp at hStrict
+        | nil => cases hStrict
         | cons y tail2 =>
           cases tail2 with
           | nil =>
-            simp only [Option.some.injEq] at hStrict
-            simp [evalMultiOp19, hStrict]
-          | cons _ _ => simp at hStrict
+            dsimp only at hStrict
+            injection hStrict with hEq
+            rw [← hEq]
+            rfl
+          | cons _ _ => cases hStrict
   | layerNorm scaleDiv epsFloor gamma beta =>
-    cases hZero : (scaleDiv = 0 || epsFloor = 0) with
-    | true => simp [evalOpStrict19, hZero] at hStrict
-    | false =>
-      simp only [evalOpStrict19, hZero] at hStrict
+    unfold evalOpStrict19 at hStrict
+    dsimp only at hStrict
+    by_cases hZero : (decide (scaleDiv = 0) || decide (epsFloor = 0)) = true
+    · rw [if_pos hZero] at hStrict
+      cases hStrict
+    · rw [if_neg hZero] at hStrict
       cases pVals with
-      | nil => simp at hStrict
+      | nil => cases hStrict
       | cons u0 tail1 =>
         cases tail1 with
-        | nil => simp at hStrict
+        | nil => cases hStrict
         | cons d0 tail2 =>
           cases tail2 with
           | nil =>
-            simp only [Option.some.injEq] at hStrict
-            simp [evalMultiOp19, hStrict]
-          | cons _ _ => simp at hStrict
+            dsimp only at hStrict
+            injection hStrict with hEq
+            rw [← hEq]
+            rfl
+          | cons _ _ => cases hStrict
   | pwlUnary scaleDiv bias knots =>
+    unfold evalOpStrict19 at hStrict
     by_cases hZero : scaleDiv = 0
-    · simp [evalOpStrict19, hZero] at hStrict
-    · rw [evalOpStrict19, if_neg hZero] at hStrict
+    · rw [if_pos hZero] at hStrict
+      cases hStrict
+    · rw [if_neg hZero] at hStrict
       cases pVals with
-      | nil => simp at hStrict
+      | nil => cases hStrict
       | cons x tail1 =>
         cases tail1 with
         | nil =>
-          simp only [Option.some.injEq] at hStrict
-          simp [evalMultiOp19, hStrict]
-        | cons _ _ => simp at hStrict
+          dsimp only at hStrict
+          injection hStrict with hEq
+          rw [← hEq]
+          rfl
+        | cons _ _ => cases hStrict
   | residualAdd =>
     cases pVals with
     | nil => simp [evalOpStrict19] at hStrict
@@ -470,24 +487,32 @@ private theorem evalLoopStrict19_eq_evalMultiLoop19 (inputs : List Int) :
       by_cases hJac : node.jacobian.length = node.parents.length
       · rw [if_pos hJac] at hStep
         cases hLook : lookupCheckedList19 acc node.parents with
-        | none => simp [hLook] at hStep
+        | none =>
+          rw [hLook] at hStep
+          cases hStep
         | some pVals =>
           rw [hLook] at hStep
+          dsimp only at hStep
           by_cases hBox : boxesCoverChecked19 node.domainBox pVals = true
           · rw [if_pos hBox] at hStep
             cases hOp : evalOpStrict19 inputs node.op pVals with
-            | none => simp [hOp] at hStep
+            | none =>
+              rw [hOp] at hStep
+              cases hStep
             | some outVal =>
               rw [hOp] at hStep
-              simp only [Option.some.injEq] at hStep
+              dsimp only at hStep
+              injection hStep with hAccEq
               have hMapEq := (lookupCheckedList19_sound acc node.parents pVals hLook).2
               have hOpEq := evalOpStrict19_eq_evalMultiOp19 inputs node.op pVals outVal hOp
               have hStepEq : evalMultiStep19 inputs acc node = accNext := by
                 unfold evalMultiStep19
-                rw [hMapEq, hOpEq, hStep]
-              simp only [evalMultiLoop19_cons, hStepEq]
+                dsimp only
+                rw [hMapEq, hOpEq, hAccEq]
+              rw [evalMultiLoop19_cons, hStepEq]
               exact evalLoopStrict19_eq_evalMultiLoop19 inputs rest accNext out h
-          · simp [hBox] at hStep
+          · rw [if_neg hBox] at hStep
+            cases hStep
       · rw [if_neg hJac] at hStep
         cases hStep
 
@@ -504,6 +529,7 @@ theorem checkedStage4SoundAgreement19
   | none => simp [hLoop] at hChecked
   | some vals =>
     rw [hLoop] at hChecked
+    dsimp only at hChecked
     have hValsEq : evalMulti19 g (Heads18.raw pkt) = vals :=
       evalLoopStrict19_eq_evalMultiLoop19 (Heads18.raw pkt) g [] vals hLoop
     obtain ⟨hInBounds, hMap⟩ := lookupCheckedList19_sound vals headNodes headVals hChecked
@@ -515,6 +541,7 @@ theorem checkedStage4SoundAgreement19
       rw [← hLen]
       exact hInBounds idx hMem
     · unfold multiDAGReader19
+      dsimp only
       rw [hValsEq, hMap]
 
 private theorem boxesCoverChecked19_eq_checkDomainBoxes19 :
@@ -541,27 +568,38 @@ private theorem evalLoopStrict19_implies_allStepsInBox19 (inputs : List Int) :
       by_cases hJac : node.jacobian.length = node.parents.length
       · rw [if_pos hJac] at hStep
         cases hLook : lookupCheckedList19 acc node.parents with
-        | none => simp [hLook] at hStep
+        | none =>
+          rw [hLook] at hStep
+          cases hStep
         | some pVals =>
           rw [hLook] at hStep
+          dsimp only at hStep
           by_cases hBox : boxesCoverChecked19 node.domainBox pVals = true
           · rw [if_pos hBox] at hStep
             cases hOp : evalOpStrict19 inputs node.op pVals with
-            | none => simp [hOp] at hStep
+            | none =>
+              rw [hOp] at hStep
+              cases hStep
             | some outVal =>
               rw [hOp] at hStep
-              simp only [Option.some.injEq] at hStep
+              dsimp only at hStep
+              injection hStep with hAccEq
               have hMapEq := (lookupCheckedList19_sound acc node.parents pVals hLook).2
               have hOpEq := evalOpStrict19_eq_evalMultiOp19 inputs node.op pVals outVal hOp
               have hStepEq : evalMultiStep19 inputs acc node = accNext := by
                 unfold evalMultiStep19
-                rw [hMapEq, hOpEq, hStep]
+                dsimp only
+                rw [hMapEq, hOpEq, hAccEq]
               have hBoxSpine : checkDomainBoxes19 node.domainBox pVals = true := by
                 rw [← boxesCoverChecked19_eq_checkDomainBoxes19]
                 exact hBox
-              simp only [allStepsInBoxLoop19, hMapEq, hBoxSpine, Bool.true_and, hStepEq]
+              change (checkDomainBoxes19 node.domainBox
+                  (List.map (fun p => (acc[p]?).getD 0) node.parents) &&
+                allStepsInBoxLoop19 inputs rest (evalMultiStep19 inputs acc node)) = true
+              rw [hMapEq, hBoxSpine, hStepEq, Bool.true_and]
               exact evalLoopStrict19_implies_allStepsInBox19 inputs rest accNext out h
-          · simp [hBox] at hStep
+          · rw [if_neg hBox] at hStep
+            cases hStep
       · rw [if_neg hJac] at hStep
         cases hStep
 
@@ -573,6 +611,7 @@ private theorem gatherArrayIndicesChecked19_eq_lookupCheckedList19 (arr : Array 
     have hAt : arr[idx]? = arr.toList[idx]? := by simp
     simp only [gatherArrayIndicesChecked19, lookupCheckedList19, hAt,
       gatherArrayIndicesChecked19_eq_lookupCheckedList19 arr rest]
+    cases arr.toList[idx]? <;> cases lookupCheckedList19 arr.toList rest <;> rfl
 
 /-- Direct bridge from Stage-4 checked evaluation (`evalDAGHeadsChecked19`) to `Spine19`'s
     `O(|V| + |E|)` concrete `Array` checked evaluator (`evalMultiArrayChecked19` /
@@ -591,6 +630,7 @@ theorem checkedStage4BridgesSpineArray19
   | none => simp [hLoop] at hChecked
   | some vals =>
     rw [hLoop] at hChecked
+    dsimp only at hChecked
     have hValsEq : evalMulti19 g (Heads18.raw pkt) = vals :=
       evalLoopStrict19_eq_evalMultiLoop19 (Heads18.raw pkt) g [] vals hLoop
     have hBox : AllNodesInDomainBox19 g (Heads18.raw pkt) = true :=
@@ -610,6 +650,7 @@ theorem checkedStage4BridgesSpineArray19
     | some arr =>
       rw [hArr] at hArrToList
       simp only [Option.map_some, Option.some.injEq] at hArrToList
+      dsimp only
       rw [gatherArrayIndicesChecked19_eq_lookupCheckedList19 arr headNodes, hArrToList]
       exact hChecked
 
@@ -830,12 +871,12 @@ theorem modeRank19_le_one (mode : ExecMode19) : modeRank19 mode ≤ 1 := by
 theorem modeRank19_monotone {m1 m2 : ExecMode19}
     (hLatch : m1 = .fallback → m2 = .fallback) :
     modeRank19 m2 ≤ modeRank19 m1 := by
-  cases h1 : m1 <;> cases h2 : m2
-  · simp [modeRank19]
-  · simp [modeRank19]
-  · have hEq := hLatch rfl
-    cases hEq
-  · simp [modeRank19]
+  cases m1 with
+  | primary =>
+    cases m2 <;> simp [modeRank19]
+  | fallback =>
+    rw [hLatch rfl]
+    exact Nat.le_refl _
 
 /-- Single-multiply lexicographic potential `(phase.rank + repairRemaining) * (kMax + 1)`
     combined with `openObligations.length` and `modeRank19`: requires zero auxiliary upper-bound
@@ -1147,7 +1188,7 @@ private theorem runIntrinsicAux19_complete {f : Origin.Image}
     cases hStep : stepFn s with
     | none =>
       simp only [runIntrinsicAux19, hStep]
-      exact ⟨.nil s, hSys.complete s hStep, hStep, Nat.zero_le _, Nat.zero_le _⟩
+      exact ⟨.nil s, hSys.complete s hStep, trivial, Nat.zero_le _, Nat.zero_le _⟩
     | some pair =>
       rcases pair with ⟨ev, sNext⟩
       simp only [runIntrinsicAux19, hStep]
@@ -1229,6 +1270,16 @@ def resetBugRepairsUpTo19 (errReceiptAt : Nat → Bool) : Nat → Nat
     let ev := (resetBugStep19 errReceiptAt t (resetBugStateAt19 errReceiptAt t)).1
     resetBugRepairsUpTo19 errReceiptAt t + (if ev = .localRepair then 1 else 0)
 
+private theorem resetBugStateAt19_succ (errReceiptAt : Nat → Bool) (t : Nat) :
+    resetBugStateAt19 errReceiptAt (t + 1) =
+      (resetBugStep19 errReceiptAt t (resetBugStateAt19 errReceiptAt t)).2 := rfl
+
+private theorem resetBugRepairsUpTo19_succ (errReceiptAt : Nat → Bool) (t : Nat) :
+    resetBugRepairsUpTo19 errReceiptAt (t + 1) =
+      resetBugRepairsUpTo19 errReceiptAt t +
+        (if (resetBugStep19 errReceiptAt t (resetBugStateAt19 errReceiptAt t)).1 = .localRepair
+         then 1 else 0) := rfl
+
 private theorem resetBugAlwaysErr_twoStep (k : Nat) :
     resetBugStateAt19 (fun _ => true) (2 * k) = ⟨1, 0⟩ ∧
     resetBugStateAt19 (fun _ => true) (2 * k + 1) = ⟨1, 1⟩ ∧
@@ -1240,16 +1291,18 @@ private theorem resetBugAlwaysErr_twoStep (k : Nat) :
     rcases ih with ⟨hEven, hOdd, hRep⟩
     have hNextEven : resetBugStateAt19 (fun _ => true) (2 * (m + 1)) = ⟨1, 0⟩ := by
       have hIdx : 2 * (m + 1) = (2 * m + 1) + 1 := by omega
-      rw [hIdx]
-      simp [resetBugStateAt19, hOdd, resetBugStep19]
+      rw [hIdx, resetBugStateAt19_succ, hOdd]
+      rfl
     have hNextOdd : resetBugStateAt19 (fun _ => true) (2 * (m + 1) + 1) = ⟨1, 1⟩ := by
-      simp [resetBugStateAt19, hNextEven, resetBugStep19]
+      rw [resetBugStateAt19_succ, hNextEven]
+      rfl
     have hNextRep : resetBugRepairsUpTo19 (fun _ => true) (2 * (m + 1)) = m + 1 := by
       have hIdx : 2 * (m + 1) = (2 * m + 1) + 1 := by omega
-      rw [hIdx]
       have hRepOdd : resetBugRepairsUpTo19 (fun _ => true) (2 * m + 1) = m + 1 := by
-        simp [resetBugRepairsUpTo19, hEven, resetBugStep19, hRep]
-      simp [resetBugRepairsUpTo19, hOdd, resetBugStep19, hRepOdd]
+        rw [resetBugRepairsUpTo19_succ, hEven, hRep]
+        rfl
+      rw [hIdx, resetBugRepairsUpTo19_succ, hOdd, hRepOdd]
+      rfl
     exact ⟨hNextEven, hNextOdd, hNextRep⟩
 
 private theorem resetBugAlwaysErr_allSteps (t : Nat) :
@@ -1365,6 +1418,7 @@ theorem fourOutcomeLedgerConservation {f : Origin.Image}
         (CostVec19.add (sumOutcomeCost19 .fallbackSuccess batch)
           (CostVec19.add (sumOutcomeCost19 .lawfulHoldOrReview batch)
             (sumOutcomeCost19 .faultOrBudgetAbort batch))) := by
+    clear hCount hDisj
     induction batch with
     | nil => rfl
     | cons r rs ih =>
@@ -1419,9 +1473,12 @@ private theorem mem_le_sumBatchIncurredCost19 {f : Origin.Image}
     simp only [sumBatchIncurredCost19]
     rcases List.mem_cons.mp hMem with rfl | hTail
     · unfold leCostVec19 CostVec19.add
+      dsimp only
       omega
     · have hSub := ih hTail
-      unfold leCostVec19 CostVec19.add at hSub ⊢
+      unfold leCostVec19 at hSub ⊢
+      unfold CostVec19.add
+      dsimp only
       omega
 
 /-- Anti-inflation theorem: lawful rejections / missing-evidence human review holds and
@@ -1441,7 +1498,9 @@ theorem noHoldOrAbortCountedAsBusinessSuccess {f : Origin.Image}
     leCostVec19 rec.incurredCost (batchTotalCost19 offFixed batch) := by
   have hSub := mem_le_sumBatchIncurredCost19 hMem
   have hInTotal : leCostVec19 rec.incurredCost (batchTotalCost19 offFixed batch) := by
-    unfold batchTotalCost19 leCostVec19 CostVec19.add at hSub ⊢
+    unfold leCostVec19 at hSub
+    unfold batchTotalCost19 leCostVec19 CostVec19.add
+    dsimp only
     omega
   rcases hNotDone with hHold | hAbort
   · have hNone := (hCert.holdGate hHold).1
@@ -1816,7 +1875,7 @@ private theorem map_eq_of_forall_mem {α β : Type} (f1 f2 : α → β) (xs : Li
 
 private theorem lookupCheckedList19_congr_on_active
     (xs1 xs2 : List Int) (activeMask : List Bool)
-    (hAgree : ∀ i, activeMask[i]? = some true → xs1[i]? = xs2[i]?) :
+    (hAgree : ∀ (i : Nat), activeMask[i]? = some true → xs1[i]? = xs2[i]?) :
     ∀ (idxs : List Nat),
       (∀ p ∈ idxs, activeMask[p]? = some true) →
       lookupCheckedList19 xs1 idxs = lookupCheckedList19 xs2 idxs
@@ -1837,13 +1896,13 @@ private theorem evalMultiLoop19_lockstep_activeCone
       g2Rem.length = maskRem.length →
       acc1.length = maskDone.length →
       acc2.length = maskDone.length →
-      (∀ i, i < maskDone.length → fullMask[i]? = some true → acc1[i]? = acc2[i]?) →
+      (∀ (i : Nat), i < maskDone.length → fullMask[i]? = some true → acc1[i]? = acc2[i]?) →
       (∀ (j : Nat) (node : MultiNode19),
         maskRem[j]? = some true →
         g1Rem[j]? = some node →
         g2Rem[j]? = some node ∧
         ∀ p ∈ node.parents, p < maskDone.length + j ∧ fullMask[p]? = some true) →
-      ∀ i, i < fullMask.length → fullMask[i]? = some true →
+      ∀ (i : Nat), i < fullMask.length → fullMask[i]? = some true →
         (evalMultiLoop19 inputs g1Rem acc1)[i]? =
         (evalMultiLoop19 inputs g2Rem acc2)[i]? := by
   intro maskRem
@@ -1886,7 +1945,7 @@ private theorem evalMultiLoop19_lockstep_activeCone
           simp [acc1Next, evalMultiStep19, hAcc1, hDoneLenNext]
         have hL2Next : acc2Next.length = maskDoneNext.length := by
           simp [acc2Next, evalMultiStep19, hAcc2, hDoneLenNext]
-        have hAgreeNext : ∀ j, j < maskDoneNext.length → fullMask[j]? = some true →
+        have hAgreeNext : ∀ (j : Nat), j < maskDoneNext.length → fullMask[j]? = some true →
             acc1Next[j]? = acc2Next[j]? := by
           intro j hj hActJ
           rw [hDoneLenNext] at hj
@@ -1912,21 +1971,23 @@ private theorem evalMultiLoop19_lockstep_activeCone
             have hNodeEq : n2 = n1 := Option.some.inj hG2Same
             subst hNodeEq
             have hPValsEq :
-                n1.parents.map (fun p => (acc1[p]?).getD 0) =
-                n1.parents.map (fun p => (acc2[p]?).getD 0) := by
+                List.map (fun p => (acc1[p]?).getD 0) n1.parents =
+                List.map (fun p => (acc2[p]?).getD 0) n1.parents := by
               apply map_eq_of_forall_mem
               intro p hp
               obtain ⟨hpLt0, hpAct⟩ := hParents p hp
               have hpLt : p < maskDone.length := by omega
               rw [hDoneAgree p hpLt hpAct]
             have hAt1 : acc1Next[maskDone.length]? =
-                some (evalMultiOp19 inputs n1.op (n1.parents.map (fun p => (acc1[p]?).getD 0))) := by
+                some (evalMultiOp19 inputs n1.op (List.map (fun p => (acc1[p]?).getD 0) n1.parents)) := by
               unfold acc1Next evalMultiStep19
+              dsimp only
               rw [← hAcc1]
               exact getElem?_append_at_local acc1 _
             have hAt2 : acc2Next[maskDone.length]? =
-                some (evalMultiOp19 inputs n1.op (n1.parents.map (fun p => (acc2[p]?).getD 0))) := by
+                some (evalMultiOp19 inputs n1.op (List.map (fun p => (acc2[p]?).getD 0) n1.parents)) := by
               unfold acc2Next evalMultiStep19
+              dsimp only
               rw [← hAcc2]
               exact getElem?_append_at_local acc2 _
             rw [hAt1, hAt2, hPValsEq]
@@ -1950,7 +2011,7 @@ private theorem evalMultiLoop19_lockstep_activeCone
 private theorem evalMulti19_activeCone_eq
     (inputs : List Int) (activeMask : List Bool) (g1 g2 : MultiDAG19)
     (hCone : ActiveConeAgreement19 g1 g2 activeMask) :
-    ∀ v, activeMask[v]? = some true →
+    ∀ (v : Nat), activeMask[v]? = some true →
       (evalMulti19 g1 inputs)[v]? = (evalMulti19 g2 inputs)[v]? := by
   intro v hActV
   have hvLt : v < activeMask.length := by
@@ -1958,11 +2019,13 @@ private theorem evalMulti19_activeCone_eq
     induction activeMask with
     | nil =>
       intro v h
-      cases v <;> contradiction
+      cases v <;> cases h
     | cons _ tl ih =>
       intro v h
       cases v with
-      | zero => simp
+      | zero =>
+        simp only [List.length_cons]
+        omega
       | succ v' =>
         simp only [List.length_cons]
         have hSub := ih v' h
@@ -2006,6 +2069,7 @@ theorem activeConeReplayInvariance {f : Origin.Image}
       multiDAGReader19 gPerturbed m.headNodes19 pkt := by
     intro pkt
     unfold multiDAGReader19
+    dsimp only
     apply congrArg some
     apply map_eq_of_forall_mem
     intro idx hMem
@@ -2018,18 +2082,20 @@ theorem activeConeReplayInvariance {f : Origin.Image}
     have hS1 := hStrictOrig s.1.val
     have hS2 := hStrictPert s.1.val
     cases hL1 : evalLoopStrict19 (Heads18.raw s.1.val) m.dag19 [] with
-    | none => rw [hL1] at hS1; simp at hS1
+    | none => rw [hL1] at hS1; cases hS1
     | some vals1 =>
       cases hL2 : evalLoopStrict19 (Heads18.raw s.1.val) gPerturbed [] with
-      | none => rw [hL2] at hS2; simp at hS2
+      | none => rw [hL2] at hS2; cases hS2
       | some vals2 =>
-        have hEq1 := evalLoopStrict19_eq_evalMultiLoop19 (Heads18.raw s.1.val) m.dag19 [] vals1 hL1
-        have hEq2 := evalLoopStrict19_eq_evalMultiLoop19 (Heads18.raw s.1.val) gPerturbed [] vals2 hL2
-        apply lookupCheckedList19_congr_on_active vals1 vals2 activeMask
-        · intro i hActI
-          rw [← hEq1, ← hEq2]
-          exact hNodeInv (Heads18.raw s.1.val) i hActI
-        · exact hHeadsActive
+        dsimp only
+        have hEq1 : evalMulti19 m.dag19 (Heads18.raw s.1.val) = vals1 :=
+          evalLoopStrict19_eq_evalMultiLoop19 (Heads18.raw s.1.val) m.dag19 [] vals1 hL1
+        have hEq2 : evalMulti19 gPerturbed (Heads18.raw s.1.val) = vals2 :=
+          evalLoopStrict19_eq_evalMultiLoop19 (Heads18.raw s.1.val) gPerturbed [] vals2 hL2
+        refine lookupCheckedList19_congr_on_active vals1 vals2 activeMask ?_ m.headNodes19 hHeadsActive
+        intro i hActI
+        rw [← hEq1, ← hEq2]
+        exact hNodeInv (Heads18.raw s.1.val) i hActI
   have hChooseStateInv : ∀ s : State19 f,
       chooseActionFromState19 m s = chooseActionFromState19 mPerturbed s := by
     intro s
@@ -2066,11 +2132,9 @@ theorem postHocDeadFeatureStoryRefuted19 (xVal deadBase delta : Int)
     evalDAGHeadsChecked19 gPert [2] [xVal] = evalDAGHeadsChecked19 gBase [2] [xVal] := by
   dsimp only
   have hBoxTrue : decide (-1000 ≤ xVal ∧ xVal ≤ 1000) = true := decide_eq_true_eq.mpr hInBox
-  have hNear : Delta.nearest 1 (5 + (3 * xVal + 0)) = 5 + 3 * xVal := by
-    rw [nearest_one]
-    omega
   simp [evalDAGHeadsChecked19, evalLoopStrict19, evalStepStrict19, lookupCheckedList19,
-        boxesCoverChecked19, hBoxTrue, evalOpStrict19, dotChecked19, effScale19_one, hNear]
+        boxesCoverChecked19, hBoxTrue, evalOpStrict19, dotChecked19]
+  exact nearest_one (5 + 3 * xVal)
 
 /-- Weighted cutset perturbation sum for a single head `h` across cutset `C`. -/
 def cutsetSingleSum19 (S : Nat → Nat → Int) (h : Nat) (delta : Nat → Int) : List Nat → Int
@@ -2132,8 +2196,9 @@ private theorem maxCutNodeAux19_mem (scoreFn : Nat → Int) (best : Nat) (rest :
     simp only [maxCutNodeAux19]
     split
     · exact List.mem_cons_of_mem best (ih u)
-    · rcases List.mem_cons.mp (ih best) with rfl | hInTl
-      · exact List.mem_cons_self
+    · rcases List.mem_cons.mp (ih best) with hEq | hInTl
+      · rw [hEq]
+        exact List.mem_cons_self
       · exact List.mem_cons_of_mem best (List.mem_cons_of_mem u hInTl)
 
 private theorem maxCutNodeAux19_dominates (scoreFn : Nat → Int) (best : Nat) (rest : List Nat) :
@@ -2141,23 +2206,27 @@ private theorem maxCutNodeAux19_dominates (scoreFn : Nat → Int) (best : Nat) (
   induction rest generalizing best with
   | nil =>
     intro x hx
-    rcases List.mem_cons.mp hx with rfl | hNil
-    · exact Int.le_refl _
+    rcases List.mem_cons.mp hx with hEq | hNil
+    · rw [hEq]
+      exact Int.le_refl _
     · simp at hNil
   | cons u tl ih =>
     intro x hx
     simp only [maxCutNodeAux19]
     split
     · rename_i hLt
-      rcases List.mem_cons.mp hx with rfl | hRest
-      · have hU := ih u u List.mem_cons_self
+      rcases List.mem_cons.mp hx with hEq | hRest
+      · rw [hEq]
+        have hU := ih u u List.mem_cons_self
         omega
       · exact ih u x hRest
     · rename_i hNotLt
-      rcases List.mem_cons.mp hx with rfl | hRest
-      · exact ih best x List.mem_cons_self
-      · rcases List.mem_cons.mp hRest with rfl | hInTl
-        · have hB := ih best best List.mem_cons_self
+      rcases List.mem_cons.mp hx with hEq | hRest
+      · rw [hEq]
+        exact ih best best List.mem_cons_self
+      · rcases List.mem_cons.mp hRest with hEqU | hInTl
+        · rw [hEqU]
+          have hB := ih best best List.mem_cons_self
           omega
         · exact ih best x (List.mem_cons_of_mem best hInTl)
 
@@ -2230,7 +2299,7 @@ theorem counterfactualMinimalFlipAttribution
       by_cases hPos : 0 < contrib uStar
       · exact hPos
       · have hNonPos : contrib uStar ≤ 0 := by omega
-        have hLenNonNeg : (0 : Int) ≤ ((u0 :: rest).length : Int) := by simp
+        have hLenNonNeg : (0 : Int) ≤ ((u0 :: rest).length : Int) := by omega
         have hProdNonPos : ((u0 :: rest).length : Int) * contrib uStar ≤
             ((u0 :: rest).length : Int) * 0 :=
           Int.mul_le_mul_of_nonneg_left hNonPos hLenNonNeg
@@ -2311,6 +2380,7 @@ theorem composeSharedFrontParallelInvariants19
   dsimp only
   refine ⟨?_, ?_, ?_, ?_⟩
   · unfold leCostVec19 CostVec19.add
+    dsimp only
     omega
   · simp only [CostVec19.add]
     omega
@@ -2604,15 +2674,19 @@ theorem malformedDAGNeverPrimarySuccess19 {f : Origin.Image}
       mode := .primary, phase := { id := 1, rank := 2, isTerminal := false } })) with
   | escalateHumanHold checklist code =>
     dsimp only
-    cases specPermitsHold w <;> decide
+    cases specPermitsHold w <;> (dsimp only; intro h; cases h)
   | proceedDetermined _ _ =>
     dsimp only
     rw [hBadDAG]
-    decide
+    dsimp only
+    intro h
+    cases h
   | invokeAuthorizedSkillGapStep _ _ =>
     dsimp only
     rw [hBadDAG]
-    decide
+    dsimp only
+    intro h
+    cases h
 
 /-- Literal 12-stage post-to-pre chaining theorem:
     given sound rescue fallback certification on `rescueArt`, `execute12Stage19` produces a
@@ -2638,11 +2712,11 @@ theorem pipeline12PostToPreChain19 {f : Origin.Image}
       (w.xObs, { (m.initExt19 w.xObs) with
                  mode := .primary,
                  phase := { id := 1, rank := 2, isTerminal := false } })
-    let rec := execute12Stage19 m specPermitsHold authorizedGapAct
+    let runRec := execute12Stage19 m specPermitsHold authorizedGapAct
       costFast costFallback costHold rescueArt w
-    CertifiedRunContract19 s0 m.terminalChecker19 (specPermitsHold w) true rec ∧
-    rec.outcome ≠ .faultOrBudgetAbort ∧
-    (rec.outcome = .primarySuccess →
+    CertifiedRunContract19 s0 m.terminalChecker19 (specPermitsHold w) true runRec ∧
+    runRec.outcome ≠ .faultOrBudgetAbort ∧
+    (runRec.outcome = .primarySuccess →
       ∃ dagHeads,
         evalDAGHeadsChecked19 m.dag19 m.headNodes19 (Heads18.raw w.xObs.val) = some dagHeads) := by
   dsimp only
@@ -2663,7 +2737,6 @@ theorem pipeline12PostToPreChain19 {f : Origin.Image}
     | some dh =>
       exact ⟨dh, rfl⟩
   have hFbTraj : ∀ (code : Nat) (roleTag : EngineArtifactRole19),
-      let sMid : State19 f := (s0.1, { s0.2 with mode := .fallback })
       let sEnd : State19 f :=
         (s0.1, { s0.2 with
                  mode := .fallback,
@@ -2686,20 +2759,194 @@ theorem pipeline12PostToPreChain19 {f : Origin.Image}
       · exact ⟨Nat.le_refl _, Nat.le_refl _, Nat.le_refl _, rfl, rfl⟩
     have hStep2 : GuardedTransition19 sMid (.phaseAdvance none none) sEnd := by
       refine ⟨rfl, rfl, rfl, fun _ => rfl, ?_⟩
-      exact ⟨Nat.le_refl _, by simp [sMid, sEnd, s0], Nat.zero_le _⟩
+      exact ⟨Nat.le_refl _, by dsimp only [sMid, sEnd, s0]; omega, Nat.zero_le _⟩
     exact .cons hStep1 (.cons hStep2 (.nil sEnd))
-  refine ⟨?_, ?_, hPrimImpliesChecked⟩
-  · unfold execute12Stage19
+  have hActiveBranch :
+      CertifiedRunContract19 s0 m.terminalChecker19 (specPermitsHold w) true
+        (match evalDAGHeadsState19 m s0 with
+         | none =>
+           let sFb : State19 f :=
+             (s0.1, { s0.2 with
+                      mode := .fallback,
+                      artifactRole := .lhFormalDelivery,
+                      openObligations := [],
+                      phase := { id := 9, rank := 0, isTerminal := true } })
+           { outcome          := .fallbackSuccess
+             terminalState    := sFb
+             releasedArtifact := some (rescueArt w sFb)
+             workChecklist    := []
+             incurredCost     := costFallback
+             traceEvents      := [.fallbackSwitch 4, .phaseAdvance none none] }
+         | some dagHeads =>
+           match m.buildArtifact19 s0 (evalRepState19 m s0) dagHeads with
+           | some candArt =>
+             let sPrim : State19 f :=
+               (s0.1, { s0.2 with
+                        mode := .primary,
+                        artifactRole := .lhFormalDelivery,
+                        openObligations := [],
+                        phase := { id := 9, rank := 0, isTerminal := true } })
+             let formalCand : Artifact19 :=
+               { candArt with
+                 matterId      := s0.2.matterId
+                 matterVersion := s0.2.matterVersion
+                 role          := .lhFormalDelivery }
+             if m.terminalChecker19 s0.1 sPrim formalCand then
+               { outcome          := .primarySuccess
+                 terminalState    := sPrim
+                 releasedArtifact := some formalCand
+                 workChecklist    := []
+                 incurredCost     := costFast
+                 traceEvents      := [.phaseAdvance none none] }
+             else
+               let sFb : State19 f :=
+                 (s0.1, { s0.2 with
+                          mode := .fallback,
+                          artifactRole := .lhFormalDelivery,
+                          openObligations := [],
+                          phase := { id := 9, rank := 0, isTerminal := true } })
+               { outcome          := .fallbackSuccess
+                 terminalState    := sFb
+                 releasedArtifact := some (rescueArt w sFb)
+                 workChecklist    := []
+                 incurredCost     := costFallback
+                 traceEvents      := [.fallbackSwitch 2, .phaseAdvance none none] }
+           | none =>
+             let sFb : State19 f :=
+               (s0.1, { s0.2 with
+                        mode := .fallback,
+                        artifactRole := .lhFormalDelivery,
+                        openObligations := [],
+                        phase := { id := 9, rank := 0, isTerminal := true } })
+             { outcome          := .fallbackSuccess
+               terminalState    := sFb
+               releasedArtifact := some (rescueArt w sFb)
+               workChecklist    := []
+               incurredCost     := costFallback
+               traceEvents      := [.fallbackSwitch 3, .phaseAdvance none none] }) := by
+    cases hDag : evalDAGHeadsState19 m s0 with
+    | none =>
+      let sFb : State19 f :=
+        (s0.1, { s0.2 with
+                 mode := .fallback,
+                 artifactRole := .lhFormalDelivery,
+                 openObligations := [],
+                 phase := { id := 9, rank := 0, isTerminal := true } })
+      have hRS := hRescueSound sFb rfl rfl rfl
+      refine ⟨hFbTraj 4 .lhFormalDelivery, rfl, ?_, ?_, ?_, ?_⟩
+      · intro h; cases h
+      · intro _
+        exact ⟨rfl, rescueArt w sFb, rfl, hRS.1, hRS.2.1, hRS.2.2.1, hRS.2.2.2⟩
+      · intro h; cases h
+      · intro h; cases h
+    | some dagHeads =>
+      dsimp only
+      cases hBuild : m.buildArtifact19 s0 (evalRepState19 m s0) dagHeads with
+      | some candArt =>
+        let sPrim : State19 f :=
+          (s0.1, { s0.2 with
+                   mode := .primary,
+                   artifactRole := .lhFormalDelivery,
+                   openObligations := [],
+                   phase := { id := 9, rank := 0, isTerminal := true } })
+        let formalCand : Artifact19 :=
+          { candArt with
+            matterId      := s0.2.matterId
+            matterVersion := s0.2.matterVersion
+            role          := .lhFormalDelivery }
+        change CertifiedRunContract19 s0 m.terminalChecker19 (specPermitsHold w) true
+          (if m.terminalChecker19 s0.1 sPrim formalCand = true then
+            { outcome := .primarySuccess, terminalState := sPrim,
+              releasedArtifact := some formalCand, workChecklist := [],
+              incurredCost := costFast, traceEvents := [.phaseAdvance none none] }
+           else
+            let sFb : State19 f :=
+              (s0.1, { s0.2 with
+                       mode := .fallback,
+                       artifactRole := .lhFormalDelivery,
+                       openObligations := [],
+                       phase := { id := 9, rank := 0, isTerminal := true } })
+            { outcome := .fallbackSuccess, terminalState := sFb,
+              releasedArtifact := some (rescueArt w sFb), workChecklist := [],
+              incurredCost := costFallback,
+              traceEvents := [.fallbackSwitch 2, .phaseAdvance none none] })
+        by_cases hCheck : m.terminalChecker19 s0.1 sPrim formalCand = true
+        · rw [if_pos hCheck]
+          have hStep : GuardedTransition19 s0 (.phaseAdvance none none) sPrim := by
+            refine ⟨rfl, rfl, rfl, fun h => by cases h, ?_⟩
+            exact ⟨Nat.le_refl _, by dsimp only [s0, sPrim]; omega, Nat.zero_le _⟩
+          refine ⟨.cons hStep (.nil sPrim), rfl, ?_, ?_, ?_, ?_⟩
+          · intro _
+            exact ⟨rfl, formalCand, rfl, rfl, rfl, rfl, hCheck⟩
+          · intro h; cases h
+          · intro h; cases h
+          · intro h; cases h
+        · rw [if_neg hCheck]
+          let sFb : State19 f :=
+            (s0.1, { s0.2 with
+                     mode := .fallback,
+                     artifactRole := .lhFormalDelivery,
+                     openObligations := [],
+                     phase := { id := 9, rank := 0, isTerminal := true } })
+          have hRS := hRescueSound sFb rfl rfl rfl
+          refine ⟨hFbTraj 2 .lhFormalDelivery, rfl, ?_, ?_, ?_, ?_⟩
+          · intro h; cases h
+          · intro _
+            exact ⟨rfl, rescueArt w sFb, rfl, hRS.1, hRS.2.1, hRS.2.2.1, hRS.2.2.2⟩
+          · intro h; cases h
+          · intro h; cases h
+      | none =>
+        let sFb : State19 f :=
+          (s0.1, { s0.2 with
+                   mode := .fallback,
+                   artifactRole := .lhFormalDelivery,
+                   openObligations := [],
+                   phase := { id := 9, rank := 0, isTerminal := true } })
+        have hRS := hRescueSound sFb rfl rfl rfl
+        refine ⟨hFbTraj 3 .lhFormalDelivery, rfl, ?_, ?_, ?_, ?_⟩
+        · intro h; cases h
+        · intro _
+          exact ⟨rfl, rescueArt w sFb, rfl, hRS.1, hRS.2.1, hRS.2.2.1, hRS.2.2.2⟩
+        · intro h; cases h
+        · intro h; cases h
+  have hContract :
+      CertifiedRunContract19 s0 m.terminalChecker19 (specPermitsHold w) true
+        (execute12Stage19 m specPermitsHold authorizedGapAct
+          costFast costFallback costHold rescueArt w) := by
+    unfold execute12Stage19
     change CertifiedRunContract19 s0 m.terminalChecker19 (specPermitsHold w) true
       (match stage3Route19 s0.2.determination (authorizedGapAct s0) with
-       | .escalateHumanHold checklist _ => _
+       | .escalateHumanHold checklist _ =>
+         if specPermitsHold w = true then
+           let sHold : State19 f :=
+             (s0.1, { s0.2 with
+                      workChecklist := checklist,
+                      openObligations := [],
+                      phase := { id := 10, rank := 0, isTerminal := true } })
+           { outcome          := .lawfulHoldOrReview
+             terminalState    := sHold
+             releasedArtifact := none
+             workChecklist    := checklist
+             incurredCost     := costHold
+             traceEvents      := [.phaseAdvance none none] }
+         else
+           let sFb : State19 f :=
+             (s0.1, { s0.2 with
+                      mode := .fallback,
+                      openObligations := [],
+                      phase := { id := 9, rank := 0, isTerminal := true } })
+           { outcome          := .fallbackSuccess
+             terminalState    := sFb
+             releasedArtifact := some (rescueArt w sFb)
+             workChecklist    := []
+             incurredCost     := costFallback
+             traceEvents      := [.fallbackSwitch 1, .phaseAdvance none none] }
        | _ => _)
-    cases hR3 : stage3Route19 s0.2.determination (authorizedGapAct s0) with
+    cases stage3Route19 s0.2.determination (authorizedGapAct s0) with
     | escalateHumanHold checklist _code =>
       dsimp only
-      cases hHoldPerm : specPermitsHold w with
-      | true =>
-        dsimp only
+      by_cases hHoldPerm : specPermitsHold w = true
+      · rw [if_pos hHoldPerm]
         let sHold : State19 f :=
           (s0.1, { s0.2 with
                    workChecklist := checklist,
@@ -2707,204 +2954,35 @@ theorem pipeline12PostToPreChain19 {f : Origin.Image}
                    phase := { id := 10, rank := 0, isTerminal := true } })
         have hStep : GuardedTransition19 s0 (.phaseAdvance none none) sHold := by
           refine ⟨rfl, rfl, rfl, fun h => by cases h, ?_⟩
-          exact ⟨Nat.le_refl _, by simp [s0, sHold], Nat.zero_le _⟩
+          exact ⟨Nat.le_refl _, by dsimp only [s0, sHold]; omega, Nat.zero_le _⟩
         refine ⟨.cons hStep (.nil sHold), rfl, ?_, ?_, ?_, ?_⟩
         · intro h; cases h
         · intro h; cases h
-        · intro _; exact ⟨rfl, rfl⟩
+        · intro _; exact ⟨rfl, hHoldPerm⟩
         · intro h; cases h
-      | false =>
-        dsimp only
+      · rw [if_neg hHoldPerm]
         let sFb : State19 f :=
           (s0.1, { s0.2 with
                    mode := .fallback,
                    openObligations := [],
                    phase := { id := 9, rank := 0, isTerminal := true } })
-        have hTr := hFbTraj 1 s0.2.artifactRole
         have hRS := hRescueSound sFb rfl rfl rfl
-        refine ⟨hTr, rfl, ?_, ?_, ?_, ?_⟩
+        refine ⟨hFbTraj 1 s0.2.artifactRole, rfl, ?_, ?_, ?_, ?_⟩
         · intro h; cases h
         · intro _
           exact ⟨rfl, rescueArt w sFb, rfl, hRS.1, hRS.2.1, hRS.2.2.1, hRS.2.2.2⟩
         · intro h; cases h
         · intro h; cases h
     | proceedDetermined _ _ =>
-      dsimp only
-      cases hDag : evalDAGHeadsState19 m s0 with
-      | none =>
-        dsimp only
-        let sFb : State19 f :=
-          (s0.1, { s0.2 with
-                   mode := .fallback,
-                   artifactRole := .lhFormalDelivery,
-                   openObligations := [],
-                   phase := { id := 9, rank := 0, isTerminal := true } })
-        have hRS := hRescueSound sFb rfl rfl rfl
-        refine ⟨hFbTraj 4 .lhFormalDelivery, rfl, ?_, ?_, ?_, ?_⟩
-        · intro h; cases h
-        · intro _
-          exact ⟨rfl, rescueArt w sFb, rfl, hRS.1, hRS.2.1, hRS.2.2.1, hRS.2.2.2⟩
-        · intro h; cases h
-        · intro h; cases h
-      | some dagHeads =>
-        dsimp only
-        cases hBuild : m.buildArtifact19 s0 (evalRepState19 m s0) dagHeads with
-        | some candArt =>
-          dsimp only
-          let sPrim : State19 f :=
-            (s0.1, { s0.2 with
-                     mode := .primary,
-                     artifactRole := .lhFormalDelivery,
-                     openObligations := [],
-                     phase := { id := 9, rank := 0, isTerminal := true } })
-          let formalCand : Artifact19 :=
-            { candArt with
-              matterId := s0.2.matterId, matterVersion := s0.2.matterVersion,
-              role := .lhFormalDelivery }
-          cases hCheck : m.terminalChecker19 s0.1 sPrim formalCand with
-          | true =>
-            dsimp only
-            have hStep : GuardedTransition19 s0 (.phaseAdvance none none) sPrim := by
-              refine ⟨rfl, rfl, rfl, fun h => by cases h, ?_⟩
-              exact ⟨Nat.le_refl _, by simp [s0, sPrim], Nat.zero_le _⟩
-            refine ⟨.cons hStep (.nil sPrim), rfl, ?_, ?_, ?_, ?_⟩
-            · intro _
-              exact ⟨rfl, formalCand, rfl, rfl, rfl, rfl, hCheck⟩
-            · intro h; cases h
-            · intro h; cases h
-            · intro h; cases h
-          | false =>
-            dsimp only
-            let sFb : State19 f :=
-              (s0.1, { s0.2 with
-                       mode := .fallback,
-                       artifactRole := .lhFormalDelivery,
-                       openObligations := [],
-                       phase := { id := 9, rank := 0, isTerminal := true } })
-            have hRS := hRescueSound sFb rfl rfl rfl
-            refine ⟨hFbTraj 2 .lhFormalDelivery, rfl, ?_, ?_, ?_, ?_⟩
-            · intro h; cases h
-            · intro _
-              exact ⟨rfl, rescueArt w sFb, rfl, hRS.1, hRS.2.1, hRS.2.2.1, hRS.2.2.2⟩
-            · intro h; cases h
-            · intro h; cases h
-        | none =>
-          dsimp only
-          let sFb : State19 f :=
-            (s0.1, { s0.2 with
-                     mode := .fallback,
-                     artifactRole := .lhFormalDelivery,
-                     openObligations := [],
-                     phase := { id := 9, rank := 0, isTerminal := true } })
-          have hRS := hRescueSound sFb rfl rfl rfl
-          refine ⟨hFbTraj 3 .lhFormalDelivery, rfl, ?_, ?_, ?_, ?_⟩
-          · intro h; cases h
-          · intro _
-            exact ⟨rfl, rescueArt w sFb, rfl, hRS.1, hRS.2.1, hRS.2.2.1, hRS.2.2.2⟩
-          · intro h; cases h
-          · intro h; cases h
+      exact hActiveBranch
     | invokeAuthorizedSkillGapStep _ _ =>
-      dsimp only
-      cases hDag : evalDAGHeadsState19 m s0 with
-      | none =>
-        dsimp only
-        let sFb : State19 f :=
-          (s0.1, { s0.2 with
-                   mode := .fallback,
-                   artifactRole := .lhFormalDelivery,
-                   openObligations := [],
-                   phase := { id := 9, rank := 0, isTerminal := true } })
-        have hRS := hRescueSound sFb rfl rfl rfl
-        refine ⟨hFbTraj 4 .lhFormalDelivery, rfl, ?_, ?_, ?_, ?_⟩
-        · intro h; cases h
-        · intro _
-          exact ⟨rfl, rescueArt w sFb, rfl, hRS.1, hRS.2.1, hRS.2.2.1, hRS.2.2.2⟩
-        · intro h; cases h
-        · intro h; cases h
-      | some dagHeads =>
-        dsimp only
-        cases hBuild : m.buildArtifact19 s0 (evalRepState19 m s0) dagHeads with
-        | some candArt =>
-          dsimp only
-          let sPrim : State19 f :=
-            (s0.1, { s0.2 with
-                     mode := .primary,
-                     artifactRole := .lhFormalDelivery,
-                     openObligations := [],
-                     phase := { id := 9, rank := 0, isTerminal := true } })
-          let formalCand : Artifact19 :=
-            { candArt with
-              matterId := s0.2.matterId, matterVersion := s0.2.matterVersion,
-              role := .lhFormalDelivery }
-          cases hCheck : m.terminalChecker19 s0.1 sPrim formalCand with
-          | true =>
-            dsimp only
-            have hStep : GuardedTransition19 s0 (.phaseAdvance none none) sPrim := by
-              refine ⟨rfl, rfl, rfl, fun h => by cases h, ?_⟩
-              exact ⟨Nat.le_refl _, by simp [s0, sPrim], Nat.zero_le _⟩
-            refine ⟨.cons hStep (.nil sPrim), rfl, ?_, ?_, ?_, ?_⟩
-            · intro _
-              exact ⟨rfl, formalCand, rfl, rfl, rfl, rfl, hCheck⟩
-            · intro h; cases h
-            · intro h; cases h
-            · intro h; cases h
-          | false =>
-            dsimp only
-            let sFb : State19 f :=
-              (s0.1, { s0.2 with
-                       mode := .fallback,
-                       artifactRole := .lhFormalDelivery,
-                       openObligations := [],
-                       phase := { id := 9, rank := 0, isTerminal := true } })
-            have hRS := hRescueSound sFb rfl rfl rfl
-            refine ⟨hFbTraj 2 .lhFormalDelivery, rfl, ?_, ?_, ?_, ?_⟩
-            · intro h; cases h
-            · intro _
-              exact ⟨rfl, rescueArt w sFb, rfl, hRS.1, hRS.2.1, hRS.2.2.1, hRS.2.2.2⟩
-            · intro h; cases h
-            · intro h; cases h
-        | none =>
-          dsimp only
-          let sFb : State19 f :=
-            (s0.1, { s0.2 with
-                     mode := .fallback,
-                     artifactRole := .lhFormalDelivery,
-                     openObligations := [],
-                     phase := { id := 9, rank := 0, isTerminal := true } })
-          have hRS := hRescueSound sFb rfl rfl rfl
-          refine ⟨hFbTraj 3 .lhFormalDelivery, rfl, ?_, ?_, ?_, ?_⟩
-          · intro h; cases h
-          · intro _
-            exact ⟨rfl, rescueArt w sFb, rfl, hRS.1, hRS.2.1, hRS.2.2.1, hRS.2.2.2⟩
-          · intro h; cases h
-          · intro h; cases h
-  · unfold execute12Stage19
-    dsimp only
-    cases stage3Route19 s0.2.determination (authorizedGapAct s0) with
-    | escalateHumanHold _ _ =>
-      dsimp only
-      cases specPermitsHold w <;> decide
-    | proceedDetermined _ _ =>
-      dsimp only
-      cases evalDAGHeadsState19 m s0 with
-      | none => decide
-      | some dagHeads =>
-        dsimp only
-        cases m.buildArtifact19 s0 (evalRepState19 m s0) dagHeads with
-        | none => decide
-        | some candArt =>
-          dsimp only
-          cases m.terminalChecker19 s0.1 _ _ <;> decide
-    | invokeAuthorizedSkillGapStep _ _ =>
-      dsimp only
-      cases evalDAGHeadsState19 m s0 with
-      | none => decide
-      | some dagHeads =>
-        dsimp only
-        cases m.buildArtifact19 s0 (evalRepState19 m s0) dagHeads with
-        | none => decide
-        | some candArt =>
-          dsimp only
-          cases m.terminalChecker19 s0.1 _ _ <;> decide
+      exact hActiveBranch
+  have hNoAbort :
+      (execute12Stage19 m specPermitsHold authorizedGapAct
+        costFast costFallback costHold rescueArt w).outcome ≠ .faultOrBudgetAbort := by
+    intro hAb
+    have hFalse : true = false := (hContract.abortGate hAb).2
+    cases hFalse
+  exact ⟨hContract, hNoAbort, hPrimImpliesChecked⟩
 
 end GroupF19

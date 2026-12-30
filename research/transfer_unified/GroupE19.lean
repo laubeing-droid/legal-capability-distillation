@@ -315,7 +315,7 @@ theorem rooflineBracketSound19
     have p2 := mul_le_mul_nat19 hBand.candDramMaxLe hOff.2.1
     have p3 := mul_le_mul_nat19 hBand.certMaxLe hOff.2.2.2.1
     omega
-  have hLutUnit := effLutMemUnit19_le_ub hCand.2.2.2.1
+  have hLutUnit := effLutMemUnit19_le_ub (fastCap := b.fastCapBytes) hCand.2.2.2.1
     hBand.candFastMaxLe hBand.candDramMaxLe hBand.fastMaxLeDramMax
   have hSingleCand :
       candNonRescueSingle19 θ.candBitUnit θ.candDramMemUnit θ.candFastMemUnit
@@ -426,7 +426,7 @@ theorem rooflineDualRejectSound19
     have n2 := mul_le_mul_nat19 hBand.natMemMaxLe hNatUB.2.2.1
     omega
   have hNatBatch := Nat.mul_le_mul_left batchN hNatSingle
-  have hLutGe := effLutMemUnit19_ge_lb hCandLB.2.2.2.1
+  have hLutGe := effLutMemUnit19_ge_lb (fastCap := b.fastCapBytes) hCandLB.2.2.2.1
     hBand.candFastMinLe hBand.candDramMinLe hBand.fastActLeDramAct
   have hCandSingle :
       candSingleFloor19 b.candBitMin b.candDramMemMin b.candFastMemMin b.fastCapBytes candLB ≤
@@ -672,6 +672,7 @@ theorem fallbackBlocksDeterministicCert19 {U : Type}
     natLB u < candTotalUB19 isFallback candFastUB sunkUB rescueUB u := by
   unfold candTotalUB19
   rw [hFb]
+  dsimp only
   omega
 
 /-- Necessary and sufficient characterization (`<->`) for per-input deterministic saving
@@ -759,6 +760,7 @@ theorem fallbackActualStrictlyCostlierLB19 {U : Type}
     natActual u < candActual u := by
   unfold candTotalLB19 at hCandEncl ⊢
   rw [hFb] at hCandEncl ⊢
+  dsimp only at hCandEncl ⊢
   omega
 
 /-- Actual physical slowness on a fallback trajectory under exact native replay:
@@ -792,19 +794,16 @@ theorem onePercentFallbackRefutesTrajectoryBound19 :
     natCost true < candTotalLB19 isFb fastCost sunkCost rescueCost true ∧
     ¬ (∀ u ∈ D0, candTotalUB19 isFb fastCost sunkCost rescueCost u < natCost u) := by
   dsimp only
-  refine ⟨by omega, rfl, ?_, by omega, ?_, ?_⟩
-  · unfold candTotalUB19
-    dsimp only
-    omega
+  refine ⟨by omega, rfl, rfl, by omega, ?_, ?_⟩
   · unfold candTotalLB19
     dsimp only
     omega
   · apply nonemptyFallbackBlocksDeterministicCert19 [false, true] (fun b => b)
       (fun _ => 10) (fun _ => 2) (fun _ => 2) (fun _ => 10)
-    · intro u hu hfb
-      cases u <;> simp at hfb ⊢
-    · intro u hu hfb
-      cases u <;> simp at hfb ⊢
+    · intro _ _ _
+      omega
+    · intro _ _ _
+      omega
     · exact ⟨true, List.mem_cons_of_mem false List.mem_cons_self, rfl⟩
 
 /-! ## 4. Finite-Distribution Covariance Identity, `{1, 100}` Counterexample & Regime Hierarchy -/
@@ -869,7 +868,7 @@ private theorem totalWeight_split19 {U : Type} (w : U → Nat) (inF : U → Bool
   | cons u us ih =>
     unfold totalWeight19 eventWeight19 complWeight19
     rw [ih]
-    cases inF u <;> omega
+    cases inF u <;> dsimp only <;> omega
 
 private theorem weightedSum_split19 {U : Type}
     (w : U → Nat) (inF : U → Bool) (C : U → Int) (D : List U) :
@@ -879,7 +878,7 @@ private theorem weightedSum_split19 {U : Type}
   | cons u us ih =>
     unfold weightedSum19 eventWeightedSum19 complWeightedSum19
     rw [ih]
-    cases inF u <;> omega
+    cases inF u <;> dsimp only <;> omega
 
 private theorem crossInner_eq19 {U : Type}
     (w : U → Nat) (inF : U → Bool) (C : U → Int) (u : U) (inner : List U) :
@@ -996,8 +995,9 @@ private theorem weightedSum_candDecomp19 {U : Type}
   induction D with
   | nil => rfl
   | cons u us ih =>
-    unfold weightedSum19 eventWeightedSum19 candDecompCostInt19
+    unfold weightedSum19 eventWeightedSum19
     rw [ih]
+    unfold candDecompCostInt19
     cases inF u with
     | false =>
       dsimp only
@@ -1030,6 +1030,31 @@ theorem expectedFallbackBreakevenIff19 {U : Type}
   rw [weightedSum_candDecomp19, weightedSum_diff19]
   omega
 
+private theorem eventWeightedSum_le_mul_max19 {U : Type}
+    (w : U → Nat) (inF : U → Bool) (fbPenalty : U → Int)
+    (maxPenalty : Int) (D : List U)
+    (hEnv : ∀ u ∈ D, inF u = true → fbPenalty u ≤ maxPenalty) :
+    eventWeightedSum19 w inF fbPenalty D ≤ eventWeight19 w inF D * maxPenalty := by
+  induction D with
+  | nil =>
+    unfold eventWeightedSum19 eventWeight19
+    rw [Int.zero_mul]
+    omega
+  | cons u us ih =>
+    unfold eventWeightedSum19 eventWeight19
+    have hTail := ih (fun v hv => hEnv v (List.mem_cons_of_mem u hv))
+    cases hu : inF u with
+    | false =>
+      dsimp only
+      rw [Int.zero_add, Int.zero_add]
+      exact hTail
+    | true =>
+      dsimp only
+      have hHead := Int.mul_le_mul_of_nonneg_left
+        (hEnv u List.mem_cons_self hu) (show 0 ≤ (w u : Int) by omega)
+      rw [Int.add_mul]
+      omega
+
 /-- Auditable upper-envelope sufficient condition: if every fallback penalty on `F` is bounded by
     `maxPenalty`, then `W_F * maxPenalty < \sum_{u \in D} w(u) (natCost(u) - candFast(u))` suffices
     for expected strict dominance without knowing the exact conditional fallback mean. -/
@@ -1040,26 +1065,7 @@ theorem boundedEnvelopeExpectedSaving19 {U : Type}
     (hGain : eventWeight19 w inF D * maxPenalty <
       weightedSum19 w (fun u => natCost u - candFast u) D) :
     weightedSum19 w (candDecompCostInt19 inF candFast fbPenalty) D < weightedSum19 w natCost D := by
-  have hBound : eventWeightedSum19 w inF fbPenalty D ≤ eventWeight19 w inF D * maxPenalty := by
-    induction D with
-    | nil =>
-      unfold eventWeightedSum19 eventWeight19
-      rw [Int.zero_mul]
-      omega
-    | cons u us ih =>
-      unfold eventWeightedSum19 eventWeight19
-      have hTail := ih (fun v hv => hEnv v (List.mem_cons_of_mem u hv))
-      cases hu : inF u with
-      | false =>
-        dsimp only
-        rw [Int.zero_add, Int.zero_add]
-        exact hTail
-      | true =>
-        dsimp only
-        have hHead := Int.mul_le_mul_of_nonneg_left
-          (hEnv u List.mem_cons_self hu) (show 0 ≤ (w u : Int) by omega)
-        rw [Int.add_mul]
-        omega
+  have hBound := eventWeightedSum_le_mul_max19 w inF fbPenalty maxPenalty D hEnv
   exact (expectedFallbackBreakevenIff19 w inF natCost candFast fbPenalty D).mpr (by omega)
 
 /-- Equal-weight `{1, 100}` correlated fallback counterexample:
@@ -1089,10 +1095,7 @@ theorem correlatedFallbackCounterexample19 :
     weightedSum19 w cNat D = 101 ∧
     weightedSum19 w cNat D < weightedSum19 w cCand D := by
   dsimp only
-  unfold totalWeight19 eventWeight19 eventWeightedSum19 weightedSum19
-    crossCovSum19 crossInner19 candDecompCostInt19
-  dsimp only
-  omega
+  decide
 
 /-! ### Complete Three-Regime Dominance Hierarchy (Forward Implications & Three Separations) -/
 
@@ -1162,7 +1165,7 @@ private theorem weightedSum_lt_of_forall_lt19 {U : Type}
     unfold weightedSum19
     cases hw : w u with
     | zero =>
-      rw [hw] at hPos ⊢
+      rw [hw] at hPos
       have hPosTail : 0 < totalMassNat19 w us := by omega
       have hTail := ih hPosTail (fun v hv => hDet v (List.mem_cons_of_mem u hv))
       have hZeroA : ((0 : Nat) : Int) * candCost u = 0 := Int.zero_mul (candCost u)
@@ -1170,13 +1173,12 @@ private theorem weightedSum_lt_of_forall_lt19 {U : Type}
       rw [hZeroA, hZeroB]
       omega
     | succ k =>
-      rw [hw]
       have hStep : candCost u + 1 ≤ natCost u := by
         have hLt := hDet u List.mem_cons_self
         omega
       have hMul := Int.mul_le_mul_of_nonneg_left hStep
-        (show 0 ≤ ((Nat.succ k : Nat) : Int) by omega)
-      rw [Int.mul_add] at hMul
+        (show 0 ≤ ((k + 1 : Nat) : Int) by omega)
+      rw [Int.mul_add, Int.mul_one] at hMul
       have hTailLe := weightedSum_le_of_forall_le19 us w candCost natCost
         (fun v hv => by
           have hLtV := hDet v (List.mem_cons_of_mem u hv)
@@ -1227,16 +1229,7 @@ theorem expectedNotImpliesHighProb19 :
     ExpectedDominance19 D w cand nat ∧
     ¬ HighProbDominance19 D w cand nat 1 10 := by
   dsimp only
-  refine ⟨?_, ?_⟩
-  · unfold ExpectedDominance19 totalMassNat19 weightedSum19
-    dsimp only
-    omega
-  · unfold HighProbDominance19 totalMassNat19 strictWinMass19
-    dsimp only
-    have h1 : ((10 : Int) < 1000) := by omega
-    have h2 : ¬ ((20 : Int) < 10) := by omega
-    rw [if_pos h1, if_neg h2]
-    omega
+  decide
 
 /-- Separation counterexample 2: high-probability dominance does NOT imply expected dominance
     (`99%` mass saves `5 vs 10`, `1%` heavy-tail fallback spike costs `1000 vs 10`:
@@ -1249,16 +1242,7 @@ theorem highProbNotImpliesExpected19 :
     HighProbDominance19 D w cand nat 1 100 ∧
     ¬ ExpectedDominance19 D w cand nat := by
   dsimp only
-  refine ⟨?_, ?_⟩
-  · unfold HighProbDominance19 totalMassNat19 strictWinMass19
-    dsimp only
-    have h1 : ((5 : Int) < 10) := by omega
-    have h2 : ¬ ((1000 : Int) < 10) := by omega
-    rw [if_pos h1, if_neg h2]
-    omega
-  · unfold ExpectedDominance19 totalMassNat19 weightedSum19
-    dsimp only
-    omega
+  decide
 
 /-- Separation counterexample 3: joint expected AND `(1 - delta)` high-probability dominance
     still does NOT imply per-input deterministic dominance (`99%` mass saves `5 vs 10`,
@@ -1273,19 +1257,11 @@ theorem expectedAndHighProbNotImpliesDeterministic19 :
     HighProbDominance19 D w cand nat 1 100 ∧
     ¬ DeterministicDominance19 D cand nat := by
   dsimp only
-  refine ⟨?_, ?_, ?_⟩
-  · unfold ExpectedDominance19 totalMassNat19 weightedSum19
-    dsimp only
-    omega
-  · unfold HighProbDominance19 totalMassNat19 strictWinMass19
-    dsimp only
-    have h1 : ((5 : Int) < 10) := by omega
-    have h2 : ¬ ((15 : Int) < 10) := by omega
-    rw [if_pos h1, if_neg h2]
-    omega
-  · intro hDet
-    have hBad := hDet true (List.mem_cons_of_mem false List.mem_cons_self)
-    omega
+  refine ⟨by decide, by decide, ?_⟩
+  intro hDet
+  have hBad := hDet true (List.mem_cons_of_mem false List.mem_cons_self)
+  dsimp only at hBad
+  omega
 
 /-! ## 5. Certificate Criterion vs Concrete `MultiDAG19` Structural Saving & Hardware Obligations -/
 
@@ -1582,9 +1558,12 @@ private theorem centerCoordIabsLe19 (k mBound : Nat) (sumX x : Int)
     rw [hkAbs]
     exact Int.mul_le_mul_of_nonneg_left hx (by omega : 0 ≤ (k : Int))
   have h2Nat : 2 * k * mBound = k * mBound + k * mBound := by
-    rw [Nat.mul_assoc, ← Nat.add_mul]
+    rw [Nat.mul_assoc 2 k mBound]
     omega
-  rw [h2Nat]
+  have h2Cast : ((k * mBound + k * mBound : Nat) : Int) =
+      ((k * mBound : Nat) : Int) + ((k * mBound : Nat) : Int) := by
+    omega
+  rw [h2Nat, h2Cast]
   omega
 
 private theorem sqLeOfIabsLeNat19 (c : Int) (cBound : Nat)
@@ -1593,13 +1572,17 @@ private theorem sqLeOfIabsLeNat19 (c : Int) (cBound : Nat)
   have hEq : c * c = iabs c * iabs c := by
     unfold iabs
     split
-    · exact (Int.neg_mul_neg c c).symm
     · rfl
+    · exact (Int.neg_mul_neg c c).symm
   rw [hEq, natCastMul19]
   have h1 : iabs c * iabs c ≤ (cBound : Int) * iabs c :=
     Int.mul_le_mul_of_nonneg_right hc (iabs_nonneg c)
   have h2 : (cBound : Int) * iabs c ≤ (cBound : Int) * (cBound : Int) :=
     Int.mul_le_mul_of_nonneg_left hc (by omega : 0 ≤ (cBound : Int))
+  exact Int.le_trans h1 h2
+
+private theorem toNatLeOfLeNatCast19 (z : Int) (N : Nat) (h : z ≤ (N : Int)) :
+    z.toNat ≤ N := by
   omega
 
 private theorem sumSqCenteredLeNat19 (k mBound : Nat) (sumX : Int) (ys : List Int)
@@ -1650,8 +1633,9 @@ theorem execSharedLayerNormVec19_eq_and_bitBound19
     exact sumSqCenteredShared19_eq k (listSumInt xs) xs
   rw [hSharedEq] at hSqShared
   have hToNatLe : (sumSqInt19 (centerVec19 xs)).toNat ≤
-      k * ((2 * k * mBound) * (2 * k * mBound)) := by
-    omega
+      k * ((2 * k * mBound) * (2 * k * mBound)) :=
+    toNatLeOfLeNatCast19 (sumSqInt19 (centerVec19 xs))
+      (k * ((2 * k * mBound) * (2 * k * mBound))) hSqShared
   have hVarLe1 : fullLayerNormVarNat19 xs ≤
       k * (k * ((2 * k * mBound) * (2 * k * mBound))) := by
     unfold fullLayerNormVarNat19
@@ -1701,7 +1685,7 @@ theorem execSharedLayerNormVec19_eq_and_bitBound19
         (2 ^ layerNormWidenedAccBits19 bitWidth lnDimBits) := by
     rw [hAccPow]
     have hH2 : H * 2 = H + H := by omega
-    rw [hH2, Nat.add_mul, Nat.mul_add, Nat.mul_add]
+    rw [hH2, Nat.add_mul, Nat.mul_add]
     omega
   refine ⟨hCenterAll, hVarStrict, ?_⟩
   have hVarNatEq : k * (sumSqCenteredShared19 k (listSumInt xs) xs).toNat =
@@ -1715,8 +1699,10 @@ theorem execSharedLayerNormVec19_eq_and_bitBound19
     rw [hVarNatEq]
     exact fastIntSqrt19_eq_intSqrt19 (layerNormWidenedAccBits19 bitWidth lnDimBits)
       (fullLayerNormVarNat19 xs + f * f) hVarStrict
-  simp only [execSharedLayerNormVec19, fullLayerNormVec19, fullLayerNormCoord19,
-    fullLayerNormSigma19, hFastEq]
+  exact congrArg (fun s =>
+    xs.map (fun xi =>
+      beta + Delta.nearest ((s : Int) * effScale19 scaleDiv)
+        (gamma * (xs.length : Int) * centerCoord19 xs.length (listSumInt xs) xi))) hFastEq
 
 /-- Direct equivalence bridge aligning `GroupE19`'s widened accumulator formulas, binary-search
     `fastIntSqrt19`, and shared-once `execSharedLayerNormVec19` with `Spine19`'s `layerNormAccBits19`,
@@ -2016,13 +2002,21 @@ theorem dagNodesCost_append19 (wordBytes bitWidth fanBits roundCostCoeff : Nat)
         (dagNodesCost19 wordBytes bitWidth fanBits roundCostCoeff g2) := by
   induction g1 with
   | nil =>
-    rw [List.nil_append]
-    unfold dagNodesCost19
-    rw [costVec19ZeroAdd]
+    simp only [List.nil_append, dagNodesCost19, costVec19ZeroAdd]
   | cons node rest ih =>
-    rw [List.cons_append]
-    unfold dagNodesCost19
-    rw [ih, costVec19AddAssoc]
+    simp only [List.cons_append, dagNodesCost19, ih, costVec19AddAssoc]
+
+private theorem dagNodesCost_rescueZero19 (wordBytes bitWidth fanBits roundCostCoeff : Nat)
+    (g : MultiDAG19) :
+    (dagNodesCost19 wordBytes bitWidth fanBits roundCostCoeff g).rescueOps = 0 := by
+  induction g with
+  | nil => rfl
+  | cons node rest ih =>
+    unfold dagNodesCost19 CostVec19.add dagNodeArrayCost19
+    cases node.op <;> dsimp only <;> omega
+
+private theorem addMulSuccLeft19 (m u : Nat) : u + m * u = (m + 1) * u := by
+  rw [Nat.add_mul m 1 u, Nat.one_mul, Nat.add_comm]
 
 /-- Bounded-array checked execution performs at least `|V| + |E|` online well-formedness and
     domain-box checks in `certOps`. -/
@@ -2032,8 +2026,7 @@ theorem arrayDAGCertGeNodesPlusEdges19 (wordBytes bitWidth fanBits roundCostCoef
       (dagNodesCost19 wordBytes bitWidth fanBits roundCostCoeff g).certOps := by
   induction g with
   | nil =>
-    unfold totalEdges19 dagNodesCost19 CostVec19.zero
-    omega
+    simp [totalEdges19, dagNodesCost19, CostVec19.zero]
   | cons node rest ih =>
     unfold totalEdges19 dagNodesCost19 CostVec19.add dagNodeArrayCost19
     rw [List.length_cons]
@@ -2095,15 +2088,7 @@ theorem dagNodesCost_mkGrammarHeadNodes19
   dsimp only
   induction rows with
   | nil =>
-    unfold mkGrammarHeadNodes19 dagNodesCost19 CostVec19.zero
-    have hz1 : ([] : List (Int × List Int)).length * (outDim + 1) = 0 := by rfl
-    have hz2 : ([] : List (Int × List Int)).length *
-        (outDim * (bitWidth * bitWidth) + outDim * dotWidenedAccBits19 bitWidth fanBits +
-          roundCostCoeff * (dotWidenedAccBits19 bitWidth fanBits * dotWidenedAccBits19 bitWidth fanBits)) = 0 := by
-      rfl
-    have hz3 : ([] : List (Int × List Int)).length * ((2 * outDim + 1) * wordBytes) = 0 := by rfl
-    have hz4 : ([] : List (Int × List Int)).length * (1 + outDim) = 0 := by rfl
-    rw [hz1, hz2, hz3, hz4]
+    simp [mkGrammarHeadNodes19, dagNodesCost19, CostVec19.zero]
   | cons hd tl ih =>
     obtain ⟨bias, ws⟩ := hd
     have hHeadLen : ws.length = outDim := hRows (bias, ws) List.mem_cons_self
@@ -2116,23 +2101,20 @@ theorem dagNodesCost_mkGrammarHeadNodes19
     let rowBits := outDim * (bitWidth * bitWidth) +
       outDim * dotWidenedAccBits19 bitWidth fanBits +
       roundCostCoeff * (dotWidenedAccBits19 bitWidth fanBits * dotWidenedAccBits19 bitWidth fanBits)
-    have f1 : (outDim + 1) + tl.length * (outDim + 1) = (tl.length + 1) * (outDim + 1) := by
-      rw [Nat.add_mul]
-      omega
-    have f2 : rowBits + tl.length * rowBits = (tl.length + 1) * rowBits := by
-      rw [Nat.add_mul]
-      omega
+    have f1 : (outDim + 1) + tl.length * (outDim + 1) = (tl.length + 1) * (outDim + 1) :=
+      addMulSuccLeft19 tl.length (outDim + 1)
+    have f2 : rowBits + tl.length * rowBits = (tl.length + 1) * rowBits :=
+      addMulSuccLeft19 tl.length rowBits
     have f3 : ((1 + outDim) * wordBytes + outDim * wordBytes) +
         tl.length * ((2 * outDim + 1) * wordBytes) =
         (tl.length + 1) * ((2 * outDim + 1) * wordBytes) := by
       have hSlot : (1 + outDim) * wordBytes + outDim * wordBytes = (2 * outDim + 1) * wordBytes := by
-        rw [← Nat.add_mul]
+        rw [← Nat.add_mul (1 + outDim) outDim wordBytes]
         exact congrArg (fun k => k * wordBytes) (by omega : (1 + outDim) + outDim = 2 * outDim + 1)
-      rw [hSlot, Nat.add_mul]
-      omega
-    have f5 : (1 + outDim) + tl.length * (1 + outDim) = (tl.length + 1) * (1 + outDim) := by
-      rw [Nat.add_mul]
-      omega
+      rw [hSlot]
+      exact addMulSuccLeft19 tl.length ((2 * outDim + 1) * wordBytes)
+    have f5 : (1 + outDim) + tl.length * (1 + outDim) = (tl.length + 1) * (1 + outDim) :=
+      addMulSuccLeft19 tl.length (1 + outDim)
     change CostVec19.mk
       ((outDim + 1) + tl.length * (outDim + 1))
       (rowBits + tl.length * rowBits)
@@ -2180,13 +2162,9 @@ theorem dagNatNodesCostLB_append19 (natWordBytes natBitWidth : Nat) (g1 g2 : Mul
         (dagNatNodesCostLB19 natWordBytes natBitWidth g2) := by
   induction g1 with
   | nil =>
-    rw [List.nil_append]
-    unfold dagNatNodesCostLB19
-    rw [costVec19ZeroAdd]
+    simp only [List.nil_append, dagNatNodesCostLB19, costVec19ZeroAdd]
   | cons node rest ih =>
-    rw [List.cons_append]
-    unfold dagNatNodesCostLB19
-    rw [ih, costVec19AddAssoc]
+    simp only [List.cons_append, dagNatNodesCostLB19, ih, costVec19AddAssoc]
 
 theorem dagNatNodesCostLB_mkGrammarHeadNodes19
     (natWordBytes natBitWidth scaleDiv outDim : Nat)
@@ -2204,8 +2182,7 @@ theorem dagNatNodesCostLB_mkGrammarHeadNodes19
       humanOps  := 0 } := by
   induction rows with
   | nil =>
-    unfold mkGrammarHeadNodes19 dagNatNodesCostLB19 CostVec19.zero
-    rfl
+    simp [mkGrammarHeadNodes19, dagNatNodesCostLB19, CostVec19.zero]
   | cons hd tl ih =>
     obtain ⟨bias, ws⟩ := hd
     have hHeadLen : ws.length = outDim := hRows (bias, ws) List.mem_cons_self
@@ -2215,18 +2192,15 @@ theorem dagNatNodesCostLB_mkGrammarHeadNodes19
     unfold dagNodeNatCostLB19 CostVec19.add
     dsimp only
     rw [hHeadLen, List.length_cons]
-    have g1 : outDim + tl.length * outDim = (tl.length + 1) * outDim := by
-      rw [Nat.add_mul]
-      omega
+    have g1 : outDim + tl.length * outDim = (tl.length + 1) * outDim :=
+      addMulSuccLeft19 tl.length outDim
     have g2 : outDim * (natBitWidth * natBitWidth) +
         tl.length * (outDim * (natBitWidth * natBitWidth)) =
-        (tl.length + 1) * (outDim * (natBitWidth * natBitWidth)) := by
-      rw [Nat.add_mul]
-      omega
+        (tl.length + 1) * (outDim * (natBitWidth * natBitWidth)) :=
+      addMulSuccLeft19 tl.length (outDim * (natBitWidth * natBitWidth))
     have g3 : outDim * natWordBytes + tl.length * (outDim * natWordBytes) =
-        (tl.length + 1) * (outDim * natWordBytes) := by
-      rw [Nat.add_mul]
-      omega
+        (tl.length + 1) * (outDim * natWordBytes) :=
+      addMulSuccLeft19 tl.length (outDim * natWordBytes)
     change CostVec19.mk
       (outDim + tl.length * outDim)
       (outDim * (natBitWidth * natBitWidth) + tl.length * (outDim * (natBitWidth * natBitWidth)))
@@ -2274,14 +2248,9 @@ theorem dagParamWords_append19 (g1 g2 : MultiDAG19) :
     dagParamWords19 (g1 ++ g2) = dagParamWords19 g1 + dagParamWords19 g2 := by
   induction g1 with
   | nil =>
-    rw [List.nil_append]
-    unfold dagParamWords19
-    omega
+    simp only [List.nil_append, dagParamWords19, Nat.zero_add]
   | cons node rest ih =>
-    rw [List.cons_append]
-    unfold dagParamWords19
-    rw [ih]
-    omega
+    simp only [List.cons_append, dagParamWords19, ih, Nat.add_assoc]
 
 theorem dagParamWords_mkGrammarHeadNodes19
     (scaleDiv outDim : Nat) (parentIds : List Nat) (defaultBox : Cell18.Box)
@@ -2290,15 +2259,16 @@ theorem dagParamWords_mkGrammarHeadNodes19
     dagParamWords19 (mkGrammarHeadNodes19 parentIds scaleDiv defaultBox rows) =
       rows.length * outDim := by
   induction rows with
-  | nil => rfl
+  | nil =>
+    simp [mkGrammarHeadNodes19, dagParamWords19]
   | cons hd tl ih =>
     obtain ⟨bias, ws⟩ := hd
     have hHeadLen : ws.length = outDim := hRows (bias, ws) List.mem_cons_self
     have hTail := ih (fun r hr => hRows r (List.mem_cons_of_mem (bias, ws) hr))
     unfold mkGrammarHeadNodes19 dagParamWords19 nodeParamWords19
     dsimp only
-    rw [hHeadLen, hTail, List.length_cons, Nat.add_mul]
-    omega
+    rw [hHeadLen, hTail, List.length_cons]
+    exact addMulSuccLeft19 tl.length outDim
 
 /-- Concrete offline graph extraction, static `WellFormedDAG19` validation, PWL table synthesis,
     and resident asset byte cost computed directly over `gCand : MultiDAG19`. -/
@@ -2359,14 +2329,13 @@ private theorem dagNodesBitOpsSplit19 (wordBytes bitWidth fanBits roundCostCoeff
     mul_le_mul_nat19 hLe hLe
   induction g with
   | nil =>
-    unfold dagNodesCost19 dagRetainedUnits19 dagAddedBitOps19 CostVec19.zero
-    rfl
+    simp [dagNodesCost19, dagRetainedUnits19, dagAddedBitOps19, CostVec19.zero]
   | cons node rest ih =>
     unfold dagNodesCost19 dagRetainedUnits19 dagAddedBitOps19 CostVec19.add
     dsimp only
     rw [ih, Nat.add_mul]
     unfold dagNodeArrayCost19 nodeRetainedUnits19 nodeAddedBitOps19
-    cases hOp : node.op with
+    cases node.op with
     | inputSlot _ =>
       dsimp only
       omega
@@ -2381,21 +2350,34 @@ private theorem dagNodesBitOpsSplit19 (wordBytes bitWidth fanBits roundCostCoeff
       omega
     | layerNorm _ _ _ _ =>
       dsimp only
-      let wSq := bitWidth * bitWidth
-      let dSq := dotWidenedAccBits19 bitWidth fanBits * dotWidenedAccBits19 bitWidth fanBits
-      have h3 : 3 * wSq + 3 * (dSq - wSq) = 3 * dSq := by
+      have h3 :
+          3 * (bitWidth * bitWidth) +
+            3 * (dotWidenedAccBits19 bitWidth fanBits * dotWidenedAccBits19 bitWidth fanBits -
+              bitWidth * bitWidth) =
+          3 * (dotWidenedAccBits19 bitWidth fanBits * dotWidenedAccBits19 bitWidth fanBits) := by
         rw [← Nat.mul_add]
-        exact congrArg (fun t => 3 * t) (by omega : wSq + (dSq - wSq) = dSq)
-      have hR : (3 + roundCostCoeff) * dSq = 3 * dSq + roundCostCoeff * dSq :=
-        Nat.add_mul 3 roundCostCoeff dSq
+        exact congrArg (fun t => 3 * t) (by omega)
+      rw [Nat.add_mul 3 roundCostCoeff
+        (dotWidenedAccBits19 bitWidth fanBits * dotWidenedAccBits19 bitWidth fanBits), ← h3]
       omega
     | pwlUnary _ _ knots =>
       dsimp only
-      let wSq := bitWidth * bitWidth
-      let dSq := dotWidenedAccBits19 bitWidth fanBits * dotWidenedAccBits19 bitWidth fanBits
-      have h1 : 1 * wSq + (dSq - wSq) = 1 * dSq := by omega
-      have hK : (knots.length + 2) * dSq = 1 * dSq + (knots.length + 1) * dSq := by
-        rw [show knots.length + 2 = 1 + (knots.length + 1) by omega, Nat.add_mul]
+      have hK :
+          (knots.length + 2) *
+            (dotWidenedAccBits19 bitWidth fanBits * dotWidenedAccBits19 bitWidth fanBits) =
+          1 * (dotWidenedAccBits19 bitWidth fanBits * dotWidenedAccBits19 bitWidth fanBits) +
+            (knots.length + 1) *
+              (dotWidenedAccBits19 bitWidth fanBits * dotWidenedAccBits19 bitWidth fanBits) := by
+        rw [show knots.length + 2 = 1 + (knots.length + 1) by omega,
+            Nat.add_mul 1 (knots.length + 1)]
+      have h1 :
+          1 * (bitWidth * bitWidth) +
+            (dotWidenedAccBits19 bitWidth fanBits * dotWidenedAccBits19 bitWidth fanBits -
+              bitWidth * bitWidth) =
+          1 * (dotWidenedAccBits19 bitWidth fanBits * dotWidenedAccBits19 bitWidth fanBits) := by
+        rw [Nat.one_mul, Nat.one_mul]
+        omega
+      rw [hK, ← h1]
       omega
     | residualAdd =>
       dsimp only
@@ -2554,6 +2536,86 @@ def TrunkFitsGrammarArch19 (a : GrammarDotArch19) (gTrunk : MultiDAG19) : Prop :
   tc.rescueOps = 0 ∧
   tc.humanOps = 0
 
+private theorem grammarStepBitBoundAux19
+    (trunkBits bodyRet activeRows outDim trunkDotRows roundCoeff
+     lnBlocks lutCalls lutCoeff guardBits condFbBits stepsK
+     wSq dotAcc dotAccSq lnAcc lnAccSq : Nat)
+    (hSqLeLn : wSq ≤ lnAccSq)
+    (htBit : trunkBits ≤ bodyRet * wSq + bodyRet * dotAcc +
+      trunkDotRows * (roundCoeff * dotAccSq) +
+      (lutCalls * lutCoeff) * dotAccSq + guardBits) :
+    stepsK * (0 + (trunkBits +
+      activeRows * (outDim * wSq + outDim * dotAcc + roundCoeff * dotAccSq) +
+      lnBlocks * ((6 * outDim + 3 * lnAcc) * lnAccSq))) + condFbBits ≤
+    stepsK * ((bodyRet + lnBlocks * (6 * outDim) + outDim * activeRows) * wSq +
+      ((bodyRet + activeRows * outDim) * dotAcc +
+       (trunkDotRows + activeRows) * (roundCoeff * dotAccSq) +
+       lnBlocks * ((6 * outDim) * (lnAccSq - wSq) + (3 * lnAcc) * lnAccSq) +
+       (lutCalls * lutCoeff) * dotAccSq + guardBits)) + condFbBits := by
+  have hHead :
+      activeRows * (outDim * wSq + outDim * dotAcc + roundCoeff * dotAccSq) =
+      (outDim * activeRows) * wSq + (activeRows * outDim) * dotAcc +
+      activeRows * (roundCoeff * dotAccSq) := by
+    have hc : (activeRows * outDim) * wSq = (outDim * activeRows) * wSq := by
+      rw [Nat.mul_comm activeRows outDim]
+    rw [Nat.mul_add activeRows (outDim * wSq + outDim * dotAcc) (roundCoeff * dotAccSq),
+        Nat.mul_add activeRows (outDim * wSq) (outDim * dotAcc),
+        ← Nat.mul_assoc activeRows outDim wSq,
+        ← Nat.mul_assoc activeRows outDim dotAcc,
+        hc]
+  have hLn1 :
+      (6 * outDim + 3 * lnAcc) * lnAccSq =
+      (6 * outDim) * wSq + ((6 * outDim) * (lnAccSq - wSq) + (3 * lnAcc) * lnAccSq) := by
+    rw [Nat.add_mul (6 * outDim) (3 * lnAcc) lnAccSq]
+    have h6 : (6 * outDim) * lnAccSq =
+        (6 * outDim) * wSq + (6 * outDim) * (lnAccSq - wSq) := by
+      rw [← Nat.mul_add (6 * outDim) wSq (lnAccSq - wSq)]
+      exact congrArg (fun t => (6 * outDim) * t) (by omega : lnAccSq = wSq + (lnAccSq - wSq))
+    rw [h6, Nat.add_assoc]
+  have hLn :
+      lnBlocks * ((6 * outDim + 3 * lnAcc) * lnAccSq) =
+      (lnBlocks * (6 * outDim)) * wSq +
+      lnBlocks * ((6 * outDim) * (lnAccSq - wSq) + (3 * lnAcc) * lnAccSq) := by
+    rw [hLn1,
+        Nat.mul_add lnBlocks ((6 * outDim) * wSq)
+          ((6 * outDim) * (lnAccSq - wSq) + (3 * lnAcc) * lnAccSq),
+        ← Nat.mul_assoc lnBlocks (6 * outDim) wSq]
+  have hRhs :
+      (bodyRet + lnBlocks * (6 * outDim) + outDim * activeRows) * wSq +
+      ((bodyRet + activeRows * outDim) * dotAcc +
+       (trunkDotRows + activeRows) * (roundCoeff * dotAccSq) +
+       lnBlocks * ((6 * outDim) * (lnAccSq - wSq) + (3 * lnAcc) * lnAccSq) +
+       (lutCalls * lutCoeff) * dotAccSq + guardBits) =
+      (bodyRet * wSq + bodyRet * dotAcc +
+       trunkDotRows * (roundCoeff * dotAccSq) +
+       (lutCalls * lutCoeff) * dotAccSq + guardBits) +
+      ((outDim * activeRows) * wSq + (activeRows * outDim) * dotAcc +
+       activeRows * (roundCoeff * dotAccSq)) +
+      ((lnBlocks * (6 * outDim)) * wSq +
+       lnBlocks * ((6 * outDim) * (lnAccSq - wSq) + (3 * lnAcc) * lnAccSq)) := by
+    rw [Nat.add_mul (bodyRet + lnBlocks * (6 * outDim)) (outDim * activeRows) wSq,
+        Nat.add_mul bodyRet (lnBlocks * (6 * outDim)) wSq,
+        Nat.add_mul bodyRet (activeRows * outDim) dotAcc,
+        Nat.add_mul trunkDotRows activeRows (roundCoeff * dotAccSq)]
+    omega
+  rw [hHead, hLn, hRhs]
+  have hStep :
+      0 + (trunkBits +
+        ((outDim * activeRows) * wSq + (activeRows * outDim) * dotAcc +
+         activeRows * (roundCoeff * dotAccSq)) +
+        ((lnBlocks * (6 * outDim)) * wSq +
+         lnBlocks * ((6 * outDim) * (lnAccSq - wSq) + (3 * lnAcc) * lnAccSq))) ≤
+      (bodyRet * wSq + bodyRet * dotAcc +
+       trunkDotRows * (roundCoeff * dotAccSq) +
+       (lutCalls * lutCoeff) * dotAccSq + guardBits) +
+      ((outDim * activeRows) * wSq + (activeRows * outDim) * dotAcc +
+       activeRows * (roundCoeff * dotAccSq)) +
+      ((lnBlocks * (6 * outDim)) * wSq +
+       lnBlocks * ((6 * outDim) * (lnAccSq - wSq) + (3 * lnAcc) * lnAccSq)) := by
+    omega
+  have hMul := Nat.mul_le_mul_left stepsK hStep
+  omega
+
 /-- Binds `candUBFromGrammarArch19` strictly to the checked in-box success path
     (`evalMultiArrayChecked19 gCand inputs = some outArr` and `DAGWeightsAndBoxesFitBitWidth19`)
     of `gCand = gTrunk ++ mkGrammarHeadNodes19 ... activeRowList`, proving both checked execution
@@ -2602,10 +2664,6 @@ theorem dagExecutionBoundedByGrammarArch19
   dsimp only
   rcases hTrunk with ⟨htArith, htBit, htMem, htLut, htCert, htRes, htHum⟩
   let lnAcc := layerNormWidenedAccBits19 a.candBitWidth a.lnDimBits
-  let lnAccSq := lnAcc * lnAcc
-  let wSq := a.candBitWidth * a.candBitWidth
-  let dotAcc := dotWidenedAccBits19 a.candBitWidth a.fanInBits
-  let dotAccSq := dotAcc * dotAcc
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · have s1 : 0 + ((dagNodesCost19 a.candWordBytes a.candBitWidth a.fanInBits a.roundCostCoeff gTrunk).arithOps +
         a.activeRows * (a.outDim + 1) + a.lnBlocks * (8 * a.outDim + 3 * lnAcc)) ≤
@@ -2613,75 +2671,19 @@ theorem dagExecutionBoundedByGrammarArch19
         a.lnBlocks * (8 * a.outDim + 3 * lnAcc) + a.activeRows * (a.outDim + 1) := by
       omega
     exact Nat.mul_le_mul_left a.stepsK s1
-  · have hLeAcc : a.candBitWidth ≤ lnAcc := by
-      unfold lnAcc layerNormWidenedAccBits19
+  · have hLeAcc : a.candBitWidth ≤ layerNormWidenedAccBits19 a.candBitWidth a.lnDimBits := by
+      unfold layerNormWidenedAccBits19
       omega
-    have hSqLeLn : wSq ≤ lnAccSq := mul_le_mul_nat19 hLeAcc hLeAcc
-    have hHeadExpand :
-        a.activeRows * (a.outDim * wSq + a.outDim * dotAcc + a.roundCostCoeff * dotAccSq) =
-        (a.outDim * a.activeRows) * wSq +
-        (a.activeRows * a.outDim) * dotAcc +
-        a.activeRows * (a.roundCostCoeff * dotAccSq) := by
-      rw [Nat.mul_add, Nat.mul_add, ← Nat.mul_assoc, ← Nat.mul_assoc,
-          Nat.mul_comm a.activeRows a.outDim]
-    have hLnOne : (6 * a.outDim + 3 * lnAcc) * lnAccSq =
-        (6 * a.outDim) * wSq + ((6 * a.outDim) * (lnAccSq - wSq) + (3 * lnAcc) * lnAccSq) := by
-      rw [Nat.add_mul]
-      have h6Split : (6 * a.outDim) * lnAccSq =
-          (6 * a.outDim) * wSq + (6 * a.outDim) * (lnAccSq - wSq) := by
-        rw [← Nat.mul_add]
-        exact congrArg (fun t => (6 * a.outDim) * t) (by omega : lnAccSq = wSq + (lnAccSq - wSq))
-      rw [h6Split, Nat.add_assoc]
-    have hLnExpand : a.lnBlocks * ((6 * a.outDim + 3 * lnAcc) * lnAccSq) =
-        (a.lnBlocks * (6 * a.outDim)) * wSq +
-        a.lnBlocks * ((6 * a.outDim) * (lnAccSq - wSq) + (3 * lnAcc) * lnAccSq) := by
-      rw [hLnOne, Nat.mul_add, Nat.mul_assoc]
-    have hRhsExpand :
-        (((a.bodyMAC - a.prunedBodyMAC) + a.lnBlocks * (6 * a.outDim) + a.outDim * a.activeRows) * wSq +
-         (((a.bodyMAC - a.prunedBodyMAC) + a.activeRows * a.outDim) * dotAcc +
-          (a.trunkDotRows + a.activeRows) * (a.roundCostCoeff * dotAccSq) +
-          a.lnBlocks * ((6 * a.outDim) * (lnAccSq - wSq) + (3 * lnAcc) * lnAccSq) +
-          (a.lutCallsPerStep * a.lutCostCoeff) * dotAccSq + a.guardBitOpsPerStep)) =
-        ((a.bodyMAC - a.prunedBodyMAC) * wSq +
-          (a.bodyMAC - a.prunedBodyMAC) * dotAcc +
-          a.trunkDotRows * (a.roundCostCoeff * dotAccSq) +
-          (a.lutCallsPerStep * a.lutCostCoeff) * dotAccSq + a.guardBitOpsPerStep) +
-        ((a.outDim * a.activeRows) * wSq +
-          (a.activeRows * a.outDim) * dotAcc +
-          a.activeRows * (a.roundCostCoeff * dotAccSq)) +
-        ((a.lnBlocks * (6 * a.outDim)) * wSq +
-          a.lnBlocks * ((6 * a.outDim) * (lnAccSq - wSq) + (3 * lnAcc) * lnAccSq)) := by
-      simp only [Nat.add_mul]
-      omega
-    change a.stepsK * (0 + ((dagNodesCost19 a.candWordBytes a.candBitWidth a.fanInBits a.roundCostCoeff gTrunk).bitOps +
-        a.activeRows * (a.outDim * wSq + a.outDim * dotAcc + a.roundCostCoeff * dotAccSq) +
-        a.lnBlocks * ((6 * a.outDim + 3 * lnAcc) * lnAccSq))) + a.condFallbackBitOps ≤
-      a.stepsK * ((((a.bodyMAC - a.prunedBodyMAC) + a.lnBlocks * (6 * a.outDim) +
-          a.outDim * a.activeRows) * wSq +
-         (((a.bodyMAC - a.prunedBodyMAC) + a.activeRows * a.outDim) * dotAcc +
-          (a.trunkDotRows + a.activeRows) * (a.roundCostCoeff * dotAccSq) +
-          a.lnBlocks * ((6 * a.outDim) * (lnAccSq - wSq) + (3 * lnAcc) * lnAccSq) +
-          (a.lutCallsPerStep * a.lutCostCoeff) * dotAccSq + a.guardBitOpsPerStep))) +
-        a.condFallbackBitOps
-    rw [hHeadExpand, hLnExpand, hRhsExpand]
-    have s2 : 0 + ((dagNodesCost19 a.candWordBytes a.candBitWidth a.fanInBits a.roundCostCoeff gTrunk).bitOps +
-        ((a.outDim * a.activeRows) * wSq +
-          (a.activeRows * a.outDim) * dotAcc +
-          a.activeRows * (a.roundCostCoeff * dotAccSq)) +
-        ((a.lnBlocks * (6 * a.outDim)) * wSq +
-          a.lnBlocks * ((6 * a.outDim) * (lnAccSq - wSq) + (3 * lnAcc) * lnAccSq))) ≤
-        ((a.bodyMAC - a.prunedBodyMAC) * wSq +
-          (a.bodyMAC - a.prunedBodyMAC) * dotAcc +
-          a.trunkDotRows * (a.roundCostCoeff * dotAccSq) +
-          (a.lutCallsPerStep * a.lutCostCoeff) * dotAccSq + a.guardBitOpsPerStep) +
-        ((a.outDim * a.activeRows) * wSq +
-          (a.activeRows * a.outDim) * dotAcc +
-          a.activeRows * (a.roundCostCoeff * dotAccSq)) +
-        ((a.lnBlocks * (6 * a.outDim)) * wSq +
-          a.lnBlocks * ((6 * a.outDim) * (lnAccSq - wSq) + (3 * lnAcc) * lnAccSq)) := by
-      omega
-    have m2 := Nat.mul_le_mul_left a.stepsK s2
-    omega
+    exact grammarStepBitBoundAux19
+      (dagNodesCost19 a.candWordBytes a.candBitWidth a.fanInBits a.roundCostCoeff gTrunk).bitOps
+      (a.bodyMAC - a.prunedBodyMAC) a.activeRows a.outDim a.trunkDotRows a.roundCostCoeff
+      a.lnBlocks a.lutCallsPerStep a.lutCostCoeff a.guardBitOpsPerStep a.condFallbackBitOps a.stepsK
+      (a.candBitWidth * a.candBitWidth)
+      (dotWidenedAccBits19 a.candBitWidth a.fanInBits)
+      (dotWidenedAccBits19 a.candBitWidth a.fanInBits * dotWidenedAccBits19 a.candBitWidth a.fanInBits)
+      (layerNormWidenedAccBits19 a.candBitWidth a.lnDimBits)
+      (layerNormWidenedAccBits19 a.candBitWidth a.lnDimBits * layerNormWidenedAccBits19 a.candBitWidth a.lnDimBits)
+      (mul_le_mul_nat19 hLeAcc hLeAcc) htBit
   · have hMemRhs :
         (a.numInputs + a.trunkSlotMoveWords + a.lnBlocks * (4 * a.outDim + 4) +
           a.activeRows * (2 * a.outDim + 1)) * a.candWordBytes =
@@ -2762,14 +2764,15 @@ theorem isaRetentionClearsArithThreshold19
       Nat.mul_assoc gammaDen natBitMin candBitOps] at hMul
   have hSum : gammaNum * (candBitMax * candBitOps + extraTicks + perItemGain) ≤
       gammaNum * (natBitMin * natBitOps) := by
-    rw [Nat.mul_add, Nat.mul_add]
+    rw [Nat.add_assoc (candBitMax * candBitOps) extraTicks perItemGain,
+        Nat.mul_add gammaNum (candBitMax * candBitOps) (extraTicks + perItemGain)]
     omega
   by_cases hGoal : candBitMax * candBitOps + extraTicks + perItemGain ≤ natBitMin * natBitOps
   · exact hGoal
   · have hStep : natBitMin * natBitOps + 1 ≤
         candBitMax * candBitOps + extraTicks + perItemGain := by omega
     have hContra := Nat.mul_le_mul_left gammaNum hStep
-    rw [Nat.mul_add] at hContra
+    rw [Nat.mul_add, Nat.mul_one] at hContra
     omega
 
 /-- Conditional mathematical cost-certificate sufficient-condition theorem (`structuralGrammarDotSaving19`):
@@ -2873,6 +2876,11 @@ theorem structuralGrammarDotSaving19
   let ioAndCertTicks := b.candDramMemMax * candV.memBytes + lutUnit * candV.lutBytes +
     b.certMax * candV.certOps + b.dispatchMax
   let sysOverTicks := ioAndCertTicks + a.candFallbackRescueCalls * b.rescueMax
+  change (gammaDen - gammaNum) * (b.natBitMin * (a.stepsK * (retU * wCandSq))) +
+      gammaDen * (b.natBitMin * addedBits) +
+      gammaNum * (sysOverTicks + perItemGain) ≤
+    gammaNum * (b.natBitMin * (a.stepsK * (retU * (wNatSq - wCandSq)) +
+      a.stepsK * (elimU * wCandSq))) at hNetEliminatedSaving
   have hBitOpsStrict : candV.bitOps < natV.bitOps := by
     have hAddedScale : gammaNum * (b.natBitMin * addedBits) ≤
         gammaDen * (b.natBitMin * addedBits) :=
@@ -2883,7 +2891,6 @@ theorem structuralGrammarDotSaving19
         gammaNum * (b.natBitMin * addedBits) <
         gammaNum * (b.natBitMin * (a.stepsK * (retU * (wNatSq - wCandSq)) +
           a.stepsK * (elimU * wCandSq))) := by
-      dsimp only at hNetEliminatedSaving
       omega
     have hCancel1 := mulLtCancelLeftNat19 hScaledLt
     have hCancel2 := mulLtCancelLeftNat19 hCancel1
@@ -2945,11 +2952,15 @@ theorem structuralGrammarDotSaving19
   have hCleared :
       gammaDen * (b.natBitMin * candV.bitOps) + gammaNum * (sysOverTicks + perItemGain) ≤
       gammaNum * (b.natBitMin * natV.bitOps) := by
-    dsimp only at hNetEliminatedSaving
     omega
   have hSingleArith := isaRetentionClearsArithThreshold19
     gammaNum gammaDen b.candBitMax b.natBitMin candV.bitOps sysOverTicks natV.bitOps perItemGain
     hGammaPos hIsaRetention hCleared
+  have hSysEq : sysOverTicks =
+      b.candDramMemMax * candV.memBytes + lutUnit * candV.lutBytes +
+      b.certMax * candV.certOps + b.dispatchMax +
+      a.candFallbackRescueCalls * b.rescueMax := rfl
+  rw [hSysEq] at hSingleArith
   have hRoof := roofMax19_left (b.natBitMin * natV.bitOps) (b.natMemMin * natV.memBytes)
   have hPerItem :
       candNonRescueSingle19 b.candBitMax b.candDramMemMax b.candFastMemMax
@@ -3127,6 +3138,9 @@ theorem concreteGraphPairGrammarCert19
       omega
     have hSqLeLn : wCandSq ≤ lnAccSq := mul_le_mul_nat19 hLeAcc hLeAcc
     have hTrunkSplit := dagNodesBitOpsSplit19 candWordBytes candBitWidth fanBits roundCostCoeff gTrunk
+    change (dagNodesCost19 candWordBytes candBitWidth fanBits roundCostCoeff gTrunk).bitOps =
+      dagRetainedUnits19 gTrunk * wCandSq +
+      dagAddedBitOps19 candBitWidth fanBits roundCostCoeff gTrunk at hTrunkSplit
     have hHeadEq := dagNodesCost_mkGrammarHeadNodes19 candWordBytes candBitWidth fanBits
       roundCostCoeff scaleDiv outDim parentIds defaultBox activeVocabRows hParLen hActiveWidths
     dsimp only at hHeadEq
@@ -3143,27 +3157,35 @@ theorem concreteGraphPairGrammarCert19
         activeVocabRows.length * (outDim * dotAcc + roundCostCoeff * dotAccSq) := by
       have hAssocSum : outDim * wCandSq + outDim * dotAcc + roundCostCoeff * dotAccSq =
           outDim * wCandSq + (outDim * dotAcc + roundCostCoeff * dotAccSq) := by omega
-      rw [hAssocSum, Nat.mul_add, ← Nat.mul_assoc]
+      rw [hAssocSum,
+          Nat.mul_add activeVocabRows.length (outDim * wCandSq)
+            (outDim * dotAcc + roundCostCoeff * dotAccSq),
+          ← Nat.mul_assoc activeVocabRows.length outDim wCandSq]
     have hLnSplit :
         lnBlocks * ((6 * outDim + 3 * lnAcc) * lnAccSq) =
         (lnBlocks * (6 * outDim)) * wCandSq +
         lnBlocks * ((6 * outDim) * (lnAccSq - wCandSq) + (3 * lnAcc) * lnAccSq) := by
       have hOne : (6 * outDim + 3 * lnAcc) * lnAccSq =
           (6 * outDim) * wCandSq + ((6 * outDim) * (lnAccSq - wCandSq) + (3 * lnAcc) * lnAccSq) := by
-        rw [Nat.add_mul]
+        rw [Nat.add_mul (6 * outDim) (3 * lnAcc) lnAccSq]
         have h6 : (6 * outDim) * lnAccSq =
             (6 * outDim) * wCandSq + (6 * outDim) * (lnAccSq - wCandSq) := by
-          rw [← Nat.mul_add]
+          rw [← Nat.mul_add (6 * outDim) wCandSq (lnAccSq - wCandSq)]
           exact congrArg (fun t => (6 * outDim) * t) (by omega : lnAccSq = wCandSq + (lnAccSq - wCandSq))
         rw [h6, Nat.add_assoc]
-      rw [hOne, Nat.mul_add, Nat.mul_assoc]
+      rw [hOne,
+          Nat.mul_add lnBlocks ((6 * outDim) * wCandSq)
+            ((6 * outDim) * (lnAccSq - wCandSq) + (3 * lnAcc) * lnAccSq),
+          ← Nat.mul_assoc lnBlocks (6 * outDim) wCandSq]
     have hStepEq :
         0 + ((dagNodesCost19 candWordBytes candBitWidth fanBits roundCostCoeff gCand).bitOps +
           lnBlocks * ((6 * outDim + 3 * lnAcc) * lnAccSq)) =
         retGraphU * wCandSq + stepAddedGraphBits := by
       rw [hCandNodes, hTrunkSplit, hHeadSplit, hLnSplit]
       unfold retGraphU stepAddedGraphBits
-      simp only [Nat.add_mul]
+      rw [Nat.add_mul (dagRetainedUnits19 gTrunk + lnBlocks * (6 * outDim))
+            (activeVocabRows.length * outDim) wCandSq,
+          Nat.add_mul (dagRetainedUnits19 gTrunk) (lnBlocks * (6 * outDim)) wCandSq]
       omega
     change stepsK * (0 + ((dagNodesCost19 candWordBytes candBitWidth fanBits roundCostCoeff gCand).bitOps +
         lnBlocks * ((6 * outDim + 3 * lnAcc) * lnAccSq))) + condFallbackBitOps =
@@ -3175,6 +3197,8 @@ theorem concreteGraphPairGrammarCert19
         (stepsK * (retGraphU * (wNatSq - wCandSq)) + stepsK * (elimGraphU * wCandSq)) ≤
       natRunV.bitOps := by
     have hTrunkNat := dagNatNodesBitOpsGeRetained19 natWordBytes natBitWidth gTrunk
+    change dagRetainedUnits19 gTrunk * wNatSq ≤
+      (dagNatNodesCostLB19 natWordBytes natBitWidth gTrunk).bitOps at hTrunkNat
     have hHeadNat := dagNatNodesCostLB_mkGrammarHeadNodes19 natWordBytes natBitWidth
       scaleDiv outDim parentIds defaultBox fullVocabRows hFullWidths
     have hNatNodes :
@@ -3188,11 +3212,14 @@ theorem concreteGraphPairGrammarCert19
         (activeVocabRows.length * outDim + elimGraphU) * wNatSq =
         fullVocabRows.length * (outDim * wNatSq) := by
       unfold elimGraphU
-      rw [← Nat.add_mul, ← Nat.mul_assoc]
-      exact congrArg (fun t => (t * outDim) * wNatSq) (by omega : activeVocabRows.length + (fullVocabRows.length - activeVocabRows.length) = fullVocabRows.length)
+      rw [← Nat.add_mul activeVocabRows.length
+            (fullVocabRows.length - activeVocabRows.length) outDim,
+          show activeVocabRows.length + (fullVocabRows.length - activeVocabRows.length) =
+            fullVocabRows.length by omega,
+          Nat.mul_assoc fullVocabRows.length outDim wNatSq]
     have hRetSplit : retGraphU * wCandSq + retGraphU * (wNatSq - wCandSq) =
         retGraphU * wNatSq := by
-      rw [← Nat.mul_add]
+      rw [← Nat.mul_add retGraphU wCandSq (wNatSq - wCandSq)]
       exact congrArg (fun t => retGraphU * t) (by omega : wCandSq + (wNatSq - wCandSq) = wNatSq)
     have hElimLe : elimGraphU * wCandSq ≤ elimGraphU * wNatSq :=
       Nat.mul_le_mul_left elimGraphU hSqLe
@@ -3203,11 +3230,15 @@ theorem concreteGraphPairGrammarCert19
       rw [hRetSplit, hNatNodes]
       have hRetExpand : retGraphU * wNatSq + elimGraphU * wNatSq =
           dagRetainedUnits19 gTrunk * wNatSq + (lnBlocks * (6 * outDim)) * wNatSq +
-          (activeVocabRows.length * outDim + elimGraphU) * wNatSq := by
+          fullVocabRows.length * (outDim * wNatSq) := by
         unfold retGraphU
-        simp only [Nat.add_mul]
-        omega
-      rw [hRowsSplit] at hRetExpand
+        rw [Nat.add_mul (dagRetainedUnits19 gTrunk + lnBlocks * (6 * outDim))
+              (activeVocabRows.length * outDim) wNatSq,
+            Nat.add_mul (dagRetainedUnits19 gTrunk) (lnBlocks * (6 * outDim)) wNatSq,
+            Nat.add_assoc (dagRetainedUnits19 gTrunk * wNatSq + (lnBlocks * (6 * outDim)) * wNatSq)
+              ((activeVocabRows.length * outDim) * wNatSq) (elimGraphU * wNatSq),
+            ← Nat.add_mul (activeVocabRows.length * outDim) elimGraphU wNatSq,
+            hRowsSplit]
       omega
     have hMulK := Nat.mul_le_mul_left stepsK hStepNatLe
     rw [Nat.mul_add, Nat.mul_add] at hMulK
@@ -3219,22 +3250,21 @@ theorem concreteGraphPairGrammarCert19
   let lutUnit := effLutMemUnit19 b.fastCapBytes candRunV.lutBytes b.candFastMemMax b.candDramMemMax
   let sysOverTicks := b.candDramMemMax * candRunV.memBytes + lutUnit * candRunV.lutBytes +
     b.certMax * candRunV.certOps + b.dispatchMax + candFallbackRescueCalls * b.rescueMax
+  change (gammaDen - gammaNum) * (b.natBitMin * (stepsK * (retGraphU * wCandSq))) +
+      gammaDen * (b.natBitMin * totalAddedBits) +
+      gammaNum * (sysOverTicks + perItemGain) ≤
+    gammaNum * (b.natBitMin * (stepsK * (retGraphU * (wNatSq - wCandSq)) +
+      stepsK * (elimGraphU * wCandSq))) at hConcreteGraphCleared
   have hBitStrict : candRunV.bitOps < natRunV.bitOps := by
     have hAddedScale : gammaNum * (b.natBitMin * totalAddedBits) ≤
         gammaDen * (b.natBitMin * totalAddedBits) :=
       Nat.mul_le_mul_right (b.natBitMin * totalAddedBits) hGammaLe
-    have hPosElim : 1 * 1 ≤ stepsK * (elimGraphU * (1 * 1)) := by
-      have hRowDiff : 1 ≤ fullVocabRows.length - activeVocabRows.length := by omega
-      have h1 : 1 * 1 ≤ elimGraphU := mul_le_mul_nat19 hRowDiff hOutDim
-      have h2 : 1 * 1 ≤ stepsK * elimGraphU := mul_le_mul_nat19 hSteps (by omega)
-      omega
     have hGainScale : 1 * 1 ≤ gammaNum * (sysOverTicks + perItemGain) :=
       mul_le_mul_nat19 hGammaPos (by omega)
     have hScaledLt :
         gammaNum * (b.natBitMin * totalAddedBits) <
         gammaNum * (b.natBitMin * (stepsK * (retGraphU * (wNatSq - wCandSq)) +
           stepsK * (elimGraphU * wCandSq))) := by
-      dsimp only at hConcreteGraphCleared
       omega
     have hC1 := mulLtCancelLeftNat19 hScaledLt
     have hC2 := mulLtCancelLeftNat19 hC1
@@ -3269,11 +3299,15 @@ theorem concreteGraphPairGrammarCert19
   have hCleared :
       gammaDen * (b.natBitMin * candRunV.bitOps) + gammaNum * (sysOverTicks + perItemGain) ≤
       gammaNum * (b.natBitMin * natRunV.bitOps) := by
-    dsimp only at hConcreteGraphCleared
     omega
   have hSingleArith := isaRetentionClearsArithThreshold19
     gammaNum gammaDen b.candBitMax b.natBitMin candRunV.bitOps sysOverTicks natRunV.bitOps perItemGain
     hGammaPos hIsaRetention hCleared
+  have hSysEq : sysOverTicks =
+      b.candDramMemMax * candRunV.memBytes + lutUnit * candRunV.lutBytes +
+      b.certMax * candRunV.certOps + b.dispatchMax +
+      candFallbackRescueCalls * b.rescueMax := rfl
+  rw [hSysEq] at hSingleArith
   have hRoof := roofMax19_left (b.natBitMin * natRunV.bitOps) (b.natMemMin * natRunV.memBytes)
   have hPerItem :
       candNonRescueSingle19 b.candBitMax b.candDramMemMax b.candFastMemMax
@@ -3289,19 +3323,25 @@ theorem concreteGraphPairGrammarCert19
     omega
   have hBatchPerItem := Nat.mul_le_mul_left batchN hPerItem
   rw [Nat.mul_add, Nat.mul_add] at hBatchPerItem
+  have hCandResEq : candRunV.rescueOps = sharedToolCalls + candFallbackRescueCalls := by
+    change stepsK * (0 + ((dagNodesCost19 candWordBytes candBitWidth fanBits roundCostCoeff gCand).rescueOps +
+        lnBlocks * 0)) + (sharedToolCalls + candFallbackRescueCalls) =
+      sharedToolCalls + candFallbackRescueCalls
+    rw [dagNodesCost_rescueZero19]
+    omega
+  have hNatResEq : natRunV.rescueOps = sharedToolCalls := rfl
   let rCorner := cornerRescueRate19 b candRunV natRunV
   have hRescueSplit :
       (batchN * candRunV.rescueOps) * rCorner =
       (batchN * natRunV.rescueOps) * rCorner +
       batchN * (candFallbackRescueCalls * b.rescueMax) := by
-    change (batchN * (sharedToolCalls + candFallbackRescueCalls)) *
+    have hRC : rCorner =
         (if sharedToolCalls + candFallbackRescueCalls ≤ sharedToolCalls
-         then b.rescueMin else b.rescueMax) =
-      (batchN * sharedToolCalls) *
-        (if sharedToolCalls + candFallbackRescueCalls ≤ sharedToolCalls
-         then b.rescueMin else b.rescueMax) +
-      batchN * (candFallbackRescueCalls * b.rescueMax)
-    rw [Nat.mul_add, Nat.add_mul, Nat.mul_assoc batchN candFallbackRescueCalls _,
+         then b.rescueMin else b.rescueMax) := by
+      unfold rCorner cornerRescueRate19
+      rw [hCandResEq, hNatResEq]
+    rw [hCandResEq, hNatResEq, hRC, Nat.mul_add, Nat.add_mul,
+        Nat.mul_assoc batchN candFallbackRescueCalls _,
         fallbackRescueCornerExact19 b sharedToolCalls candFallbackRescueCalls]
   unfold candCornerBatchUB19 natCornerBatchLB19
   dsimp only
@@ -3312,7 +3352,8 @@ theorem concreteGraphPairGrammarCert19
     batchN * natSingleRoofline19 b.natBitMin b.natMemMin natRunV +
     (batchN * natRunV.rescueOps) * rCorner
   rw [hRescueSplit]
-  dsimp only at hConcreteBuildAmortized
+  change candOfflineTicks19 b.candBitMax b.candDramMemMax b.certMax candOff <
+    batchN * perItemGain at hConcreteBuildAmortized
   omega
 
 /-- Concrete inhabited structured-parameter generation architecture (`V = 32000 -> u_act = 64`,
@@ -3391,42 +3432,14 @@ theorem structuralGrammarSavingWitness19 :
   structuralGrammarDotSaving19
     legalGrammarWitnessArch19 legalGrammarWitnessBand19
     1 1 10000000000 16 67108864
-    (by omega)
-    (by unfold legalGrammarWitnessArch19; omega)
-    (by unfold legalGrammarWitnessArch19; omega)
-    (by unfold legalGrammarWitnessArch19; omega)
-    (by unfold legalGrammarWitnessArch19; decide)
-    (by unfold legalGrammarWitnessArch19; decide)
-    (by unfold legalGrammarWitnessArch19; omega)
-    (by unfold legalGrammarWitnessArch19; omega)
-    (by unfold legalGrammarWitnessArch19; omega)
-    (by unfold legalGrammarWitnessArch19; omega)
-    (by unfold legalGrammarWitnessArch19; omega)
-    (by unfold legalGrammarWitnessBand19; omega)
-    (by omega)
-    (by omega)
-    (by unfold legalGrammarWitnessBand19; omega)
-    (by omega)
-    (by
-      unfold retainedStepUnits19 eliminatedStepUnits19 addedStepBitOps19
-        dotWidenedAccBits19 layerNormWidenedAccBits19
-        candUBFromGrammarArch19 effLutMemUnit19
-        legalGrammarWitnessArch19 legalGrammarWitnessBand19
-      dsimp only
-      have hFits : (4 * (4096 * 2) ≤ 262144) := by omega
-      rw [if_pos hFits]
-      omega)
-    (by
-      unfold candOfflineTicks19 candOffFromGrammarArch19
-        legalGrammarWitnessArch19 legalGrammarWitnessBand19
-      dsimp only
-      omega)
-    (by unfold legalGrammarWitnessArch19; omega)
-    (by
-      unfold candOffFromGrammarArch19 candUBFromGrammarArch19 legalGrammarWitnessArch19
-      dsimp only
-      omega)
-    (by unfold legalGrammarWitnessArch19 legalGrammarWitnessBand19; omega)
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+    (by decide) (by decide) (by decide) (by decide)
+    (by dsimp only; decide)
+    (by dsimp only; decide)
+    (by decide)
+    (by dsimp only; decide)
+    (by decide)
 
 private theorem memReplicateEq19 {α : Type} (n : Nat) (x y : α)
     (h : y ∈ List.replicate n x) : y = x := by
@@ -3436,6 +3449,89 @@ private theorem memReplicateEq19 {α : Type} (n : Nat) (x y : α)
     rcases List.mem_cons.mp h with rfl | htl
     · rfl
     · exact ih htl
+
+private theorem listReplicateLen19 {α : Type} (n : Nat) (x : α) :
+    (List.replicate n x).length = n := by
+  induction n with
+  | zero => rfl
+  | succ m ih =>
+    simp only [List.replicate, List.length_cons, ih]
+
+private def smallWitnessArch19 : GrammarDotArch19 :=
+  { numInputs               := 2
+    stepsK                  := 2
+    vocabTotal              := 256
+    activeRows              := 2
+    outDim                  := 2
+    fanInBits               := 1
+    lnDimBits               := 1
+    bodyMAC                 := 4
+    prunedBodyMAC           := 0
+    bodyWeightWords         := 4
+    prunedBodyWords         := 0
+    lnBlocks                := 1
+    natBitWidth             := 16
+    candBitWidth            := 16
+    natWordBytes            := 2
+    candWordBytes           := 2
+    trunkDotRows            := 2
+    roundCostCoeff          := 2
+    lutCallsPerStep         := 1
+    lutCostCoeff            := 4
+    lutWords                := 8
+    trunkSlotMoveWords      := 16
+    trunkCertOps            := 16
+    guardBitOpsPerStep      := 64
+    condFallbackBitOps      := 0
+    condFallbackBytes       := 0
+    sharedToolCalls         := 1
+    candFallbackRescueCalls := 0
+    humanFlag               := 0
+    offlineBuildBitOps      := 10000
+    offlineBuildBytes       := 200
+    offlineCertOps          := 50
+    buildPeakBytes          := 4096
+    runLiveWords            := 64
+    fastLiveWords           := 32 }
+
+private def smallWitnessBand19 : HardwareBand19 :=
+  { natBitMin      := 1
+    natBitMax      := 2
+    natMemMin      := 2
+    natMemMax      := 4
+    candBitMin     := 1
+    candBitMax     := 1
+    candDramMemMin := 2
+    candDramMemMax := 2
+    candFastMemMin := 1
+    candFastMemMax := 1
+    certMin        := 1
+    certMax        := 1
+    rescueMin      := 10
+    rescueMax      := 20
+    dispatchMin    := 5
+    dispatchMax    := 10
+    fastCapBytes   := 4096 }
+
+private def smallWitnessBox019 : Cell18.Box := ⟨-1024, 1024⟩
+
+private def smallWitnessTrunk19 : MultiDAG19 :=
+  [ { parents := [], op := .inputSlot 0, domainBox := [], localDef := 0, jacobian := [], hessian2 := 0 },
+    { parents := [], op := .inputSlot 1, domainBox := [], localDef := 0, jacobian := [], hessian2 := 0 } ]
+
+private def smallWitnessActiveRows19 : List (Int × List Int) :=
+  [(0, [3, -1]), (1, [-2, 4])]
+
+private def smallWitnessCandDAG19 : MultiDAG19 :=
+  smallWitnessTrunk19 ++ mkGrammarHeadNodes19 [0, 1] 1 smallWitnessBox019 smallWitnessActiveRows19
+
+private def smallWitnessInputs19 : Array Int := #[10, -5]
+
+private def pairWitnessFullVocabRows19 : List (Int × List Int) :=
+  List.replicate 256 ((0 : Int), ([3, -1] : List Int))
+
+private theorem pairWitnessFullVocabLen19 : pairWitnessFullVocabRows19.length = 256 :=
+  listReplicateLen19 256 ((0 : Int), ([3, -1] : List Int))
 
 /-- Concrete checked `MultiDAG19` execution witness: instantiates an explicit `MultiDAG19`
     (`gTrunk ++ mkGrammarHeadNodes19 ...`) on concrete input `#[10, -5]`, proves checked in-box
@@ -3518,48 +3614,31 @@ theorem concreteDAGStructuralSavingWitness19 :
       (candUBFromGrammarArch19 smallArch) ∧
     CostCertificateCriterion19 (certFromGrammarArch19 smallArch b 8 65536) := by
   dsimp only
-  let box0 : Cell18.Box := ⟨-1024, 1024⟩
-  let gTrunk : MultiDAG19 :=
-    [ { parents := [], op := .inputSlot 0, domainBox := [], localDef := 0, jacobian := [], hessian2 := 0 },
-      { parents := [], op := .inputSlot 1, domainBox := [], localDef := 0, jacobian := [], hessian2 := 0 } ]
-  let activeRowList : List (Int × List Int) := [(0, [3, -1]), (1, [-2, 4])]
-  let gCand := gTrunk ++ mkGrammarHeadNodes19 [0, 1] 1 box0 activeRowList
-  let inputs : Array Int := #[10, -5]
-  have hListEval : evalMultiChecked19 gCand [10, -5] = some [10, -5, 35, -39] := rfl
-  have hFit : DAGWeightsAndBoxesFitBitWidth19 16 1 gCand = true := rfl
+  have hListEval : evalMultiChecked19 smallWitnessCandDAG19 [10, -5] = some [10, -5, 35, -39] := rfl
+  have hFit : DAGWeightsAndBoxesFitBitWidth19 16 1 smallWitnessCandDAG19 = true := rfl
   have hArrEx : ∃ outArr : Array Int,
-      evalMultiArrayChecked19 gCand inputs = some outArr ∧
+      evalMultiArrayChecked19 smallWitnessCandDAG19 smallWitnessInputs19 = some outArr ∧
       outArr.toList = [10, -5, 35, -39] := by
-    have hBridge := evalMultiArrayChecked19_toList_eq gCand inputs
-    cases hRun : evalMultiArrayChecked19 gCand inputs with
+    have hBridge := evalMultiArrayChecked19_toList_eq smallWitnessCandDAG19 smallWitnessInputs19
+    cases hRun : evalMultiArrayChecked19 smallWitnessCandDAG19 smallWitnessInputs19 with
     | none =>
       rw [hRun] at hBridge
-      change none = evalMultiChecked19 gCand [10, -5] at hBridge
+      change none = evalMultiChecked19 smallWitnessCandDAG19 [10, -5] at hBridge
       rw [hListEval] at hBridge
       contradiction
     | some outArr =>
       rw [hRun] at hBridge
-      change some outArr.toList = evalMultiChecked19 gCand [10, -5] at hBridge
+      change some outArr.toList = evalMultiChecked19 smallWitnessCandDAG19 [10, -5] at hBridge
       rw [hListEval] at hBridge
       exact ⟨outArr, rfl, Option.some.inj hBridge⟩
   rcases hArrEx with ⟨outArr, hChecked, hOutList⟩
   have hBounded := dagExecutionBoundedByGrammarArch19
-    { numInputs := 2, stepsK := 2, vocabTotal := 256, activeRows := 2, outDim := 2,
-      fanInBits := 1, lnDimBits := 1, bodyMAC := 4, prunedBodyMAC := 0,
-      bodyWeightWords := 4, prunedBodyWords := 0, lnBlocks := 1, natBitWidth := 16,
-      candBitWidth := 16, natWordBytes := 2, candWordBytes := 2, trunkDotRows := 2,
-      roundCostCoeff := 2, lutCallsPerStep := 1, lutCostCoeff := 4, lutWords := 8,
-      trunkSlotMoveWords := 16, trunkCertOps := 16, guardBitOpsPerStep := 64,
-      condFallbackBitOps := 0, condFallbackBytes := 0, sharedToolCalls := 1,
-      candFallbackRescueCalls := 0, humanFlag := 0, offlineBuildBitOps := 10000,
-      offlineBuildBytes := 200, offlineCertOps := 50, buildPeakBytes := 4096,
-      runLiveWords := 64, fastLiveWords := 32 }
-    gTrunk [0, 1] 1 box0 activeRowList inputs outArr hChecked hFit rfl
+    smallWitnessArch19
+    smallWitnessTrunk19 [0, 1] 1 smallWitnessBox019 smallWitnessActiveRows19
+    smallWitnessInputs19 outArr hChecked hFit rfl
     (by
-      unfold TrunkFitsGrammarArch19 dagNodesCost19 dagNodeArrayCost19
-        dotWidenedAccBits19 CostVec19.add CostVec19.zero
-      dsimp only
-      omega)
+      dsimp only [TrunkFitsGrammarArch19]
+      decide)
     rfl rfl
     (by
       intro r hr
@@ -3570,28 +3649,15 @@ theorem concreteDAGStructuralSavingWitness19 :
         · cases hnil)
   refine ⟨⟨outArr, hChecked, hOutList, hBounded.1, hBounded.2.1⟩, hFit, hBounded.2.2.2.2, ?_⟩
   exact (structuralGrammarDotSaving19
-    _ _ 1 1 50000 8 65536
-    (by omega) (by omega) (by omega) (by omega) (by decide) (by decide)
-    (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
-    (by omega) (by omega) (by omega) (by omega)
-    (by
-      unfold retainedStepUnits19 eliminatedStepUnits19 addedStepBitOps19
-        dotWidenedAccBits19 layerNormWidenedAccBits19
-        candUBFromGrammarArch19 effLutMemUnit19
-      dsimp only
-      have hFits : (2 * (8 * 2) ≤ 4096) := by omega
-      rw [if_pos hFits]
-      omega)
-    (by
-      unfold candOfflineTicks19 candOffFromGrammarArch19
-      dsimp only
-      omega)
-    (by omega)
-    (by
-      unfold candOffFromGrammarArch19 candUBFromGrammarArch19
-      dsimp only
-      omega)
-    (by omega)).2.2.2.2.2
+    smallWitnessArch19 smallWitnessBand19 1 1 50000 8 65536
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+    (by decide) (by decide) (by decide) (by decide)
+    (by dsimp only; decide)
+    (by dsimp only; decide)
+    (by decide)
+    (by dsimp only; decide)
+    (by decide)).2.2.2.2.2
 
 /-- Inhabited concrete `(gNat, gCand)` graph-pair witness discharging `concreteGraphPairGrammarCert19`
     directly on `gNat` (`256` output-head nodes) vs `gCand` (`2` active output-head nodes) with
@@ -3635,101 +3701,67 @@ theorem concreteCheckedGraphPairSavingWitness19 :
     candOff.assetBytes < natRunV.memBytes ∧
     CostCertificateCriterion19 cert := by
   dsimp only
-  let box0 : Cell18.Box := ⟨-1024, 1024⟩
-  let gTrunk : MultiDAG19 :=
-    [ { parents := [], op := .inputSlot 0, domainBox := [], localDef := 0, jacobian := [], hessian2 := 0 },
-      { parents := [], op := .inputSlot 1, domainBox := [], localDef := 0, jacobian := [], hessian2 := 0 } ]
-  let fullVocabRows : List (Int × List Int) := List.replicate 256 ((0 : Int), ([3, -1] : List Int))
-  let activeVocabRows : List (Int × List Int) := [(0, [3, -1]), (1, [-2, 4])]
-  let gCand := gTrunk ++ mkGrammarHeadNodes19 [0, 1] 1 box0 activeVocabRows
-  let gNat := gTrunk ++ mkGrammarHeadNodes19 [0, 1] 1 box0 fullVocabRows
-  let inputs : Array Int := #[10, -5]
-  have hListEval : evalMultiChecked19 gCand [10, -5] = some [10, -5, 35, -39] := rfl
-  have hFit : DAGWeightsAndBoxesFitBitWidth19 16 1 gCand = true := rfl
-  have hArrEx : ∃ outArr : Array Int, evalMultiArrayChecked19 gCand inputs = some outArr := by
-    have hBridge := evalMultiArrayChecked19_toList_eq gCand inputs
-    cases hRun : evalMultiArrayChecked19 gCand inputs with
+  have hListEval : evalMultiChecked19 smallWitnessCandDAG19 [10, -5] = some [10, -5, 35, -39] := rfl
+  have hFit : DAGWeightsAndBoxesFitBitWidth19 16 1 smallWitnessCandDAG19 = true := rfl
+  have hArrEx : ∃ outArr : Array Int,
+      evalMultiArrayChecked19 smallWitnessCandDAG19 smallWitnessInputs19 = some outArr := by
+    have hBridge := evalMultiArrayChecked19_toList_eq smallWitnessCandDAG19 smallWitnessInputs19
+    cases hRun : evalMultiArrayChecked19 smallWitnessCandDAG19 smallWitnessInputs19 with
     | none =>
       rw [hRun] at hBridge
-      change none = evalMultiChecked19 gCand [10, -5] at hBridge
+      change none = evalMultiChecked19 smallWitnessCandDAG19 [10, -5] at hBridge
       rw [hListEval] at hBridge
       contradiction
     | some outArr =>
       exact ⟨outArr, rfl⟩
   rcases hArrEx with ⟨outArr, hChecked⟩
-  have hFullW : ∀ r ∈ fullVocabRows, r.2.length = 2 := by
+  have hFullW : ∀ r ∈ pairWitnessFullVocabRows19, r.2.length = 2 := by
     intro r hr
     have hEq := memReplicateEq19 256 ((0 : Int), ([3, -1] : List Int)) r hr
     rw [hEq]
     rfl
-  have hActW : ∀ r ∈ activeVocabRows, r.2.length = 2 := by
+  have hActW : ∀ r ∈ smallWitnessActiveRows19, r.2.length = 2 := by
     intro r hr
     rcases List.mem_cons.mp hr with rfl | htl
     · rfl
     · rcases List.mem_cons.mp htl with rfl | hnil
       · rfl
       · cases hnil
-  have hFullLen : fullVocabRows.length = 256 := rfl
-  have hActLen : activeVocabRows.length = 2 := rfl
   have hMain := concreteGraphPairGrammarCert19
-    gTrunk [0, 1] 1 box0 fullVocabRows activeVocabRows inputs outArr
-    { natBitMin := 1, natBitMax := 2, natMemMin := 2, natMemMax := 4,
-      candBitMin := 1, candBitMax := 1, candDramMemMin := 2, candDramMemMax := 2,
-      candFastMemMin := 1, candFastMemMax := 1, certMin := 1, certMax := 1,
-      rescueMin := 10, rescueMax := 20, dispatchMin := 5, dispatchMax := 10,
-      fastCapBytes := 4096 }
+    smallWitnessTrunk19 [0, 1] 1 smallWitnessBox019
+    pairWitnessFullVocabRows19 smallWitnessActiveRows19 smallWitnessInputs19 outArr
+    smallWitnessBand19
     2 2 1 1 1 2
     2 2 16 16
     100 1024
     0 0 1 0 0
     1 1 50000 8 128 64 65536
     hChecked hFit
-    (by omega) (by omega)
-    (by rw [hActLen, hFullLen]; omega)
-    (by omega) rfl hFullW hActW
-    (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
+    (by decide) (by decide)
+    (by rw [pairWitnessFullVocabLen19]; decide)
+    (by decide) rfl hFullW hActW
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
     (by
-      have hInSz : inputs.size = 2 := rfl
-      rw [hInSz, hActLen, hFullLen]
-      unfold dagRetainedUnits19 nodeRetainedUnits19 dagAddedBitOps19 nodeAddedBitOps19
-        dagArrayExecCostUB19 dagExecutionCostUB19 dagNodesCost19 dagNodeArrayCost19
-        fullVectorLayerNormCost19 dotWidenedAccBits19 layerNormWidenedAccBits19
-        gCand gTrunk activeVocabRows mkGrammarHeadNodes19
-        CostVec19.add CostVec19.scale CostVec19.zero effLutMemUnit19
       dsimp only
-      have hZ : (0 ≤ 4096) := by omega
-      rw [if_pos hZ]
-      omega)
-    (by
-      unfold candOfflineTicks19 dagOfflineBuildCostUB19 dagParamWords19 nodeParamWords19
-        totalEdges19 gCand gTrunk activeVocabRows mkGrammarHeadNodes19
-      dsimp only
-      omega)
-    (by
-      unfold dagOfflineBuildCostUB19 dagParamWords19 nodeParamWords19
-        totalEdges19 gCand gTrunk activeVocabRows mkGrammarHeadNodes19
-      dsimp only
-      omega)
-    (by
-      have hInSz : inputs.size = 2 := rfl
-      rw [hInSz]
-      unfold dagOfflineBuildCostUB19 dagParamWords19 nodeParamWords19 totalEdges19
-        dagArrayExecCostUB19 dagExecutionCostUB19 dagNodesCost19 dagNodeArrayCost19
-        fullVectorLayerNormCost19 dotWidenedAccBits19 layerNormWidenedAccBits19
-        gCand gTrunk activeVocabRows mkGrammarHeadNodes19
-        CostVec19.add CostVec19.scale CostVec19.zero
-      dsimp only
-      omega)
-    (by omega)
+      rw [pairWitnessFullVocabLen19]
+      decide)
+    (by dsimp only; decide)
+    (by dsimp only; decide)
+    (by dsimp only; decide)
+    (by decide)
   have hAssetLt :
-      (dagOfflineBuildCostUB19 2 100 1 2 1024 gCand).assetBytes <
-      (dagNatExecCostLB19 2 2 16 1 2 1 0 gNat).memBytes := by
-    have hOffA : (dagOfflineBuildCostUB19 2 100 1 2 1024 gCand).assetBytes = 16 := rfl
-    unfold dagNatExecCostLB19 gNat
+      (dagOfflineBuildCostUB19 2 100 1 2 1024 smallWitnessCandDAG19).assetBytes <
+      (dagNatExecCostLB19 2 2 16 1 2 1 0
+        (smallWitnessTrunk19 ++
+          mkGrammarHeadNodes19 [0, 1] 1 smallWitnessBox019 pairWitnessFullVocabRows19)).memBytes := by
+    have hOffA : (dagOfflineBuildCostUB19 2 100 1 2 1024 smallWitnessCandDAG19).assetBytes = 16 := by
+      decide
+    unfold dagNatExecCostLB19
     rw [dagNatNodesCostLB_append19,
-        dagNatNodesCostLB_mkGrammarHeadNodes19 2 16 1 2 [0, 1] box0 fullVocabRows hFullW,
-        hFullLen, hOffA]
-    have hTrMem : (dagNatNodesCostLB19 2 16 gTrunk).memBytes = 0 := rfl
+        dagNatNodesCostLB_mkGrammarHeadNodes19 2 16 1 2 [0, 1] smallWitnessBox019
+          pairWitnessFullVocabRows19 hFullW,
+        pairWitnessFullVocabLen19, hOffA]
+    have hTrMem : (dagNatNodesCostLB19 2 16 smallWitnessTrunk19).memBytes = 0 := by decide
     unfold CostVec19.add
     dsimp only
     rw [hTrMem]
@@ -3818,6 +3850,37 @@ structure SyntheticHardwareSchemaConsistent19
     0 < m.requiredBreakevenBatch ∧
     m.requiredBreakevenBatch ≤ m.modeledRunsBeforeStampChange
 
+private def synthWitnessTheta19 : HardwareTheta19 :=
+  { natBitUnit      := 1
+    natMemUnit      := 25
+    candBitUnit     := 1
+    candDramMemUnit := 30
+    candFastMemUnit := 2
+    certUnit        := 15
+    rescueUnit      := 150
+    dispatchTicks   := 1500 }
+
+private def synthWitnessModel19 : SyntheticHardwareModel19 :=
+  { witnessTag                    := .syntheticModelWitness
+    modeledTheta                  := synthWitnessTheta19
+    modeledIrreducibleNatBitOps   := 18825216000
+    claimedNatBitOpsLB            := 18825216000
+    modeledIrreducibleNatMemBytes := 36768000
+    claimedNatMemBytesLB          := 36768000
+    modeledRuntimeRamPeakBytes    := 20000000
+    certifiedRamPeakUB            := 21000000
+    ramCapBytes                   := 67108864
+    modeledRuntimeFastPeakBytes   := 32768
+    modeledCondFallbackCost       := 40
+    certifiedFallbackEnvelopeUB   := 50
+    modeledRunsBeforeStampChange  := 32
+    requiredBreakevenBatch        := 16 }
+
+private def synthChurnModel19 : SyntheticHardwareModel19 :=
+  { synthWitnessModel19 with
+    modeledRunsBeforeStampChange := 3
+    requiredBreakevenBatch       := 6 }
+
 /-- Proves that the six hardware constraint inequalities are mathematically self-consistent
     (satisfiable on an explicitly labeled `.syntheticModelWitness`) and non-trivial (refuted when
     version churn `3 < 6` violates the batch amortization floor), without constructing any
@@ -3828,45 +3891,15 @@ theorem externalHardwareSchemaConsistentOnSyntheticModel19 :
       SyntheticHardwareSchemaConsistent19 b m) ∧
     (∃ (b : HardwareBand19) (badM : SyntheticHardwareModel19),
       ¬ SyntheticHardwareSchemaConsistent19 b badM) := by
-  let b := legalGrammarWitnessBand19
-  let synthTheta : HardwareTheta19 :=
-    { natBitUnit      := 1
-      natMemUnit      := 25
-      candBitUnit     := 1
-      candDramMemUnit := 30
-      candFastMemUnit := 2
-      certUnit        := 15
-      rescueUnit      := 150
-      dispatchTicks   := 1500 }
-  let synthModel : SyntheticHardwareModel19 :=
-    { witnessTag                    := .syntheticModelWitness
-      modeledTheta                  := synthTheta
-      modeledIrreducibleNatBitOps   := 18825216000
-      claimedNatBitOpsLB            := 18825216000
-      modeledIrreducibleNatMemBytes := 36768000
-      claimedNatMemBytesLB          := 36768000
-      modeledRuntimeRamPeakBytes    := 20000000
-      certifiedRamPeakUB            := 21000000
-      ramCapBytes                   := 67108864
-      modeledRuntimeFastPeakBytes   := 32768
-      modeledCondFallbackCost       := 40
-      certifiedFallbackEnvelopeUB   := 50
-      modeledRunsBeforeStampChange  := 32
-      requiredBreakevenBatch        := 16 }
-  let churnModel : SyntheticHardwareModel19 :=
-    { synthModel with
-      modeledRunsBeforeStampChange := 3
-      requiredBreakevenBatch       := 6 }
-  refine ⟨⟨b, synthModel, rfl, ?_⟩, ⟨b, churnModel, ?_⟩⟩
-  · refine ⟨rfl, ?_, ⟨by omega, by omega⟩, ⟨by omega, by omega, ?_⟩, by omega, ⟨by omega, by omega⟩⟩
-    · refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-        (unfold legalGrammarWitnessBand19; dsimp only; omega)
-    · unfold legalGrammarWitnessBand19
-      dsimp only
-      omega
+  refine ⟨⟨legalGrammarWitnessBand19, synthWitnessModel19, rfl, ?_⟩,
+          ⟨legalGrammarWitnessBand19, synthChurnModel19, ?_⟩⟩
+  · refine ⟨rfl, ?_, ⟨by decide, by decide⟩, ⟨by decide, by decide, by decide⟩,
+      by decide, ⟨by decide, by decide⟩⟩
+    exact ⟨by decide, by decide, by decide, by decide, by decide, by decide,
+      by decide, by decide, by decide, by decide, by decide, by decide,
+      by decide, by decide, by decide, by decide, by decide, by decide⟩
   · intro hBad
-    have hChurn := hBad.versionLifetimeConsistent
-    dsimp only at hChurn
+    have hChurn : 6 ≤ 3 := hBad.versionLifetimeConsistent.2
     omega
 
 /-- External target-machine and live-workload telemetry carrier, kept strictly uninstantiated in

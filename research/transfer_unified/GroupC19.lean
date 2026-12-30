@@ -9,7 +9,7 @@ open Spine19
 private theorem int_sq_eq_mul19 (a : Int) : a ^ 2 = a * a := by
   have h2 : a ^ (1 + 1) = a ^ 1 * a := Int.pow_succ a 1
   have h1 : a ^ (0 + 1) = a ^ 0 * a := Int.pow_succ a 0
-  have h0 : a ^ (0 : Nat) = 1 := rfl
+  have h0 : a ^ (0 : Nat) = 1 := by simp
   rw [h2, h1, h0, Int.one_mul]
 
 private theorem sq_nonneg19 (a : Int) : 0 ≤ a * a := by
@@ -353,6 +353,32 @@ private theorem extract_mem_list19 {α : Type} (y : α) :
         · exact Or.inl rfl
         · exact Or.inr (List.mem_cons_of_mem x hzr)
 
+private theorem pigeonhole_sep_le19 (eps : Int) {targets : List Int}
+    (hSep : PairwiseSeparated19 eps targets) :
+    ∀ (cands : List Int),
+      (∀ t ∈ targets, ∃ y ∈ cands, iabs (y - t) ≤ eps) →
+      targets.length ≤ cands.length := by
+  induction hSep with
+  | nil =>
+    intro cands _
+    simp
+  | @cons t ts hHeadSep _ ih =>
+    intro cands hCov
+    obtain ⟨y, hyMem, hyClose⟩ := hCov t List.mem_cons_self
+    obtain ⟨rest, hRestLen, hRestSub⟩ := extract_mem_list19 y cands hyMem
+    have hTailCov : ∀ t' ∈ ts, ∃ z ∈ rest, iabs (z - t') ≤ eps := by
+      intro t' ht'
+      obtain ⟨z, hzMem, hzClose⟩ := hCov t' (List.mem_cons_of_mem t ht')
+      rcases hRestSub z hzMem with rfl | hzRest
+      · have htri := iabs_triangle t z t'
+        rw [iabs_sub_comm t z] at htri
+        have hsep := hHeadSep t' ht'
+        omega
+      · exact ⟨z, hzRest, hzClose⟩
+    have hTailLe : ts.length ≤ rest.length := ih rest hTailCov
+    simp only [List.length_cons]
+    omega
+
 /-- Pigeonhole identifiability & anti-smuggling bit lower bound:
     On a fixed provenance-clean observable input `x0`, if `targets` are pairwise `2 * eps`-separated
     source operator responses and `candOutputs` is the finite menu of candidate outputs realizable
@@ -364,30 +390,7 @@ theorem anti_smuggling_pigeonhole_lower_bound
     (hCover : ∀ t ∈ targets, ∃ y ∈ candOutputs, iabs (y - t) ≤ eps)
     (hCap : candOutputs.length ≤ 2 ^ paramBits) :
     targets.length ≤ candOutputs.length ∧ targets.length ≤ 2 ^ paramBits := by
-  have hMain : ∀ (cands : List Int),
-      (∀ t ∈ targets, ∃ y ∈ cands, iabs (y - t) ≤ eps) →
-      targets.length ≤ cands.length := by
-    induction hSep with
-    | nil =>
-      intro cands _
-      simp
-    | @cons t ts hHeadSep _ ih =>
-      intro cands hCov
-      obtain ⟨y, hyMem, hyClose⟩ := hCov t List.mem_cons_self
-      obtain ⟨rest, hRestLen, hRestSub⟩ := extract_mem_list19 y cands hyMem
-      have hTailCov : ∀ t' ∈ ts, ∃ z ∈ rest, iabs (z - t') ≤ eps := by
-        intro t' ht'
-        obtain ⟨z, hzMem, hzClose⟩ := hCov t' (List.mem_cons_of_mem t ht')
-        rcases hRestSub z hzMem with rfl | hzRest
-        · have htri := iabs_triangle t z t'
-          rw [iabs_sub_comm t z] at htri
-          have hsep := hHeadSep t' ht'
-          omega
-        · exact ⟨z, hzRest, hzClose⟩
-      have hTailLe := ih rest hTailCov
-      simp only [List.length_cons]
-      omega
-  have hLen := hMain candOutputs hCover
+  have hLen := pigeonhole_sep_le19 eps hSep candOutputs hCover
   exact ⟨hLen, Nat.le_trans hLen hCap⟩
 
 /-! ## 2. Positional Encoding (RoPE), Causal/Structural Masking & Shared Dependencies -/
@@ -413,16 +416,25 @@ theorem rope2D19_scaled_norm_preservation (c s x y : Int) :
     int_sq_eq_mul19 c, int_sq_eq_mul19 s, int_sq_eq_mul19 x, int_sq_eq_mul19 y]
   exact hMul
 
+private theorem mul4_swap19 (a u b v : Int) : (a * u) * (b * v) = (a * b) * (u * v) := by
+  rw [Int.mul_assoc a u (b * v), ← Int.mul_assoc u b v, Int.mul_comm u b,
+    Int.mul_assoc b u v, ← Int.mul_assoc a b (u * v)]
+
 /-- Exact 2D RoPE relative-position inner-product factorization:
-    `<R(c1,s1) q, R(c2,s2) k>` depends solely on relative rotation `(c1*c2 + s1*s2, c1*s2 - s1*c2)`. -/
+    `<R(c1,s1) q, R(c2,s2) k>` depends solely on relative rotation `(c1*c2 + s1*s2, s1*c2 - c1*s2)`. -/
 theorem rope2D19_relative_inner_product (c1 s1 c2 s2 qx qy kx ky : Int) :
     let rq := RoPE2D19 c1 s1 qx qy
     let rk := RoPE2D19 c2 s2 kx ky
     rq.1 * rk.1 + rq.2 * rk.2 =
       (c1 * c2 + s1 * s2) * (qx * kx + qy * ky) +
-      (c1 * s2 - s1 * c2) * (qx * ky - qy * kx) := by
+      (s1 * c2 - c1 * s2) * (qx * ky - qy * kx) := by
   dsimp only [RoPE2D19]
-  grind
+  simp only [Int.sub_mul, Int.mul_sub, Int.add_mul, Int.mul_add]
+  rw [mul4_swap19 c1 qx c2 kx, mul4_swap19 c1 qx s2 ky,
+      mul4_swap19 s1 qy c2 kx, mul4_swap19 s1 qy s2 ky,
+      mul4_swap19 s1 qx s2 kx, mul4_swap19 s1 qx c2 ky,
+      mul4_swap19 c1 qy s2 kx, mul4_swap19 c1 qy c2 ky]
+  omega
 
 /-- Explicit fixed-point trigonometric quantization drift bound for 2D RoPE:
     `|(c' - c) * x - (s' - s) * y| ≤ |c' - c| * |x| + |s' - s| * |y|` and coordinatewise bounds. -/
@@ -712,15 +724,21 @@ theorem shared_fanout_coupled_dependency_on_MultiDAG19 (x dx : Int) :
     ((evalMulti19 gCancel [x + dx])[3]?).getD 0 - ((evalMulti19 gCancel [x])[3]?).getD 0 = 0 ∧
     ((evalMulti19 gDouble [x + dx])[3]?).getD 0 - ((evalMulti19 gDouble [x])[3]?).getD 0 = 2 * dx := by
   refine ⟨by decide, by decide, ?_, ?_⟩
-  · simp only [evalMulti19, evalMultiLoop19, evalMultiStep19, evalMultiOp19,
-      effScale19_one, nearest_one, dotInt_cons, dotInt_nil_left,
-      listSumInt_cons, listSumInt_nil, List.map]
-    dsimp only [List.append]
+  · have hc1 : ((evalMulti19 gCancel [x + dx])[3]?).getD 0 =
+        Delta.nearest 1 (0 + (1 * (x + dx) + 0)) +
+          (Delta.nearest 1 (0 + (-1 * (x + dx) + 0)) + 0) := rfl
+    have hc2 : ((evalMulti19 gCancel [x])[3]?).getD 0 =
+        Delta.nearest 1 (0 + (1 * x + 0)) +
+          (Delta.nearest 1 (0 + (-1 * x + 0)) + 0) := rfl
+    rw [hc1, hc2, nearest_one, nearest_one, nearest_one, nearest_one]
     omega
-  · simp only [evalMulti19, evalMultiLoop19, evalMultiStep19, evalMultiOp19,
-      effScale19_one, nearest_one, dotInt_cons, dotInt_nil_left,
-      listSumInt_cons, listSumInt_nil, List.map]
-    dsimp only [List.append]
+  · have hd1 : ((evalMulti19 gDouble [x + dx])[3]?).getD 0 =
+        Delta.nearest 1 (0 + (1 * (x + dx) + 0)) +
+          (Delta.nearest 1 (0 + (1 * (x + dx) + 0)) + 0) := rfl
+    have hd2 : ((evalMulti19 gDouble [x])[3]?).getD 0 =
+        Delta.nearest 1 (0 + (1 * x + 0)) +
+          (Delta.nearest 1 (0 + (1 * x + 0)) + 0) := rfl
+    rw [hd1, hd2, nearest_one, nearest_one, nearest_one, nearest_one]
     omega
 
 /-! ## 3. Normalization (`LayerNorm` / `RMSNorm`) Domain, Full Vector Operator & Singular Boundary -/
@@ -984,13 +1002,14 @@ private theorem intSqrtNat19_spec (n : Nat) :
   | succ k ih =>
     unfold intSqrtNat19
     dsimp only
-    let s := intSqrtNat19 k
-    have ihLo : s * s ≤ k := ih.1
-    have ihHi : k < (s + 1) * (s + 1) := ih.2
-    by_cases hStep : (s + 1) * (s + 1) ≤ k + 1
+    have ihLo : intSqrtNat19 k * intSqrtNat19 k ≤ k := ih.1
+    have ihHi : k < (intSqrtNat19 k + 1) * (intSqrtNat19 k + 1) := ih.2
+    by_cases hStep : (intSqrtNat19 k + 1) * (intSqrtNat19 k + 1) ≤ k + 1
     · rw [if_pos hStep]
       refine ⟨hStep, ?_⟩
-      have hExpand : (s + 1 + 1) * (s + 1 + 1) = (s + 1) * (s + 1) + (s + 1) + (s + 1) + 1 := by
+      have hExpand : (intSqrtNat19 k + 1 + 1) * (intSqrtNat19 k + 1 + 1) =
+          (intSqrtNat19 k + 1) * (intSqrtNat19 k + 1) +
+            (intSqrtNat19 k + 1) + (intSqrtNat19 k + 1) + 1 := by
         rw [Nat.add_mul, Nat.mul_add, Nat.mul_one]
         omega
       omega
@@ -1106,7 +1125,9 @@ private theorem listSumInt_shiftVec19 (delta : Int) (xs : List Int) :
   | nil =>
     simp [shiftVec19]
   | cons x rest ih =>
-    simp only [shiftVec19, List.map_cons, listSumInt_cons, List.length_cons, ih]
+    unfold shiftVec19 at ih ⊢
+    simp only [List.map_cons, listSumInt_cons, List.length_cons]
+    rw [ih]
     have hcast : ((rest.length + 1 : Nat) : Int) = (rest.length : Int) + 1 := by omega
     rw [hcast, Int.add_mul, Int.one_mul]
     omega
@@ -1189,6 +1210,11 @@ private theorem exists_getElem?_of_lt_generic19 {α : Type} :
     simp only [List.length_cons] at hk
     exact exists_getElem?_of_lt_generic19 xs k (by omega)
 
+private theorem getElem?_length_none19 {α : Type} :
+    ∀ (ys : List α), ys[ys.length]? = none
+  | [] => rfl
+  | _ :: ys => getElem?_length_none19 ys
+
 /-- End-to-end `k`-vector LayerNorm structural theorem:
     (1) Centered coordinates sum identically to `0` (`sum_i c_i(x) = 0`);
     (2) Centered vector, variance sum, denominator `sigmaHat`, and normalized coordinate outputs
@@ -1245,12 +1271,9 @@ theorem fullLayerNorm19_endToEnd_shift_invariance_and_boundedness
     · rw [if_pos hle]
     · rw [if_neg hle]
       dsimp only
-      have hNone : ∀ (ys : List Int), ys[ys.length]? = none
-        | [] => rfl
-        | _ :: ys => hNone ys
       have hEqNone : (centeredVec19 xs)[xs.length]? = none := by
         rw [← hLenCs]
-        exact hNone (centeredVec19 xs)
+        exact getElem?_length_none19 (centeredVec19 xs)
       rw [hEqNone]
   have hEpsVarPos : 0 < epsVar := by
     have h1 : 1 ≤ epsFloor := by omega
@@ -1265,7 +1288,8 @@ theorem fullLayerNorm19_endToEnd_shift_invariance_and_boundedness
   obtain ⟨cVal, hcOpt⟩ := exists_getElem?_of_lt_generic19 (centeredVec19 xs) idx hIdxCs
   have hcMem : cVal ∈ centeredVec19 xs := getElem?_mem19 (centeredVec19 xs) idx cVal hcOpt
   have hcSqLe : cVal * cVal ≤ centeredVarSum19 xs := mem_sq_le_sumSqList19 hcMem
-  let sigmaHat := fullLayerNormDenom19 epsVar xs
+  let sigmaHat := intSqrtFloor19 (centeredVarSum19 xs + epsVar)
+  have hSigHatPos : 0 < sigmaHat := hSigPos
   have hBrHi : centeredVarSum19 xs + epsVar < (sigmaHat + 1) * (sigmaHat + 1) := hBr.2.2
   have hcAbsLe : iabs cVal ≤ sigmaHat :=
     iabs_le_of_sq_lt_succ_sq19 cVal sigmaHat (by omega) (by omega)
@@ -1296,7 +1320,6 @@ theorem fullLayerNorm19_endToEnd_shift_invariance_and_boundedness
     rw [if_neg hNotLe]
     dsimp only
     rw [hcOpt]
-    rfl
   · have htri := iabs_add_le beta (Delta.nearest (sigmaHat * S) (gamma * cVal))
     omega
 
@@ -1360,8 +1383,16 @@ theorem spineFullLayerNormCoord19_scale_independent_bound
     rw [nat_mul_cast_int19 (sigmaNat + 1) (sigmaNat + 1)]
     have hc : ((sigmaNat + 1 : Nat) : Int) = sigma + 1 := by dsimp only [sigma]; omega
     rw [hc]
+  have hVarLtNat : fullLayerNormVarNat19 xs < (sigmaNat + 1) * (sigmaNat + 1) := by
+    dsimp only [sigmaNat] at hSigBr ⊢
+    omega
+  have hVarLtInt : (fullLayerNormVarNat19 xs : Int) <
+      (((sigmaNat + 1) * (sigmaNat + 1) : Nat) : Int) := by
+    omega
+  rw [hSuccSqCast] at hVarLtInt
+  have hCiSqLt : ci * ci < (sigma + 1) * (sigma + 1) := by omega
   have hCiAbsLe : iabs ci ≤ sigma :=
-    iabs_le_of_sq_lt_succ_sq19 ci sigma (by dsimp only [sigma]; omega) (by omega)
+    iabs_le_of_sq_lt_succ_sq19 ci sigma (by dsimp only [sigma]; omega) hCiSqLt
   let S := effScale19 scaleDiv
   have hSPos : 0 < S := effScale19_pos scaleDiv
   have hDenPos : 0 < sigma * S := by
@@ -1501,7 +1532,6 @@ theorem checkedLayerNormVecFast19_equiv_and_widened_accBits
     unfold layerNormAccBits19
     have hExp : bw + 2 * kBits + 2 = ((bw + kBits) + kBits) + 2 := by omega
     rw [hExp, nat_pow2_add19 ((bw + kBits) + kBits) 2, nat_pow2_add19 (bw + kBits) kBits]
-    rfl
   have hCapEq : cap = (P * K) * 4 := by
     dsimp only [cap, P, K]
     rw [hCapNatEq, nat_mul_cast_int19 (2 ^ (bw + kBits) * 2 ^ kBits) 4,
@@ -1616,8 +1646,6 @@ theorem checkedLayerNormVecFast19_equiv_and_widened_accBits
     unfold checkedLayerNormCoord19
     have hNotLe : ¬ (epsVar ≤ 0) := by omega
     rw [if_neg hNotLe]
-    dsimp only
-    cases (centeredVec19 xs)[idx]? <;> rfl
 
 /-- Singular boundary counterexample as `sigma → 0+`:
     Across `( +delta, -delta )` vs `( -delta, +delta )` around `sigma = 0`, the unguarded
@@ -1755,8 +1783,9 @@ theorem constructiveSpline19_pointwise_error_bound
       split_sampleTail19 fSample (Cell18.den stepPred) m j a hj
     unfold compileConstructiveSpline19
     dsimp only
-    rw [hEqj, ← hLenj]
-    rw [Synth18.grid stepPred a (fSample a) lj tailj 0]
+    have hGrid := Synth18.grid stepPred a (fSample a) lj tailj 0
+    rw [hLenj] at hGrid
+    rw [hEqj, hGrid]
     exact hLastj
   · dsimp only
     let d := Cell18.den stepPred
@@ -1914,7 +1943,9 @@ theorem constructiveSpline19_lipschitz_error_bound
     have hid2 : L * (4 * (t * (d - t))) = 2 * (2 * L * t * (d - t)) := by
       grind
     omega
-  dsimp only
+  dsimp only [d, xj] at hBase hHalf2 hQuadL ⊢
+  have h2Eta : 2 * (Cell18.den stepPred * etaKnot) = 2 * Cell18.den stepPred * etaKnot := by
+    rw [Int.mul_assoc]
   refine ⟨hBase, ?_⟩
   omega
 
@@ -1959,6 +1990,7 @@ private theorem intSqrtNat19_mono_and_lip (n1 n2 : Nat) (hle : n1 ≤ n2) :
     · have hge : s2 + 1 ≤ s1 := by omega
       have hm1 := Nat.mul_le_mul_left (s2 + 1) hge
       have hm2 := Nat.mul_le_mul_right s1 hge
+      dsimp only [s1, s2] at hge hm1 hm2 ⊢
       omega
   refine ⟨hMono, ?_⟩
   by_cases hCmp : s1 + 1 ≤ s2
@@ -2066,8 +2098,12 @@ theorem compileSqrtKnots19_length_and_local_defect
   have hXjBounds : 0 ≤ xj ∧ xj + d ≤ varLo + d * (m : Int) := by
     rw [Int.mul_add, Int.mul_one] at hMulJ
     omega
-  have hXjCap : xj.toNat < (2 ^ accBits) * (2 ^ accBits) := by omega
-  have hXjDCap : (xj + d).toNat < (2 ^ accBits) * (2 ^ accBits) := by omega
+  have hXjCap : xj.toNat < (2 ^ accBits) * (2 ^ accBits) := by
+    dsimp only [d, xj] at hXjBounds hdPos ⊢
+    omega
+  have hXjDCap : (xj + d).toNat < (2 ^ accBits) * (2 ^ accBits) := by
+    dsimp only [d, xj] at hXjBounds hdPos ⊢
+    omega
   have hFast0 : sqrtFastSample19 accBits xj = intSqrtFloor19 xj := by
     unfold sqrtFastSample19 intSqrtFloor19
     rw [(intSqrtFastNat19_eq_intSqrtNat19 accBits xj.toNat hXjCap).1]
@@ -2127,7 +2163,7 @@ theorem compileSqrtKnots19_length_and_local_defect
     omega
   refine ⟨hKnotsLen, hGlobalLip, ?_⟩
   unfold compileSqrtSplineCode19
-  dsimp only [d, xj] at hBase ⊢
+  dsimp only [d, xj] at hBase hHalf2 hQuad2 ⊢
   omega
 
 /-- Exact integer second-difference sum matching `Cell18.variation (Synth18.knots d a z p ys)`. -/
@@ -2195,6 +2231,7 @@ theorem spline_m_independent_variation_and_lipschitz_bound
     rw [Int.mul_add] at hTail
     have hFactor : L_lip * d + MW_curv * d + 2 * d = (L_lip + MW_curv + 2) * d := by
       rw [Int.add_mul, Int.add_mul]
+    dsimp only [d] at hFactor ⊢
     omega
   refine ⟨hVar, ?_⟩
   simp only [Synth18.compile, Cell18.run]
@@ -2340,7 +2377,7 @@ theorem spline_O1_direct_lookup_eq_full_scan
         have hqEqM : q = (m : Int) := by omega
         rw [hqEqM] at hDivMod
         have hiRight : i = x0 + d * (m : Int) := by
-          dsimp only [d, m, ysne] at hHi ⊢
+          dsimp only [d, m, ysne] at hHi hDivMod hr0 ⊢
           omega
         have hmCast : ((m - 1 : Nat) : Int) = (m : Int) - 1 := by omega
         rw [hmCast, Int.mul_sub, Int.mul_one, hiRight]

@@ -68,7 +68,8 @@ theorem finiteInjectionBound19 {m n : Nat} (f : Fin m → Fin n)
           unfold shrink at eq
           split at eq <;> split at eq <;> omega
         have e : up i = up j := hInj (up i) (up j) (Fin.ext ve)
-        exact Fin.ext (congrArg Fin.val e)
+        have hv : (up i).val = (up j).val := congrArg Fin.val e
+        exact Fin.ext hv
       exact Nat.succ_le_succ (ih g gi)
 
 /-- Finite pigeonhole collision theorem: any map `Fin m -> Fin n` with `n < m` collides. -/
@@ -89,6 +90,10 @@ private theorem zero_mul_nat (b : Nat) : 0 * b = 0 := by
   induction b with
   | zero => rfl
   | succ b ih => rw [Nat.mul_succ, ih]
+
+private theorem lt_of_lt_eq_nat {a b c : Nat} (hLt : a < b) (hEq : b = c) : a < c := by
+  subst hEq
+  exact hLt
 
 private theorem nat_mul_cast_int (a b : Nat) : ((a * b : Nat) : Int) = (a : Int) * (b : Int) := by
   induction b with
@@ -460,7 +465,7 @@ theorem hellyThreePointGapCounterexample19 :
       let u1 : Fin M := ⟨1, by omega⟩
       have hne : u0 ≠ u1 := by
         intro heq
-        have hv := congrArg Fin.val heq
+        have hv : (0 : Nat) = 1 := congrArg Fin.val heq
         omega
       exact False.elim (hDisj u0 u1 hne (hPair (w u0) (w u1)))
     · omega
@@ -469,8 +474,8 @@ theorem hellyThreePointGapCounterexample19 :
     let a0 : Fin 3 := dec c0
     have hEncEq : enc a0 = c0 := by
       apply Fin.ext
-      have hlt := (enc a0).isLt
-      rw [Nat.pow_zero] at hlt
+      have hlt : (enc a0).val < 1 := lt_of_lt_eq_nat (enc a0).isLt (Nat.pow_zero 2)
+      have hc0 : c0.val = 0 := rfl
       omega
     have hBad := hFit a0
     rw [hEncEq] at hBad
@@ -482,10 +487,17 @@ theorem hellyThreePointGapCounterexample19 :
             fun c => if c.val = 0 then ⟨2, by decide⟩ else ⟨0, by decide⟩, ?_⟩
     intro i
     by_cases h2 : i.val = 2
-    · simp only [h2, ↓reduceIte, hellyThreePointLoss19]
-      omega
-    · simp only [h2, ↓reduceIte, hellyThreePointLoss19]
-      omega
+    · rw [if_pos h2]
+      change hellyThreePointLoss19 i ⟨0, by decide⟩ ≤ 0
+      unfold hellyThreePointLoss19
+      have hne0 : i.val ≠ 0 := by dsimp only; omega
+      rw [if_neg hne0]
+      exact Int.le_refl 0
+    · rw [if_neg h2]
+      change hellyThreePointLoss19 i ⟨2, by decide⟩ ≤ 0
+      unfold hellyThreePointLoss19
+      rw [if_neg h2]
+      exact Int.le_refl 0
 
 /-- Binary vector encoder `(Fin n -> Bool) -> Nat` below `2^n`. -/
 def encodeBits19 : (n : Nat) → (Fin n → Bool) → Nat
@@ -529,7 +541,6 @@ private theorem encodeBits19_decodeBits19 :
       apply encodeBits19_congr k
       intro i
       simp only [decodeBits19]
-      exact congrArg (decodeBits19 k (m / 2)) (Fin.ext rfl)
     have hRec : encodeBits19 k (decodeBits19 k (m / 2)) = m / 2 :=
       encodeBits19_decodeBits19 k (m / 2) (by omega)
     rw [hHead, hShift, hRec]
@@ -663,6 +674,7 @@ private theorem natSumFin19_indicator :
       have hRec := natSumFin19_indicator m tPrev val
       change natSumFin19 m (fun i => if tPrev.val = i.val then val else 0) + 0 = val
       rw [hRec]
+      omega
 
 private theorem natSumList19_swap_fin {α : Type} (xs : List α) (M : Nat) (g : α → Fin M → Nat) :
     natSumList19 xs (fun x => natSumFin19 M (g x)) =
@@ -822,55 +834,69 @@ private def maskedCount19 {Q : Type} (qs : List Q) (mask : Q → Bool) : Nat :=
 private def maskedWeight19 {Q : Type} (qs : List Q) (fw : Q → Nat) (mask : Q → Bool) : Nat :=
   natSumList19 qs (fun q => if mask q then fw q else 0)
 
+private theorem natSumList19_const_zero {α : Type} :
+    ∀ (xs : List α), natSumList19 xs (fun _ => 0) = 0
+  | [] => rfl
+  | _ :: rest => by
+    simp only [natSumList19]
+    rw [natSumList19_const_zero rest]
+
+private theorem maskedWeight19_zero_of_count_zero {Q : Type} :
+    ∀ (qs : List Q) (fw : Q → Nat) (mask : Q → Bool),
+      maskedCount19 qs mask ≤ 0 → maskedWeight19 qs fw mask = 0
+  | [], _, _, _ => rfl
+  | q :: qs, fw, mask, hCnt => by
+    unfold maskedCount19 at hCnt
+    unfold maskedWeight19
+    simp only [natSumList19] at hCnt ⊢
+    cases hm : mask q with
+    | true =>
+      rw [hm] at hCnt
+      dsimp only at hCnt
+      omega
+    | false =>
+      rw [hm] at hCnt ⊢
+      dsimp only at hCnt ⊢
+      have hTail : maskedCount19 qs mask ≤ 0 := by
+        unfold maskedCount19
+        omega
+      rw [maskedWeight19_zero_of_count_zero qs fw mask hTail]
+
 private theorem maskedWeight19_le_topKSum19 {Q : Type} :
     ∀ (qs : List Q) (fw : Q → Nat) (mask : Q → Bool) (k : Nat),
       SortedGe19 (qs.map fw) →
       maskedCount19 qs mask ≤ k →
       maskedWeight19 qs fw mask ≤ topKSum19 k (qs.map fw)
-  | [], _, _, k, _, _ => by cases k <;> simp [maskedWeight19, natSumList19, topKSum19]
-  | q :: qs, fw, mask, 0, _hSort, hCnt => by
-    simp only [maskedCount19, natSumList19] at hCnt
-    cases hm : mask q with
-    | true => simp [hm] at hCnt
-    | false =>
-      simp only [hm] at hCnt
-      simp only [maskedWeight19, natSumList19, hm, List.map_cons, topKSum19]
-      have hSub : ∀ q' ∈ qs, (if mask q' then fw q' else 0) = 0 := by
-        clear _hSort
-        induction qs with
-        | nil => intro _ h; simp at h
-        | cons r rs ihr =>
-          simp only [natSumList19] at hCnt
-          intro q' hq'
-          rcases List.mem_cons.mp hq' with rfl | htail
-          · cases hr : mask r with
-            | true => simp [hr] at hCnt
-            | false => rfl
-          · apply ihr
-            · cases hr : mask r <;> simp [hr] at hCnt <;> omega
-            · exact htail
-      have hZero : natSumList19 qs (fun q' => if mask q' then fw q' else 0) = 0 := by
-        induction qs with
-        | nil => rfl
-        | cons r rs ihr =>
-          simp only [natSumList19]
-          rw [hSub r (by simp), ihr (fun q' hq' => hSub q' (by simp [hq']))]
-      omega
+  | qs, fw, mask, 0, _, hCnt => by
+    rw [maskedWeight19_zero_of_count_zero qs fw mask hCnt]
+    exact Nat.zero_le _
+  | [], _, _, _ + 1, _, _ => by
+    simp only [maskedWeight19, natSumList19, List.map_nil, topKSum19]
+    exact Nat.le_refl 0
   | q :: qs, fw, mask, k + 1, hSort, hCnt => by
     simp only [List.map_cons] at hSort ⊢
     cases hSort with
     | cons _ _ hHead hTail =>
-      simp only [maskedCount19, natSumList19] at hCnt
-      simp only [maskedWeight19, natSumList19, topKSum19]
+      unfold maskedCount19 at hCnt
+      unfold maskedWeight19
+      simp only [natSumList19, topKSum19] at hCnt ⊢
       cases hm : mask q with
       | true =>
-        simp only [hm, ↓reduceIte] at hCnt ⊢
-        have ih := maskedWeight19_le_topKSum19 qs fw mask k hTail (by omega)
+        rw [hm] at hCnt ⊢
+        dsimp only at hCnt ⊢
+        have hCntTail : maskedCount19 qs mask ≤ k := by
+          unfold maskedCount19
+          omega
+        have ih := maskedWeight19_le_topKSum19 qs fw mask k hTail hCntTail
         unfold maskedWeight19 at ih
         omega
       | false =>
-        simp only [hm] at hCnt ⊢
-        have ih := maskedWeight19_le_topKSum19 qs fw mask (k + 1) hTail (by omega)
+        rw [hm] at hCnt ⊢
+        dsimp only at hCnt ⊢
+        have hCntTail : maskedCount19 qs mask ≤ k + 1 := by
+          unfold maskedCount19
+          omega
+        have ih := maskedWeight19_le_topKSum19 qs fw mask (k + 1) hTail hCntTail
         have hStep := topKSum19_succ_le_head_add (qs.map fw) k (fw q) hHead
         unfold maskedWeight19 at ih
         omega
@@ -906,12 +932,9 @@ private theorem maskedCount19_any_le {Q α : Type} (qs : List Q) (bEps : Nat)
       (∀ c ∈ cs, maskedCount19 qs (fun q => compat q c) ≤ bEps) →
       maskedCount19 qs (fun q => cs.any (fun c => compat q c)) ≤ cs.length * bEps
   | [], _ => by
-    have hZero : maskedCount19 qs (fun _ => false) = 0 := by
-      unfold maskedCount19
-      induction qs with
-      | nil => rfl
-      | cons _ rest ih => simp [natSumList19, ih]
-    simpa using hZero
+    change natSumList19 qs (fun _ => 0) ≤ List.length ([] : List α) * bEps
+    rw [natSumList19_const_zero]
+    exact Nat.zero_le _
   | c :: cs, hOne => by
     have hPoint : maskedCount19 qs (fun q => (c :: cs).any (fun d => compat q d)) ≤
         maskedCount19 qs (fun q => compat q c) +
@@ -920,7 +943,10 @@ private theorem maskedCount19_any_le {Q α : Type} (qs : List Q) (bEps : Nat)
       rw [← natSumList19_add]
       apply natSumList19_le
       intro q _hq
-      cases compat q c <;> cases cs.any (fun d => compat q d) <;> simp
+      change (if (compat q c || cs.any (fun d => compat q d)) = true then 1 else 0) ≤
+        (if compat q c = true then 1 else 0) +
+        (if cs.any (fun d => compat q d) = true then 1 else 0)
+      cases compat q c <;> cases cs.any (fun d => compat q d) <;> decide
     have hHead := hOne c (by simp)
     have hTail := maskedCount19_any_le qs bEps compat cs (fun d hd => hOne d (by simp [hd]))
     rw [List.length_cons, Nat.succ_mul]
@@ -952,8 +978,9 @@ private theorem natSumList19_unique_hit {Q : Type} (beqQ : Q → Q → Bool)
         induction qs with
         | nil => rfl
         | cons r rs ihr =>
-          simp only [natSumList19, hDisj r (by simp)]
-          rw [ihr (fun q' hq' => hDisj q' (by simp [hq']))]
+          simp only [natSumList19]
+          rw [hDisj r (by simp), ihr (fun q' hq' => hDisj q' (by simp [hq']))]
+          rfl
       rw [hZero]
       omega
     · have hNotHead : beqQ target q = false := by
@@ -970,9 +997,7 @@ private theorem natSumList19_swap_list {α β : Type} (xs : List α) (ys : List 
   induction xs with
   | nil =>
     simp only [natSumList19]
-    induction ys with
-    | nil => rfl
-    | cons _ rest ih => simp [natSumList19, ih]
+    exact (natSumList19_const_zero ys).symm
   | cons x rest ih =>
     simp only [natSumList19, ih]
     exact (natSumList19_add ys (g x) (fun y => natSumList19 rest (fun z => g z y))).symm
@@ -1017,15 +1042,14 @@ theorem discreteFanoTopMassFloor19 {Sample Q Action : Type}
       rw [← natSumList19_swap_list]
       apply congrArg (natSumList19 qs)
       funext q
-      cases hm : mask q with
+      cases mask q with
       | true =>
-        simp only [hm, ↓reduceIte, Bool.true_and]
+        dsimp only
+        have hTrueAnd : ∀ (b : Bool), (true && b) = b := fun b => by cases b <;> rfl
+        simp only [hTrueAnd]
       | false =>
-        simp only [hm, Bool.false_and]
-        clear hSorted hMaskLeTop hCount
-        induction samples with
-        | nil => rfl
-        | cons _ rest ih => simp [natSumList19, ih]
+        dsimp only
+        exact (natSumList19_const_zero samples).symm
     rw [hRewriteMask]
     unfold totalWeight19 errWeight19
     rw [← natSumList19_add]
@@ -1042,14 +1066,18 @@ theorem discreteFanoTopMassFloor19 {Sample Q Action : Type}
         apply natSumList19_le
         intro q _hq
         cases hb : beqQ (cls x) q with
-        | false => simp
+        | false =>
+          have hFalse : (mask q && false) = false := by cases mask q <;> rfl
+          rw [hFalse]
+          exact Nat.le_refl 0
         | true =>
           have hqEq : cls x = q := hEqQ (cls x) q hb
-          rw [← hqEq, hMaskTrue, Bool.true_and, hReflQ (cls x)]
+          rw [← hqEq, hMaskTrue]
           exact Nat.le_refl _
       omega
     · rw [if_neg hOk]
       omega
+  dsimp only [fiberWt] at hMaskLeTop ⊢
   omega
 
 /-- Executable binary prefix test on `List Bool`. -/
@@ -1243,7 +1271,7 @@ private theorem finCodesList19_prefixFree :
       obtain ⟨j, rfl⟩ := mem_finCodesList19 m (fun i => code ⟨i.val, by omega⟩) d hd
       have hne1 : (⟨m, by omega⟩ : Fin (m + 1)) ≠ ⟨j.val, by omega⟩ := by
         intro heq
-        have hv := congrArg Fin.val heq
+        have hv : m = j.val := congrArg Fin.val heq
         have hjlt := j.isLt
         omega
       exact ⟨hPF _ _ hne1, hPF _ _ hne1.symm⟩
@@ -1289,18 +1317,19 @@ private theorem nat_succ_le_pow2 (m : Nat) : m + 1 ≤ 2 ^ m := by
     whenever `0 <= M0 + k` (tight with equality at both `k = 0` and `k = 1`). -/
 theorem intExp2Tangent19 (M0 : Nat) (k : Int) (hNonneg : 0 ≤ (M0 : Int) + k) :
     (1 + k) * ((2 ^ M0 : Nat) : Int) ≤ ((2 ^ ((M0 : Int) + k).toNat : Nat) : Int) := by
+  have hPosM0 : 0 < 2 ^ M0 := pow2_pos M0
   by_cases hk : 0 ≤ k
-  · let m : Nat := k.toNat
-    have hmNat : m + 1 ≤ 2 ^ m := nat_succ_le_pow2 m
-    have hmInt : 1 + k ≤ ((2 ^ m : Nat) : Int) := by omega
+  · have hmNat : k.toNat + 1 ≤ 2 ^ k.toNat := nat_succ_le_pow2 k.toNat
+    have hmInt : 1 + k ≤ ((2 ^ k.toNat : Nat) : Int) := by omega
     have hMul : (1 + k) * ((2 ^ M0 : Nat) : Int) ≤
-        ((2 ^ m : Nat) : Int) * ((2 ^ M0 : Nat) : Int) :=
+        ((2 ^ k.toNat : Nat) : Int) * ((2 ^ M0 : Nat) : Int) :=
       Int.mul_le_mul_of_nonneg_right hmInt (by omega)
-    rw [int_pow2_add m M0] at hMul
-    have hExpEq : m + M0 = ((M0 : Int) + k).toNat := by omega
+    rw [int_pow2_add k.toNat M0] at hMul
+    have hExpEq : k.toNat + M0 = ((M0 : Int) + k).toNat := by omega
     rw [hExpEq] at hMul
     exact hMul
-  · have hNeg : (1 + k) * ((2 ^ M0 : Nat) : Int) ≤ 0 * ((2 ^ M0 : Nat) : Int) :=
+  · have hPosTgt : 0 < 2 ^ ((M0 : Int) + k).toNat := pow2_pos ((M0 : Int) + k).toNat
+    have hNeg : (1 + k) * ((2 ^ M0 : Nat) : Int) ≤ 0 * ((2 ^ M0 : Nat) : Int) :=
       Int.mul_le_mul_of_nonneg_right (by omega : 1 + k ≤ 0) (by omega)
     rw [Int.zero_mul] at hNeg
     omega
@@ -1455,7 +1484,11 @@ theorem prefixFreeBoundedFiberBitFloor19 {Sample : Type}
     have hExp : ((M0 : Int) + (((r - m : Nat) : Int) - ((code (enc x)).length : Int))).toNat =
         Lmax - (code (enc x)).length := by omega
     rw [hExp] at hTan
-    rw [Int.mul_assoc]
+    have hAssocSub :
+        1 + ((r - m : Nat) : Int) - ((code (enc x)).length : Int) =
+        1 + (((r - m : Nat) : Int) - ((code (enc x)).length : Int)) := by
+      omega
+    rw [hAssocSub, Int.mul_assoc]
     exact Int.mul_le_mul_of_nonneg_left hTan (by omega : 0 ≤ (w x : Int))
   have hPartition : intSumList19 samples
       (fun x => (w x : Int) * ((2 ^ (Lmax - (code (enc x)).length) : Nat) : Int)) =
@@ -1508,6 +1541,7 @@ theorem prefixFreeBoundedFiberBitFloor19 {Sample : Type}
           ((2 ^ m : Nat) : Int) := by
         have hNat := hFiberCap i
         omega
+      have hPosPow : 0 < 2 ^ (Lmax - (code i).length) := pow2_pos (Lmax - (code i).length)
       rw [Int.mul_comm ((2 ^ (Lmax - (code i).length) : Nat) : Int)]
       exact Int.mul_le_mul_of_nonneg_right hci (by omega)
     rw [intSumFin19_mul_right, ← intSumFin19_natCast] at hFib
@@ -1515,6 +1549,7 @@ theorem prefixFreeBoundedFiberBitFloor19 {Sample : Type}
         ((2 ^ Lmax : Nat) : Int) := by
       have hk := kraftInequalityFin19 code Lmax hPrefixFree hLen
       omega
+    have hPosPowM : 0 < 2 ^ m := pow2_pos m
     have hKraftMul : (natSumFin19 M (fun i => 2 ^ (Lmax - (code i).length)) : Int) * ((2 ^ m : Nat) : Int) ≤
         ((2 ^ Lmax : Nat) : Int) * ((2 ^ m : Nat) : Int) :=
       Int.mul_le_mul_of_nonneg_right hKraft (by omega)
@@ -1555,11 +1590,14 @@ theorem prefixFreeBoundedFiberBitFloor19 {Sample : Type}
     induction samples with
     | nil => rfl
     | cons x rest ih =>
-      simp only [natSumList19, intSumList19, ← ih]
-      have hMulCast : ((w x * (code (enc x)).length : Nat) : Int) =
-          (w x : Int) * ((code (enc x)).length : Int) :=
-        nat_mul_cast_int (w x) (code (enc x)).length
-      omega
+      simp only [natSumList19, intSumList19]
+      have hAddCast :
+          ((w x * (code (enc x)).length +
+            natSumList19 rest (fun y => w y * (code (enc y)).length) : Nat) : Int) =
+          ((w x * (code (enc x)).length : Nat) : Int) +
+          (natSumList19 rest (fun y => w y * (code (enc y)).length) : Int) := by
+        omega
+      rw [hAddCast, nat_mul_cast_int, ih]
   have hLhsCast : (((r - m) * (2 ^ r) : Nat) : Int) =
       ((2 ^ r : Nat) : Int) * ((r - m : Nat) : Int) := by
     rw [Nat.mul_comm (r - m) (2 ^ r)]
@@ -1604,8 +1642,9 @@ theorem kraftCsiszarRateDistortionConverse19 {Sample Action : Type}
     have hExp : ((M0 : Int) + k).toNat = e2 x (dec (enc x)) + (Lmax - (code (enc x)).length) := by
       unfold M0 k e2
       omega
-    rw [hExp, ← int_pow2_add] at hTan
-    rw [Int.mul_assoc, Int.mul_assoc]
+    rw [hExp, ← int_pow2_add (e2 x (dec (enc x))) (Lmax - (code (enc x)).length)] at hTan
+    dsimp only [k] at hTan
+    rw [Int.mul_assoc (w x : Int), Int.mul_assoc (w x : Int)]
     exact Int.mul_le_mul_of_nonneg_left hTan (by omega : 0 ≤ (w x : Int))
   have hPartition : intSumList19 samples (fun x =>
       ((w x : Int) * ((2 ^ (e2 x (dec (enc x))) : Nat) : Int)) *
@@ -1664,6 +1703,7 @@ theorem kraftCsiszarRateDistortionConverse19 {Sample Action : Type}
     have hRhs : ((totalWeight19 samples w * (2 ^ S0) : Nat) : Int) =
         (totalWeight19 samples w : Int) * ((2 ^ S0 : Nat) : Int) :=
       nat_mul_cast_int (totalWeight19 samples w) (2 ^ S0)
+    dsimp only [e2] at hLhs ⊢
     omega
   have hStep2 : intSumFin19 M (fun i =>
       intSumList19 samples (fun x =>
@@ -1692,13 +1732,16 @@ theorem kraftCsiszarRateDistortionConverse19 {Sample Action : Type}
         intro x _hx
         by_cases hi : (enc x).val = i.val
         · rw [if_pos hi]; exact Int.le_refl _
-        · rw [if_neg hi]; exact Int.mul_nonneg (by omega) (by omega)
+        · rw [if_neg hi]
+          have hp1 : 0 < 2 ^ (e2 x (dec i)) := pow2_pos (e2 x (dec i))
+          exact Int.mul_nonneg (by omega) (by omega)
       have hCapI : intSumList19 samples (fun x =>
           if (enc x).val = i.val
           then (w x : Int) * ((2 ^ (e2 x (dec i)) : Nat) : Int)
           else 0) ≤
           (totalWeight19 samples w : Int) * ((2 ^ S0 : Nat) : Int) :=
         Int.le_trans hSub (hDualInt (dec i))
+      have hp2 : 0 < 2 ^ (Lmax - (code i).length) := pow2_pos (Lmax - (code i).length)
       rw [Int.mul_comm ((2 ^ (Lmax - (code i).length) : Nat) : Int)]
       exact Int.mul_le_mul_of_nonneg_right hCapI (by omega)
     rw [intSumFin19_mul_right, ← intSumFin19_natCast] at hDropFilter
@@ -1706,6 +1749,7 @@ theorem kraftCsiszarRateDistortionConverse19 {Sample Action : Type}
         ((2 ^ Lmax : Nat) : Int) := by
       have hk := kraftInequalityFin19 code Lmax hPrefixFree hLen
       omega
+    have hp3 : 0 < 2 ^ S0 := pow2_pos S0
     have hNonnegW : 0 ≤ (totalWeight19 samples w : Int) * ((2 ^ S0 : Nat) : Int) :=
       Int.mul_nonneg (by omega) (by omega)
     have hKraftMul := Int.mul_le_mul_of_nonneg_right hKraft hNonnegW
@@ -1791,7 +1835,9 @@ theorem refuteDifferentialEntropyMisuse19 {X Y Action : Type}
         Classical.choose_spec (⟨x, rfl⟩ : ∃ x0 : X, rescale x0 = rescale x)
       have hEq : Classical.choose (⟨x, rfl⟩ : ∃ x0 : X, rescale x0 = rescale x) = x :=
         hRescaleInj _ x hSpec
-      rw [hLossInv x, hEq]
+      rw [hLossInv x]
+      dsimp only
+      rw [hEq]
       exact hFitX x
   · intro k1 k2
     unfold dyadicDiffEntropy19
@@ -1854,7 +1900,7 @@ private theorem mapSucc_pairwiseNe (k : Nat) :
     refine ⟨?_, mapSucc_pairwiseNe k xs h.2⟩
     intro y hy heq
     obtain ⟨j, hjMem, rfl⟩ := List.mem_map.mp hy
-    have hv := congrArg Fin.val heq
+    have hv : x.val + 1 = j.val + 1 := congrArg Fin.val heq
     have hxEq : x = j := Fin.ext (by omega)
     exact h.1 j hjMem hxEq
 
@@ -1866,30 +1912,8 @@ private theorem finList19_pairwiseNe :
     refine ⟨?_, mapSucc_pairwiseNe k (finList19 k) (finList19_pairwiseNe k)⟩
     intro y hy heq
     obtain ⟨j, _, rfl⟩ := List.mem_map.mp hy
-    have hv := congrArg Fin.val heq
+    have hv : 0 = j.val + 1 := congrArg Fin.val heq
     omega
-
-private theorem allPos_skewedWeightSum {N : Nat} (Mbig : Nat) :
-    ∀ (ls : List (Fin (1 + N))),
-      (∀ u ∈ ls, 0 < u.val) →
-      natSumList19 ls (fun i => if i.val = 0 then Mbig else 1) = ls.length
-  | [], _ => rfl
-  | u :: us, hPos => by
-    simp only [natSumList19, List.length_cons]
-    have hu : u.val ≠ 0 := by
-      have h0 := hPos u (by simp)
-      omega
-    rw [if_neg hu, allPos_skewedWeightSum Mbig us (fun v hv => hPos v (by simp [hv]))]
-    omega
-
-private theorem skewedTailWeightSum_eq (K Mbig : Nat) :
-    natSumList19 ((finList19 K).map (fun j : Fin K => (⟨j.val + 1, by omega⟩ : Fin (1 + K))))
-      (fun i => if i.val = 0 then Mbig else 1) = K := by
-  rw [allPos_skewedWeightSum Mbig _ ?_, List.length_map, finList19_length]
-  intro u hu
-  obtain ⟨j, _, rfl⟩ := List.mem_map.mp hu
-  dsimp only
-  omega
 
 /-- Anti-Misuse Theorem 2b (Refutation of Empirical Power-Law via Skewed `99.99%` Legal Tail):
     (1) When `Mbig = 9999 * 2^r`, `99.99%` of total probability mass sits on default class `0`
@@ -1908,24 +1932,66 @@ theorem refutePowerLawSkewedAuthorityTail19
           skewedAuthorityLoss19 r Lcat i (dec (enc i))) <
       ((1 + 2 ^ (r - 1) : Nat) : Int) * Lcat) :
     (let m9999 := 9999 * (2 ^ r)
-     10000 * skewedAuthorityWeight19 r m9999 ⟨0, by omega⟩ =
+     10000 * skewedAuthorityWeight19 r m9999 ⟨0, by have hp := pow2_pos r; omega⟩ =
        9999 * totalWeight19 (finList19 (1 + 2 ^ r)) (skewedAuthorityWeight19 r m9999)) ∧
     r ≤ Ccut := by
+  have hOnes : ∀ (ls : List (Fin (1 + 2 ^ r))), natSumList19 ls (fun _ => 1) = ls.length := by
+    intro ls
+    induction ls with
+    | nil => rfl
+    | cons _ rest ih => simp only [natSumList19, List.length_cons, ih]; omega
   refine ⟨?_, ?_⟩
   · dsimp only
-    unfold totalWeight19 skewedAuthorityWeight19
-    simp only [finList19, natSumList19, ↓reduceIte]
-    rw [skewedTailWeightSum_eq (2 ^ r) (9999 * 2 ^ r)]
+    let m9999 : Nat := 9999 * (2 ^ r)
+    let ls : List (Fin (1 + 2 ^ r)) := finList19 (1 + 2 ^ r)
+    let z0 : Fin (1 + 2 ^ r) := ⟨0, by have hp := pow2_pos r; omega⟩
+    have hHit1 : natSumList19 ls (fun i => if decide (z0.val = i.val) then 1 else 0) = 1 :=
+      natSumList19_unique_hit
+        (fun u v : Fin (1 + 2 ^ r) => decide (u.val = v.val))
+        (fun _ => by simp only [decide_eq_true_eq])
+        (fun _ _ h => Fin.ext (of_decide_eq_true h))
+        ls z0 1 (finList19_pairwiseNe (1 + 2 ^ r)) (mem_finList19 (1 + 2 ^ r) z0)
+    have hHitM : natSumList19 ls (fun i => if decide (z0.val = i.val) then m9999 else 0) = m9999 :=
+      natSumList19_unique_hit
+        (fun u v : Fin (1 + 2 ^ r) => decide (u.val = v.val))
+        (fun _ => by simp only [decide_eq_true_eq])
+        (fun _ _ h => Fin.ext (of_decide_eq_true h))
+        ls z0 m9999 (finList19_pairwiseNe (1 + 2 ^ r)) (mem_finList19 (1 + 2 ^ r) z0)
+    have hLenLs : natSumList19 ls (fun _ => 1) = 1 + 2 ^ r := by
+      rw [hOnes ls, finList19_length]
+    have hSplitSum :
+        natSumList19 ls (skewedAuthorityWeight19 r m9999) +
+        natSumList19 ls (fun i => if decide (z0.val = i.val) then 1 else 0) =
+        natSumList19 ls (fun i => if decide (z0.val = i.val) then m9999 else 0) +
+        natSumList19 ls (fun _ => 1) := by
+      rw [← natSumList19_add, ← natSumList19_add]
+      apply congrArg (natSumList19 ls)
+      funext i
+      unfold skewedAuthorityWeight19
+      by_cases hi : i.val = 0
+      · have hDec : decide (z0.val = i.val) = true := by
+          simp only [decide_eq_true_eq]
+          dsimp only [z0]
+          exact hi.symm
+        rw [if_pos hi, hDec]
+        rfl
+      · have hDec : decide (z0.val = i.val) = false :=
+          Bool.eq_false_iff.mpr (fun ht => hi (of_decide_eq_true ht).symm)
+        rw [if_neg hi, hDec]
+        dsimp only
+        omega
+    rw [hHit1, hHitM, hLenLs] at hSplitSum
+    unfold totalWeight19
+    have hHead0 : skewedAuthorityWeight19 r (9999 * 2 ^ r) z0 = 9999 * 2 ^ r := rfl
+    dsimp only [ls, m9999] at hSplitSum
+    dsimp only [z0] at hHead0
+    rw [hHead0]
+    have hp := pow2_pos r
     omega
   · let samples := finList19 (1 + 2 ^ r)
     let unitW : Fin (1 + 2 ^ r) → Nat := fun _ => 1
     have hUnitTot : totalWeight19 samples unitW = 1 + 2 ^ r := by
       unfold totalWeight19 samples unitW
-      have hOnes : ∀ (ls : List (Fin (1 + 2 ^ r))), natSumList19 ls (fun _ => 1) = ls.length := by
-        intro ls
-        induction ls with
-        | nil => rfl
-        | cons _ rest ih => simp only [natSumList19, List.length_cons, ih]; omega
       rw [hOnes, finList19_length]
     have hUnitBall : ∀ a : Fin (1 + 2 ^ r),
         ballWeight19 samples unitW (skewedAuthorityLoss19 r Lcat) 0 a ≤ 1 := by
@@ -1933,7 +1999,7 @@ theorem refutePowerLawSkewedAuthorityTail19
       unfold ballWeight19 skewedAuthorityLoss19 unitW
       have hHit := natSumList19_unique_hit
         (fun u v : Fin (1 + 2 ^ r) => decide (u.val = v.val))
-        (fun u => by simp only [decide_eq_true_eq])
+        (fun _ => by simp only [decide_eq_true_eq])
         (fun _ _ h => Fin.ext (of_decide_eq_true h))
         samples a 1
         (finList19_pairwiseNe (1 + 2 ^ r))
@@ -1952,7 +2018,7 @@ theorem refutePowerLawSkewedAuthorityTail19
           simp
         · rw [if_neg hxa, if_neg (by omega)]
           exact Nat.zero_le _
-      omega
+      exact Nat.le_trans hLe (Nat.le_of_eq hHit)
     have hFano := (discreteFanoWeightFloor19 samples unitW (skewedAuthorityLoss19 r Lcat) 0
       (2 ^ Ccut) Ccut 1 (Nat.le_refl _) enc dec hUnitBall).1
     rw [hUnitTot, Nat.mul_one] at hFano
@@ -1970,8 +2036,7 @@ theorem refutePowerLawSkewedAuthorityTail19
       unfold skewedAuthorityLoss19 unitW
       by_cases hEq : i.val = (dec (enc i)).val
       · simp [hEq]
-      · simp only [hEq, ↓reduceIte]
-        rw [if_neg (by omega), Int.one_mul]
+      · rw [if_neg hEq, if_neg (by omega)]
         exact Int.mul_le_mul_of_nonneg_right hWi (by omega)
     by_cases hLow : Ccut < r
     · have hPowLe : 2 ^ Ccut ≤ 2 ^ (r - 1) :=
@@ -1979,10 +2044,14 @@ theorem refutePowerLawSkewedAuthorityTail19
       have hPowR : 2 ^ r = 2 ^ (r - 1) * 2 := by
         rw [← Nat.pow_succ]
         exact congrArg (fun t => 2 ^ t) (by omega)
-      have hErrFloor : 1 + 2 ^ (r - 1) ≤ errCnt := by omega
+      have hpPrev : 0 < 2 ^ (r - 1) := pow2_pos (r - 1)
+      have hErrFloor : 1 + 2 ^ (r - 1) ≤ errCnt := by
+        dsimp only [errCnt]
+        omega
       have hErrInt : ((1 + 2 ^ (r - 1) : Nat) : Int) ≤ (errCnt : Int) := by omega
       have hMulFloor : ((1 + 2 ^ (r - 1) : Nat) : Int) * Lcat ≤ (errCnt : Int) * Lcat :=
         Int.mul_le_mul_of_nonneg_right hErrInt (by omega)
+      dsimp only [samples] at hLossGeErr
       omega
     · omega
 
@@ -1999,11 +2068,15 @@ private theorem sameBitProfile19_eq_encode :
   | 0, _, _, _ => rfl
   | k + 1, u, v, h => by
     simp only [sameBitProfile19, Bool.and_eq_true] at h
+    rcases h with ⟨hb, hTail⟩
     have h0 : u ⟨0, by omega⟩ = v ⟨0, by omega⟩ := by
-      have hb := h.1
-      cases hu : u ⟨0, by omega⟩ <;> cases hv : v ⟨0, by omega⟩ <;> simp [hu, hv] at hb ⊢
+      cases hu : u ⟨0, by omega⟩ <;> cases hv : v ⟨0, by omega⟩
+      · rfl
+      · rw [hu, hv] at hb; cases hb
+      · rw [hu, hv] at hb; cases hb
+      · rfl
     simp only [encodeBits19, h0]
-    rw [sameBitProfile19_eq_encode k _ _ h.2]
+    rw [sameBitProfile19_eq_encode k _ _ hTail]
 
 /-- Explicit `n`-clause statutory task loss with tolerance `eps`:
     matching all `n` independent statutory bits incurs loss `0`, any mismatch incurs `eps + 1`. -/
@@ -2092,17 +2165,15 @@ private theorem one_mul_nat (b : Nat) : 1 * b = b := by
   omega
 
 private def splitProdFin19 : {A B : Nat} → Fin (A * B) → Fin A × Fin B
-  | 0, B, u => by
-    have h0 : 0 * B = 0 := zero_mul_nat B
-    exact Fin.elim0 ⟨u.val, by rw [← h0]; exact u.isLt⟩
+  | 0, B, u =>
+    Fin.elim0 ⟨u.val, lt_of_lt_eq_nat u.isLt (zero_mul_nat B)⟩
   | a + 1, B, u =>
     if h : u.val < a * B then
       let sub := splitProdFin19 (A := a) (B := B) ⟨u.val, h⟩
       (⟨sub.1.val, by omega⟩, sub.2)
     else
       (⟨a, by omega⟩, ⟨u.val - a * B, by
-        have hu := u.isLt
-        rw [Nat.succ_mul] at hu
+        have hu : u.val < a * B + B := lt_of_lt_eq_nat u.isLt (Nat.succ_mul a B)
         omega⟩)
 
 private def joinProdNat19 {A B : Nat} (p : Fin A × Fin B) : Nat :=
@@ -2110,9 +2181,8 @@ private def joinProdNat19 {A B : Nat} (p : Fin A × Fin B) : Nat :=
 
 private theorem joinProdNat19_splitProdFin19 :
     ∀ {A B : Nat} (u : Fin (A * B)), joinProdNat19 (splitProdFin19 u) = u.val
-  | 0, B, u => by
-    have h0 : 0 * B = 0 := zero_mul_nat B
-    exact Fin.elim0 ⟨u.val, by rw [← h0]; exact u.isLt⟩
+  | 0, B, u =>
+    Fin.elim0 ⟨u.val, lt_of_lt_eq_nat u.isLt (zero_mul_nat B)⟩
   | a + 1, B, u => by
     dsimp only [splitProdFin19]
     split
@@ -2127,20 +2197,22 @@ private def unpackCube19 : (d : Nat) → (S : Nat) → Fin (S ^ d) → (Fin d �
   | 0, _, _, j => Fin.elim0 j
   | k + 1, S, idx, j =>
     let p := splitProdFin19 (A := S ^ k) (B := S)
-      ⟨idx.val, by rw [← Nat.pow_succ]; exact idx.isLt⟩
+      ⟨idx.val, lt_of_lt_eq_nat idx.isLt (Nat.pow_succ S k)⟩
     if hj : j.val < k then unpackCube19 k S p.1 ⟨j.val, hj⟩
     else p.2
 
 private def packCube19 : (d : Nat) → (B : Nat) → (Fin d → Fin B) → Fin (B ^ d)
-  | 0, _, _ => ⟨0, by rw [Nat.pow_zero]; omega⟩
+  | 0, S, _ => ⟨0, by have h0 : S ^ 0 = 1 := Nat.pow_zero S; omega⟩
   | k + 1, B, coords =>
-    let head := packCube19 k B (fun j => coords ⟨j.val, by omega⟩)
-    let last := coords ⟨k, by omega⟩
-    ⟨head.val * B + last.val, by
-      have h1 : head.val + 1 ≤ B ^ k := by have hLt := head.isLt; omega
-      have h2 : (head.val + 1) * B ≤ (B ^ k) * B := Nat.mul_le_mul_right B h1
-      rw [Nat.add_mul, one_mul_nat, ← Nat.pow_succ] at h2
-      have h3 := last.isLt
+    ⟨(packCube19 k B (fun j => coords ⟨j.val, by omega⟩)).val * B + (coords ⟨k, by omega⟩).val, by
+      have h1 : (packCube19 k B (fun j => coords ⟨j.val, by omega⟩)).val + 1 ≤ B ^ k := by
+        have hLt := (packCube19 k B (fun j => coords ⟨j.val, by omega⟩)).isLt
+        omega
+      have h2 : ((packCube19 k B (fun j => coords ⟨j.val, by omega⟩)).val + 1) * B ≤ (B ^ k) * B :=
+        Nat.mul_le_mul_right B h1
+      rw [Nat.add_mul, one_mul_nat] at h2
+      have hPow : B ^ (k + 1) = (B ^ k) * B := Nat.pow_succ B k
+      have h3 := (coords ⟨k, by omega⟩).isLt
       omega⟩
 
 private theorem packCube19_congr :
@@ -2159,12 +2231,12 @@ private theorem packCube19_unpackCube19 :
     ∀ (d S : Nat) (idx : Fin (S ^ d)), packCube19 d S (unpackCube19 d S idx) = idx
   | 0, S, idx => by
     apply Fin.ext
-    have h := idx.isLt
-    rw [Nat.pow_zero] at h
+    have h : idx.val < 1 := lt_of_lt_eq_nat idx.isLt (Nat.pow_zero S)
     simp only [packCube19]
     omega
   | k + 1, S, idx => by
-    let idxCast : Fin ((S ^ k) * S) := ⟨idx.val, by rw [← Nat.pow_succ]; exact idx.isLt⟩
+    let idxCast : Fin ((S ^ k) * S) :=
+      ⟨idx.val, lt_of_lt_eq_nat idx.isLt (Nat.pow_succ S k)⟩
     let p := splitProdFin19 idxCast
     apply Fin.ext
     simp only [packCube19]
@@ -2196,6 +2268,7 @@ private theorem packCube19_inj :
       congrArg Fin.val hEq
     let h1 := packCube19 k B (fun u => c1 ⟨u.val, by omega⟩)
     let h2 := packCube19 k B (fun u => c2 ⟨u.val, by omega⟩)
+    change h1.val * B + (c1 ⟨k, by omega⟩).val = h2.val * B + (c2 ⟨k, by omega⟩).val at hVal
     have hr1 : (c1 ⟨k, by omega⟩).val < B := (c1 ⟨k, by omega⟩).isLt
     have hr2 : (c2 ⟨k, by omega⟩).val < B := (c2 ⟨k, by omega⟩).isLt
     have hHeadVal : h1.val = h2.val := by
@@ -2209,7 +2282,6 @@ private theorem packCube19_inj :
           omega
         · omega
     have hLastVal : (c1 ⟨k, by omega⟩).val = (c2 ⟨k, by omega⟩).val := by
-      change h1.val * B + (c1 ⟨k, by omega⟩).val = h2.val * B + (c2 ⟨k, by omega⟩).val at hVal
       rw [hHeadVal] at hVal
       omega
     by_cases hjk : j.val = k
@@ -2243,14 +2315,13 @@ theorem linfDisjointBallsVolumeBound19
   have hInBall : ∀ (u : Fin (m * S ^ d)) (j : Fin d),
       iabs (zPt u j - centers (splitProdFin19 u).1 j) ≤ (rho : Int) := by
     intro u j
-    let p := splitProdFin19 (A := m) (B := S ^ d) u
-    let off := unpackCube19 d S p.2 j
-    have hoff : off.val < 2 * rho + 1 := off.isLt
-    have hDiff : zPt u j - centers p.1 j = (off.val : Int) - (rho : Int) := by
+    have hoff : (unpackCube19 d S (splitProdFin19 (A := m) (B := S ^ d) u).2 j).val < 2 * rho + 1 :=
+      (unpackCube19 d S (splitProdFin19 (A := m) (B := S ^ d) u).2 j).isLt
+    have hDiff : zPt u j - centers (splitProdFin19 u).1 j =
+        ((unpackCube19 d S (splitProdFin19 (A := m) (B := S ^ d) u).2 j).val : Int) - (rho : Int) := by
       unfold zPt
       dsimp only
       omega
-    change iabs (zPt u j - centers p.1 j) ≤ (rho : Int)
     rw [hDiff]
     apply (iabs_le_iff _ _).mpr
     omega
@@ -2367,7 +2438,7 @@ theorem evalSharedPWL19_lipschitz (bias : Int) (knotBanks : List Cell18.Knots)
   | @cons x y xsTail ysTail hxy _ ih =>
     cases knotBanks with
     | nil =>
-      simp [evalSharedPWL19]
+      simp [evalSharedPWL19, totalVariationPWL19]
     | cons ks kRest =>
       simp only [evalSharedPWL19, totalVariationPWL19, Int.add_mul]
       have hSplit : (Cell18.pieces x ks + evalSharedPWL19 bias kRest xsTail) -
@@ -2552,6 +2623,7 @@ theorem separableAdditiveSplineXORFloor19
     ((∀ p ∈ ([(0, 0), (0, 1), (1, 0), (1, 1)] : List (Int × Int)),
         iabs (evalSharedPWL19 bias [ksX, ksY] [p.1, p.2] - scaledXorTarget19 S p.1 p.2) ≤ eps) →
       2 * S ≤ 4 * eps ∧ 0 < eps) := by
+  dsimp only
   refine ⟨by omega, ?_, ?_⟩
   · intro ⟨h00, h01, h10, h11⟩
     have hv00 : scaledXorTarget19 S 0 0 = 0 := rfl
@@ -2692,7 +2764,7 @@ private theorem gridCellIndex19_dist_le :
       iabs (x - (x0 + ((gridCellIndex19 x0 d m x).val : Int) * (d : Int))) ≤ (d : Int)
   | 0, x0, d, x, hLo, hHi => by
     simp only [gridCellIndex19]
-    have hZero : (0 : Int) * (d : Int) = 0 := by simp
+    have hZero : ((0 : Nat) : Int) * (d : Int) = 0 := by simp
     rw [hZero] at hHi ⊢
     apply (iabs_le_iff _ _).mpr
     omega
@@ -2701,7 +2773,7 @@ private theorem gridCellIndex19_dist_le :
     by_cases hFirst : x ≤ x0 + (d : Int)
     · rw [if_pos hFirst]
       dsimp only
-      have hZero : (0 : Int) * (d : Int) = 0 := by simp
+      have hZero : ((0 : Nat) : Int) * (d : Int) = 0 := by simp
       rw [hZero]
       apply (iabs_le_iff _ _).mpr
       omega
@@ -2943,9 +3015,16 @@ theorem layerwiseErrorBudgetHalfMarginCorollary19 {Action : Type}
     (hUnreal : ∀ u ∈ menu, iabs (muArch u - muStar u) ≤ epsUnreal)
     (hDag : ∀ u ∈ menu, iabs (muHat u - muArch u) ≤ layerErrorBudget19 sens deltas)
     (hHalf : epsUnreal + layerErrorBudget19 sens deltas < deltaMargin / 2) :
-    ∀ uHat ∈ menu, (∀ v ∈ menu, muHat v ≤ muHat uHat) → uHat ∈ acceptable :=
-  (layerwiseErrorBudgetDecisionStability19 menu acceptable hSub muStar muArch muHat
-    epsUnreal deltaMargin sens deltas hMargin hUnreal hDag (by omega)).2
+    ∀ uHat ∈ menu, (∀ v ∈ menu, muHat v ≤ muHat uHat) → uHat ∈ acceptable := by
+  have hEqM : (if 0 ≤ deltaMargin then deltaMargin else 0) = deltaMargin :=
+    if_pos hMarginNonneg
+  have hLtIf : 2 * (epsUnreal + layerErrorBudget19 sens deltas) <
+      (if 0 ≤ deltaMargin then deltaMargin else 0) := by
+    rw [hEqM]
+    omega
+  rw [hEqM] at hLtIf
+  exact (layerwiseErrorBudgetDecisionStability19 menu acceptable hSub muStar muArch muHat
+    epsUnreal deltaMargin sens deltas hMargin hUnreal hDag hLtIf).2
 
 private theorem decide_false_of_not19 {P : Prop} [Decidable P] (h : ¬ P) : decide P = false :=
   Bool.eq_false_iff.mpr (fun ht => h (of_decide_eq_true ht))
@@ -2978,7 +3057,6 @@ theorem distributionalMarginViolationBound19 {Sample Action : Type}
       simp only [decide_eq_true_eq]
       exact hSafe
     rw [hDecSafe]
-    dsimp only
     let accList := (menu x).filter (fun a => isAcceptable x a)
     have hAccSub : ∀ a ∈ accList, a ∈ menu x :=
       fun a ha => (List.mem_filter.mp ha).1
@@ -3003,6 +3081,7 @@ theorem distributionalMarginViolationBound19 {Sample Action : Type}
   · have hDecUnsafe : decide (2 * (epsUnreal x + layerErrorBudget19 sens deltas) < deltaMargin x) = false :=
       decide_false_of_not19 hSafe
     rw [hDecUnsafe]
+    dsimp only
     split <;> omega
 
 /-- Target legal claim-offset XOR score on `{(0,0), (1,0), (0,1), (1,1)}` with margin `20`:
