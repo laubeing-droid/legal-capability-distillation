@@ -41,7 +41,7 @@ def audit : Graph → List Band → Option (List Band)
 variable {X : Type} (m : Sem X)
 
 def encloses (xs : List X) (s : List Band) :=
-  ∀ i p, s[i]? = some p → ∃ x, xs[i]? = some x ∧ close m x p
+  ∀ (i : Nat) (p : Band), s[i]? = some p → ∃ x, xs[i]? = some x ∧ close m x p
 
 theorem extend (xs : List X) (s : List Band) (h : encloses m xs s)
     (x : X) (p : Band) (a : close m x p) : encloses m (x::xs) (p::s) := by
