@@ -11,7 +11,7 @@ def Snapshot (f : Origin.Image) (z : Origin.Packet) (r : Nat) :=
   ∃ bs ys zs, audit g (Heads18.seed z r) = some bs ∧
     eval m.atom (source g) (sens z) = some ys ∧
     play (Pack18.pack f extra g).program (Heads18.raw z) = some zs ∧
-    ∀ i ∈ Pack18.roots f extra, ∃ (p : Band) y,
+    ∀ i ∈ Pack18.roots f extra, ∃ (p : Band) (y : X),
       bs[i]? = some p ∧ ys[i]? = some y ∧
       zs[Slice18.port (Zero18.shrink (lower g)) (Pack18.roots f extra) i]? = some p.center ∧
       iabs (m.project y - p.center) ≤ p.rad ∧ (p.rad = 0 → p.center = m.project y)
