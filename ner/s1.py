@@ -97,7 +97,7 @@ def quick(model,rows):
 
 
 def train(root,data,out,mode,n,epochs):
-    require(mode in ['silver','gold','mix','flat'],'mode')
+    require(mode in ['silver','gold','mix','flat','mask'],'mode')
     require(n>=64 and epochs>=1,'training budget')
     out.mkdir(mode=0o700)
     tic=time.perf_counter()
@@ -136,6 +136,9 @@ def train(root,data,out,mode,n,epochs):
                 batch+=rng.sample(hard,15 if mode=='gold' else 8)
             args,t,tags,mask=pack(batch)
             opt.zero_grad(set_to_none=True)
+            if mode=='mask':
+                # Only during training. Zero is the embedding of an unseen ID, not an attention gap.
+                args[0][mask & (torch.rand(mask.shape)<.12)]=0
             z=model(*args)
             loss=0.
             if mode!='gold':

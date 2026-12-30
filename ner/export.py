@@ -48,18 +48,22 @@ def graph(w,out):
     out.write_bytes(model.SerializeToString())
 
 
-def formula(w,inputs):
+def formula(w,inputs,observe=lambda name,x:x):
     """NumPy cross-check of the exact formula, without an ONNX execution provider."""
     m=(inputs['attention_mask']*(1-inputs['token_type_ids']))[:,:,None].astype(np.float32)
     def lin(x,k):
         return x@w[k+'.weight'].T + w[k+'.bias']
     x=m*lin(w['emb.weight'][inputs['input_ids']],'proj')
+    x=observe('H0',x)
     for i,d in enumerate([1,2,4]):
         k='depth.'+str(i)
         a=np.pad(x,((0,0),(d,d),(0,0)))
         u=w[k+'.bias']+sum(w[k+'.weight'][:,0,j]*a[:,j*d:j*d+x.shape[1]] for j in range(3))
         x=m*(x+np.maximum(lin(u,'point.'+str(i)),0))
-    return m*lin(np.maximum(lin(np.maximum(lin(x,'h1'),0),'h2'),0),'out')
+        x=observe('H'+str(i+1),x)
+    for name in ('h1','h2'):
+        x=observe(name,np.maximum(lin(x,name),0))
+    return m*lin(x,'out')
 
 
 def temperature(z,t):
