@@ -90,7 +90,7 @@ theorem binary (n k : Nat) (h : k < 2^n) :
     obtain ⟨sz,back⟩ := ih (k/2) (by omega)
     simp only [digits,List.length_cons,value,sz,back,decide_eq_true_eq]
     constructor
-    · rfl
+    · trivial
     · split <;> omega
 
 def words : Nat → List Bits
@@ -108,7 +108,7 @@ theorem listed (bs : Bits) : bs ∈ words bs.length := by
   induction bs with
   | nil => simp [words]
   | cons b bs ih =>
-    simp only [List.length_cons,words,List.mem_append]
+    simp only [words,List.mem_append]
     cases b with
     | false => exact .inl (List.mem_map.mpr ⟨_,ih,rfl⟩)
     | true => exact .inr (List.mem_map.mpr ⟨_,ih,rfl⟩)
@@ -158,6 +158,7 @@ abbrev VM (X Z I O K : Type) := Fields → Job X Z I O K
 def load (vm : VM X Z I O K) (common w : Bits) :=
   vm (unpack common.length common ++ unpack w.length w)
 
+omit [DecidableEq I] in
 theorem fixedReader (vm : VM X Z I O K) (common body : Fields) :
     load vm (pack common) (pack body) = vm (common ++ body) := by
   have round (f : Fields) : unpack (pack f).length (pack f) = f := by
@@ -188,7 +189,7 @@ theorem delivered (vm : VM X Z I O K) (base delta : Manifest) (p : Job X Z I O K
     exact Nat.add_le_add_left (run.execution.every t d z trace).2.1 _
 
 
-/-- For an entire family under one fixed reader. "fixed" may be empty,
+/- For an entire family under one fixed reader. "fixed" may be empty,
     in which case the proof charges every field including shared data. -/
 omit [DecidableEq I] in
 theorem familyFloor (vm : VM X Z I O K) (fixed : Fields)
@@ -218,7 +219,7 @@ theorem familyFloor (vm : VM X Z I O K) (fixed : Fields)
   exact Rate.parameterFloor teachers (words bits) cost price cap budget assign bits minimum
     (fun t _ => inside t) single (Nat.le_of_eq (count bits)) nn fit barrier
 
-/-- If the reader can depend on the teacher, an empty message suffices
+/- If the reader can depend on the teacher, an empty message suffices
     for any family. A fixed reader on that message is necessarily constant. -/
 omit [DecidableEq I] in
 theorem leakage {Y : Type} (f : T → Y) (i j : T) (different : f i ≠ f j) :
@@ -227,5 +228,30 @@ theorem leakage {Y : Type} (f : T → Y) (i j : T) (different : f i ≠ f j) :
   refine ⟨⟨fun t _ => f t,fun _ => rfl⟩,?_⟩
   rintro ⟨d,h⟩
   exact different ((h i).symm.trans (h j))
+
+open LegalAnonymizer.Spec.DistillationBound
+
+/-- A separated response at one common observed state rules out identical
+    deployed streams, including any hidden compiler parameters. -/
+theorem separate (vm : VM X Z I O K) (base dp dq : Manifest)
+    (p q : Job X Z I O K)
+    (rp : vm (fields base ++ image p dp) = erase p)
+    (rq : vm (fields base ++ image q dq) = erase q)
+    (hp : Inputs p) (hq : Inputs q) (s : X → Prop) (sp : Reach p s) (sq : Reach q s)
+    (fp : funds p s) (fq : funds q s) (x y : X) (hx : s x) (hy : s y) (i : I)
+    (gap : radiusAt p s i + radiusAt q s i < iabs (teacher p x i - teacher q y i)) :
+    pack (image p dp) ≠ pack (image q dq) := by
+  intro same
+  have eq := congrArg (fun w => score (load vm (pack (fields base)) w) s i) same
+  change score (load vm (pack (fields base)) (pack (image p dp))) s i =
+    score (load vm (pack (fields base)) (pack (image q dq))) s i at eq
+  rw [fixedReader,fixedReader,rp,rq] at eq
+  change score p s i = score q s i at eq
+  have a := calibrated p hp sp fp x hx i
+  have b := calibrated q hq sq fq y hy i
+  rw [eq] at a
+  rw [iabs_sub_comm] at b
+  have c := distillation_pointwise_triangle _ _ _ _ _ a b
+  omega
 
 end Assets

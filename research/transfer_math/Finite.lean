@@ -22,8 +22,8 @@ theorem retryOK (r : Instance I) (ids : List I) (permit : Bool) (keep : I → Bo
     retryB r ids permit keep = true ↔ gate r 1 := by
   have eq : (∀ i, r.old i = r.proposed i) ↔ r.old = r.proposed :=
     ⟨fun h => funext h,fun h i => congrFun h i⟩
-  simp [retryB,gate,Retry,allowed,inside,Near,fitsB,Fits,List.all_eq_true,full,
-    auth,safe,eq,Ne]
+  simp only [retryB,gate,Retry,allowed,inside,Near,fitsB,Fits,Bool.and_eq_true,
+    decide_eq_true_eq,List.all_eq_true,full,true_implies,true_and,auth,safe,eq,Ne]
 
 structure Data (X I O K : Type) where
   initial : List X
@@ -132,7 +132,7 @@ theorem verdict (h : Link f p) (s : List X) :
 theorem implements (h : Link f p) : Refines (machine f) p view := by
   refine ⟨h.initial,?_,h.options,permission f p h,h.plan,?_,posterior f p h,verdict f p h⟩
   · intro s
-    simp only [machine,Bool.and_eq_true,Bool.not_eq_true',Bool.eq_false_iff,
+    simp only [machine,Bool.and_eq_true,Bool.not_eq_true',Bool.eq_false_iff,Ne,
       verdict f p h,openFor,funds,h.plan,fitsB,Fits,decide_eq_true_eq]
   · intro s
     exact retryOK _ _ _ _ h.full (h.allow s) (h.protect s)
