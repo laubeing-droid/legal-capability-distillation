@@ -40,14 +40,15 @@ theorem calibrate (a : Slice f) (E : Int) :
     (certifyBank r a E c.rows).2 ≤ calibration c r := by
   unfold calibration Swap17.check
   induction c.rows with
-  | nil => exact ⟨rfl,Nat.le_refl _⟩
+  | nil => simp [certifyBank]
   | cons z l ih =>
     let y := Swap17.shadow r (Swap17.reduced a r) (pos a z)
     have h := (Issue17.readiness r y).2
     have k := Issue17.laneBound r y
     have t := ih.2
     dsimp only [y] at h k
-    simp only [certifyBank,List.all_cons,List.length_cons,Nat.succ_mul]
+    simp only [certifyBank,List.all_cons,List.length_cons]
+    rw [Nat.succ_mul l.length]
     cases yes : Swap17.bench a r (pos a z) E with
     | true =>
       simp only [if_true,Bool.true_and,ih.1]
