@@ -1,0 +1,104 @@
+[
+  {
+    "commit": "691a0c96b8ae7d1fdc69930936157c3e57375fb0",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52715911108/job/163149359002",
+    "compiler": [
+      {
+        "title": "Lean Fitting",
+        "message": "Fitting.lean:209:54: error: Type mismatch\n  List.length_map\nhas type\n  ∀ (f : ?m.60 → ?m.61), (List.map f ?m.62).length = List.length ?m.62\nbut is expected to have type\n  List.length (data d a c j) = c.rows.length"
+      }
+    ]
+  },
+  {
+    "commit": "8a2fdb8c5b5c8253364fd69d97f9075574f07233",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52716140483/job/163150133686",
+    "compiler": [
+      {
+        "title": "Lean Meaning",
+        "message": "Meaning.lean:140:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  DecidableEq J\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\nMeaning.lean:143:9: error: Tactic `rcases` failed: `x✝ : ?m.17` is not an inductive datatype"
+      },
+      {
+        "title": "Lean Kernel17",
+        "message": "Kernel17.lean:247:45: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  DecidableEq J\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\nKernel17.lean:250:9: error: Tactic `rcases` failed: `x✝ : ?m.17` is not an inductive datatype"
+      },
+      {
+        "title": "Lean Journeys",
+        "message": "Journeys.lean:82:0: error: cannot omit referenced section variable `inst✝¹`"
+      },
+      {
+        "title": "Lean Fitting",
+        "message": "Fitting.lean:209:54: error: Type mismatch\n  List.length_map\nhas type\n  ∀ (f : ?m.60 → ?m.61), (List.map f ?m.62).length = List.length ?m.62\nbut is expected to have type\n  List.length (data d a c j) = c.rows.length"
+      }
+    ]
+  },
+  {
+    "commit": "bbbeeb8db45d200c7c2a32b39195a4396ab211e9",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52716412105/job/163151071623",
+    "compiler": [
+      {
+        "title": "Lean Repair",
+        "message": "Repair.lean:75:65: error: Tactic `rfl` failed: The left-hand side\n  List.flatMap\n    (fun oy =>\n      List.map (fun tail => ((val✝, oy.fst, oy.snd) :: tail.fst, tail.snd))\n        (traces f (action (Finite.machine f)) n (Finite.advance f s val✝ oy.fst) oy.snd))\n    (f.env x val✝)\nis not definitionally equal to the right-hand side\n  List.flatMap\n    (fun oy =>\n      List.map (fun rest => ((val✝, oy.fst, oy.snd) :: rest.fst, rest.snd))\n        (walk (Finite.machine f) f.env n ((Finite.machine f).update s val✝ oy.fst) oy.snd))\n    (f.env x val✝)\n\ncase succ.some\nX I O K : Type\ninst✝¹ : DecidableEq I\ninst✝ : DecidableEq O\nf : Finite.Data X I O K\nn : Nat\nih : ∀ (s : List X) (x : X), traces f (old f) n s x = walk (Finite.machine f) f.env n s x\ns : List X\nx : X\nval✝ : I\na : action (Finite.machine f) s = some val✝\n⊢ List.flatMap\n      (fun oy =>\n        List.map (fun tail => ((val✝, oy.fst, oy.snd) :: tail.fst, tail.snd))\n          (traces f (action (Finite.machine f)) n (Finite.advance f s val✝ oy.fst) oy.snd))\n      (f.env x val✝) =\n    List.flatMap\n      (fun oy =>\n        List.map (fun rest => ((val✝, oy.fst, oy.snd) :: rest.fst, rest.snd))\n          (walk (Finite.machine f) f.env n ((Finite.machine f).update s val✝ oy.fst) oy.snd))\n      (f.env x val✝)\nRepair.lean:75:57: warning: This simp argument is unused:\n  ih\n\nHint: Omit it from the simp argument list.\n  simp only ̵[̵i̵h̵]̵\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`"
+      },
+      {
+        "title": "Lean Meaning",
+        "message": "Meaning.lean:146:67: error: Application type mismatch: The argument\n  eq\nhas type\n  z.val = Window.trim c.k x.fst.val\nbut is expected to have type\n  z.val = x.fst.val\nin the application\n  congrArg Origin.Packet.raw eq"
+      },
+      {
+        "title": "Lean Kernel17",
+        "message": "Kernel17.lean:331:6: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b ≥ 1\n  a ≥ 1\n  a - b ≤ -1\nwhere\n a := r.divisor\n b := 2 ^ r.width"
+      }
+    ]
+  },
+  {
+    "commit": "57eab44f91ef0309d57b702b9b23390c575c7e5d",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52716726272/job/163152160442",
+    "compiler": [
+      {
+        "title": "Lean Bandwidth",
+        "message": "Bandwidth.lean:25:4: error: `dsimp` made no progress"
+      }
+    ]
+  },
+  {
+    "commit": "915071416a255a9e19089657eb0ccb9c6c120ee9",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52718203896/job/163157084683",
+    "compiler": [
+      {
+        "title": "Lean Swap17",
+        "message": "Swap17.lean:25:4: error: unsolved goals\ncase pos\nf : Origin.Image\nr : Row f\ni : Reg f\nne : i ≠ r.target\nl : List (Reg f × Surface.Model)\nih : Dispatch.find i (List.filter (fun p => decide (p.fst ≠ r.target)) l) = Dispatch.find i l\nw : Surface.Model\n⊢ Dispatch.find i (List.filter (fun p => !decide (p.fst = r.target)) l) = Dispatch.find i l\nSwap17.lean:27:4: error: unsolved goals\ncase neg\nf : Origin.Image\nr : Row f\ni : Reg f\nne : i ≠ r.target\nl : List (Reg f × Surface.Model)\nih : Dispatch.find i (List.filter (fun p => decide (p.fst ≠ r.target)) l) = Dispatch.find i l\nj : Reg f\nw : Surface.Model\nt : ¬j = r.target\n⊢ (if j = i then some w else Dispatch.find i (List.filter (fun p => !decide (p.fst = r.target)) l)) =\n    if j = i then some w else Dispatch.find i l\nSwap17.lean:26:37: warning: This simp argument is unused:\n  ih\n\nHint: Omit it from the simp argument list.\n  simp [Dispatch.find, ̲Ne.symm ne,̵i̵h̵]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nSwap17.lean:27:28: warning: This simp argument is unused:\n  ih\n\nHint: Omit it from the simp argument list.\n  simp [Dispatch.find, ̲t,̵i̵h̵]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nSwap17.lean:86:18: error: unsolved goals\ncase cons.cons\nf : Origin.Image\na : Slice f\nt : Nat\ni j : Reg f\nl : List (Reg f)\nih :\n  Rate.pick (fun x j => -Panel.value a t j) () i l =\n    Rate.pick (fun t i => -Surface.eval (Surface.extract (Tickets.frozen a).c i) t) t i l\n⊢ (if\n        -Surface.eval (Surface.extract (Tickets.frozen a).c j) t ≤\n          -Surface.eval\n              (Surface.extract (Tickets.frozen a).c\n                (Rate.pick (fun x j => -Surface.eval (Surface.extract (Tickets.frozen a).c j) t) () i l))\n              t then\n      j\n    else Rate.pick (fun x j => -Surface.eval (Surface.extract (Tickets.frozen a).c j) t) () i l) =\n    if\n        -Surface.eval (Surface.extract (Tickets.frozen a).c j) t ≤\n          -Surface.eval\n              (Surface.extract (Tickets.frozen a).c\n                (Rate.pick (fun t i => -Surface.eval (Surface.extract (Tickets.frozen a).c i) t) t i l))\n              t then\n      j\n    else Rate.pick (fun t i => -Surface.eval (Surface.extract (Tickets.frozen a).c i) t) t i l\nSwap17.lean:87:27: warning: This simp argument is unused:\n  ih\n\nHint: Omit it from the simp argument list.\n  simp only [Rate.pick,i̵h̵,̵ ̲Panel.value]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`"
+      }
+    ]
+  },
+  {
+    "commit": "4683483c8c7c625e89474a8d9e92e42d823c6037",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52718794675/job/163159047979",
+    "compiler": [
+      {
+        "title": "Lean Signed",
+        "message": "Signed.lean:1:0: error: unknown module prefix 'Swap17'\n\nNo directory 'Swap17' or file 'Swap17.olean' in the search path entries:\n/tmp/tmp.nayz8uzons\n/home/runner/work/_temp/lean-4.30.0-linux/lib/lean"
+      },
+      {
+        "title": "Lean Issue17",
+        "message": "Issue17.lean:34:11: error: Application type mismatch: The argument\n  rfl\nhas type\n  ?m.49 = ?m.49\nbut is expected to have type\n  True\nin the application\n  And.intro rfl\nIssue17.lean:138:9: error: Application type mismatch: The argument\n  rfl\nhas type\n  ?m.27 = ?m.27\nbut is expected to have type\n  True\nin the application\n  And.intro rfl\nIssue17.lean:164:12: error: Application type mismatch: The argument\n  rfl\nhas type\n  ?m.112 = ?m.112\nbut is expected to have type\n  True\nin the application\n  And.intro rfl\nIssue17.lean:171:6: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  k ≥ 0\n  g ≥ 0\n  e ≥ 1\n  e + g - k ≥ 2\n  d ≥ 0\n  c ≥ 0\n  c - d ≥ 0\n  b ≥ 0\n  a ≥ 0\n  a - b ≥ 0\nwhere\n a := ↑(pre r)\n b := ↑(assess r x).snd\n c := ↑(upper r)\n d := ↑(lane r x)\n e := ↑n\n g := ↑(probes r x (seen r.cols))\n k := ↑(have l := seen r.cols;\n  pull l + probes r x l)\nIssue17.lean:241:57: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  OfNat (Reg fixture) 0\nnumerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is\n  Reg fixture\ndue to the absence of the instance above\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\nIssue17.lean:241:59: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  OfNat (Reg fixture) 1\nnumerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is\n  Reg fixture\ndue to the absence of the instance above\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\nIssue17.lean:241:63: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  OfNat (Reg fixture) 0\nnumerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is\n  Reg fixture\ndue to the absence of the instance above\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\nIssue17.lean:241:65: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  OfNat (Reg fixture) 1\nnumerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is\n  Reg fixture\ndue to the absence of the instance above\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\nIssue17.lean:241:69: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  OfNat (Reg fixture) 0\nnumerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is\n  Reg fixture\ndue to the absence of the instance above\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\nIssue17.lean:241:71: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  OfNat (Reg fixture) 2\nnumerals are polymorphic in Lean, but the numeral `2` cannot be used in a context where the expected type is\n  Reg fixture\ndue to the absence of the instance above\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\nIssue17.lean:245:75: error: Tactic `decide` failed for proposition\n  dot values line = 7 ∧ dot values line.reverse = 7 ∧ dotOK values 3 line = true ∧ dotOK values 3 line.reverse = false\nbecause its `Decidable` instance\n  instDecidableAnd\ndid not reduce to `isTrue` or `isFalse`.\n\nAfter unfolding the instances `instDecidableAnd`, `instDecidableEqNat`, `Int.decEq`, `Int.instDecidableEq`, and `Nat.decEq`, reduction got stuck at the `Decidable` instance\n  match dot values line, 7 with\n  | Int.ofNat a, Int.ofNat b =>\n    match decEq a b with\n    | isTrue h => isTrue ⋯\n    | isFalse h => isFals"
+      },
+      {
+        "title": "Lean Swap17",
+        "message": "Swap17.lean:87:18: error: unsolved goals\ncase cons.cons\nf : Origin.Image\na : Slice f\nt : Nat\ni j : Reg f\nl : List (Reg f)\nih :\n  Rate.pick (fun x j => -Panel.value a t j) () i l =\n    Rate.pick (fun t i => -Surface.eval (Surface.extract (Tickets.frozen a).c i) t) t i l\n⊢ (if\n        -Panel.value a t j ≤\n          -Panel.value a t (Rate.pick (fun t i => -Surface.eval (Surface.extract (Tickets.frozen a).c i) t) t i l) then\n      j\n    else Rate.pick (fun t i => -Surface.eval (Surface.extract (Tickets.frozen a).c i) t) t i l) =\n    if\n        -Surface.eval (Surface.extract (Tickets.frozen a).c j) t ≤\n          -Surface.eval\n              (Surface.extract (Tickets.frozen a).c\n                (Rate.pick (fun t i => -Surface.eval (Surface.extract (Tickets.frozen a).c i) t) t i l))\n              t then\n      j\n    else Rate.pick (fun t i => -Surface.eval (Surface.extract (Tickets.frozen a).c i) t) t i l"
+      }
+    ]
+  },
+  {
+    "commit": "3f1a55048b9bf3b771191ada60301347ff2e1dae",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52719502377/job/163161420286",
+    "compiler": [
+      {
+        "title": "Lean Closure17",
+        "message": "Closure17.lean:1:0: error: unknown module prefix 'Charge17'\n\nNo directory 'Charge17' or file 'Charge17.olean' in the search path entries:\n/tmp/tmp.Rn1vkjbRXY\n/home/runner/work/_temp/lean-4.30.0-linux/lib/lean"
+      },
+      {
+        "title": "Lean Charge17",
+        "message": "Charge17.lean:43:22: error: Application type mismatch: The argument\n  Nat.le_refl ?m.34\nhas type\n  ?m.34 ≤ ?m.34\nbut is expected to have type\n  (certifyBank r a E []).snd ≤ [].length * (Issue17.pre r + 2 * Issue17.upper r + 2)\nin the application\n  ⟨rfl, Nat.le_refl ?m.34⟩\nCharge17.lean:54:24: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  m ≥ 0\n  j ≥ 0\n  i ≥ 0\n  i - j ≥ 0\n  g ≥ 0\n  e ≥ 0\n  e - g ≥ 0\n  d ≥ 0\n  d - e + g - 2*i + 2*j - m ≥ 1\n  b ≥ 0\n  b - d ≥ 0\nwhere\n b := ↑l.length * ↑(Issue17.pre r + 2 * Issue17.upper r + 2)\n d := ↑(certifyBank r a E l).snd\n e := ↑(Issue17.pre r)\n g := ↑(Issue17.assess r (Swap17.shadow r (Swap17.reduced a r) (pos a z))).snd\n i := ↑(Issue17.upper r)\n j := ↑(Issue17.lane r (Swap17.shadow r (Swap17.reduced a r) (pos a z)))\n m := ↑l.length * ↑(Issue17.pre r + (0 * Issue17.upper r + Issue17.upper r + Issue17.upper r) + 2)"
+      }
+    ]
+  }
+]
