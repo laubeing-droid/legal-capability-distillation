@@ -124,8 +124,9 @@ theorem cover (ver : verify d a c qs init B E = true) (good : Check d)
   refine ⟨e,v,⟨z,mem,t,eq,posEq⟩,guard.1.1,guard.1.2,?_⟩
   intro i
   have m := allHeads a hd i
-  have room : Tariff.below (limit d x.1 i) d.ceiling :=
-    of_decide_eq_true (List.all_eq_true.mp r i m)
+  have room : Tariff.below (limit d x.1 i) d.ceiling := by
+    unfold Tariff.below
+    exact of_decide_eq_true (List.all_eq_true.mp r i m)
   have hz := guard.2 i m
   have sample := (Validate.reflects d B z i).mp hz.1
   refine ⟨certified d good _ _ (Window.transport d B z x.1 i eq sample room),?_⟩

@@ -229,4 +229,53 @@ theorem approximation (f : Nat → Int) (a b t : Nat) (x y s v e r : Int)
     ((b:Int)-t)*x + ((t:Int)-a)*y by grind]
   exact p
 
+def frame (w : Nat) (q : Pair) :=
+  (q.lo:Int) < 2^w ∧ (q.hi:Int) < 2^w ∧ q.lo < q.hi ∧
+    -(2^(w+1):Int) < q.gain ∧ q.gain < 2^(w+1)
+
+theorem representable (w a : Nat) (x : Int) (l : List (Nat × Int))
+    (ok : valid w a x l = true) :
+    ∀ q ∈ build a x l, frame w q := by
+  induction l generalizing a x with
+  | nil => simp [build]
+  | cons p l ih =>
+    obtain ⟨b,y⟩ := p
+    simp only [valid,Bool.and_eq_true,decide_eq_true_eq] at ok
+    intro q h
+    rw [build,List.mem_cons] at h
+    rcases h with h | h
+    · subst q
+      simp only [frame,Int.pow_succ]
+      omega
+    · exact ih b y ok.2 q h
+
+def fixedBits (w : Nat) (qs : List Pair) := (w+1)+qs.length*(3*w+2)
+
+theorem fields {I : Type} (c : Surface.Setup I) (i : I) :
+    let m := Surface.extract c i
+    fixedBits m.width (build 0 m.origin m.sent) ≤
+      (c.width+1)+c.fuel*(3*c.width+2) := by
+  exact Nat.add_le_add_left (Nat.mul_le_mul_right _ (capacity c i)) _
+
+private theorem noMass (xs : List (Int × Int)) (t : Int)
+    (missing : t ∉ xs.map Prod.fst) : Hinges.mass xs t = 0 := by
+  induction xs with
+  | nil => rfl
+  | cons p xs ih =>
+    obtain ⟨a,v⟩ := p
+    have miss : t ≠ a ∧ t ∉ xs.map Prod.fst := by simpa using missing
+    rw [Hinges.mass,if_neg miss.1,Int.mul_zero,ih miss.2,Int.zero_add]
+
+theorem forced (xs : List (Int × Int)) (a b t e : Int) (f : Int → Int)
+    (near : ∀ y, t-1 ≤ y → y ≤ t+1 →
+      f y-e ≤ a*y+b+Hinges.bank xs y ∧ a*y+b+Hinges.bank xs y ≤ f y+e)
+    (turn : 4*e < iabs (f (t+1)-f t-(f t-f (t-1)))) :
+    t ∈ xs.map Prod.fst := by
+  by_cases h : t ∈ xs.map Prod.fst
+  · exact h
+  · have cert := Hinges.noisyMass xs a b t e f near
+    simp only [noMass xs t h] at cert
+    unfold iabs at turn
+    split at turn <;> omega
+
 end Capacity16

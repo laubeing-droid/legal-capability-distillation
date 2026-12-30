@@ -199,4 +199,61 @@ theorem wrongProduct :
       have p := (iabs_le_iff _ _).mp h
       omega⟩
 
+private theorem splitSize (a : I) (b : Int) (vs : List (I → Int)) :
+    (vs.filter (fun v => decide (v a = b))).length +
+      (vs.filter (fun v => decide (v a ≠ b))).length = vs.length := by
+  induction vs with
+  | nil => rfl
+  | cons v vs ih =>
+    by_cases e : v a = b
+    · have ne : ¬(v a ≠ b) := fun t => t e
+      simp only [List.filter_cons,decide_eq_true_eq,if_pos e,if_neg ne,
+        List.length_cons]
+      omega
+    · simp only [List.filter_cons,decide_eq_true_eq,if_neg e,if_pos e,List.length_cons]
+      omega
+
+private theorem cube (p : List I) (vs : List (I → Int)) (x v : I → Int)
+    (nd : p.Nodup) (apart : ∀ i ∈ p, x i ≠ v i)
+    (h : ∀ t : List I, ∃ w ∈ vs, ∀ i ∈ p, w i = if i ∈ t then x i else v i) :
+    2^p.length ≤ vs.length := by
+  induction p generalizing vs with
+  | nil =>
+    obtain ⟨w,hw,_⟩ := h []
+    cases vs with
+    | nil => simp at hw
+    | cons a l => simp
+  | cons a p ih =>
+    rw [List.nodup_cons] at nd
+    have miss (i : I) (m : i ∈ p) : i ≠ a := fun e => nd.1 (e ▸ m)
+    have rest (i : I) (m : i ∈ p) := apart i (List.mem_cons.mpr (Or.inr m))
+    have l : 2^p.length ≤ (vs.filter (fun w => decide (w a = x a))).length := by
+      apply ih _ nd.2 rest
+      intro t
+      obtain ⟨w,m,e⟩ := h (a::t)
+      have atA : w a = x a := by simpa using e a (by simp)
+      refine ⟨w,List.mem_filter.mpr ⟨m,by simpa only [decide_eq_true_eq] using atA⟩,?_⟩
+      intro i mi
+      simpa [miss i mi] using e i (List.mem_cons.mpr (Or.inr mi))
+    have r : 2^p.length ≤ (vs.filter (fun w => decide (w a ≠ x a))).length := by
+      apply ih _ nd.2 rest
+      intro t
+      obtain ⟨w,m,e⟩ := h (dropPort t a)
+      have atA : w a = v a := by simpa [deleted] using e a (by simp)
+      have ne : w a ≠ x a := by rw [atA]; exact Ne.symm (apart a (by simp))
+      refine ⟨w,List.mem_filter.mpr ⟨m,by simpa only [decide_eq_true_eq] using ne⟩,?_⟩
+      intro i mi
+      simpa [deleted,miss i mi] using e i (List.mem_cons.mpr (Or.inr mi))
+    rw [List.length_cons,Nat.pow_succ]
+    have n := splitSize a (x a) vs
+    omega
+
+-- Replacing an axis by an explicit splice-closed edit table can
+-- itself require exponentially many vectors.
+theorem editFloor (c : Spec I) (mix : spliceOK c = true)
+    (x : I → Int) (hx : x ∈ c.rows) (v : I → Int) (hv : v ∈ c.edits)
+    (nd : c.ports.Nodup) (apart : ∀ i ∈ c.ports, x i ≠ v i) :
+    2^c.ports.length ≤ c.edits.length :=
+  cube _ _ x v nd apart (combine c mix x hx v hv)
+
 end Prune
