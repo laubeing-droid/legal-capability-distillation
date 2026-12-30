@@ -13,7 +13,7 @@ def test(vocab,root,suffix):
     docs=read(p)
     tok=Codec(vocab/'vocab.txt')
     records={}
-    for arm in ['teacher','mix','mask']+(['tune'] if suffix else []):
+    for arm in ['teacher','mix','mask']+(['tune'] if suffix else [])+(['rows'] if suffix=='3' else []):
         folder=root/('trial'+suffix)/arm
         c=load(folder/'cost.json')
         pin=SHA if arm=='teacher' else load(HERE/'results'/arm/'manifest.json')['files']['s1.onnx']['sha256']
@@ -46,4 +46,4 @@ def test(vocab,root,suffix):
 
 if __name__=='__main__':
     vocab,root,out=map(Path,sys.argv[1:])
-    save(out,{k:test(vocab,root,v) for k,v in [('first',''),('second','2')]})
+    save(out,{k:test(vocab,root,v) for k,v in [('first',''),('second','2'),('third','3')]})

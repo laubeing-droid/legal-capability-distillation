@@ -1,0 +1,20 @@
+{
+  "pilot": {
+    "refit_source": "c8b2fd08040bc784a20cfe07c7d46d120b03213d820691b3b1d750b014fc6dc4",
+    "same_curve": true,
+    "seconds": 5.260647194001649,
+    "sha256": "782a537220f190781441e69b768bd0d6cdabc45533daa3900318c19871b66d49"
+  },
+  "rows": {
+    "refit_source": "0f18ee92f31e545acc14325a3362d4ccaedc6ce4b7377d03564439286b09aa15",
+    "same_curve": true,
+    "seconds": 17.919386132998625,
+    "sha256": "0eb791d86a1a7a53260899ba837972b0418dcfbdb3ea3dca5aee6b975bd82d8c"
+  },
+  "tune": {
+    "refit_source": "26d14d5d83c546a6d46d4f015a9908394f8722fc7a88ac1cef30a2b7b2a8ec84",
+    "same_curve": true,
+    "seconds": 39.816302127997915,
+    "sha256": "60237a92af4981b734138c353d124caf9c8061737f3f1212a3c91639c18ec290"
+  }
+}

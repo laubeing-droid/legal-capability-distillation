@@ -1,0 +1,57 @@
+{
+  "mask": {
+    "disDocs": 23,
+    "divergent": 48,
+    "docs": 30,
+    "node": "v24.22.3",
+    "orphans": 47,
+    "rss_kib": 71368,
+    "spans": 84,
+    "tokenizeAndBothDecodersP50Ms": 1.2290369999999484,
+    "tokens": 1791
+  },
+  "mix": {
+    "disDocs": 27,
+    "divergent": 75,
+    "docs": 30,
+    "node": "v24.22.3",
+    "orphans": 74,
+    "rss_kib": 72336,
+    "spans": 115,
+    "tokenizeAndBothDecodersP50Ms": 1.653977999999995,
+    "tokens": 1791
+  },
+  "rows": {
+    "disDocs": 24,
+    "divergent": 52,
+    "docs": 30,
+    "node": "v24.22.3",
+    "orphans": 54,
+    "rss_kib": 73124,
+    "spans": 85,
+    "tokenizeAndBothDecodersP50Ms": 1.2602939999999876,
+    "tokens": 1791
+  },
+  "teacher": {
+    "disDocs": 0,
+    "divergent": 0,
+    "docs": 30,
+    "node": "v24.22.3",
+    "orphans": 0,
+    "rss_kib": 77956,
+    "spans": 49,
+    "tokenizeAndBothDecodersP50Ms": 1.0251690000000053,
+    "tokens": 1791
+  },
+  "tune": {
+    "disDocs": 22,
+    "divergent": 37,
+    "docs": 30,
+    "node": "v24.22.3",
+    "orphans": 36,
+    "rss_kib": 72412,
+    "spans": 71,
+    "tokenizeAndBothDecodersP50Ms": 1.6965739999999983,
+    "tokens": 1791
+  }
+}

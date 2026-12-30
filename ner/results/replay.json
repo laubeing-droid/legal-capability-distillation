@@ -1,0 +1,164 @@
+{
+  "fail_closed": [
+    "wrong manifest",
+    "blank",
+    "too long",
+    "flipped byte",
+    "missing model"
+  ],
+  "files": {
+    "batch-all.json": "b0419d2d6364b6ca886c72195acf60315f9c284a44ec613be3cc7dbc97f88974",
+    "collision.json": "467b34af75eac85fef2da413c7d9ead948e362b39707e7a6bc784aa01e8a0337",
+    "first/cases.jsonl": "f0fd90b716a21e868410aff6ce79e3ac6d947d38cb5960973e002fcbe4169ae8",
+    "first/relations.json": "01d711bb6fdd8367bb8031202e58f3e772c58d682dbd9627879efccaaf12bfc5",
+    "first/scores.json": "0b8c97a97a9b5b95beffd5ee41b5d2b629b246176eefaba86fc1e2222cb0d888",
+    "flat/manifest.json": "f4fca1c8c394c2ae26686a61c7f7ff951058c24980e15ca60d60a5359a8836ba",
+    "gold/manifest.json": "82d8b82ace994cef3acbc00cb90a727b84b74a718dae9974c20c9f7675b63bfd",
+    "holdout.json": "10b1ab9d717b7d296163749d3220520e6c628882f4892a099cdce59dd7dc006a",
+    "holdout2.json": "02a06ca38b0ca47cb335ba06117b1f2305395af024b92f16dfb80ff94ca0263b",
+    "holdout3.json": "5bfa4901b3a08312ec44bfad2b8ac2faf963ce291ed30c7a121fc278ef414526",
+    "mask/manifest.json": "b808644f36030e1d6e00c030fc7619c40c57bb63c2d5a6bf4b55e1250f4ef9b5",
+    "matched/manifest.json": "6ce3fb2beb9ad983eeb1c158b141e21d58d1ca472db931ac210cbf49eb1dd633",
+    "mix/manifest.json": "e22a66000667c4e1be58ff45640e4f47e84ad9c7eadac736fd3c5f98a57280ab",
+    "pilot/manifest.json": "00237a81eb0080a27fe650b51f30f73dbec46418a5fdd6bd6f464eb1879d1246",
+    "row_check.json": "849f556a5c9bf37317e2b5a4e4dc55e9473c8ccdad5248c8356f5ad3d17d3a94",
+    "rows/manifest.json": "23ac8ad6688d713edbff3faf7c7fdad6e71aac45d8a7d90db4641331e577f4b5",
+    "second/cases.jsonl": "f1179b4cddb9c9fa2141658ebfd670c8db290e77b0a6499bfdcec28e3c661653",
+    "second/scores.json": "65b8103dd9d06f65723396f26dbdcbebc167411280a0fcc8476be2e3a74b12a3",
+    "silver/manifest.json": "7e46798ae638c3572c8df2a04fcc59019e6da702d3a0c2927a3c0caf62651bfd",
+    "third/cases.jsonl": "310a96c6c6a1ce41cc5e134d693c8847db80625cb9886ee801dbfd16e6527a86",
+    "third/scores.json": "5a08f5dba113ecb64d4e33a8a85dd43a007266b07f690093e01408cf85346189",
+    "tune/manifest.json": "51368da05555846b740ea2da5d7e0a54caa47bc601fb7e70dcbb2b971c653c62"
+  },
+  "models": {
+    "flat": {
+      "bytes": 2795291,
+      "package_bytes": 2908876,
+      "sha256": "3bafc1ef6b412ac9110490e55cd6826def9f631a3898f626687760c2bb67c174"
+    },
+    "gold": {
+      "bytes": 2795291,
+      "package_bytes": 2908872,
+      "sha256": "b70d5ffe7ca76396d4f8d23aca1e04d3f059067c013065309c7fc1af40090bc2"
+    },
+    "mask": {
+      "bytes": 2795291,
+      "package_bytes": 2908877,
+      "sha256": "58fcc56be31a7e60d6675840fab5ba057e58199cd2665553e28a4ea4297d439f"
+    },
+    "matched": {
+      "bytes": 2795291,
+      "package_bytes": 2908875,
+      "sha256": "e5761bc2967b370d5033fff32e62494a818a4899b804ad7347392081fffb8d59"
+    },
+    "mix": {
+      "bytes": 2795291,
+      "package_bytes": 2908875,
+      "sha256": "c7bf61520055c101f607faa02780fdbab7043fbe8f31051996f3c088ed32c697"
+    },
+    "pilot": {
+      "bytes": 2795291,
+      "package_bytes": 2908873,
+      "sha256": "26150cecb221560d03baad62012e9d169bd5ee8350624e8df6f3a13db69b169a"
+    },
+    "rows": {
+      "bytes": 2795291,
+      "package_bytes": 2908878,
+      "sha256": "8579eb6b488897e37939d81b5974cf44d7f714c694ba2dd9e73f07890842ca13"
+    },
+    "silver": {
+      "bytes": 2795291,
+      "package_bytes": 2908879,
+      "sha256": "e06159dd197baf8848b2c22c02c55c917ed8d12efbcf0fcabb1dfa13bbec28db"
+    },
+    "tune": {
+      "bytes": 2795291,
+      "package_bytes": 2908878,
+      "sha256": "2e76efd4721e81aaab2e24f32df25234b67e3d85fa5e3656a8c824a0605446ef"
+    }
+  },
+  "traces": {
+    "first": {
+      "flat": {
+        "decisions": "cd2544b0dcbdc5668c23009513922d9aeedb069e4a257320203e3c1273a39653",
+        "raw": "e839e4a7d7b72020efaaf2ea43eff581460523387e5d6ab576c784f50b6f3a4a"
+      },
+      "gold": {
+        "decisions": "8e2642f3a99d3a7a6002ba6046b0b6d407dd842e80235b687a57ead78ca10527",
+        "raw": "94dc3ef381d2649e51156ace6a3fc4004da301413b9af922cef2f382f56dc3a4"
+      },
+      "mask": {
+        "decisions": "500360cd4aa707842ee7dcb341af1e66670f275f3391d57996e891894d185f31",
+        "raw": "ef9a373473a5c464b8f0969957382ee14c7d55083335475f3cd9f327b7478635"
+      },
+      "matched": {
+        "decisions": "4571e2d7139384870654d58481358039309e8fefff2f8b7a84981b78f5f988d0",
+        "raw": "f5c707b798a8e8a586e55681afa7a4a6d3af57213f73f88ec4c771da6a4b52de"
+      },
+      "mix": {
+        "decisions": "f618957e74e48a09e77bb45dc2fbba928502954161d65865e5df2dd0bb58f846",
+        "raw": "0b493a3f560893aa1f2aa03e8540abb928c4ec3fcde123c63bf9c47831973fe1"
+      },
+      "pilot": {
+        "decisions": "72b9f405b12e3828f5d8578250fb28bc647380e4366768d326983deb37d6a3a1",
+        "raw": "9ad0948e1fa0b9e3979d3ebb6ced64be3b357f3d748f1653beea1582cd23b394"
+      },
+      "silver": {
+        "decisions": "a27a67097cc67a7882f97bbcc49009ba73be7a2c49bcf6a4e37a83eb40545423",
+        "raw": "59a188552166ed0d5522e301c0d1ff60976f317cd951fccb4744dcb2eabed324"
+      },
+      "teacher": {
+        "decisions": "f6ae047890911babe758a32074ae82d94aa8bd0153c788653407f131c7f7e2a3",
+        "raw": "f201c8761c147667cba2a0d41e12e9c6c7d0b17150f39366812f6f557af1d572"
+      }
+    },
+    "second": {
+      "mask": {
+        "decisions": "9d2d9c72172c6078fe2df884a21a5d1dabf001491adb5f2ac62e3d74cfde9b9a",
+        "raw": "f74e8305832e78286faf1e660b26bc87fc7bf25a9088684e1c968a2096b807e0"
+      },
+      "matched": {
+        "decisions": "aab5f59676d3885dac8941ddc6f5df2799db873376277474e697bd307c20a0e9",
+        "raw": "4d6128e5709b8524f763fe8d5672b72006562a5ad143b145995eea41120aa457"
+      },
+      "mix": {
+        "decisions": "dae8179eebb97bba088fa7e7098dde72b09c9b51ea75e616ecbc030fc8cb08ad",
+        "raw": "04b88aa341855b61899fac3ab9b81f9880465bb09ff7a248b6f13c8fc48aa595"
+      },
+      "teacher": {
+        "decisions": "106bf82c6386521b14639e7866950a7e31cd8700b7646123a9b5a3bc284348dc",
+        "raw": "ea45e9f2de11eb60e3b47663eedb08f7fce9e9e55f6edb9afdaef72852412f87"
+      },
+      "tune": {
+        "decisions": "dc783ef5c1fc69b4b324b834808adffec9e1b6e3e229b5d00fa4ce878438ed64",
+        "raw": "579f415c6c4e3f69610ec98df7e75de0540bb0b2c60fe8aa086088efdab06b99"
+      }
+    },
+    "third": {
+      "mask": {
+        "decisions": "db67c71f841a81f30434217deb0bc8043e2cbbacdec942b1b78a437de9cdb58c",
+        "raw": "52931b88499acb35d3765f097f60415c40326dd4a5321f0310f4ca69015a881f"
+      },
+      "matched": {
+        "decisions": "c1c3e95a09878628d382a26efd5fa554901fd03dd0d32d90df97b50332fbef75",
+        "raw": "58425d34755a5809aa2da370f7c054540b4ec4a517295758871fe612879c70c2"
+      },
+      "mix": {
+        "decisions": "8753350c94119e64e992b02eb56c656714b56a19d286ab6c93c9fc09ee6ff632",
+        "raw": "72f1efb9d0fbf0db5055c0bb3013dabd15debeaa747de2322afb9142a9794327"
+      },
+      "rows": {
+        "decisions": "be4039645b079a29ccca2bfce6917798adc992361bab3429e09635e0f5884099",
+        "raw": "8dfe37ad4abaa7bd013ff393dcedad28174f8ce0d8b42ac0201a5959742036a1"
+      },
+      "teacher": {
+        "decisions": "76561d0bddfca0fe401c6e4f5da3eaacff781c58f8df4b1a3c6cbfe0261905f7",
+        "raw": "c5714f7c736ba849f4b3b1107d04a0ad960f86395d7cff8d8779b8438ec1bdd9"
+      },
+      "tune": {
+        "decisions": "510f95a206c36fcd54fe883e0e04c5c1ad5b08277163c748a278dc9dd2a19798",
+        "raw": "34fed54a7c20e4af4558c72766b0d786cb4a35e4dcbd57a9e0ab5dc0750cdb9c"
+      }
+    }
+  }
+}

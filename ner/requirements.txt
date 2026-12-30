@@ -1,0 +1,6 @@
+# For reproducing all experiments in an authorized offline CPU environment.
+numpy==2.3.5
+onnx==1.20.1
+onnxruntime==1.23.2
+PyYAML==6.0.3
+torch==2.8.0+cpu
