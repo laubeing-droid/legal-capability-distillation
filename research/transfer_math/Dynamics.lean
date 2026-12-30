@@ -286,4 +286,37 @@ theorem fixedSelector (p : Protocol X A O) (q : Protocol S B R) (E : X → S →
     obtain ⟨o,ho,step⟩ := link.2 r hr
     exact ih _ _ step (next o ho)
 
+/-- Universal continuation tests characterize exactly when the local bridge
+    step is necessary. For one specified business goal it can be too strong. -/
+def Pre (p : Protocol X A O) (U : X → Prop) (x : X) : Prop :=
+  ∃ a, Live p x a ∧ ∀ o, p.possible x a o → U (p.update x a o)
+
+def image (E : X → S → Prop) (U : X → Prop) : S → Prop :=
+  fun s => ∃ x, U x ∧ E x s
+
+theorem testComplete (p : Protocol X A O) (q : Protocol S B R) (E : X → S → Prop) :
+    Bridge p q E ↔
+    (∀ x s, E x s → p.goal x → q.goal s) ∧
+    ∀ U x s, E x s → Pre p U x → Pre q (image E U) s := by
+  constructor
+  · intro h
+    refine ⟨h.terminal,?_⟩
+    rintro U x s rel ⟨a,law,next⟩
+    obtain ⟨b,ok,after⟩ := h.step x s rel a law
+    refine ⟨b,ok,?_⟩
+    intro r hr
+    obtain ⟨o,ho,step⟩ := after r hr
+    exact ⟨p.update x a o,next o ho,step⟩
+  · rintro ⟨terminal,tests⟩
+    refine ⟨terminal,?_⟩
+    intro x s rel a law
+    let U := fun y => ∃ o, p.possible x a o ∧ p.update x a o = y
+    have src : Pre p U x := ⟨a,law,fun o ho => ⟨o,ho,rfl⟩⟩
+    obtain ⟨b,ok,after⟩ := tests U x s rel src
+    refine ⟨b,ok,?_⟩
+    intro r hr
+    obtain ⟨y,mem,step⟩ := after r hr
+    obtain ⟨o,ho,eq⟩ := mem
+    exact ⟨o,ho,by rw [eq]; exact step⟩
+
 end Dynamics

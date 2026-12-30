@@ -69,6 +69,7 @@ def patch : List (Op I) → List Entry → (I → Bool) → Bank I → Option (B
 
 def Clean (d : I → Bool) (s t : Bank I) := ∀ i, d i = false → s i = t i
 
+omit [DecidableEq I] in
 theorem cleanTerms (d : I → Bool) (s t : Bank I) (ok : Clean d s t)
     (edges : List (Edge I)) (off : touch d edges = false) :
     terms false s edges = terms false t edges := by
@@ -143,6 +144,7 @@ theorem productError (v w x z r : Int) (bound : iabs (x-z) ≤ r) :
   have h := Int.mul_le_mul_of_nonneg_left bound (iabs_nonneg v)
   omega
 
+omit [DecidableEq I] in
 theorem dotError (side : Bool) (x z : Bank I) (b : I → Int)
     (inside : Near x z b) (edges : List (Edge I)) :
     iabs ((terms side x edges).sum - (terms true z edges).sum) ≤ errorTerms side z b edges := by
@@ -159,8 +161,9 @@ theorem nonexpansive (flag : Bool) (x z : Int) :
   | false => exact Int.le_refl _
   | true =>
     simp only [act, if_true, relu]
-    split <;> split <;> unfold iabs <;> split <;> split <;> omega
+    split <;> split <;> unfold iabs <;> split <;> (try split) <;> omega
 
+omit [DecidableEq I] in
 theorem oneError (side : Bool) (x z : Bank I) (b : I → Int)
     (inside : Near x z b) (o : Op I) :
     iabs (read (record side x o) - read (record true z o)) ≤ rowBound side z b o := by
