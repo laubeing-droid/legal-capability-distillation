@@ -1,4 +1,4 @@
-import Charge17
+import Recheck17
 
 namespace Closure17
 open Clocked Bridge Fast Walk Flow EndToEnd Evolution Interfaces Total SystemProof
@@ -52,6 +52,10 @@ theorem joint
     Charge17.Funded d chart row backend fan w.fuel x life ∧
     (∀ (board : Guard17.Board (State f Y) (Reg f)) edit receipt,
       Signed.safe backend q w u x { board with fixed := reg.bound } edit receipt) ∧
+    (Swap17.check a row chart E = true →
+      ∀ (board : Guard17.Board (State f Y) (Reg f)) edit receipt,
+      Recheck17.Valid a chart row reg backend { board with fixed := reg.bound }
+        edit receipt w.fuel x) ∧
     (∀ pair ∈ Swap17.reduced a row, pair.1 ≠ row.target) ∧
     (∀ s, Reach q s → ∀ y, s y →
        Schema17.Valid chart book registry y.1 ∧
@@ -141,10 +145,16 @@ theorem joint
     obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,cert,_⟩ := prior
     exact Regression.preserve q fmt (fields k) w u x (files k).bytes cert
       ⟨v.anchor,v.cover,v.sound⟩ noDrop hx
+  have initial : x ∈ backend.initial := by
+    change Finite.view backend.initial x
+    rw [(Total.connect fmt (fields k) q (files k).bytes).initial]
+    exact hx
   have counted := Costs17.charge backend fan branch w.fuel backend.initial x
   refine ⟨Issue17.certificate d chart row F limit attention, counted,
     Charge17.calibrate chart row a _,Charge17.pay d chart row backend fan w.fuel x life counted,
-    (fun _ _ _ => Signed.certify backend q w u x _ _ _ history),Swap17.absent a row,
+    (fun _ _ _ => Signed.certify backend q w u x _ _ _ history),
+    (fun _ _ _ _ => Recheck17.revalidate a chart row reg backend _ _ _ q w u x initial history),
+    Swap17.absent a row,
     ?_,history,Journeys.count backend fan branch w.fuel backend.initial x,?_,?_,
     Fitting.certify d a chart row.target pool price fit,?_,?_,prior⟩
   all_goals
