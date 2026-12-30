@@ -3,7 +3,7 @@
 set -euo pipefail
 umask 077
 src=$(cd "$(dirname "$0")" && pwd)
-modules=(Controlled Contracts Reach Trajectory Hinges Joint)
+modules=(Controlled Contracts Reach Trajectory Hinges Joint Closure)
 for mod in "${modules[@]}"; do
     test -f "$src/$mod.lean"
     if grep -nE '(^|[^[:alnum:]_])(sorry|admit|axiom|native_decide|unsafe)([^[:alnum:]_]|$)' "$src/$mod.lean"; then exit 1; fi

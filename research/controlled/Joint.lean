@@ -100,10 +100,11 @@ def ask (x : X) := (heads x.a x.b, fresh x)
 theorem allQueries (x y : X) (eq : ask x = ask y) : x = y := by
   obtain ⟨ha,hb⟩ := readBoth x.a x.b y.a y.b (congrArg Prod.fst eq)
   have hc := (readBoth (x.a+x.c) x.b (y.a+y.c) y.b (congrArg Prod.snd eq)).1
+  have cd : x.c = y.c := by omega
   cases x
   cases y
-  simp_all only [X.mk.injEq]
-  <;> omega
+  simp only [X.mk.injEq]
+  exact ⟨ha, hb, cd⟩
 
 /-- The same candidate domain has 17^3 distinguishable histories.
     The suffix must receive all information for both queries via code. -/
