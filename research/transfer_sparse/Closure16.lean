@@ -1,4 +1,4 @@
-import Attach
+import Replay
 import Blind
 
 namespace Closure16
@@ -49,6 +49,7 @@ theorem joint
       fitCost (skeleton (Bind.bindCase p init)) c ∧
     Surface.calls models < a.c.n+1 ∧
     Surface.calls models + chart.rows.length*a.c.heads.length ≤ Price.probes a chart.rows ∧
+    Replay.accept a chart (Replay.measure d a chart) = true ∧
     Tickets.Actual d a B qs ∧ (∀ j z, (j,z) ∈ qs → z = a.axis j) ∧
     (∀ i t, Cut.score a t i = Panel.value a t i ∧
        (Capacity16.build 0 (Cut.model a i).origin (Cut.model a i).sent).length ≤ a.c.fuel) ∧
@@ -103,6 +104,7 @@ theorem joint
   have ch := (Trials.simplify _ _ _ _ log).1
   have limits : Limits q w.cap w.err := (Evolution.descent _ _ _ _ ch).1.bounds
   have near := Align.close d a chart alignment enc limits point
+  have externalLog := Replay.compare d a chart qs init ed B _ verified
   simp only [Panel.verify,Bool.and_eq_true] at verified
   have ticket := verified.1.2
   have valid := ticket
@@ -118,7 +120,9 @@ theorem joint
   let backend := data fmt (fields k) q
   have paths := Price.forest (Finite.machine backend) backend.env fan branch w.fuel backend.initial x
   refine ⟨descent,kept,attempts,price,zero,ops,minCost,cost.1,
-    Price.requests a chart.rows (Requests.recall a),Tickets.audited d a B frontOK ticket perm,back,
+    Price.requests a chart.rows (Requests.recall a),
+    externalLog hd cutOK,
+    Tickets.audited d a B frontOK ticket perm,back,
     Cut.realized d a chart ed cutOK hd,?_,Veto.determined,Cursor.registered,?_,cert,protect,?_,?_,
     Shadow.treeRoutes q (Tickets.frozen a).c (Panel.index a chart q) _ near gap cert hx,
     paths.1,paths.2,?_⟩

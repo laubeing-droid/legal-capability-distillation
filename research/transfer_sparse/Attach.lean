@@ -10,7 +10,7 @@ variable (p : Cut.Plan f) (g : Panel.Registry f Y) (init : Input f) (B E F : Int
 -- Deny before arithmetic unless a separate authority supplies the finite
 -- scope and the active receipt has the same identity as the certificate.
 def check :=
-  pinned a qs && Panel.verify d a c qs init B E &&
+  Scope.pinned a qs && Panel.verify d a c qs init B E &&
     Align.differential d a c F && Cut.test d a c p
 
 def choose (rows : List (Reg f × Surface.Model)) (j : Nat) : List (Reg f) → Option (Reg f)
