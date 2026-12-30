@@ -1,0 +1,1 @@
+{"node":"v24.22.3","probe":[1,30,7],"argmaxAgreement":30,"candidates":3,"acrossWhitespace":3,"structuralBatch":[6,30,7],"blankCandidates":0,"nativeCropReviews":3,"illegalI":0,"rejected":7,"synthetic":{"row":"I-PER","path":"B-PER","gapLegal":0.0009999999999998899,"margin":0.9999498620374051,"entropy":0.0002060924754563484}}

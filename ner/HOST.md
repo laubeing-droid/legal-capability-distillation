@@ -34,3 +34,47 @@ LCA=/workspace/ner-lab/lca node ner/check_host.ts
 LCA 的 `classifyBatch` 在内部读取 `session.run` 输出后直接取 argmax。接学生需要在原始 FP32 输出仍可见时调用 `batchS1(logits, encodedRows, tau)`，每行使用补齐前的真实长度。把返回的 `labels`、`margins`、`entropies` 连同原分词的 `tokens`、`pieceOffsets` 交给 `decodeOffsetSpans`。分差和熵描述逐词发射分布，不能解读为整条最优路径的置信度。约束会改变孤 I 的原有强审信号，部署前必须单独保留并复核这些分歧，不能据此撤销人审。
 
 只调用了 LCA 两个原生 TS 模块。Node 版本低于上游完整包声明的 26。本次没有执行学生 ONNX 或原生 worker，未验证分段、跨页拼接、规则融合、复核流程、速度及端到端脱敏。
+
+## 09:00 续工补验
+
+上文的测试文件摘要及输出对应 d7539f1，历史记录保留。新测试只在原 check_host.ts 增加一条单实词回归。初次只传单行被最小长度检查拒绝，补齐真实输入契约的 CLS、SEP 后通过，二者不计入观察。原解码器 SHA 未变。见 [测试输出](../ner4/results/host-check.json)。
+
+对 τ=1、发射 [1,1.001,12,−10,−10,−10,−10]，行最高 I-PER 在句首不合法。回溯选 B-PER，和次优合法路径 O 的分差为 0.001。回传的 0.999949862 分差和 0.000206092 归一化熵属于**无约束的行分布**，不能解作所选标签或路径的置信度。两项均不得单独免除人审，也不能把这个合成反例计作真实泄漏。若涉及原始与最终标签分歧，保留原始判读及复核需要，当前接线没有保证沿途都能传递该标志。
+
+[第四轮开发集逐模型统计](../ner4/results/dev/disagreement.json) 仅取单段直接推理的一份原始输出，不含两端特殊位，不重复计分段和二扫。lex-8 共 16/910 个位置改变，涉及 9/24 段，其中 2 个位置被改判 O。tune 为 19/910，rows 为 22/910。该值是解码分歧数，不能视为纠对数或错处数。没有重训或更改约束、选型、验收标准。复算时从原仓根目录使用第四轮环境及现有开发回执。
+
+```sh
+PYTHONPATH=ner:$PYTHONPATH "$PYTHON" -B - "$BASE" "$LCA/models/ner-cn-v3" <<'PY'
+from pathlib import Path
+import gzip,json,hashlib,sys
+import numpy as np
+from codec import Codec
+from infer import vit
+from teacher import sha,require
+base,model=map(Path,sys.argv[1:])
+tok=Codec(model/'vocab.txt')
+raw=base/'dev/inputs.jsonl'
+require(sha(raw)=='29fdc82cb5ac42ff79ece45651b41e1377d6f672c80203a63c100420d2790dfe','dev')
+docs=[json.loads(x) for x in raw.read_text().splitlines()]
+meta=json.loads(gzip.decompress(Path('ner4/results/dev/costs.json.gz').read_bytes()))
+out={}
+for a,c in sorted(meta.items()):
+    if a in ('rules','teacher'):
+        continue
+    p=base/'devrun'/a
+    require(sha(p/'raw.npz')==c['raw'] and c['inputs']==sha(raw),'logits')
+    with np.load(p/'raw.npz',allow_pickle=False) as z:
+        seq=np.split(z['direct'],np.cumsum(z['direct_sizes'])[:-1])
+    batch=[dict(id=d['id'],ids=tok.encode(d['text'])[0],z=r.tolist(),tau=c['tau'])
+           for d,r in zip(docs,seq,strict=True)]
+    selected=vit(batch)
+    changes=[np.flatnonzero(r[1:-1].argmax(-1)!=s[1:-1])+1 for r,s in zip(seq,selected,strict=True)]
+    if sha(p/'trace.jsonl')==c['trace']:
+        traces=[json.loads(x) for x in (p/'trace.jsonl').read_text().splitlines()]
+        require([x.tolist() for x in changes]==[t['direct']['diff'] for t in traces],'diff')
+    n=sum(len(x) for x in changes)
+    out[a]=dict(tokens=c['direct_tokens'],changes=n,docs=sum(bool(len(x)) for x in changes),
+                to_O=sum(int(s[j]==0) for s,x in zip(selected,changes,strict=True) for j in x))
+print(json.dumps(out,sort_keys=True,indent=2))
+PY
+```

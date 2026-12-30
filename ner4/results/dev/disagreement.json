@@ -1,0 +1,140 @@
+{
+  "free-2": {
+    "changes": 13,
+    "docs": 10,
+    "to_O": 4,
+    "tokens": 910
+  },
+  "free-5": {
+    "changes": 14,
+    "docs": 10,
+    "to_O": 3,
+    "tokens": 910
+  },
+  "free-8": {
+    "changes": 13,
+    "docs": 10,
+    "to_O": 2,
+    "tokens": 910
+  },
+  "lex-2": {
+    "changes": 14,
+    "docs": 8,
+    "to_O": 3,
+    "tokens": 910
+  },
+  "lex-5": {
+    "changes": 15,
+    "docs": 9,
+    "to_O": 2,
+    "tokens": 910
+  },
+  "lex-8": {
+    "changes": 16,
+    "docs": 9,
+    "to_O": 2,
+    "tokens": 910
+  },
+  "long-2": {
+    "changes": 8,
+    "docs": 6,
+    "to_O": 2,
+    "tokens": 910
+  },
+  "long-5": {
+    "changes": 8,
+    "docs": 7,
+    "to_O": 2,
+    "tokens": 910
+  },
+  "long-8": {
+    "changes": 14,
+    "docs": 8,
+    "to_O": 4,
+    "tokens": 910
+  },
+  "natural-12": {
+    "changes": 20,
+    "docs": 10,
+    "to_O": 6,
+    "tokens": 910
+  },
+  "natural-2": {
+    "changes": 17,
+    "docs": 10,
+    "to_O": 4,
+    "tokens": 910
+  },
+  "natural-5": {
+    "changes": 19,
+    "docs": 10,
+    "to_O": 8,
+    "tokens": 910
+  },
+  "pilot-2": {
+    "changes": 16,
+    "docs": 11,
+    "to_O": 10,
+    "tokens": 910
+  },
+  "pilot-5": {
+    "changes": 10,
+    "docs": 8,
+    "to_O": 3,
+    "tokens": 910
+  },
+  "pilot-8": {
+    "changes": 10,
+    "docs": 8,
+    "to_O": 4,
+    "tokens": 910
+  },
+  "rows": {
+    "changes": 22,
+    "docs": 11,
+    "to_O": 8,
+    "tokens": 910
+  },
+  "shuffled-2": {
+    "changes": 15,
+    "docs": 10,
+    "to_O": 4,
+    "tokens": 910
+  },
+  "shuffled-5": {
+    "changes": 16,
+    "docs": 11,
+    "to_O": 3,
+    "tokens": 910
+  },
+  "shuffled-8": {
+    "changes": 14,
+    "docs": 11,
+    "to_O": 3,
+    "tokens": 910
+  },
+  "tune": {
+    "changes": 19,
+    "docs": 12,
+    "to_O": 8,
+    "tokens": 910
+  },
+  "wide-2": {
+    "changes": 10,
+    "docs": 6,
+    "to_O": 3,
+    "tokens": 910
+  },
+  "wide-5": {
+    "changes": 14,
+    "docs": 8,
+    "to_O": 5,
+    "tokens": 910
+  },
+  "wide-8": {
+    "changes": 11,
+    "docs": 7,
+    "to_O": 4,
+    "tokens": 910
+  }
+}

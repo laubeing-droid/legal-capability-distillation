@@ -1,4 +1,4 @@
-// S1 read-only adapter test. Only the development probe supplies emissions.
+// S1 read-only adapter test. Stored dev emissions plus one synthetic decoder counterexample.
 // Do not log token IDs, text, decoded locations, or exception payloads.
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -32,7 +32,7 @@ try {
   const config = JSON.parse(checked(resolve(model, "config.json"), probe.files["config.json"].sha256));
   const path = resolve(model, "vocab.txt");
   const vocab = checked(path, probe.files["vocab.txt"].sha256).split("\n").map(t => t.replace(/\r$/, ""));
-  const { batchS1, labels } = await import("./viterbi.ts");
+  const { batchS1, decodeS1, labels } = await import("./viterbi.ts");
   const { BertWordPieceTokenizer } = await import(pathToFileURL(resolve(upstream,"tokenizer.ts")).href);
   const { decodeOffsetSpans } = await import(pathToFileURL(resolve(upstream,"inference.ts")).href);
   const tokenizer = new BertWordPieceTokenizer(path);
@@ -114,6 +114,16 @@ try {
   }
   requireCheck(illegal === 0);
 
+  stage = "row-confidence-is-not-path-confidence";
+  // The highest emission I-PER is illegal initially. Legal B-PER barely beats O.
+  const logits = [1,1.001,12,-10,-10,-10,-10];
+  const padding = Array(7).fill(0);
+  const single = decodeS1([...padding,...logits,...padding],[101,ids[1],102],[1,1,1],1);
+  const gapLegal = logits[1]-logits[0];
+  requireCheck(labels[logits.indexOf(Math.max(...logits))] === "I-PER" &&
+    single.labels[1] === "B-PER" && Math.abs(gapLegal-.001)<1e-12 &&
+    Math.abs(single.margins[1]-.99995)<1e-6 && Math.abs(single.entropies[1]-.000206)<1e-6);
+
   stage = "rejection";
   const bad = [
     () => batchS1({data,dims:[n,7]},[original],1),
@@ -131,7 +141,8 @@ try {
   requireCheck(rejected === bad.length);
   console.log(JSON.stringify({node:process.version, probe:one.dims, argmaxAgreement:n,
     candidates:spans.length, acrossWhitespace:across, structuralBatch:[batch.length,n,7],
-    blankCandidates:0, nativeCropReviews:nativeOrphans, illegalI:illegal, rejected}));
+    blankCandidates:0, nativeCropReviews:nativeOrphans, illegalI:illegal, rejected,
+    synthetic:{row:"I-PER",path:single.labels[1],gapLegal,margin:single.margins[1],entropy:single.entropies[1]}}));
 } catch {
   console.error("S1 host contract failure at " + stage);
   process.exitCode = 1;
