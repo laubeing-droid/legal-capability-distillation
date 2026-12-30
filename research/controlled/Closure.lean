@@ -93,6 +93,20 @@ theorem bill (x : X) (s : Tape) :
   by_cases h : s.c = 0 <;>
     simp [trace, beginLog, changeLog, endLog, used, h, Serial, pre, extra]
 
+/-- The retained prefix and the two output slots on each executed branch. -/
+def Links (x : X) (s : Tape) : Prop :=
+  (beginLog x)[1]? = some s.h ∧
+  (beginLog x)[3]? = some s.u ∧ (beginLog x)[4]? = some s.v ∧
+  (if s.c = 0 then
+    (beginLog x)[5]? = some 1 ∧ changeLog s = [] ∧ evaluate s = old s
+   else
+    (beginLog x)[5]? = some 0 ∧ (changeLog s)[5]? = some (delta s) ∧
+    (changeLog s)[8]? = some (evaluate s).1 ∧ (changeLog s)[9]? = some (evaluate s).2)
+
+theorem linked (x : X) : Links x (encode x) := by
+  by_cases h : x.c = 0 <;>
+    simp [Links, beginLog, changeLog, encode, evaluate, incremental, delta, h, heads]
+
 theorem readLog (s : Tape) :
     (endLog s)[4]? = some (terms s).sum ∧
     (endLog s)[7]? = some (protect (evaluate s)) ∧
@@ -156,6 +170,7 @@ structure Result (x : X) (s : Tape) : Prop where
   explanation : (terms s).sum = gap (fresh x)
   protectedHead : protect (evaluate s) = protect (old s)
   strict : Robust x s
+  linkedTrace : Links x s
   logged : (endLog s)[4]? = some (terms s).sum ∧
     (endLog s)[7]? = some (protect (evaluate s)) ∧
     readChoice (endLog s) = decideGap (terms s).sum
@@ -174,7 +189,7 @@ theorem joint (x : X) (hx : inside x) : Result x (encode x) := by
     change protect (heads (x.a+x.c) x.b) = protect (heads x.a x.b)
     rw [invariant, invariant]
   refine ⟨(interfaceFacts x hx).1, roundtrip x hx, ok, same,
-    (account _).trans (congrArg gap same), protectedEq, stable x _ same, readLog _, bill x _, cost,
+    (account _).trans (congrArg gap same), protectedEq, stable x _ same, linked x, readLog _, bill x _, cost,
     ⟨boundedRounds, finalStop⟩, selected, ?_⟩
   intro trigger
   have zero : loss x (evaluate (encode x)) ≤ 0 := by

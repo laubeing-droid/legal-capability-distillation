@@ -108,6 +108,18 @@ theorem forcedMass (terms : List (Int × Int)) (a b x : Int) (f : Int → Int)
   simp only [Int.mul_add, Int.mul_sub, Int.mul_one]
   omega
 
+/-- Interval identification with noisy observations. -/
+theorem noisyMass (terms : List (Int × Int)) (a b x e : Int) (f : Int → Int)
+    (fits : ∀ y, x-1 ≤ y → y ≤ x+1 →
+      f y - e ≤ a*y+b + bank terms y ∧ a*y+b + bank terms y ≤ f y + e) :
+    let observed := f (x+1) - f x - (f x - f (x-1))
+    observed - 4*e ≤ mass terms x ∧ mass terms x ≤ observed + 4*e := by
+  have exactFit := forcedMass terms a b x (fun y => a*y+b + bank terms y) (by intros; rfl)
+  have left := fits (x-1) (by omega) (by omega)
+  have mid := fits x (by omega) (by omega)
+  have right := fits (x+1) (by omega) (by omega)
+  omega
+
 /- Multivariate case. The plane and extension arguments are functions;
    proving that supplied extensions are affine and that a geometric domain
    has the certified adjacency relation is a separate premise in applications. -/

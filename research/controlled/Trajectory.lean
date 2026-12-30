@@ -87,6 +87,66 @@ theorem alternateRoutes (first : Option Bool) :
   · intro ok w
     exact Or.inl ok
 
+/-- Visible state must suffice for legality, possible observations and the
+    goal. A missing or timed-out response is itself an observation. -/
+structure Protocol (S A R : Type) where
+  legal : S → A → Prop
+  possible : S → A → R → Prop
+  update : S → A → R → S
+  goal : S → Prop
+  fallback : S → A
+
+/-- Keep all actions with nonempty support and viable successors.
+    The existential choice precedes the universal receipt. -/
+def viable (p : Protocol S A R) : Nat → S → Prop
+  | 0, s => p.goal s
+  | n+1, s => ∃ a, p.legal s a ∧ (∃ r, p.possible s a r) ∧
+      ∀ r, p.possible s a r → viable p n (p.update s a r)
+
+def succeeds (p : Protocol S A R) (π : Nat → S → A) : Nat → S → Prop
+  | 0, s => p.goal s
+  | n+1, s => p.legal s (π n s) ∧ (∃ r, p.possible s (π n s) r) ∧
+      ∀ r, p.possible s (π n s) r → succeeds p π n (p.update s (π n s) r)
+
+theorem viableNecessary (p : Protocol S A R) (π : Nat → S → A) (n : Nat) (s : S)
+    (win : succeeds p π n s) : viable p n s := by
+  induction n generalizing s with
+  | zero => exact win
+  | succ n ih =>
+    rw [succeeds] at win
+    rw [viable]
+    exact ⟨π n s, win.1, win.2.1, fun r hr => ih _ (win.2.2 r hr)⟩
+
+/-- A single selector, valid at every viable state and horizon. A table
+    with unviable rows does not need an invented successful action there. -/
+theorem onlineRoutes (p : Protocol S A R) :
+    ∃ π : Nat → S → A, ∀ n s, viable p n s ↔ succeeds p π n s := by
+  classical
+  have selectStep (n : Nat) (s : S) : ∃ a, viable p (n+1) s →
+      p.legal s a ∧ (∃ r, p.possible s a r) ∧
+      ∀ r, p.possible s a r → viable p n (p.update s a r) := by
+    by_cases ok : viable p (n+1) s
+    · rw [viable] at ok
+      obtain ⟨a, ha⟩ := ok
+      exact ⟨a, fun _ => ha⟩
+    · exact ⟨p.fallback s, fun h => False.elim (ok h)⟩
+  let π := fun n s => Classical.choose (selectStep n s)
+  refine ⟨π, ?_⟩
+  intro n
+  induction n with
+  | zero => intro s; exact Iff.rfl
+  | succ n ih =>
+    intro s
+    constructor
+    · intro ok
+      obtain ⟨law, live, next⟩ := Classical.choose_spec (selectStep n s) ok
+      rw [succeeds]
+      exact ⟨law, live, fun r hr => (ih _).mp (next r hr)⟩
+    · intro win
+      rw [succeeds] at win
+      rw [viable]
+      exact ⟨π n s, win.1, win.2.1, fun r hr => (ih _).mpr (win.2.2 r hr)⟩
+
 def mass (weight : Ω → Nat) (event : Ω → Bool) : List Ω → Nat
   | [] => 0
   | w :: ws => (if event w then weight w else 0) + mass weight event ws
