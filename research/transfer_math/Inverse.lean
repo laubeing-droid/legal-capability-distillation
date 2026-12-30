@@ -103,13 +103,14 @@ theorem extremal (p : Probes X I) (c : Cost X) (ok : compatible p c) :
       intro j hj
       have t := ok j i hj hi
       omega
-  · unfold upper
-    constructor
+  · constructor
     · intro x y
       have h := envelopeChange p c (fun i => -p.hi i) y x
       rw [c.sym y x] at h
+      unfold upper
       omega
     · intro i hi
+      unfold upper
       constructor
       · have t : envelope p c (fun j => -p.hi j) (p.site i) ≤ -p.lo i := by
           apply (envelopeBound p c _ _ _).mpr
@@ -120,6 +121,7 @@ theorem extremal (p : Probes X I) (c : Cost X) (ok : compatible p c) :
         omega
       · have h := dominates p c (fun j => -p.hi j) (p.site i) i hi
         rw [c.diag, Int.sub_zero] at h
+        change -p.hi i ≤ envelope p c (fun j => -p.hi j) (p.site i) at h
         omega
 
 theorem realizable (p : Probes X I) (c : Cost X) :

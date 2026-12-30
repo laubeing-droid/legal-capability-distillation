@@ -39,8 +39,8 @@ private theorem constant (xs : List X) (k : Int) :
   induction xs with
   | nil => simp [total]
   | cons x xs ih =>
-    simp only [total, ih, List.length_cons, Int.ofNat_add, Int.ofNat_one, Int.add_mul,
-      Int.one_mul]
+    have cast : ((xs.length + 1 : Nat) : Int) = (xs.length : Int) + 1 := by omega
+    simp only [total, ih, List.length_cons, cast, Int.add_mul, Int.one_mul]
     omega
 
 private theorem transpose (xs : List X) (cs : List C) (g : X → C → Int) :
@@ -58,10 +58,19 @@ def saving (price loss : Int) := if loss ≤ price then price-loss else 0
 private theorem covers (price : Int) (cost : C → Int) (cs : List C) (c : C)
     (inside : c ∈ cs) :
     price ≤ cost c + total cs (fun d => saving price (cost d)) := by
+  have free (q : Int) : 0 ≤ saving price q := by
+    unfold saving
+    split <;> omega
+  have credit (q : Int) : price ≤ q + saving price q := by
+    unfold saving
+    split <;> omega
   have nn (ls : List C) : 0 ≤ total ls (fun d => saving price (cost d)) := by
     induction ls with
     | nil => exact Int.le_refl _
-    | cons i restTail ih => rw [total]; unfold saving; split <;> omega
+    | cons i restTail ih =>
+      have h := free (cost i)
+      rw [total]
+      omega
   induction cs with
   | nil => simp at inside
   | cons i restTail ih =>
@@ -69,11 +78,11 @@ private theorem covers (price : Int) (cost : C → Int) (cs : List C) (c : C)
     rw [total]
     rcases List.mem_cons.mp inside with eq | tail
     · subst i
-      unfold saving
-      split <;> omega
+      have h := credit (cost c)
+      omega
     · have step := ih tail
-      unfold saving
-      split <;> omega
+      have h := free (cost i)
+      omega
 
 /-- Finite-distortion converse. Test one center at a time, independently
     of the encoder and of any competing book. Repetitions do not help. -/
@@ -253,6 +262,7 @@ theorem allocationFloor (blocks : List X) (bits err : X → Nat → Int)
       (fun x => bits x (other x) + rate * err x (other x))
       (by
         intro x _
+        dsimp only
         rw [← formula, ← formula]
         exact discreteMin (objective x) (plan x) (convex x) (before x) (after x) (other x))
   rw [addTotal blocks (fun x => bits x (plan x)) (fun x => rate * err x (plan x)),

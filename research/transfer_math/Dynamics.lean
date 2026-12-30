@@ -243,4 +243,47 @@ theorem basinLeast (p : Protocol X A O) (W : X → Prop)
     obtain ⟨a,law,r,next⟩ := w
     exact closed x (Or.inr ⟨a,⟨law,r⟩,fun o ho => ih _ (next o ho)⟩)
 
+/-- Local safety of one target command relative to a specified source command.
+    No success predicate and no value-to-go occur in this definition. -/
+def backs (p : Protocol X A O) (q : Protocol S B R) (E : X → S → Prop)
+    (x : X) (s : S) (a : A) (b : B) : Prop :=
+  Live q s b ∧ ∀ r, q.possible s b r →
+    ∃ o, p.possible x a o ∧ E (p.update x a o) (q.update s b r)
+
+/-- Certification of the *given* selector. Every locally incompatible
+    action must be dominated with sufficient slack on the observation fibre.
+    Distinct compatible maximizers may be used on different observations. -/
+theorem fixedSelector (p : Protocol X A O) (q : Protocol S B R) (E : X → S → Prop)
+    (teacher : Nat → X → A) (student : Nat → S → B)
+    (reference : Nat → X → B → Int) (score : Nat → S → B → Int)
+    (err slack : Int)
+    (terminal : ∀ x s, E x s → p.goal x → q.goal s)
+    (legal : ∀ k s, q.legal s (student k s))
+    (greedy : ∀ k s b, q.legal s b → score k s b ≤ score k s (student k s) + slack)
+    (precision : ∀ k x s, E x s → ∀ b, q.legal s b →
+      reference k x b - err ≤ score k s b ∧ score k s b ≤ reference k x b + err)
+    (separation : ∀ k x s, E x s → Live p x (teacher k x) →
+      ∀ b, q.legal s b → ¬ backs p q E x s (teacher k x) b →
+        ∃ d, q.legal s d ∧ reference k x b + 2*err + slack < reference k x d)
+    (n : Nat) (x : X) (s : S) (related : E x s)
+    (source : succeeds p teacher n x) : succeeds q student n s := by
+  induction n generalizing x s with
+  | zero => exact terminal x s related source
+  | succ n ih =>
+    rw [succeeds] at source
+    obtain ⟨law,supp,next⟩ := source
+    have link : backs p q E x s (teacher n x) (student n s) := by
+      apply Classical.byContradiction
+      intro bad
+      obtain ⟨d,hd,margin⟩ := separation n x s related ⟨law,supp⟩ _ (legal n s) bad
+      have upper := (precision n x s related _ (legal n s)).2
+      have lower := (precision n x s related d hd).1
+      have approx := greedy n s d hd
+      omega
+    rw [succeeds]
+    refine ⟨link.1.1,link.1.2,?_⟩
+    intro r hr
+    obtain ⟨o,ho,step⟩ := link.2 r hr
+    exact ih _ _ step (next o ho)
+
 end Dynamics
