@@ -1,0 +1,9 @@
+Frozen file hashes: 11
+Pinned Git objects: 29
+cut_check 7fd07897a3d89e61760cd9254ae38dd716a615af6971c6275923f57798c6a737
+independent a3374623ed5e7e5603687e3a13ab8a4b0a7826eceb300417be9c019da5dc1bc1
+path_check 11e2be31cea441ac80f73dc07251327faa7b30d1519985f83c8b7e995f15f17d
+Uniform mean distance <= 1/64: Fano 6.91848169 bits, codes >= 701, fixed bits = 10
+Path radius: 3270755/33554432 on r4-dev-019
+Proof source static scan only. No Lean compilation in this verification.
+PASS: archived finite certificates only.
