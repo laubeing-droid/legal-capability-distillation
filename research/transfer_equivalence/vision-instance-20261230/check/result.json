@@ -1,0 +1,124 @@
+{
+  "status": "single_frozen_observation",
+  "ink_pixels": 1865,
+  "ink_box": [
+    291,
+    409,
+    520,
+    487
+  ],
+  "printed_pixels": 10461,
+  "candidate": {
+    "correct": true,
+    "rank": [
+      16
+    ],
+    "keep": [
+      16
+    ],
+    "suppressed": [],
+    "checks": [
+      {
+        "box": [
+          292,
+          400,
+          521,
+          498
+        ],
+        "iou": 0.7896980461811723,
+        "coverage": 0.9983914209115281,
+        "missed": 3,
+        "printed": 0,
+        "pass_box": true
+      }
+    ],
+    "peak_probability": 0.9847501446232202
+  },
+  "reference": {
+    "correct": true,
+    "rank": [
+      16
+    ],
+    "keep": [
+      16
+    ],
+    "suppressed": [],
+    "checks": [
+      {
+        "box": [
+          292,
+          400,
+          521,
+          498
+        ],
+        "iou": 0.7896980461811723,
+        "coverage": 0.9983914209115281,
+        "missed": 3,
+        "printed": 0,
+        "pass_box": true
+      }
+    ],
+    "peak_probability": 0.9847501986453319
+  },
+  "diff": {
+    "logit": {
+      "maximum": 3.255901970078412e-05,
+      "query": 9,
+      "coord": 1,
+      "candidate": 5.0866972356859605,
+      "reference": 5.08666467666626,
+      "over": 0,
+      "tolerance": 0.001,
+      "n": 200
+    },
+    "box_px": {
+      "maximum": 0.04711189467343502,
+      "query": 32,
+      "coord": 2,
+      "candidate": 0.5436134928434058,
+      "reference": 0.543687105178833,
+      "over": 0,
+      "tolerance": 0.25,
+      "n": 400
+    }
+  },
+  "gates": {
+    "rank": true,
+    "keep": true,
+    "suppressed": true,
+    "boxes": true,
+    "different_flags": []
+  },
+  "empirical_ports_accepted": true,
+  "costs": {
+    "candidate": {
+      "wall_ms": 33967.9852,
+      "cpu_ms": 33784.441733,
+      "preprocess_ms": 56.86221300000001,
+      "load_ms": 111.32289600000001,
+      "forward_ms": 33689.309552,
+      "forward_cpu_ms": 33505.769267,
+      "decode_ms": 0.5157820000022184,
+      "peak_KiB": 273184
+    },
+    "reference": {
+      "wall_ms": 2069.294393,
+      "cpu_ms": 2051.092316,
+      "preprocess_ms": 78.89889199999999,
+      "load_ms": 609.528839,
+      "forward_ms": 1222.775639,
+      "forward_cpu_ms": 1222.714182,
+      "decode_ms": 2.5014070000001993,
+      "peak_KiB": 155416
+    }
+  },
+  "mac_shape_only": {
+    "native_graph": 22613197824,
+    "sliced": 20977257600,
+    "omitted": 1635940224
+  },
+  "bytes_data_only": {
+    "onnx": 26090660,
+    "npz": 54723092
+  }
+}

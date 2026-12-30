@@ -2,6 +2,8 @@
 
 内部研究分支。首阶段仍在实验。先看 [交付和对照结果](research/B5.md)、[持续总账](research/LEDGER.md) 与 [来源和许可](SOURCE.md)。运行依赖业主的 B1–B4 私有迁移包。没有将私有模块、第三方原文、权重或原始业务回执提交 Git。
 
+**研究资料 · 2026-12-30**　[YOLOS-tiny 单页视觉对照](research/transfer_equivalence/vision-instance-20261230/README.md) · [已核报告公开节本](research/transfer_equivalence/vision-instance-20261230/REPORT.md) · [原验收数据](research/transfer_equivalence/vision-instance-20261230/check/result.json) · [资源回执](research/transfer_equivalence/vision-instance-20261230/execution.jsonl)。该页定位通过，减耗失败。
+
 ## 在已经准备好的本机运行
 
 从仓库根目录执行。用未占用的仓外路径，单件输入按冻结目录的主题或题名填写。必须用 Python 普通模式，不加 -O。只读本地材料，无需在线模型、API 密钥或运行 GPU。每次生成全新执行副本和独立核验目录。

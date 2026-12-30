@@ -1,0 +1,67 @@
+{
+  "base": "f76b1c1a6b231da8d36bbf60c5a5db82b616469e",
+  "asset_repo": "d00f7a3f72add414946a770724993a7ca4ad2f58",
+  "source": "huggingface.co mdefrance/yolos-tiny-signature-detection @ b788cf7376464453c3dea1e5ee8589adcaa0c634 (Apache-2.0; base model hustvl/yolos-tiny Apache-2.0; training dataset tech4humans/signature-detection). Downloaded safetensors hash re-verified against the HF Git-LFS OID at intake (fe95c5b4651a826f2ce3e4fb21e62445f943eac34950ba87abe5e9e3602b3897), then exported once on the model line to this fixed-shape ONNX [1,3,640,640] (opset 17); redistribution recorded in THIRD_PARTY_NOTICES.md",
+  "artifact": {
+    "path": "models/signature/signature_detection_yolos_tiny.onnx",
+    "sha256": "65c57ba21957e6e364baca1f94ead350cd341aa45f00a51f827305c3eb260d2b",
+    "repo_path": "signature_detection_yolos_tiny.onnx"
+  },
+  "bytes": 26090660,
+  "locked": {
+    "models/manifest.json": "00772cebf5bc69aa5fcc40ffe0ad220a555a1b5503a1e84999710cdf70b3c1b8",
+    "THIRD_PARTY_NOTICES.md": "20946cefc7207436ccfaef6ed0dc4525432d67cff3aa845e40352138a17418c2",
+    "packages/engine/src/signature/detect.ts": "2480ab9bb2c6d548670056552d0d466576fc650534449d91a4917881089deae1",
+    "models/pdf-font-noto-sans-sc/NotoSansSC-Regular.otf": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b"
+  },
+  "local_graph": {
+    "opset": 17,
+    "ir": 8,
+    "producer": "pytorch",
+    "version": "2.14.0",
+    "operators": {
+      "Conv": 1,
+      "Shape": 38,
+      "Constant": 294,
+      "Slice": 3,
+      "Concat": 52,
+      "Reshape": 50,
+      "Transpose": 50,
+      "ConstantOfShape": 2,
+      "Mul": 50,
+      "Equal": 2,
+      "Where": 2,
+      "Expand": 2,
+      "Resize": 1,
+      "Add": 115,
+      "LayerNormalization": 25,
+      "Gather": 36,
+      "MatMul": 102,
+      "Unsqueeze": 60,
+      "Softmax": 12,
+      "Div": 12,
+      "Erf": 12,
+      "Relu": 4,
+      "Sigmoid": 1
+    },
+    "init": 214,
+    "external": false,
+    "outputs": [
+      "logits",
+      "pred_boxes"
+    ]
+  },
+  "offline": true,
+  "host": "3.12.14",
+  "packages": {
+    "numpy": "2.3.5",
+    "onnx": "1.20.1",
+    "onnxruntime": "1.23.2",
+    "Pillow": "13.0.0",
+    "scipy": "1.17.0"
+  },
+  "cgroup": [
+    "34359738368",
+    "400000 100000"
+  ]
+}

@@ -1,0 +1,5 @@
+{"folder": "compiler", "receipt": "build.log", "status": 0, "wall_ns": 303852698, "cpu_s": 0.301281, "rss_KiB": 19200, "read_blocks": 256, "write_blocks": 88}
+{"folder": "compiler", "receipt": "extract.json", "status": 0, "wall_ns": 3241396444, "cpu_s": 3.237508, "rss_KiB": 174020, "read_blocks": 8, "write_blocks": 106896}
+{"folder": "candidate", "receipt": "time.json", "status": 0, "wall_ns": 34052756432, "cpu_s": 33.868458000000004, "rss_KiB": 273184, "read_blocks": 0, "write_blocks": 104}
+{"folder": "reference", "receipt": "time.json", "status": 0, "wall_ns": 2171005749, "cpu_s": 2.152202, "rss_KiB": 155928, "read_blocks": 0, "write_blocks": 64}
+{"folder": "check", "receipt": "result.json", "status": 0, "wall_ns": 213149260, "cpu_s": 0.212746, "rss_KiB": 27196, "read_blocks": 0, "write_blocks": 8}

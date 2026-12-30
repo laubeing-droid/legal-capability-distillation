@@ -238,3 +238,7 @@ transfer/README.md 为封存报告。03 留块参数 1c6e641，2,016 个原表�
 接 17:36、17:47 裁决。先回读本账 §00、§22–31、[正文](transfer_equivalence/METHOD.md)、[二十篇方法及四类对照](transfer_equivalence/Articles18.md)、[独立反审](transfer_equivalence/REVIEW.md)、[源码索引](transfer_equivalence/INDEX.md)与[原始回执](transfer_equivalence/CI.md)。基线 b76a1daa15e96d5bff8bcf16dbb4f454cf887d5b 原 570 项及总命题保留。源码冻结 c2ab1c204744e13acd192c7729619475388c3c3f，作业 52727850228 / 163189570906，18 模块新增 67 项。原始打印与通知两份正文一致，单独注解只返回前十块，保留八次失败。工作仅限数学。
 
 从源标量参数与端点生成整数整流图，主动置零的系数逐处计入缺陷，再折叠、切片并重定位。对齐合同覆盖给定完整可达域，按同一后验和合法环境逐分支重放。业务另可独立验收、授权辅助或保留判断，回调不归独立。根表完备性与保护值精度须核，原审批不得移用。剩余断点包括完整获授权实体图、物理核包围、法律义务与回执支持、真实任务所需容量与严格净减耗、六项实机验收。早期失败和人工收益继续按原账。没有模型实测、真实算力倍率或产品签收。停在业主数学验收，不自动扩题、训练、下载或部署。
+
+## 33　视觉实例公开归档
+
+[资料索引](transfer_equivalence/vision-instance-20261230/README.md) · [已核报告公开节本](transfer_equivalence/vision-instance-20261230/REPORT.md) · [原验收数据](transfer_equivalence/vision-instance-20261230/check/result.json) · [公开校验清单](transfer_equivalence/vision-instance-20261230/SHA256SUMS)。完整 YOLOS-tiny 视觉检测模型与受控程序各运行一次，仅覆盖一页合成文书。该页定位与 600 个输出的容差检查通过，减耗失败。归档未重跑实验。

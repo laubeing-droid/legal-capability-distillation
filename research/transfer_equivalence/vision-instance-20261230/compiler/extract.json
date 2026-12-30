@@ -1,0 +1,1 @@
+{"read_initializers": 214, "elements": 6471370, "stored": 6833820, "unary": {"f0": 131073, "f1": 131073, "f2": 262145, "f3": 245820, "f4": 81940}, "epsilon_q42": 4, "scale": 4398046511104, "prune": 0, "position_fold": "half_pixel cubic -0.75 binary64 then nearest Q42", "read_case": false}
