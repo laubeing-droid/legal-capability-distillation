@@ -80,7 +80,7 @@ variable (a : Slice f) (c : Window.Chart f)
 def checks (E : Int) :=
   c.rows.all fun z => bundle g r a.c.heads z.val (Cut.score a (pos a z)) E
 
-theorem transfer {d : Rig f J} {reg : Panel.Registry f Y} {F E : Int}
+theorem transfer [DecidableEq J] {d : Rig f J} {reg : Panel.Registry f Y} {F E : Int}
     (law : Valid m g) (heads : Tickets.full a = true) (ok : checks g r a c E = true)
     {y : State f Y} (hit : Panel.Hit d a c reg F E y)
     (xs : List X) (inputs : encloses m xs (seed (Window.trim c.k y.1.val) r)) :
