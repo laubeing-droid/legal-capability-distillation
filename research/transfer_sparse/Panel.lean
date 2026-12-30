@@ -36,6 +36,7 @@ theorem position {k : Nat} {z x : Input f} (e : z.val = Window.trim k x.val) :
     pos a z = coordinate a k x := by
   unfold pos coordinate
   rw [e]
+  rfl
 
 def index (q : Clocked.Task f Y K) (s : State f Y → Prop) :=
   coordinate a c.k (q.encode s)
@@ -78,7 +79,7 @@ theorem offered (q : Clocked.Task f Y K) (g : Registry f Y) (h : Host d a c q g)
   classical
   unfold Flow.menu
   split
-  · exact Nat.le_trans List.length_filter_le (h.menu s)
+  · exact Nat.le_trans (List.length_filter_le _ _) (h.menu s)
   · simp
 
 structure Hit (g : Registry f Y) (B E : Int) (x : State f Y) : Prop where
@@ -103,16 +104,20 @@ theorem cover (ver : verify d a c qs init B E = true) (good : Check d)
     cases rs with
     | start _ =>
       unfold gate
-      refine Bool.and_eq_true.mpr ⟨h.initial x hx,?_⟩
+      rw [Bool.and_eq_true]
+      refine ⟨h.initial x hx,?_⟩
       rw [law.first x hx]
       exact ver.1.1.2
     | advance _ _ _ =>
       obtain ⟨y,_,t⟩ := hx
       exact h.entered _ _ _ _ t
   obtain ⟨z,mem,t,eq,_⟩ := Window.covers c q law h.events ver.1.1.1 s rs x hx
-  have hd : full a = true := (Bool.and_eq_true.mp (Bool.and_eq_true.mp ver.1.2).1).2
+  have tk := ver.1.2
+  simp only [Tickets.check,Bool.and_eq_true] at tk
+  have hd : full a = true := tk.1.1.2
   have posEq := position a t
-  obtain ⟨l,r⟩ := Bool.and_eq_true.mp entered
+  simp only [gate,Bool.and_eq_true] at entered
+  obtain ⟨l,r⟩ := entered
   obtain ⟨e,v⟩ := fresh.mp l
   have guard := ver.2 z mem
   simp only [row,Bool.and_eq_true,decide_eq_true_eq,List.all_eq_true,posEq] at guard

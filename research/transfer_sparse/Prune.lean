@@ -49,7 +49,8 @@ private theorem combine (c : Spec I) (mix : spliceOK c = true)
       refine ⟨w,hw,?_⟩
       intro j hj
       by_cases e : j = i
-      · simp [eq j hj,e]
+      · subst j
+        simp [eq i h]
       · simp [eq j hj,e,prev j hj]
     · refine ⟨u,hu,?_⟩
       intro j hj

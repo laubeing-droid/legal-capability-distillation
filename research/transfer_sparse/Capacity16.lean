@@ -147,10 +147,86 @@ theorem matchAt (w a t : Nat) (x : Int) (l : List (Nat × Int))
       omega
 
 theorem exactCurve (m : Surface.Model) (good : check m = true) (t : Nat) :
-    run m t = Surface.eval m t :=
-  matchAt _ 0 t _ _ (Bool.and_eq_true.mp good).2 (Nat.zero_le t)
+    run m t = Surface.eval m t := by
+  simp only [check,Bool.and_eq_true] at good
+  exact matchAt _ 0 t _ _ good.2 (Nat.zero_le t)
 
 theorem sameError (m : Surface.Model) (good : check m = true) (t : Nat) (u : Int) :
     iabs (run m t-u) = iabs (Surface.eval m t-u) := by rw [exactCurve m good]
+
+-- A nonconstant slope is allowed. The premise is local to adjacent
+-- measurements; it does not supply the value of any predicted chord.
+def band (f : Nat → Int) (a b : Nat) (s v : Int) :=
+  ∀ i, a ≤ i → i < b → s ≤ f (i+1)-f i ∧ f (i+1)-f i ≤ s+v
+
+private theorem slopes (f : Nat → Int) (a b : Nat) (s v : Int)
+    (order : a ≤ b) (h : band f a b s v) :
+    ((b:Int)-a)*s ≤ f b-f a ∧ f b-f a ≤ ((b:Int)-a)*(s+v) := by
+  induction b with
+  | zero =>
+    have e : a = 0 := by omega
+    subst a
+    simp
+  | succ b ih =>
+    by_cases eq : a = b+1
+    · subst a
+      simp
+    · have row := h b (by omega) (by omega)
+      have prev := ih (by omega) (fun i l r => h i l (by omega))
+      rw [show ((b+1:Nat):Int)-a = ((b:Int)-a)+1 by omega,Int.add_mul,
+          Int.add_mul,Int.one_mul,Int.one_mul]
+      omega
+
+private theorem errorBox (d n y r : Int) (pos : 0 < d)
+    (box : d*(y-r) ≤ n ∧ n ≤ d*(y+r)) :
+    iabs (Delta.nearest d n-y) ≤ r := by
+  have h := (iabs_le_iff _ _).mp (Interval.halfUnit d n pos)
+  apply (iabs_le_iff _ _).mpr
+  by_cases hi : y+r < Delta.nearest d n
+  · have a := Int.mul_le_mul_of_nonneg_left (show y+r+1 ≤ Delta.nearest d n by omega)
+      (show 0 ≤ d by omega)
+    rw [Int.mul_add,Int.mul_one] at a
+    omega
+  by_cases lo : Delta.nearest d n < y-r
+  · have a := Int.mul_le_mul_of_nonneg_left (show Delta.nearest d n+1 ≤ y-r by omega)
+      (show 0 ≤ d by omega)
+    rw [Int.mul_add,Int.mul_one] at a
+    omega
+  omega
+
+private theorem cone (l r x y z u w s v e b : Int)
+    (l0 : 0 ≤ l) (r0 : 0 ≤ r) (u0 : iabs (x-u) ≤ e) (w0 : iabs (y-w) ≤ e)
+    (low : l*s ≤ z-u ∧ z-u ≤ l*(s+v))
+    (high : r*s ≤ w-z ∧ w-z ≤ r*(s+v))
+    (room : l*r*v + (l+r)*e ≤ (l+r)*b) :
+    (l+r)*(z-b) ≤ r*x+l*y ∧ r*x+l*y ≤ (l+r)*(z+b) := by
+  have hx := (iabs_le_iff _ _).mp u0
+  have hy := (iabs_le_iff _ _).mp w0
+  have a := Int.mul_le_mul_of_nonneg_left (show z-l*(s+v)-e ≤ x by omega) r0
+  have c := Int.mul_le_mul_of_nonneg_left (show x ≤ z-l*s+e by omega) r0
+  have h := Int.mul_le_mul_of_nonneg_left (show z+r*s-e ≤ y by omega) l0
+  have j := Int.mul_le_mul_of_nonneg_left (show y ≤ z+r*(s+v)+e by omega) l0
+  simp only [Int.mul_add,Int.add_mul,Int.mul_sub,Int.mul_left_comm r l,
+    Int.mul_assoc] at a c h j room ⊢
+  omega
+
+theorem approximation (f : Nat → Int) (a b t : Nat) (x y s v e r : Int)
+    (ab : a < b) (left : a ≤ t) (right : t ≤ b)
+    (smooth : band f a b s v) (hx : iabs (x-f a) ≤ e) (hy : iabs (y-f b) ≤ e)
+    (room : ((t:Int)-a)*((b:Int)-t)*v + ((b:Int)-a)*e ≤ ((b:Int)-a)*r) :
+    iabs (x + term ⟨a,b,y-x⟩ t - f t) ≤ r := by
+  have low := slopes f a t s v left (fun i l u => smooth i l (by omega))
+  have high := slopes f t b s v right (fun i l u => smooth i (by omega) u)
+  have eq : (t:Int)-a+((b:Int)-t) = (b:Int)-a := by omega
+  have p := cone _ _ _ _ _ _ _ _ _ _ r
+    (show 0 ≤ (t:Int)-a by omega) (show 0 ≤ (b:Int)-t by omega)
+    hx hy low high (by rw [eq]; exact room)
+  rw [eq] at p
+  change iabs (x + Delta.nearest ((b:Int)-a) (pulse a b t * (y-x)) - f t) ≤ r
+  rw [active a b t left right,shift _ x _ (by omega)]
+  apply errorBox _ _ _ _ (by omega)
+  rw [show ((b:Int)-a)*x + ((t:Int)-a)*(y-x) =
+    ((b:Int)-t)*x + ((t:Int)-a)*y by grind]
+  exact p
 
 end Capacity16
