@@ -209,7 +209,7 @@ theorem impulse (es : List (I × Int)) (u : I → Int) (j : I)
       simp [miss,pulse,seed,Program.read,act,h]
     · have dif : j ≠ e.1 := Ne.symm h
       simp only [terms,wired,List.map_cons,List.sum_cons,later]
-      simp [pulse,seed,Program.read,act,h,dif]
+      simp [pulse,seed,Program.read,act,h,dif,List.mem_cons]
 
 def pre (d : Device I) (x : Bank I) :=
   d.bias + d.residual x + (terms true x (wired d.coeff d.samples.tests)).sum
