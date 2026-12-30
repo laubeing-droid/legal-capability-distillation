@@ -207,4 +207,19 @@ theorem separation (c d t : Nat) (ht : c*(d+1)^d ≤ t) :
     _ = 2^((d+1)*t) := by
       rw [Nat.mul_comm (d+1) t,Nat.pow_mul,Nat.pow_succ,Nat.mul_comm (2^t)]
 
+-- A checked division, not the totalized quotient at zero.
+def hole (i : Nat) : Reader := fun j =>
+  let d := 1 - tent i j
+  if d = 0 then none else some (0 / d)
+
+theorem missing (i : Nat) : hole i = edit flat i none := by
+  funext j
+  by_cases e : j = i <;> simp [hole,peak,edit,flat,e]
+
+theorem divisionFloor (p : Policy Bool) (n k : Nat)
+    (pass : (run p flat k []).2 = some true)
+    (safe : ∀ i, i ≤ n → (run p (hole i) k []).2 ≠ some true) :
+    n+1 ≤ (run p flat k []).1.length := by
+  exact safetyFloor p n k pass (by simpa only [missing] using safe)
+
 end Blind

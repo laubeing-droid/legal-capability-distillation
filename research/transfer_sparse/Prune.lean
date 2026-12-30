@@ -199,6 +199,7 @@ theorem wrongProduct :
       have p := (iabs_le_iff _ _).mp h
       omega⟩
 
+omit [DecidableEq I] in
 private theorem splitSize (a : I) (b : Int) (vs : List (I → Int)) :
     (vs.filter (fun v => decide (v a = b))).length +
       (vs.filter (fun v => decide (v a ≠ b))).length = vs.length := by
