@@ -38,7 +38,7 @@ theorem product_scan (a : Int) (w : Nat) (b : Int) (h : span w b) :
   | succ k ih =>
     obtain ⟨eq,count⟩ := ih (b/2) (half k b h)
     simp only [times,eq,count]
-    refine ⟨?_,rfl⟩
+    refine ⟨?_,by trivial⟩
     have splitBit : b = b/2 + b/2 + b%2 := by omega
     have expand := congrArg (fun t => a*t) splitBit
     change a*b = a*(b/2 + b/2 + b%2) at expand
@@ -193,5 +193,113 @@ theorem charged (w : Nat) (d a : Int) (hd : 0 < d ∧ d < (2^w:Int))
   have u := (product_scan d w (nearest w d a) (by unfold span; omega)).2
   rw [t,u]
   rfl
+
+
+/- Predicates over every frame of the actual scans. They are proved
+   offline, not recursively evaluated again by either kernel. -/
+def box (b x : Int) := -b ≤ x ∧ x ≤ b
+
+def timesRoom (m a : Int) : Nat → Int → Prop
+  | 0, b => box m a ∧ box m b ∧ box m (times a 0 b).value
+  | k+1, b =>
+    timesRoom m a k (b/2) ∧ box m b ∧ box m (b%2) ∧
+    box m ((times a k (b/2)).value + (times a k (b/2)).value) ∧
+    box m (times a (k+1) b).value
+
+def divRoom (m d : Int) : Nat → Int → Prop
+  | 0, x => box m x ∧ box m d ∧ box m (d-1) ∧ box m (divide d 0 x).q
+  | k+1, x =>
+    let p := divide d k (x/2)
+    let z := divide d (k+1) x
+    divRoom m d k (x/2) ∧ box m x ∧ box m (x%2) ∧ box m (p.q+p.q) ∧
+      box m (p.r+p.r) ∧ box m (p.r+p.r+x%2) ∧ box m z.q ∧ box m z.r
+
+private theorem productBox (L a b : Int) (u : box L a) (v : box L b) :
+    box (L*L) (a*b) := by
+  unfold box at *
+  have x : iabs a ≤ L := (iabs_le_iff _ _).mpr (by omega)
+  have y : iabs b ≤ L := (iabs_le_iff _ _).mpr (by omega)
+  have p := Int.le_trans (Int.mul_le_mul_of_nonneg_right x (iabs_nonneg b))
+    (Int.mul_le_mul_of_nonneg_left y (Int.le_trans (iabs_nonneg _) x))
+  rw [← iabs_mul] at p
+  have q := (iabs_le_iff _ _).mp p
+  omega
+
+theorem product_space (L a : Int) (k : Nat) (b : Int)
+    (one : 1 ≤ L) (u : box L a) (v : box L b) (h : span k b) :
+    timesRoom (2*(L*L)) a k b := by
+  have grow := Int.mul_le_mul_of_nonneg_right one (show 0 ≤ L by omega)
+  rw [Int.one_mul] at grow
+  induction k generalizing b with
+  | zero =>
+    rw [timesRoom,(product_scan a 0 b h).1]
+    have out := productBox L a b u v
+    unfold box at *
+    omega
+  | succ k ih =>
+    have shifted := half k b h
+    have smaller : box L (b/2) := by unfold box at *; omega
+    have prev := ih (b/2) smaller shifted
+    rw [timesRoom,(product_scan a k (b/2) shifted).1,(product_scan a (k+1) b h).1]
+    refine ⟨prev,?_⟩
+    have x := productBox L a (b/2) u smaller
+    have y := productBox L a b u v
+    unfold box at *
+    omega
+
+private theorem divisionBox (L d : Int) (k : Nat) (x : Int)
+    (u : box L x) (hd : 0 < d) (h : span k x) :
+    box L (divide d k x).q ∧ 0 ≤ (divide d k x).r ∧ (divide d k x).r < d := by
+  obtain ⟨eq,lo,hi,_⟩ := division_scan d k x hd h
+  refine ⟨?_,lo,hi⟩
+  unfold box at *
+  have grow := Int.mul_le_mul_of_nonneg_right (show 1 ≤ d by omega) (show 0 ≤ L by omega)
+  rw [Int.one_mul] at grow
+  by_cases high : L < (divide d k x).q
+  · have step := Int.mul_le_mul_of_nonneg_left
+      (show L+1 ≤ (divide d k x).q by omega) (show 0 ≤ d by omega)
+    rw [Int.mul_add,Int.mul_one] at step
+    omega
+  by_cases low : (divide d k x).q < -L
+  · have step := Int.mul_le_mul_of_nonneg_left
+      (show (divide d k x).q + 1 ≤ -L by omega) (show 0 ≤ d by omega)
+    rw [Int.mul_add,Int.mul_one,Int.mul_neg] at step
+    omega
+  omega
+
+theorem division_space (L d : Int) (k : Nat) (x : Int)
+    (u : box L x) (hd : 0 < d ∧ d ≤ L) (h : span k x) :
+    divRoom (2*L) d k x := by
+  induction k generalizing x with
+  | zero =>
+    have z := divisionBox L d 0 x u hd.1 h
+    rw [divRoom]
+    unfold box at *
+    omega
+  | succ k ih =>
+    have shifted := half k x h
+    have smaller : box L (x/2) := by unfold box at *; omega
+    have prev := ih (x/2) smaller shifted
+    have start := divisionBox L d k (x/2) smaller hd.1 shifted
+    have stop := divisionBox L d (k+1) x u hd.1 h
+    rw [divRoom]
+    refine ⟨prev,?_⟩
+    unfold box at *
+    omega
+
+theorem peak (w : Nat) (d a : Int) (hd : 0 < d ∧ d < (2^w:Int))
+    (ha : -(2^w:Int) < a ∧ a < (2^w:Int)) :
+    divRoom (2*(2*2^w)) d (w+1) (a+d/2) ∧
+    timesRoom (2*((2^w:Int)*2^w)) d w (nearest w d a) := by
+  have endBox := roundedWidth w d a hd ha
+  refine ⟨division_space (2*2^w) d (w+1) _ ?_ ?_ ?_,
+    product_space (2^w) d w _ ?_ ?_ ?_ ?_⟩
+  · unfold box; omega
+  · omega
+  · unfold span; rw [Int.pow_succ]; omega
+  · omega
+  · unfold box; omega
+  · unfold box; omega
+  · unfold span; omega
 
 end Binary
