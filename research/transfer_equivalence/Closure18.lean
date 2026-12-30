@@ -1,4 +1,5 @@
 import Delivery18
+import Prune18
 
 namespace Closure18
 open Clocked Bridge Fast Walk Flow EndToEnd Evolution Interfaces Total SystemProof
@@ -56,7 +57,7 @@ theorem joint
     (pool : List Capacity16.Pair) (price : Nat)
     (fit : Fitting.audit d a chart row.target pool price = true)
     (sem : Cell18.Sem V) (lift : Int → V) (grid : ∀ i, sem.project (lift i) = i)
-    (scale : Nat) (spec : Extract18.Net) (extra : List Nat)
+    (scale cut : Nat) (spec : Extract18.Net) (extra : List Nat)
     (x : State f Y) (hx : p.base.start x) :
     let q := machine p init (r k)
     let c := Bind.install p init (r k)
@@ -66,7 +67,8 @@ theorem joint
     let E := a.c.noise+F+A+w.err
     let models := (Tickets.frozen a).c
     let suite := Cut.spec d a chart ed
-    let g := Extract18.compile sem lift scale spec
+    let initialGraph := Extract18.compile sem lift scale spec
+    let g := Prune18.prune cut initialGraph
     (Graph18.source g = Extract18.original spec ∧
       ((Graph18.lower g).map (fun node => Extract18.count node.op)).sum ≤
         (spec.map (fun node => Extract18.calls node.op)).sum ∧
@@ -77,7 +79,7 @@ theorem joint
         (∀ s, Reach q s → ∀ y, s y → y.1.val.seen.length ≤ chart.k) →
         (∀ s, Reach q s → ∀ y, s y → Window.trim chart.k y.1.val = y.1.val) ∧
         Delivery18.Options chart reg backend q u x w.fuel sem (feed lift) g extra ∧
-        (Cover18.Evidence sem g → Heads18.checks g 0 a chart E = true →
+        (Cover18.Evidence sem initialGraph → Heads18.checks g 0 a chart E = true →
           Delivery18.Transfer a chart reg backend q u x w.fuel sem (feed lift) g extra 0 E))) ∧
     Issue17.Accounted d chart row F limit ∧
     Costs17.Covered backend fan w.fuel backend.initial x ∧
@@ -173,11 +175,14 @@ theorem joint
   let q := machine p init (r k)
   let backend := data fmt (fields k) q
 
-  let g := Extract18.compile sem lift scale spec
+  let initialGraph := Extract18.compile sem lift scale spec
+  let g := Prune18.prune cut initialGraph
+  have pruned := Prune18.same cut initialGraph
   have prior := Closure17.joint d a A B p init law frontOK sealedOps fmt b w r audit fields
     files grammar v noDrop depth log chart qs ed reg auth licensed host F ok fan branch
     failures life prepaid book textOK registry registerOK row limit attention pool price fit x hx
-  refine ⟨⟨Extract18.projection sem lift scale spec, Extract18.capacity sem lift scale spec,
+  refine ⟨⟨pruned.1.trans (Extract18.projection sem lift scale spec),
+    Nat.le_trans (Nat.le_of_eq pruned.2.1) (Extract18.capacity sem lift scale spec),
     Pack18.lengthBound extra g f,?_⟩,prior⟩
   intro roots full
   have link := Total.connect fmt (fields k) q (files k).bytes
@@ -206,7 +211,7 @@ theorem joint
   simp only [Attach.check,Bool.and_eq_true,Panel.verify,Tickets.check] at ok
   have hd : Tickets.full a = true := ok.1.1.2.1.2.1.1.2
   exact Choice18.pair a chart sem (feed lift) g 0 q reg (d := d) (F := F)
-    (Cover18.derive sem g evidence) (fun z _ => framed sem lift grid z.val) hd heads
+    (Prune18.valid sem cut initialGraph (Cover18.derive sem initialGraph evidence)) (fun z _ => framed sem lift grid z.val) hd heads
     (fun i j => (same i j).1)
     (fun s rs => ⟨(align s rs).1,fun y hy => ((align s rs).2 y hy).1⟩)
     (fun s rs y hy => Clocked.unique q (z := init) ⟨law.first,law.receipt⟩ s rs y hy)
