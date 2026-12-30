@@ -67,6 +67,13 @@ def patch : List (Op I) → List Entry → (I → Bool) → Bank I → Option (B
     patch p vs (advance d o) (put s o.dest next)
   | _, _, _, _ => none
 
+-- The same writes as patch, retained in chronological order.
+def splice : List (Op I) → List Entry → (I → Bool) → Bank I → List Entry
+  | o :: p, v :: vs, d, s =>
+    let next := if touch d o.fan then record false s o else v
+    next :: splice p vs (advance d o) (put s o.dest next)
+  | _, _, _, _ => []
+
 def Clean (d : I → Bool) (s t : Bank I) := ∀ i, d i = false → s i = t i
 
 omit [DecidableEq I] in
@@ -81,9 +88,10 @@ theorem cleanTerms (d : I → Bool) (s t : Bank I) (ok : Clean d s t)
 
 theorem update (p : List (Op I)) (s t : Bank I) (d : I → Bool) (ok : Clean d s t) :
     patch p (tape p s) d t = some (run false p t) ∧
-      Clean (marks p d) (run false p s) (run false p t) := by
+      Clean (marks p d) (run false p s) (run false p t) ∧
+      splice p (tape p s) d t = tape p t := by
   induction p generalizing s t d with
-  | nil => exact ⟨rfl,ok⟩
+  | nil => exact ⟨rfl,ok,rfl⟩
   | cons o p ih =>
     have equal (off : touch d o.fan = false) : record false s o = record false t o := by
       unfold record
@@ -101,9 +109,14 @@ theorem update (p : List (Op I)) (s t : Bank I) (d : I → Bool) (ok : Clean d s
       cases h : touch d o.fan with
       | false => exact equal h
       | true => rfl
-    rw [tape, patch]
-    simp only [choose]
-    exact ih _ _ _ keep
+    obtain ⟨a,b,c⟩ := ih _ _ _ keep
+    refine ⟨?_,b,?_⟩
+    · rw [tape, patch]
+      simp only [choose]
+      exact a
+    · rw [tape, splice, tape]
+      simp only [choose]
+      exact congrArg (List.cons (record false t o)) c
 
 def replay : List (Op I) → List Entry → Bank I → Option (Bank I)
   | [], [], s => some s

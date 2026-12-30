@@ -101,7 +101,7 @@ open Classical in
 noncomputable def choose {V : Type} (yes no : V) := if gate r 1 then yes else no
 
 noncomputable def result := choose r (revised r) (cached r)
-noncomputable def evidence := choose r (tape r.ops (seed r.proposed)) (tape r.ops (seed r.old))
+noncomputable def evidence := choose r (splice r.ops (tape r.ops (seed r.old)) (mask r) (seed r.proposed)) (tape r.ops (seed r.old))
 noncomputable def input := choose r r.proposed r.old
 noncomputable def bill := choose r
   (Serial (before r) (extra r (used r.ops (mask r)))) (before r)
@@ -127,5 +127,60 @@ theorem margin (x : I → Int) (hx : inside r x) (i j : I)
   have a := (iabs_le_iff _ _).mp (possible r x hx i)
   have b := (iabs_le_iff _ _).mp (possible r x hx j)
   omega
+
+
+structure Certificate (s : Instance I) : Prop where
+  equal : result s = run false s.ops (seed (input s))
+  audit : replay s.ops (evidence s) (seed (input s)) = some (result s)
+  protectedHead : ∀ i, s.protect i → result s i = cached s i
+  intervals : Near (result s) (target s) (deviation s)
+  accurate : ∀ x, inside s x → Near (result s) (run true s.ops (seed x)) (err s)
+  paid : Fits s.resident s.budget (bill s)
+  gain : gate s 1 → ∀ x, inside s x →
+      loss s x (result s) + s.price < loss s x (cached s)
+  once : ∀ pass, 2 ≤ pass → ¬ gate s pass
+
+theorem joint (funds : Fits r.resident r.budget (before r)) : Certificate r := by
+  obtain ⟨_,unchanged,logs⟩ := update r.ops _ _ _ (initial r.old r.proposed)
+  have once : ∀ n, 2 ≤ n → ¬ gate r n := by
+    intro n hn g
+    have one : n = 1 := g.1
+    omega
+  by_cases g : gate r 1
+  · have a : allowed r := g.2.2.1
+    have ok := a.2.1
+    have h : result r = run false r.ops (seed r.proposed) := by
+      simp only [result,choose,if_pos g,matchesFull]
+    have priced (x : I → Int) (hx : inside r x) := by
+      have hcost := charge r.ops (mask r)
+      obtain ⟨l,u⟩ := bound r x hx ok
+      exact fundedRetry 1 r.resident (r.old ≠ r.proposed) (allowed r) r.budget
+        (before r) (extra r (reserve r.ops)) (extra r (used r.ops (mask r)))
+        (lower r) (upper r) r.price (loss r x (cached r)) (loss r x (revised r)) g
+        hcost hcost (Nat.add_le_add_left hcost (first r)) l u
+    refine ⟨?_,?_,?_,?_,possible r,?_,?_,once⟩
+    · simpa only [input,choose,if_pos g] using h
+    · rw [h]
+      simp only [input,evidence,choose,if_pos g,mask,logs,restore]
+    · intro i safe
+      rw [h]
+      exact (unchanged i (a.2.2 i safe)).symm
+    · rw [h]
+      simp only [deviation,choose,if_pos g]
+      exact enclose false _ _ _ _ ok
+    · simp only [bill,choose,if_pos g]
+      exact (priced r.proposed ok).1
+    · intro _ x hx
+      simp only [result,choose,if_pos g]
+      exact (priced x hx).2.1
+  · refine ⟨?_,?_,?_,?_,possible r,?_,fun hg => False.elim (g hg),once⟩
+    · simp [input,result,choose,g,cached]
+    · simp only [input,evidence,result,choose,if_neg g,cached,restore]
+    · intro i _
+      simp [result,choose,g]
+    · intro i
+      simp [result,choose,deviation,difference,g]
+    · simp only [bill,choose,if_neg g]
+      exact funds
 
 end SystemProof
