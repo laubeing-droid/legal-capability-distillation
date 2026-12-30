@@ -70,7 +70,10 @@ function label(type: string) {
 
 let stage = "initialization";
 try {
+  const startScan = performance.now();
   const scan = await loadScanner();
+  const loadMs = performance.now() - startScan;
+  const elapsed: number[] = [];
   stage = "input or scan";
   const lines = createInterface({ input: process.stdin, crlfDelay: Infinity });
   for await (const line of lines) {
@@ -86,7 +89,10 @@ try {
       offsets[u16] = ++cp;
     }
     const entities = [];
-    for (const hit of scan(text)) {
+    const t = performance.now();
+    const hits = scan(text);
+    elapsed.push(performance.now() - t);
+    for (const hit of hits) {
       const role = label(hit.type);
       if (!role) continue;
       const start = offsets[hit.start], end = offsets[hit.end];
@@ -95,6 +101,9 @@ try {
     }
     process.stdout.write(JSON.stringify({ id, entities }) + "\n");
   }
+  if(process.env.S1_COST==="1")
+    console.error(JSON.stringify({load_ms:loadMs,scan_ms:elapsed,rss_kib:process.resourceUsage().maxRSS,
+      node:process.version,files:pins}));
 } catch {
   console.error("LCA rules baseline failed during " + stage);
   process.exitCode = 1;
