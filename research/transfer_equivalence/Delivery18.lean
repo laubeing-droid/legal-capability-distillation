@@ -48,7 +48,9 @@ def Options :=
 
 theorem alternative (link : Finite.Link d q) (v : Verifier q u) (keep : conserved q u)
     (hx : x ∈ d.initial) : Options c reg d q u x fuel m sens g extra := by
-  intro π τ auth
+  let π := choose c reg d (Pack18.exec (Pack18.pack f extra g))
+  let τ := choose c reg d (teacher m sens g)
+  intro auth
   have h := Rescue18.authority d π τ auth fuel
   exact ⟨h,fun ok => Rescue18.terminalGoal d π fuel (h.autonomous ok) q link u v keep x hx,
     fun ok => Rescue18.terminalGoal d τ fuel (h.backed ok) q link u v keep x hx⟩
