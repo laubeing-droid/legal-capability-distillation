@@ -34,6 +34,7 @@ $$
 $$
 
 原输入为 $v$，细格输入为 $u$，已有 $|u-qv|\le r$。分别插入两侧除法残差，`scaleRound` 给出
+
 $$
 |N_d(u)-qN_d(v)|
 \le\left\lceil\frac{\lfloor d/2\rfloor+r+q\lfloor d/2\rfloor}{d}\right\rceil .
@@ -59,9 +60,11 @@ $$
 ### 2.3　图归纳
 
 设两子输入误差为 $r,t$。求和取 $r+t$，系数乘法取绝对值乘半径，正部不扩张。对于两路幅度上界 $a,b$，有
+
 $$
 \operatorname{clip}_{qa}(qx)=q\operatorname{clip}_a(x).
 $$
+
 将两个细操作数先与提升后的粗操作数作受限乘法比较，用旧 `Teacher.gateBound` 后差为 $q(at+br)$ 以内。再用 `Lattice.cast` 和整倍数精确性即可收至 $at+br$，无需重复支付一次不必要的最坏舍入费。查表节点先按 `project` 得到输入格差 $\lceil r/q\rceil$。若两边都在核域内且相邻差至多 $K$，沿格段求和得输出微单位差至多 $qK\lceil r/q\rceil$。每种运算之后用 `deliver` 叠加本次存储费。对子树同时归纳得到第 1 节的两个版本。
 
 表越粗， $q$ 再大也不能恢复落入同一核输入格之前已丢失的区别。`Mixed.Expr.lookup` 所用相邻差是核义务。一个任意函数若以表给定，必须按每项实际编码、索引、验证邻差和读入成本计费，除非另有已核定的紧凑生成算法。

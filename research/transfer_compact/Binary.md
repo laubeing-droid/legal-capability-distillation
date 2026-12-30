@@ -13,7 +13,7 @@
 **乘法。** `times a k b` 的返回值含结果和实际经过的递归帧数。高位 $b_0=\lfloor b/2\rfloor$，低位 $t=b\bmod2$。最底层的带符号残值只可能为 0 或 $-1$，分别交回 0 或 $-a$。返回一层时做
 
 $$
-p\gets p+p+\begin{cases}a&t=1\\0&t=0.\end{cases}
+p\gets p+p+t a,\qquad t\in\lbrace 0,1\rbrace .
 $$
 
 由 $b=2b_0+t$，每层恢复一位后得到正确乘积。`product_scan` 对任意 $a$ 和满足 `span k` 的 $b$ 同时给出结果 $ab$ 及帧数 $k+1$。`mul_eq` 将其用于统一输入宽度。
