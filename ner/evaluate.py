@@ -28,6 +28,8 @@ def keys(rows):
 def freeze_check(holdout,trial,codec):
     lock=fixture(holdout/'inputs.jsonl')
     arms=['teacher','matched','mix','mask','tune'] if lock['second'] else ARMS
+    if lock.get('third'):
+        arms+=['rows']
     docs=read(holdout/'inputs.jsonl')
     require(len(docs)==len(set(keys(docs)))==lock['docs'],'document IDs')
     encoded=[codec.encode(d['text']) for d in docs]
@@ -220,7 +222,21 @@ def evaluate(root,holdout,trial,out):
         require(not fixture(prior)['second'],'first set lock')
         all_docs.update(compact(d['text']) for d in read(prior))
     gramsets=[ngrams(x) for x in all_docs]
+    if lock.get('third'):
+        from row_data import generate
+        queries,_=generate(root)
+        more=set(map(compact,queries))
+        require(not all_docs.intersection(more),'lexical probe overlap')
+        trained.update(more)
+        all_docs.update(more)
+        prior2=holdout.parent/'holdout2'/'inputs.jsonl'
+        require(fixture(prior2)['second'] and not fixture(prior2).get('third'),'second set lock')
+        all_docs.update(compact(d['text']) for d in read(prior2))
+        gramsets=[ngrams(x) for x in all_docs]
     ids=set(np.flatnonzero(np.load(HERE/'results/mix/weights.npz',allow_pickle=False)['emb.weight'].any(axis=1)))
+    if lock.get('third'):
+        coverage={name:set(np.flatnonzero(np.load(HERE/'results'/name/'weights.npz',
+                           allow_pickle=False)['emb.weight'].any(axis=1))) for name in ['tune','rows']}
     records=[]
     trace=[]
     for i,d in enumerate(truth):
@@ -241,6 +257,10 @@ def evaluate(root,holdout,trial,out):
                     adjacent={x for x in g if any(x[0]==y[1] or x[1]==y[0] for y in g)},
                     long_org={x for x in g if x[2]=='ORG' and len(surf[x])>=15},
                     train_seen=seen,unshared=g-any_seen,unseen_id=unknown,known_ids=g-unknown)
+        if lock.get('third'):
+            for name,covered in coverage.items():
+                slices[name+'_missing_embedding']={x for x in g if any(k not in covered and
+                        a<b and x[0]<b and a<x[1] for k,(a,b) in zip(token_ids,offsets))}
         pred={name:triples(rows[i],len(text)) for name,rows in data.items()}
         records.append(dict(index=i,group=d['group'].split('/')[0],g=g,pred=pred,slices=slices,
                             near=near,length=len(text),target=project(encoded[i],g)))
@@ -250,6 +270,8 @@ def evaluate(root,holdout,trial,out):
     groups=[('new',lock['docs'])] if lock['second'] else [('new',40),('lca',19)]
     pairs=[('teacher','mix'),('matched','mix'),('mix','mask'),('teacher','mask'),('mix_argmax','mix')]
     pairs+=([('mask','tune'),('teacher','tune')] if lock['second'] else [('silver','mix'),('flat','mix')])
+    if lock.get('third'):
+        pairs+=[('tune','rows'),('teacher','rows')]
     for s,n in groups:
         r=[d for d in records if d['group']==s]
         require(len(r)==n,'group count')

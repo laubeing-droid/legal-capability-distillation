@@ -1,0 +1,62 @@
+{
+  "after": 0.07725106291746012,
+  "asset_id": "ner-cn-s1-research-rows-2832",
+  "before": 0.0862485474958791,
+  "bio_decode": "viterbi",
+  "cal_tokens": 110,
+  "files": {
+    "s1.onnx": {
+      "bytes": 2795291,
+      "sha256": "8579eb6b488897e37939d81b5974cf44d7f714c694ba2dd9e73f07890842ca13"
+    },
+    "special_tokens_map.json": {
+      "bytes": 732,
+      "sha256": "5aa43c2f985a25296d5a5ce621c2f77376ca8091a47993c492fd5460b895b140"
+    },
+    "tokenizer_config.json": {
+      "bytes": 1417,
+      "sha256": "88bf3e06f2ecf0718edb91e5436de17114d9560bf75cc6b474d75e657d4ec213"
+    },
+    "vocab.txt": {
+      "bytes": 109540,
+      "sha256": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c"
+    }
+  },
+  "formula_max_error": 2.086162567138672e-06,
+  "labels": {
+    "id2label": {
+      "0": "O",
+      "1": "B-PER",
+      "2": "I-PER",
+      "3": "B-ORG",
+      "4": "I-ORG",
+      "5": "B-address",
+      "6": "I-address"
+    }
+  },
+  "max_position_embeddings": 512,
+  "model": "s1.onnx",
+  "padding_argmax_checked": 8,
+  "parameter_count": 697927,
+  "profile": "experimental-single-segment",
+  "tau_cal": 1.3225772020846847,
+  "teacher": "22182b3d3b7230ddd0a52eb4762a091466ca0493caa6e4547b465d43fde0546f",
+  "tokenizer": {
+    "configured_max_length": 256,
+    "do_lower_case": true,
+    "model_max_position_embeddings": 512,
+    "note": "Runtime batching and segmentation policy (sentence splitting, batch size, padding) belongs to the inference ticket, not to this manifest.",
+    "special_tokens": {
+      "[CLS]": 101,
+      "[MASK]": 103,
+      "[PAD]": 0,
+      "[SEP]": 102,
+      "[UNK]": 100
+    },
+    "tokenize_chinese_chars": true,
+    "type": "BertTokenizer WordPiece over the bert-base-chinese vocabulary",
+    "vocab_entries": 21128,
+    "vocab_file": "vocab.txt"
+  },
+  "weights_sha256": "73adb963a531353646bf4a29a36db796d984a300efe7390488ab3caaa75fe624"
+}

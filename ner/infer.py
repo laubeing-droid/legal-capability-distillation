@@ -75,6 +75,8 @@ def fixture(inputs):
     if digest==FROZEN:
         return dict(second=False,inputs=FROZEN,docs=59)
     cfg=load(HERE/'results/second-lock.json')
+    if digest!=cfg['inputs']:
+        cfg=load(HERE/'results/third-lock.json')
     require(digest==cfg['inputs'],'holdout input digest')
     return cfg
 

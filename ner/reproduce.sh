@@ -18,7 +18,7 @@ verify(){
 }
 build(){
   mkdir "$dest"
-  for arm in "${arms[@]}" tune; do
+  for arm in "${arms[@]}" tune rows; do
     run package_s1.py "$model" "$src/results/$arm" "$dest/exp-$arm"
   done
 }
@@ -44,6 +44,13 @@ fit(){
   for f in vocab.txt tokenizer_config.json special_tokens_map.json; do
     cp "$model/$f" "$dest/exp-tune/"
   done
+  run row_data.py "$model" "$dest/rows-data"
+  run row_fit.py "$model" "$dest/data" "$dest/rows-data" "$dest/rows"
+  run export.py "$model" "$dest/rows" "$dest/exp-rows"
+  cmp "$src/results/rows/manifest.json" "$dest/exp-rows/manifest.json"
+  for f in vocab.txt tokenizer_config.json special_tokens_map.json; do
+    cp "$model/$f" "$dest/exp-rows/"
+  done
   run diagnostics.py "$model" "$dest/data" "$src/results/mix" "$dest/diagnostics.json"
 }
 predict(){
@@ -52,6 +59,7 @@ predict(){
   local out="$dest/trial$suffix"
   local selected=("${arms[@]}")
   if [[ $suffix == 2 ]]; then selected=(matched mix mask tune); fi
+  if [[ $suffix == 3 ]]; then selected=(matched mix mask tune rows); fi
   mkdir "$out"
   for a in teacher "${selected[@]}"; do
     local asset=$dest/exp-$a
@@ -73,15 +81,23 @@ case "${1:-}" in
   predict2) verify; predict 2;;
   score2) verify; run evaluate.py "$model" "$dest/holdout2" "$dest/trial2" "$dest/scored2";;
 
+  predict3) verify; predict 3;;
+  score3) verify; run evaluate.py "$model" "$dest/holdout3" "$dest/trial3" "$dest/scored3";;
   benchmark)
     verify
     build
     run holdout.py build --source "$LCA" --out "$dest/holdout"
     run holdout2.py build --out "$dest/holdout2"
+    run holdout3.py build --out "$dest/holdout3"
     predict
     predict 2
+    predict 3
     score
     run evaluate.py "$model" "$dest/holdout2" "$dest/trial2" "$dest/scored2"
+    run evaluate.py "$model" "$dest/holdout3" "$dest/trial3" "$dest/scored3"
+    run batch_check.py "$model" "$dest" "$dest/batch.json"
+    run collision.py "$model" "$dest/exp-tune" "$dest/collision.json"
+    run row_check.py "$model" "$dest/exp-rows" "$dest/row_check.json"
     ;;
-  *) echo "Usage: bash ner/reproduce.sh {build|fit|predict|score|predict2|score2|benchmark} OUT" >&2; exit 2;;
+  *) echo "Usage: bash ner/reproduce.sh {build|fit|predict|score|predict2|score2|predict3|score3|benchmark} OUT" >&2; exit 2;;
 esac

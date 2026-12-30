@@ -1,0 +1,15 @@
+{
+  "chars": 4245,
+  "cpu_s": 124.17706265300001,
+  "data": {
+    "rows": {
+      "rows": 2832,
+      "sha256": "91dd7f5d6e0f71410105049fabcc123de8cd3e056ecc15a1505f282ddd134cba",
+      "tokens": 59223
+    }
+  },
+  "rss_kib": 273436,
+  "source": "2610d2427e416183278b85b6ad9cc89bced5bf201a690cd44decf811e0a8dd4a",
+  "teacher": "22182b3d3b7230ddd0a52eb4762a091466ca0493caa6e4547b465d43fde0546f",
+  "wall_s": 54.25849521399505
+}

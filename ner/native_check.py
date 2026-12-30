@@ -16,7 +16,7 @@ def check(root,inputs,trial,out):
     docs=[json.loads(s)['text'] for s in inputs.read_text().splitlines()]
     tok=Codec(root/'vocab.txt')
     results={}
-    for arm in ['teacher','mix','mask']+(['tune'] if lock['second'] else []):
+    for arm in ['teacher','mix','mask']+(['tune'] if lock['second'] else [])+(['rows'] if lock.get('third') else []):
         asset=root if arm=='teacher' else trial.parent/('exp-'+arm)
         ref=root/'manifest.json' if arm=='teacher' else HERE/'results'/arm/'manifest.json'
         model=asset/(MODEL if arm=='teacher' else 's1.onnx')
