@@ -22,7 +22,6 @@ theorem bound (r : Reader) (x : Nat → Bool) (b : Nat) : tape r x b < 2^b := by
   | zero => exact Nat.zero_lt_one
   | succ b ih =>
     rw [tape,Nat.pow_succ]
-    dsimp only
     split <;> omega
 
 def read (r : Reader) (x : Nat → Bool) := r.decode (tape r x r.bits)
