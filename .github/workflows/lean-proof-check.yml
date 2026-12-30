@@ -6,6 +6,7 @@ on:
       - 'research/capacity/**'
       - 'research/controlled/**'
       - 'research/transfer_math/**'
+      - 'research/transfer_refinement/**'
       - '.github/workflows/lean-proof-check.yml'
   workflow_dispatch:
 permissions:
@@ -41,7 +42,7 @@ jobs:
         run: |
           set -euo pipefail
           bash research/controlled/check_lean.sh
-      - name: Check general transfer proofs and audit all declarations
+      - name: Check transfer and refinement proofs with all dependencies
         if: ${{ always() && env.LEAN_BIN != '' }}
         shell: bash
-        run: bash research/transfer_math/check.sh
+        run: bash research/transfer_refinement/check.sh
