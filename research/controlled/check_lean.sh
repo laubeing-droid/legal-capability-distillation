@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
+# Lean 4.30.0 only. Use the dependency already checked by the capacity step.
 set -euo pipefail
 umask 077
 src=$(cd "$(dirname "$0")" && pwd)
-if grep -nE '(^|[^[:alnum:]_])(sorry|admit|axiom|native_decide|unsafe)([^[:alnum:]_]|$)' "$src/Controlled.lean" "$src/Contracts.lean"; then exit 1; fi
+modules=(Controlled Contracts Reach Trajectory Hinges)
+for mod in "${modules[@]}"; do
+    test -f "$src/$mod.lean"
+    if grep -nE '(^|[^[:alnum:]_])(sorry|admit|axiom|native_decide|unsafe)([^[:alnum:]_]|$)' "$src/$mod.lean"; then exit 1; fi
+done
 echo 'Static source filter passed. This is not a compiler result.'
 if [[ -z "${LEAN_BIN:-}" ]]; then
     if ! command -v lean >/dev/null; then
@@ -17,20 +22,61 @@ if [[ ! -x "$bin" || "$(basename "$bin")" != lean || "$bin" == */.elan/bin/* ]];
     exit 2
 fi
 "$bin" --version | grep -E 'version 4\.30\.0([ ,)]|$)'
+lca=${LCA:-"${RUNNER_TEMP:?set LCA to the existing local source}/lca-source"}
+original="$lca/research/math-verify/lean/AnonMathVerify/DistillationBound.lean"
+echo "8f07121a7e27a7dc7c9bae610859750225aa374c578fc7e076b5a2deb81f88a1  $original" | sha256sum --check
 dir=$(mktemp -d)
 echo "Build directory $dir"
 cd "$dir"
-cp "$src/Controlled.lean" "$src/Contracts.lean" .
+mkdir AnonMathVerify
+cp "$original" AnonMathVerify/DistillationBound.lean
+cp "$src/../capacity/Capacity.lean" .
+for mod in "${modules[@]}"; do cp "$src/$mod.lean" .; done
 export LEAN_PATH="$PWD"
-"$bin" -o Controlled.olean Controlled.lean
-"$bin" -o Contracts.olean Contracts.lean
-echo 'import Contracts' > Audit.lean
-for name in necessary descends commonResponse frame twoPass positiveGain signedPass hinge recoverHeads delayed; do
-    echo "#print axioms Controlled.$name" >> Audit.lean
-done
-for name in logDiameter localEqualsFull certifiedChoice retryStable compatibleCuts replacePair protectedRead fundedRetry; do
-    echo "#print axioms Contracts.$name" >> Audit.lean
-done
-"$bin" Audit.lean | tee audit.log
+# Keep inspectable primary compiler output even when the raw log host is unavailable.
+report() {
+    local kind=$1 title=$2 line
+    if [[ "${GITHUB_ACTIONS:-}" != true ]]; then return; fi
+    line=$(head -c 48000 "$3")
+    line=${line//'%'/'%25'}
+    line=${line//$'\r'/'%0D'}
+    line=${line//$'\n'/'%0A'}
+    echo "::$kind title=$title::$line"
+}
+compile() {
+    local mod=$1
+    if ! "$bin" -o "$mod.olean" "$mod.lean" >"$mod.txt" 2>&1; then
+        cat "$mod.txt"
+        report error "Lean $mod" "$mod.txt"
+        return 1
+    fi
+    cat "$mod.txt"
+}
+compile AnonMathVerify/DistillationBound
+compile Capacity
+failed=0
+for mod in "${modules[@]}"; do compile "$mod" || failed=1; done
+if ((failed)); then exit 1; fi
+{
+    echo 'import Capacity'
+    for mod in "${modules[@]}"; do echo "import $mod"; done
+    grep '^#print axioms ' AnonMathVerify/DistillationBound.lean
+    for mod in Capacity "${modules[@]}"; do
+        awk -v ns="$mod" '/^theorem / { print "#print axioms " ns "." $2 }' "$mod.lean"
+    done
+} > Audit.lean
+if ! "$bin" Audit.lean > audit.log 2>&1; then
+    cat audit.log
+    report error "Lean audit" audit.log
+    exit 1
+fi
+cat audit.log
 if grep -q 'sorryAx' audit.log; then exit 1; fi
-echo 'Compiled and inspected. Check the printed axioms before accepting.'
+while read -r name; do
+    grep -Fq "'$name'" audit.log || { echo "missing axiom result $name"; exit 1; }
+done < <(awk '/^#print axioms /{print $3}' Audit.lean)
+report notice "Lean axiom audit" audit.log
+if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
+    { echo '### Lean 4.30.0'; echo '~~~'; cat audit.log; echo '~~~'; } >>"$GITHUB_STEP_SUMMARY"
+fi
+echo "Checked $(grep -c '^#print axioms ' Audit.lean) declarations."
