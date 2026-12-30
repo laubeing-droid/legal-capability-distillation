@@ -80,7 +80,9 @@ theorem total {s : Nat} (h : Data d a c qs p g init B E F A N fan parents failed
   have reserve : Invoice.reserve d a c qs p N ≤ s^77 :=
     Price.plus two (Price.plus two core.1 ex) (Price.times (Price.plus two lt h1) (Price.times h2 rect))
   have watched : parents * (max fan 1)^N ≤ s := by
-    rw [max_eq_right h.linear,one_pow,Nat.mul_one]
+    have small := h.linear
+    have m : max fan 1 = 1 := by omega
+    simp only [m,Nat.one_pow,Nat.mul_one]
     exact h.initial
   have stamp : Attach.extra d a c qs g init B E F A N fan parents failed ≤ s^68 :=
     Price.plus two (Price.atom h.losses) (Price.times (Price.plus two lt h2)
