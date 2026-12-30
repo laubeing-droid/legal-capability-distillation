@@ -4,7 +4,7 @@ set -euo pipefail
 umask 077
 cd "$(dirname "$0")"
 sha256sum -c <(echo 'ff5c69909e877cef0b6467f3ab89f9ab6fced25403ad0575e7e9905082be3cfd  ../transfer_math/check.sh')
-modules=(Recover Delta Wiring Lattice Fast Cover Mixed Frozen Trials Kernel Stair Heads Bounded)
+modules=(Recover Delta Wiring Lattice Fast Cover Mixed Frozen Trials Kernel Stair Heads Unroll Seal Bounded)
 test "$(find . -maxdepth 1 -name '*.lean' | wc -l)" = "${#modules[@]}"
 base=$(mktemp -d)
 mkdir "$base/transfer_math"
