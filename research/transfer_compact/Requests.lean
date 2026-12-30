@@ -8,7 +8,7 @@ theorem unambiguous (r : Nat) (l u : List Int)
     (hl : ∀ x ∈ l, zig x < r) (hu : ∀ x ∈ u, zig x < r)
     (h : digits r l = digits r u) : l = u := by
   induction l generalizing u with
-  | nil => cases u <;> simp [digits] at *
+  | nil => cases u <;> simp [digits] at * <;> omega
   | cons x l ih =>
     cases u with
     | nil => simp [digits] at h
@@ -58,7 +58,8 @@ def precision := Tariff.sint d.scale + Tariff.sint d.format.minStep +
   d.format.fraction + d.format.span + 1
 
 def extra :=
-  (Surface.cap a.c + 1)*(bits a + 1) + a.auditWork +
+  (Surface.cap a.c + 1)*(bits a + 1) +
+  8*(a.c.heads.length+1)*(a.c.fuel+2)*(a.c.width + Tariff.natBits f.code.length + 1) + a.auditWork +
   (a.c.n+1)*(d.ceiling.work*2 + Binary.fee (precision d + d.width + a.coordinate + a.c.width))
 
 variable [DecidableEq J]

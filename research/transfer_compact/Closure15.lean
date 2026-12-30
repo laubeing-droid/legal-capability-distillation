@@ -1,5 +1,6 @@
 import Couple
 import Cursor
+import Dispatch
 
 namespace Closure15
 open Clocked Bridge Fast Walk Flow EndToEnd Evolution Interfaces Total SystemProof
@@ -49,6 +50,8 @@ theorem joint
     (∀ s, funds q s →
       (gate (net q s) 1 → (p.base.config s).permit) ∧
       ∀ j, (p.base.config s).protect j → result (net q s) j = cached (net q s) j) ∧
+    (∀ s, Reach q s → Dispatch.run (Dispatch.image a) a.c.heads (index s) (Flow.menu q s) =
+      some (select q s) ∧ (Flow.menu q s).length ≤ a.c.heads.length) ∧
     (∀ s, Reach q s → Shadow.choose q a.c index s = select q s ∧
       ∀ y, s y →
         (net q s).old = Bind.coarse (front y.1) ∧
@@ -77,12 +80,16 @@ theorem joint
   have cost := queryCap a domain.sparse
   refine ⟨descent,kept,attempts,price,zero,ops,minCost,cost.1,cost.2,
     Requests.confirm d a frontOK domain.docket,
-    Surface.published a.c _ domain.surface,Cursor.registered,?_,cert,protect,?_,
+    Surface.published a.c _ domain.surface,Cursor.registered,?_,cert,protect,?_,?_,
     Shadow.treeRoutes q a.c (Couple.index a q) _ near gap cert hx,?_⟩
   · intro z j
     refine (tied z j).trans ?_
     have g := Seal.compile (Bind.bindCase p init) d.net sealedOps
     exact (Frozen.lower (front z) _ (d.net.plans j) (g.cacheAndGrid z j) (g.nodes z j)).symm
+  · intro s hs
+    refine ⟨?_,domain.menus s hs⟩
+    exact (Dispatch.fromReads d a (Requests.confirm d a frontOK domain.docket) domain.surface
+      (Couple.index a q s) (Flow.menu q s)).trans (congrArg some (selected s hs))
   · intro s hs
     refine ⟨selected s hs,?_⟩
     intro y hy
