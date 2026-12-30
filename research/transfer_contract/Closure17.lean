@@ -47,6 +47,8 @@ theorem joint
     let suite := Cut.spec d a chart ed
     Issue17.Accounted d chart row F limit ∧
     Costs17.Covered backend fan w.fuel backend.initial x ∧
+    ((Charge17.certifyBank row a E chart.rows).1 = Swap17.check a row chart E ∧
+      (Charge17.certifyBank row a E chart.rows).2 ≤ Charge17.calibration chart row) ∧
     Charge17.Funded d chart row backend fan w.fuel x life ∧
     (∀ (board : Guard17.Board (State f Y) (Reg f)) edit receipt,
       Signed.safe backend q w u x { board with fixed := reg.bound } edit receipt) ∧
@@ -141,7 +143,7 @@ theorem joint
       ⟨v.anchor,v.cover,v.sound⟩ noDrop hx
   have counted := Costs17.charge backend fan branch w.fuel backend.initial x
   refine ⟨Issue17.certificate d chart row F limit attention, counted,
-    Charge17.pay d chart row backend fan w.fuel x life counted,
+    Charge17.calibrate chart row a _,Charge17.pay d chart row backend fan w.fuel x life counted,
     (fun _ _ _ => Signed.certify backend q w u x _ _ _ history),Swap17.absent a row,
     ?_,history,Journeys.count backend fan branch w.fuel backend.initial x,?_,?_,
     Fitting.certify d a chart row.target pool price fit,?_,?_,prior⟩
