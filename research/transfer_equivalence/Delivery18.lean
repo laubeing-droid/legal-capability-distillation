@@ -1,3 +1,4 @@
+import Protected18
 import Pack18
 import Rescue18
 
@@ -68,6 +69,7 @@ def Transfer (r : Nat) (E : Int) :=
   let τ := choose c reg d (teacher m sens g)
   let ts := Repair.traces d π fuel d.initial x
   Choice18.Paired a c m sens g r q E ∧
+    (∀ s, Reach q s → ∀ y, s y → Protected18.Snapshot m sens g extra f (Window.trim c.k y.1.val) r) ∧
     (∀ s, Reach q s → ∀ y, s y → Ledger (f := f) m sens g extra (Window.trim c.k y.1.val)) ∧
     ts = Repair.traces d τ fuel d.initial x ∧ ts = Repair.traces d (Repair.old d) fuel d.initial x ∧
     (∃ t l z, (t,l,z) ∈ ts) ∧
@@ -86,7 +88,7 @@ theorem carry (w : Policy (State f Y)) (link : Finite.Link d q) (hx : q.start x)
   have sm := Routes18.replay c reg d q link fresh _ (Pack18.accept extra g c q safe pair.2.1)
     w.fuel d.initial x start mem
   have lg := Routes18.replay c reg d q link fresh _ pair.1 w.fuel d.initial x start mem
-  refine ⟨pair,?_,sm.trans lg.symm,sm,?_,?_⟩
+  refine ⟨pair,Protected18.snapshot m sens g extra a c q safe pair,?_,sm.trans lg.symm,sm,?_,?_⟩
   · intro s rs y hy
     obtain ⟨_,ys,us,_,go,src,_⟩ := pair.2.2 _ rs _ hy
     have stays := Pack18.preserve extra g f _ _ safe go

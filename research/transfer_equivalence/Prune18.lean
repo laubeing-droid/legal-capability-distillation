@@ -21,19 +21,19 @@ theorem erase (cut : Nat) (r : Rule) (w : Int) (h : r.code = .constant w)
 
 theorem pay {X : Type} (m : Sem X) (cut : Nat) (r : Rule) (ok : Local m r) :
     Local m (edit cut r) := by
-  unfold edit
   cases h : r.code with
   | constant w =>
-    split
-    · intro x y a b
+    by_cases small : w.natAbs ≤ cut
+    · simp only [edit,h,if_pos small]
+      intro x y a b
       have old := ok x y a b
       rw [h] at old
       have step := iabs_triangle (m.project (m.atom r.src x y)) w 0
       simp only [run] at old ⊢
       have cost : iabs (w-0) ≤ (w.natAbs : Int) := by unfold iabs; split <;> omega
       exact Int.le_trans step (by omega)
-    · exact ok
-  | _ => exact ok
+    · simpa only [edit,h,if_neg small] using ok
+  | _ => simpa only [edit,h] using ok
 
 theorem valid {X : Type} (m : Sem X) (cut : Nat) (l : Graph) (ok : Valid m l) :
     Valid m (prune cut l) := by
