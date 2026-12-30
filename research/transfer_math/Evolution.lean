@@ -87,7 +87,7 @@ theorem descent {r m c} (chain : Chain p versions w e r m c) :
       e.actual c e.primary + m ≤ e.actual r e.primary := by
   induction chain with
   | beginAt ok => exact ⟨ok,fun _ => Nat.le_refl _,by omega⟩
-  | @accept r m b c _ ok protectedLoss strict ih =>
+  | @accept m b c _ ok protectedLoss strict ih =>
     refine ⟨ok,?_,?_⟩
     · intro j
       exact Nat.le_trans (e.external c j).2
