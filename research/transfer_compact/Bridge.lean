@@ -39,7 +39,7 @@ structure Local (B : Int) (z : Input f) (i : Reg f) : Prop where
 
 structure Check : Prop where
   positive : 0 < d.scale
-  env : ∀ z, Heads.envelope d.net.w (front z)
+  env : ∀ z : Input f, Heads.envelope d.net.w (front z)
   full : ∀ i, Engine.full (d.book i) [] (d.net.plans i)
 
 def Result (B : Int) (z : Input f) (i : Reg f) :=
