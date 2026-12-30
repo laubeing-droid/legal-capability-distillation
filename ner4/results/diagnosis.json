@@ -1,0 +1,1609 @@
+{
+  "actions": {
+    "free-8": {
+      "all": {
+        "defaultMasked/address_label": 17,
+        "defaultMasked/name": 19,
+        "defaultMasked/org_suffix": 12,
+        "leak_positions_including_newline/ORG": 40,
+        "leak_positions_including_newline/PER": 11,
+        "leak_positions_including_newline/address": 9,
+        "new_extra": 36,
+        "ruleOverride/org_medical": 1,
+        "ruleOverride/org_suffix": 24,
+        "shared_extra": 37,
+        "teacher_only_extra": 5
+      },
+      "natural": {
+        "defaultMasked/address_label": 11,
+        "defaultMasked/name": 17,
+        "defaultMasked/org_suffix": 5,
+        "leak_positions_including_newline/ORG": 20,
+        "leak_positions_including_newline/PER": 4,
+        "leak_positions_including_newline/address": 4,
+        "new_extra": 21,
+        "ruleOverride/org_medical": 1,
+        "ruleOverride/org_suffix": 24,
+        "shared_extra": 37,
+        "teacher_only_extra": 5
+      }
+    },
+    "lex-8": {
+      "all": {
+        "defaultMasked/address_label": 13,
+        "defaultMasked/name": 13,
+        "defaultMasked/org_suffix": 14,
+        "leak_positions_including_newline/ORG": 35,
+        "leak_positions_including_newline/PER": 7,
+        "leak_positions_including_newline/address": 8,
+        "new_extra": 23,
+        "ruleOverride/org_medical": 1,
+        "ruleOverride/org_suffix": 24,
+        "shared_extra": 42,
+        "teacher_only_extra": 0
+      },
+      "natural": {
+        "defaultMasked/address_label": 13,
+        "defaultMasked/name": 11,
+        "defaultMasked/org_suffix": 8,
+        "leak_positions_including_newline/ORG": 14,
+        "leak_positions_including_newline/PER": 4,
+        "leak_positions_including_newline/address": 4,
+        "new_extra": 15,
+        "ruleOverride/org_medical": 1,
+        "ruleOverride/org_suffix": 24,
+        "shared_extra": 42,
+        "teacher_only_extra": 0
+      }
+    },
+    "long-8": {
+      "all": {
+        "defaultMasked/address_label": 17,
+        "defaultMasked/name": 12,
+        "defaultMasked/org_suffix": 6,
+        "leak_positions_including_newline/ORG": 33,
+        "leak_positions_including_newline/PER": 2,
+        "leak_positions_including_newline/address": 8,
+        "new_extra": 19,
+        "ruleOverride/org_medical": 1,
+        "ruleOverride/org_suffix": 24,
+        "shared_extra": 41,
+        "teacher_only_extra": 1
+      },
+      "natural": {
+        "defaultMasked/address_label": 14,
+        "defaultMasked/name": 9,
+        "defaultMasked/org_suffix": 6,
+        "leak_positions_including_newline/ORG": 12,
+        "leak_positions_including_newline/PER": 1,
+        "leak_positions_including_newline/address": 4,
+        "new_extra": 13,
+        "ruleOverride/org_medical": 1,
+        "ruleOverride/org_suffix": 24,
+        "shared_extra": 41,
+        "teacher_only_extra": 1
+      }
+    },
+    "natural-12": {
+      "all": {
+        "defaultMasked/address_label": 23,
+        "defaultMasked/name": 43,
+        "defaultMasked/org_suffix": 62,
+        "leak_positions_including_newline/ORG": 45,
+        "leak_positions_including_newline/PER": 10,
+        "leak_positions_including_newline/address": 12,
+        "new_extra": 116,
+        "ruleOverride/org_medical": 1,
+        "ruleOverride/org_suffix": 24,
+        "shared_extra": 37,
+        "teacher_only_extra": 5
+      },
+      "natural": {
+        "defaultMasked/address_label": 12,
+        "defaultMasked/name": 19,
+        "defaultMasked/org_suffix": 51,
+        "leak_positions_including_newline/ORG": 20,
+        "leak_positions_including_newline/PER": 5,
+        "leak_positions_including_newline/address": 3,
+        "new_extra": 70,
+        "ruleOverride/org_medical": 1,
+        "ruleOverride/org_suffix": 24,
+        "shared_extra": 37,
+        "teacher_only_extra": 5
+      }
+    },
+    "pilot-8": {
+      "all": {
+        "defaultMasked/address_label": 18,
+        "defaultMasked/name": 27,
+        "defaultMasked/org_suffix": 14,
+        "leak_positions_including_newline/ORG": 36,
+        "leak_positions_including_newline/PER": 3,
+        "leak_positions_including_newline/address": 10,
+        "new_extra": 46,
+        "ruleOverride/org_medical": 1,
+        "ruleOverride/org_suffix": 24,
+        "shared_extra": 38,
+        "teacher_only_extra": 4
+      },
+      "natural": {
+        "defaultMasked/address_label": 12,
+        "defaultMasked/name": 23,
+        "defaultMasked/org_suffix": 7,
+        "leak_positions_including_newline/ORG": 15,
+        "leak_positions_including_newline/address": 4,
+        "new_extra": 29,
+        "ruleOverride/org_medical": 1,
+        "ruleOverride/org_suffix": 24,
+        "shared_extra": 38,
+        "teacher_only_extra": 4
+      }
+    },
+    "rows": {
+      "all": {
+        "defaultMasked/address_label": 25,
+        "defaultMasked/name": 67,
+        "defaultMasked/org_suffix": 61,
+        "leak_positions_including_newline/ORG": 26,
+        "leak_positions_including_newline/PER": 6,
+        "leak_positions_including_newline/address": 11,
+        "new_extra": 143,
+        "ruleOverride/org_medical": 1,
+        "ruleOverride/org_suffix": 24,
+        "shared_extra": 35,
+        "teacher_only_extra": 7
+      },
+      "natural": {
+        "defaultMasked/address_label": 10,
+        "defaultMasked/name": 43,
+        "defaultMasked/org_suffix": 56,
+        "leak_positions_including_newline/ORG": 10,
+        "leak_positions_including_newline/PER": 3,
+        "leak_positions_including_newline/address": 4,
+        "new_extra": 99,
+        "ruleOverride/org_medical": 1,
+        "ruleOverride/org_suffix": 24,
+        "shared_extra": 35,
+        "teacher_only_extra": 7
+      }
+    },
+    "shuffled-8": {
+      "all": {
+        "defaultMasked/address_label": 18,
+        "defaultMasked/name": 27,
+        "defaultMasked/org_suffix": 13,
+        "leak_positions_including_newline/ORG": 40,
+        "leak_positions_including_newline/PER": 10,
+        "leak_positions_including_newline/address": 8,
+        "new_extra": 47,
+        "ruleOverride/org_medical": 1,
+        "ruleOverride/org_suffix": 24,
+        "shared_extra": 36,
+        "teacher_only_extra": 6
+      },
+      "natural": {
+        "defaultMasked/address_label": 13,
+        "defaultMasked/name": 16,
+        "defaultMasked/org_suffix": 5,
+        "leak_positions_including_newline/ORG": 19,
+        "leak_positions_including_newline/PER": 3,
+        "leak_positions_including_newline/address": 5,
+        "new_extra": 23,
+        "ruleOverride/org_medical": 1,
+        "ruleOverride/org_suffix": 24,
+        "shared_extra": 36,
+        "teacher_only_extra": 6
+      }
+    },
+    "tune": {
+      "all": {
+        "defaultMasked/address_label": 29,
+        "defaultMasked/name": 43,
+        "defaultMasked/org_suffix": 56,
+        "leak_positions_including_newline/ORG": 42,
+        "leak_positions_including_newline/PER": 12,
+        "leak_positions_including_newline/address": 11,
+        "new_extra": 116,
+        "ruleOverride/org_medical": 1,
+        "ruleOverride/org_suffix": 24,
+        "shared_extra": 37,
+        "teacher_only_extra": 5
+      },
+      "natural": {
+        "defaultMasked/address_label": 12,
+        "defaultMasked/name": 21,
+        "defaultMasked/org_suffix": 48,
+        "leak_positions_including_newline/ORG": 20,
+        "leak_positions_including_newline/PER": 7,
+        "leak_positions_including_newline/address": 6,
+        "new_extra": 69,
+        "ruleOverride/org_medical": 1,
+        "ruleOverride/org_suffix": 24,
+        "shared_extra": 37,
+        "teacher_only_extra": 5
+      }
+    },
+    "wide-8": {
+      "all": {
+        "defaultMasked/address_label": 20,
+        "defaultMasked/name": 16,
+        "defaultMasked/org_suffix": 9,
+        "leak_positions_including_newline/ORG": 38,
+        "leak_positions_including_newline/PER": 3,
+        "leak_positions_including_newline/address": 9,
+        "new_extra": 32,
+        "ruleOverride/org_medical": 1,
+        "ruleOverride/org_suffix": 24,
+        "shared_extra": 38,
+        "teacher_only_extra": 4
+      },
+      "natural": {
+        "defaultMasked/address_label": 15,
+        "defaultMasked/name": 12,
+        "defaultMasked/org_suffix": 7,
+        "leak_positions_including_newline/ORG": 17,
+        "leak_positions_including_newline/address": 4,
+        "new_extra": 21,
+        "ruleOverride/org_medical": 1,
+        "ruleOverride/org_suffix": 24,
+        "shared_extra": 38,
+        "teacher_only_extra": 4
+      }
+    }
+  },
+  "ids": [
+    "r4-blind-001",
+    "r4-blind-002",
+    "r4-blind-003",
+    "r4-blind-004",
+    "r4-blind-005",
+    "r4-blind-006",
+    "r4-blind-007",
+    "r4-blind-008",
+    "r4-blind-009",
+    "r4-blind-010",
+    "r4-blind-011",
+    "r4-blind-012",
+    "r4-blind-013",
+    "r4-blind-014",
+    "r4-blind-015",
+    "r4-blind-016",
+    "r4-blind-017",
+    "r4-blind-018",
+    "r4-blind-019",
+    "r4-blind-020",
+    "r4-blind-021",
+    "r4-blind-022",
+    "r4-blind-023",
+    "r4-blind-024",
+    "r4-blind-025",
+    "r4-blind-026",
+    "r4-blind-027",
+    "r4-blind-028",
+    "r4-blind-029",
+    "r4-blind-030",
+    "r4-blind-031",
+    "r4-blind-032",
+    "r4-blind-033",
+    "r4-blind-034",
+    "r4-blind-035",
+    "r4-blind-036",
+    "r4-blind-037",
+    "r4-blind-038",
+    "r4-blind-039",
+    "r4-blind-040",
+    "r4-blind-041",
+    "r4-blind-042",
+    "r4-blind-043",
+    "r4-blind-044",
+    "r4-blind-045",
+    "r4-blind-046",
+    "r4-blind-047",
+    "r4-blind-048",
+    "r4-blind-049",
+    "r4-blind-050",
+    "r4-blind-051",
+    "r4-blind-052",
+    "r4-blind-053",
+    "r4-blind-054",
+    "r4-blind-055",
+    "r4-blind-056",
+    "r4-blind-057",
+    "r4-blind-058",
+    "r4-blind-059",
+    "r4-blind-060"
+  ],
+  "models": {
+    "free-8": {
+      "formula_max_error": 1.9073486328125e-06,
+      "id_only": {
+        "groups": 773,
+        "minimum_errors": 198,
+        "mixed": 137
+      },
+      "layer_order": [
+        "H0",
+        "H1",
+        "H2",
+        "H3",
+        "h1",
+        "h2"
+      ],
+      "layers": {
+        "H0": {
+          "changed": 0,
+          "distinct": 0,
+          "gold": {
+            "groups": 621,
+            "minimum_errors": 249,
+            "mixed": 130
+          },
+          "teacher": {
+            "groups": 621,
+            "minimum_errors": 247,
+            "mixed": 129
+          },
+          "to_donor": 0
+        },
+        "H1": {
+          "changed": 116,
+          "distinct": 673,
+          "gold": {
+            "groups": 2525,
+            "minimum_errors": 1,
+            "mixed": 1
+          },
+          "teacher": {
+            "groups": 2525,
+            "minimum_errors": 1,
+            "mixed": 1
+          },
+          "to_donor": 79
+        },
+        "H2": {
+          "changed": 352,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 303
+        },
+        "H3": {
+          "changed": 501,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 467
+        },
+        "h1": {
+          "changed": 501,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 467
+        },
+        "h2": {
+          "changed": 501,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 467
+        }
+      },
+      "pairs": 673,
+      "positions": 2620,
+      "raw": {
+        "brier": 0.09602210608836644,
+        "introduced": 139,
+        "mean_l1_qt": 0.1164659655865543,
+        "mean_l1_qy": 0.11377197166253722,
+        "mean_l1_ty": 0.007389825486113366,
+        "mean_l2_squared_qt": 0.09619280414121205,
+        "other_error": 0,
+        "repaired": 4,
+        "same_error": 0,
+        "teacher_errors": 4
+      },
+      "support": {
+        "entities": 88,
+        "gained_after_pipeline": 1,
+        "lost_after_pipeline": 0,
+        "merged": 0,
+        "missed": 26,
+        "purity_rejected": 5,
+        "tokens": 2620,
+        "uncovered": 227,
+        "uncovered_gold": 35,
+        "uncovered_miss": 20
+      }
+    },
+    "lex-8": {
+      "formula_max_error": 1.9073486328125e-06,
+      "id_only": {
+        "groups": 773,
+        "minimum_errors": 198,
+        "mixed": 137
+      },
+      "layer_order": [
+        "H0",
+        "H1",
+        "H2",
+        "H3",
+        "h1",
+        "h2"
+      ],
+      "layers": {
+        "H0": {
+          "changed": 0,
+          "distinct": 0,
+          "gold": {
+            "groups": 773,
+            "minimum_errors": 198,
+            "mixed": 137
+          },
+          "teacher": {
+            "groups": 773,
+            "minimum_errors": 196,
+            "mixed": 136
+          },
+          "to_donor": 0
+        },
+        "H1": {
+          "changed": 117,
+          "distinct": 673,
+          "gold": {
+            "groups": 2547,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2547,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 84
+        },
+        "H2": {
+          "changed": 373,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 324
+        },
+        "H3": {
+          "changed": 538,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 507
+        },
+        "h1": {
+          "changed": 538,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 507
+        },
+        "h2": {
+          "changed": 538,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 507
+        }
+      },
+      "pairs": 673,
+      "positions": 2620,
+      "raw": {
+        "brier": 0.07777642406433753,
+        "introduced": 116,
+        "mean_l1_qt": 0.09791999836877735,
+        "mean_l1_qy": 0.09499375981530951,
+        "mean_l1_ty": 0.007389825486113366,
+        "mean_l2_squared_qt": 0.07802295056523163,
+        "other_error": 0,
+        "repaired": 4,
+        "same_error": 0,
+        "teacher_errors": 4
+      },
+      "support": {
+        "entities": 88,
+        "gained_after_pipeline": 0,
+        "lost_after_pipeline": 0,
+        "merged": 0,
+        "missed": 24,
+        "purity_rejected": 4,
+        "tokens": 2620,
+        "uncovered": 0,
+        "uncovered_gold": 0,
+        "uncovered_miss": 0
+      }
+    },
+    "long-8": {
+      "formula_max_error": 2.86102294921875e-06,
+      "id_only": {
+        "groups": 773,
+        "minimum_errors": 198,
+        "mixed": 137
+      },
+      "layer_order": [
+        "H0",
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "h1",
+        "h2"
+      ],
+      "layers": {
+        "H0": {
+          "changed": 0,
+          "distinct": 0,
+          "gold": {
+            "groups": 773,
+            "minimum_errors": 198,
+            "mixed": 137
+          },
+          "teacher": {
+            "groups": 773,
+            "minimum_errors": 196,
+            "mixed": 136
+          },
+          "to_donor": 0
+        },
+        "H1": {
+          "changed": 117,
+          "distinct": 673,
+          "gold": {
+            "groups": 2547,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2547,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 80
+        },
+        "H2": {
+          "changed": 371,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 320
+        },
+        "H3": {
+          "changed": 537,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 507
+        },
+        "H4": {
+          "changed": 556,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 525
+        },
+        "h1": {
+          "changed": 556,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 525
+        },
+        "h2": {
+          "changed": 556,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 525
+        }
+      },
+      "pairs": 673,
+      "positions": 2620,
+      "raw": {
+        "brier": 0.07423518275075539,
+        "introduced": 110,
+        "mean_l1_qt": 0.09381334761440634,
+        "mean_l1_qy": 0.09075314157340149,
+        "mean_l1_ty": 0.007389825486113366,
+        "mean_l2_squared_qt": 0.07457340284962613,
+        "other_error": 0,
+        "repaired": 4,
+        "same_error": 0,
+        "teacher_errors": 4
+      },
+      "support": {
+        "entities": 88,
+        "gained_after_pipeline": 2,
+        "lost_after_pipeline": 0,
+        "merged": 0,
+        "missed": 23,
+        "purity_rejected": 9,
+        "tokens": 2620,
+        "uncovered": 0,
+        "uncovered_gold": 0,
+        "uncovered_miss": 0
+      }
+    },
+    "natural-12": {
+      "formula_max_error": 1.9073486328125e-06,
+      "id_only": {
+        "groups": 773,
+        "minimum_errors": 198,
+        "mixed": 137
+      },
+      "layer_order": [
+        "H0",
+        "H1",
+        "H2",
+        "H3",
+        "h1",
+        "h2"
+      ],
+      "layers": {
+        "H0": {
+          "changed": 0,
+          "distinct": 0,
+          "gold": {
+            "groups": 621,
+            "minimum_errors": 249,
+            "mixed": 130
+          },
+          "teacher": {
+            "groups": 621,
+            "minimum_errors": 247,
+            "mixed": 129
+          },
+          "to_donor": 0
+        },
+        "H1": {
+          "changed": 148,
+          "distinct": 673,
+          "gold": {
+            "groups": 2525,
+            "minimum_errors": 1,
+            "mixed": 1
+          },
+          "teacher": {
+            "groups": 2525,
+            "minimum_errors": 1,
+            "mixed": 1
+          },
+          "to_donor": 87
+        },
+        "H2": {
+          "changed": 391,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 319
+        },
+        "H3": {
+          "changed": 500,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 448
+        },
+        "h1": {
+          "changed": 500,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 448
+        },
+        "h2": {
+          "changed": 500,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 448
+        }
+      },
+      "pairs": 673,
+      "positions": 2620,
+      "raw": {
+        "brier": 0.1640530252348312,
+        "introduced": 243,
+        "mean_l1_qt": 0.19253909531559635,
+        "mean_l1_qy": 0.19018463439133274,
+        "mean_l1_ty": 0.007389825486113366,
+        "mean_l2_squared_qt": 0.16385324186785155,
+        "other_error": 0,
+        "repaired": 4,
+        "same_error": 0,
+        "teacher_errors": 4
+      },
+      "support": {
+        "entities": 88,
+        "gained_after_pipeline": 1,
+        "lost_after_pipeline": 1,
+        "merged": 0,
+        "missed": 34,
+        "purity_rejected": 19,
+        "tokens": 2620,
+        "uncovered": 227,
+        "uncovered_gold": 35,
+        "uncovered_miss": 21
+      }
+    },
+    "pilot-8": {
+      "formula_max_error": 1.9073486328125e-06,
+      "id_only": {
+        "groups": 773,
+        "minimum_errors": 198,
+        "mixed": 137
+      },
+      "layer_order": [
+        "H0",
+        "H1",
+        "H2",
+        "H3",
+        "h1",
+        "h2"
+      ],
+      "layers": {
+        "H0": {
+          "changed": 0,
+          "distinct": 0,
+          "gold": {
+            "groups": 773,
+            "minimum_errors": 198,
+            "mixed": 137
+          },
+          "teacher": {
+            "groups": 773,
+            "minimum_errors": 196,
+            "mixed": 136
+          },
+          "to_donor": 0
+        },
+        "H1": {
+          "changed": 124,
+          "distinct": 673,
+          "gold": {
+            "groups": 2547,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2547,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 84
+        },
+        "H2": {
+          "changed": 390,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 338
+        },
+        "H3": {
+          "changed": 512,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 484
+        },
+        "h1": {
+          "changed": 512,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 484
+        },
+        "h2": {
+          "changed": 512,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 484
+        }
+      },
+      "pairs": 673,
+      "positions": 2620,
+      "raw": {
+        "brier": 0.08983136537368364,
+        "introduced": 137,
+        "mean_l1_qt": 0.11120417751696003,
+        "mean_l1_qy": 0.10816949728065664,
+        "mean_l1_ty": 0.007389825486113366,
+        "mean_l2_squared_qt": 0.0901002024826139,
+        "other_error": 0,
+        "repaired": 4,
+        "same_error": 0,
+        "teacher_errors": 4
+      },
+      "support": {
+        "entities": 88,
+        "gained_after_pipeline": 0,
+        "lost_after_pipeline": 0,
+        "merged": 0,
+        "missed": 25,
+        "purity_rejected": 6,
+        "tokens": 2620,
+        "uncovered": 0,
+        "uncovered_gold": 0,
+        "uncovered_miss": 0
+      }
+    },
+    "rows": {
+      "formula_max_error": 1.9073486328125e-06,
+      "id_only": {
+        "groups": 773,
+        "minimum_errors": 198,
+        "mixed": 137
+      },
+      "layer_order": [
+        "H0",
+        "H1",
+        "H2",
+        "H3",
+        "h1",
+        "h2"
+      ],
+      "layers": {
+        "H0": {
+          "changed": 0,
+          "distinct": 0,
+          "gold": {
+            "groups": 764,
+            "minimum_errors": 198,
+            "mixed": 137
+          },
+          "teacher": {
+            "groups": 764,
+            "minimum_errors": 196,
+            "mixed": 136
+          },
+          "to_donor": 0
+        },
+        "H1": {
+          "changed": 157,
+          "distinct": 673,
+          "gold": {
+            "groups": 2545,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2545,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 95
+        },
+        "H2": {
+          "changed": 408,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 332
+        },
+        "H3": {
+          "changed": 517,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 462
+        },
+        "h1": {
+          "changed": 517,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 462
+        },
+        "h2": {
+          "changed": 517,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 462
+        }
+      },
+      "pairs": 673,
+      "positions": 2620,
+      "raw": {
+        "brier": 0.17895221885580154,
+        "introduced": 267,
+        "mean_l1_qt": 0.21207890688812087,
+        "mean_l1_qy": 0.20901079914599507,
+        "mean_l1_ty": 0.007389825486113366,
+        "mean_l2_squared_qt": 0.17948969628055833,
+        "other_error": 0,
+        "repaired": 4,
+        "same_error": 0,
+        "teacher_errors": 4
+      },
+      "support": {
+        "entities": 88,
+        "gained_after_pipeline": 0,
+        "lost_after_pipeline": 0,
+        "merged": 0,
+        "missed": 35,
+        "purity_rejected": 21,
+        "tokens": 2620,
+        "uncovered": 11,
+        "uncovered_gold": 0,
+        "uncovered_miss": 0
+      }
+    },
+    "shuffled-8": {
+      "formula_max_error": 1.9073486328125e-06,
+      "id_only": {
+        "groups": 773,
+        "minimum_errors": 198,
+        "mixed": 137
+      },
+      "layer_order": [
+        "H0",
+        "H1",
+        "H2",
+        "H3",
+        "h1",
+        "h2"
+      ],
+      "layers": {
+        "H0": {
+          "changed": 0,
+          "distinct": 0,
+          "gold": {
+            "groups": 773,
+            "minimum_errors": 198,
+            "mixed": 137
+          },
+          "teacher": {
+            "groups": 773,
+            "minimum_errors": 196,
+            "mixed": 136
+          },
+          "to_donor": 0
+        },
+        "H1": {
+          "changed": 123,
+          "distinct": 673,
+          "gold": {
+            "groups": 2547,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2547,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 79
+        },
+        "H2": {
+          "changed": 360,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 297
+        },
+        "H3": {
+          "changed": 533,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 494
+        },
+        "h1": {
+          "changed": 533,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 494
+        },
+        "h2": {
+          "changed": 533,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 494
+        }
+      },
+      "pairs": 673,
+      "positions": 2620,
+      "raw": {
+        "brier": 0.09789460868001096,
+        "introduced": 147,
+        "mean_l1_qt": 0.11961065118371486,
+        "mean_l1_qy": 0.11705643463143367,
+        "mean_l1_ty": 0.007389825486113366,
+        "mean_l2_squared_qt": 0.09791422050604554,
+        "other_error": 0,
+        "repaired": 4,
+        "same_error": 0,
+        "teacher_errors": 4
+      },
+      "support": {
+        "entities": 88,
+        "gained_after_pipeline": 1,
+        "lost_after_pipeline": 1,
+        "merged": 0,
+        "missed": 28,
+        "purity_rejected": 6,
+        "tokens": 2620,
+        "uncovered": 0,
+        "uncovered_gold": 0,
+        "uncovered_miss": 0
+      }
+    },
+    "tune": {
+      "formula_max_error": 1.9073486328125e-06,
+      "id_only": {
+        "groups": 773,
+        "minimum_errors": 198,
+        "mixed": 137
+      },
+      "layer_order": [
+        "H0",
+        "H1",
+        "H2",
+        "H3",
+        "h1",
+        "h2"
+      ],
+      "layers": {
+        "H0": {
+          "changed": 0,
+          "distinct": 0,
+          "gold": {
+            "groups": 561,
+            "minimum_errors": 264,
+            "mixed": 127
+          },
+          "teacher": {
+            "groups": 561,
+            "minimum_errors": 262,
+            "mixed": 126
+          },
+          "to_donor": 0
+        },
+        "H1": {
+          "changed": 155,
+          "distinct": 673,
+          "gold": {
+            "groups": 2502,
+            "minimum_errors": 5,
+            "mixed": 4
+          },
+          "teacher": {
+            "groups": 2502,
+            "minimum_errors": 5,
+            "mixed": 4
+          },
+          "to_donor": 84
+        },
+        "H2": {
+          "changed": 383,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 310
+        },
+        "H3": {
+          "changed": 513,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 466
+        },
+        "h1": {
+          "changed": 513,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 466
+        },
+        "h2": {
+          "changed": 513,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 466
+        }
+      },
+      "pairs": 673,
+      "positions": 2620,
+      "raw": {
+        "brier": 0.16384708088003772,
+        "introduced": 242,
+        "mean_l1_qt": 0.19402456121740336,
+        "mean_l1_qy": 0.1913583000446049,
+        "mean_l1_ty": 0.007389825486113366,
+        "mean_l2_squared_qt": 0.16404968551637014,
+        "other_error": 0,
+        "repaired": 4,
+        "same_error": 0,
+        "teacher_errors": 4
+      },
+      "support": {
+        "entities": 88,
+        "gained_after_pipeline": 0,
+        "lost_after_pipeline": 2,
+        "merged": 0,
+        "missed": 32,
+        "purity_rejected": 21,
+        "tokens": 2620,
+        "uncovered": 320,
+        "uncovered_gold": 44,
+        "uncovered_miss": 26
+      }
+    },
+    "wide-8": {
+      "formula_max_error": 1.9073486328125e-06,
+      "id_only": {
+        "groups": 773,
+        "minimum_errors": 198,
+        "mixed": 137
+      },
+      "layer_order": [
+        "H0",
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "h1",
+        "h2"
+      ],
+      "layers": {
+        "H0": {
+          "changed": 0,
+          "distinct": 0,
+          "gold": {
+            "groups": 773,
+            "minimum_errors": 198,
+            "mixed": 137
+          },
+          "teacher": {
+            "groups": 773,
+            "minimum_errors": 196,
+            "mixed": 136
+          },
+          "to_donor": 0
+        },
+        "H1": {
+          "changed": 116,
+          "distinct": 673,
+          "gold": {
+            "groups": 2547,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2547,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 79
+        },
+        "H2": {
+          "changed": 359,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 306
+        },
+        "H3": {
+          "changed": 514,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 488
+        },
+        "H4": {
+          "changed": 526,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 497
+        },
+        "h1": {
+          "changed": 526,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 497
+        },
+        "h2": {
+          "changed": 526,
+          "distinct": 673,
+          "gold": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "teacher": {
+            "groups": 2620,
+            "minimum_errors": 0,
+            "mixed": 0
+          },
+          "to_donor": 497
+        }
+      },
+      "pairs": 673,
+      "positions": 2620,
+      "raw": {
+        "brier": 0.0872830340166273,
+        "introduced": 128,
+        "mean_l1_qt": 0.10659191986608221,
+        "mean_l1_qy": 0.10404088905590445,
+        "mean_l1_ty": 0.007389825486113366,
+        "mean_l2_squared_qt": 0.08716051241891394,
+        "other_error": 0,
+        "repaired": 4,
+        "same_error": 0,
+        "teacher_errors": 4
+      },
+      "support": {
+        "entities": 88,
+        "gained_after_pipeline": 0,
+        "lost_after_pipeline": 1,
+        "merged": 0,
+        "missed": 24,
+        "purity_rejected": 9,
+        "tokens": 2620,
+        "uncovered": 0,
+        "uncovered_gold": 0,
+        "uncovered_miss": 0
+      }
+    }
+  },
+  "paired_difference": {
+    "free-8": [
+      -0.046519787077262745,
+      0.025017162918230584,
+      0.09758266886876726
+    ],
+    "long-8": [
+      -0.0700594547516145,
+      -0.018509233023299543,
+      0.03314945753299175
+    ],
+    "natural-12": [
+      0.09740508404951605,
+      0.1999064959889842,
+      0.2947223473595256
+    ],
+    "pilot-8": [
+      -0.03285148730312046,
+      0.035751953677692294,
+      0.1048854551871207
+    ],
+    "rows": [
+      0.12842878354875265,
+      0.24562624009535391,
+      0.3492189492360433
+    ],
+    "rules": [
+      0.37754520902511285,
+      0.5904780351925769,
+      0.7468355414179838
+    ],
+    "shuffled-8": [
+      -0.031119922956182412,
+      0.05072657102214012,
+      0.13135048152816353
+    ],
+    "teacher": [
+      -0.3989071038251366,
+      -0.28212458252903144,
+      -0.17316589702147311
+    ],
+    "tune": [
+      0.0809542808647204,
+      0.18322184633322283,
+      0.2835073190548496
+    ],
+    "wide-8": [
+      -0.06396158757897566,
+      0.014772060402466314,
+      0.09278488581931901
+    ]
+  },
+  "teacher_brier": 0.0024894246120058306
+}

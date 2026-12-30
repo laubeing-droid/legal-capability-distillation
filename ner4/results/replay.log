@@ -1,0 +1,35 @@
+ner-cn-s1-research-tune-2048 2908878 2e76efd4721e81aaab2e24f32df25234b67e3d85fa5e3656a8c824a0605446ef
+ner-cn-s1-research-rows-2832 2908878 8579eb6b488897e37939d81b5974cf44d7f714c694ba2dd9e73f07890842ca13
+verified pilot-8 96fdfa2928321fe9e90cdc0379b81b415cc32ad1e5bc33b6297787ac7aa136e6
+verified natural-12 3984b997ed6743f3dece05411898ee627af2a8efa9e0ca578404d2180024ed4c
+verified free-8 52dd6a2866004068606afe5c8dee5dc06eb81f7b2c1afe924aa241179eda27b9
+verified lex-8 024e8963fab77b0330d7a543ee611ddb7ecd06e4e4c1fb6105dd5c8c9cc6361f
+verified shuffled-8 71804130cef5f95528179b15385f4ce0f737f76914af003d9c48e5e45fcd3220
+verified long-8 f3f632a16b5877a9b40ce189cdf3702c831c1623b6f0be0f2cc9a570f35cfaa6
+verified wide-8 3be23edc2c1020993dc0927c143def5222a673028c24d6b9747682185d6235f8
+ner4-lex-8 2908900 7280ed5190fed3a2bbbb2ce606b671c3b32bc4081f922138cf942f7a86928d62
+{"sha256": {"holdout.jsonl": "84ef7ee79287231610335acd434a450f3eea639c910d4c65e629e4229844d261", "inputs.jsonl": "29fdc82cb5ac42ff79ece45651b41e1377d6f672c80203a63c100420d2790dfe", "summary.json": "a35436583784fdbbfa8cd16d85889498f5347dc8dc10e1f256b1f221cb661a58"}, "summary": {"actions": {"keep": 4, "mask": 31}, "counts": {"adjacent": 1, "codepoints": 918, "documents": 24, "internal_lf": 2, "negative": 4, "newline": 3, "pairs": 276}, "groups": {"challenge/contract": 3, "challenge/judgment": 2, "challenge/letter": 3, "natural/contract": 5, "natural/judgment": 6, "natural/letter": 5}, "holdout_sha256": "84ef7ee79287231610335acd434a450f3eea639c910d4c65e629e4229844d261", "inputs_sha256": "29fdc82cb5ac42ff79ece45651b41e1377d6f672c80203a63c100420d2790dfe", "labels": {"ORG": 12, "PER": 19, "address": 4}}}
+{"sha256": {"holdout.jsonl": "8ba48c93b2c1e941c388d5fb36881082c3ddf192783dc31bd644b1220d6a5937", "inputs.jsonl": "4074b553cb260c8ca82badc82ee9d915eed57d23bb604179c21d225f11067afb", "summary.json": "82ef3bc5e5feda1179446315bba9caf6ab298c95834e9c5f24a2be40f77c003e"}, "summary": {"actions": {"keep": 9, "mask": 79}, "counts": {"adjacent": 3, "codepoints": 2645, "documents": 60, "internal_lf": 4, "negative": 9, "newline": 6, "pairs": 1770}, "groups": {"challenge/contract": 5, "challenge/judgment": 5, "challenge/letter": 5, "natural/contract": 15, "natural/judgment": 15, "natural/letter": 15}, "holdout_sha256": "8ba48c93b2c1e941c388d5fb36881082c3ddf192783dc31bd644b1220d6a5937", "inputs_sha256": "4074b553cb260c8ca82badc82ee9d915eed57d23bb604179c21d225f11067afb", "labels": {"ORG": 27, "PER": 49, "address": 12}}}
+rules 6 8 82 0.1176 344 0.0152
+teacher 86 1 2 0.9829 2 0.0256
+tune 56 73 32 0.5161 61 0.0646
+rows 53 92 35 0.4549 39 0.0816
+natural-12 54 74 34 0.5 63 0.0652
+free-8 62 34 26 0.6739 56 0.0353
+lex-8 64 31 24 0.6995 46 0.0347
+shuffled-8 60 37 28 0.6486 54 0.0359
+long-8 65 28 23 0.7182 39 0.0329
+wide-8 64 35 24 0.6845 46 0.0359
+pilot-8 63 39 25 0.6632 45 0.0408
+teacher 86 1 2 0.9829 2 0.0256
+lex-8 64 31 24 0.6995 46 0.0347
+tune 2620 673 [('H0', 264, 0), ('H1', 5, 84), ('H2', 0, 310), ('H3', 0, 466), ('h1', 0, 466), ('h2', 0, 466)]
+rows 2620 673 [('H0', 198, 0), ('H1', 0, 95), ('H2', 0, 332), ('H3', 0, 462), ('h1', 0, 462), ('h2', 0, 462)]
+natural-12 2620 673 [('H0', 249, 0), ('H1', 1, 87), ('H2', 0, 319), ('H3', 0, 448), ('h1', 0, 448), ('h2', 0, 448)]
+free-8 2620 673 [('H0', 249, 0), ('H1', 1, 79), ('H2', 0, 303), ('H3', 0, 467), ('h1', 0, 467), ('h2', 0, 467)]
+lex-8 2620 673 [('H0', 198, 0), ('H1', 0, 84), ('H2', 0, 324), ('H3', 0, 507), ('h1', 0, 507), ('h2', 0, 507)]
+shuffled-8 2620 673 [('H0', 198, 0), ('H1', 0, 79), ('H2', 0, 297), ('H3', 0, 494), ('h1', 0, 494), ('h2', 0, 494)]
+long-8 2620 673 [('H0', 198, 0), ('H1', 0, 80), ('H2', 0, 320), ('H3', 0, 507), ('H4', 0, 525), ('h1', 0, 525), ('h2', 0, 525)]
+wide-8 2620 673 [('H0', 198, 0), ('H1', 0, 79), ('H2', 0, 306), ('H3', 0, 488), ('H4', 0, 497), ('h1', 0, 497), ('h2', 0, 497)]
+pilot-8 2620 673 [('H0', 198, 0), ('H1', 0, 84), ('H2', 0, 338), ('H3', 0, 484), ('h1', 0, 484), ('h2', 0, 484)]
+PASS: rebuilt 9 model files, verified standalone student, replayed 11 light and 2 strict arms, 9 layer audits
