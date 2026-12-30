@@ -80,7 +80,7 @@ private theorem atNode (d a z p : Int) (l tail : List Int) (hd : 0 < d) :
     raw d a z p (l ++ tail) (node d a l.length) = d * last z l := by
   induction l generalizing a z p with
   | nil =>
-    simp only [List.nil_append,List.length_nil,node,last,raw,Int.sub_self,Int.mul_zero,
+    simp only [List.nil_append,node,last,raw,Int.sub_self,Int.mul_zero,
       inactive d a z p a tail hd (Int.le_refl a),Int.add_zero]
   | cons y l ih =>
     rw [List.cons_append,List.length_cons,node,last]
