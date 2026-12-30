@@ -88,7 +88,7 @@ theorem division_scan (d : Int) (w : Nat) (x : Int) (hd : 0 < d) (h : span w x) 
     · simp only [divide,if_neg small,Int.mul_add,Int.mul_one]
       omega
 
-private theorem recover (d x q r : Int) (hd : 0 < d) (eq : x = d*q + r)
+theorem recover (d x q r : Int) (hd : 0 < d) (eq : x = d*q + r)
     (lo : 0 ≤ r) (hi : r < d) : q = x/d := by
   have a := Int.emod_nonneg x (show d ≠ 0 by omega)
   have b := Int.emod_lt_of_pos x hd

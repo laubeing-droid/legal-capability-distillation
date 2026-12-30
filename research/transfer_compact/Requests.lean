@@ -67,6 +67,7 @@ variable [DecidableEq J]
 structure Docket (B : Int) : Prop where
   axis : ∀ j, j ≤ a.c.n → pos a (a.axis j) = j
   live : ∀ j, j ≤ a.c.n → ∀ i, Local d B (a.axis j) i
+  uniqueKeys : (a.readings.map (fun r => (r.1,r.2.1))).Nodup
   auth : ∀ j i, asked a j i →
     a.allowed (a.axis j) i ∧ fetch a j i = some (a.c.sample j i)
   tariff : 0 < a.c.probeFee

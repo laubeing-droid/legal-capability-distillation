@@ -3,7 +3,7 @@ set -euo pipefail
 umask 077
 cd "$(dirname "$0")"
 echo '73ade266b49f2f2b07c9d958f4a19718f2209b767efbc64d0b1e5cc1f3e1b7e9  ../transfer_refinement/check.sh' | sha256sum -c
-modules=(Binary Gate Origin Interval Surface Batch Shared Engine Clocked Bind Tariff Bridge Shadow Requests Dispatch Walk Couple Cursor Closure15)
+modules=(Binary Gate Origin Interval Surface Batch Shared Engine Clocked Veto Bind Tariff Bridge Shadow Requests Dispatch Walk Couple Cursor Closure15)
 test "$(find . -maxdepth 1 -name '*.lean' | wc -l)" = "${#modules[@]}"
 base=$(mktemp -d)
 cp -R ../controlled ../capacity ../transfer_math ../transfer_refinement "$base/"

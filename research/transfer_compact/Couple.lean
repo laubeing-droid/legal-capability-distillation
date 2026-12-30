@@ -13,6 +13,7 @@ structure Domain (q : Clocked.Task f Y K) (B : Int) : Prop where
   sparse : thin a
   docket : Requests.Docket d a B
   menus : ∀ s, Reach q s → (Flow.menu q s).length ≤ a.c.heads.length
+  radix : ∀ s, Reach q s → ∀ x, s x → ∀ y ∈ x.1.val.seen, zig y < 2^a.coordinate
   coordinates : ∀ s, Reach q s → ∀ x, s x →
     pos a x.1 ≤ a.c.n ∧ a.axis (pos a x.1) = x.1
   localRuns : ∀ s, Reach q s → ∀ x, s x → ∀ i, Local d B x.1 i
