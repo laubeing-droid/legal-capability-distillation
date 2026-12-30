@@ -8,7 +8,7 @@ sandbox=$(mktemp -d)
 mkdir "$sandbox/controlled" "$sandbox/capacity"
 cp ../controlled/*.lean ./*.lean "$sandbox/controlled/"
 cp ../capacity/Capacity.lean "$sandbox/capacity/"
-modules=(Inverse Rate Dynamics Program SystemProof Compiler Flow Gain EndToEnd)
+modules=(Inverse Rate Dynamics Program SystemProof Compiler Flow Gain EndToEnd Interfaces)
 test "$(find . -maxdepth 1 -name '*.lean' | wc -l)" = "${#modules[@]}"
 for mod in "${modules[@]}"; do
   test -f "$mod.lean"

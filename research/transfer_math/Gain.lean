@@ -33,6 +33,7 @@ theorem teacherGain (p : Job X Z I O K) (h : Inputs p) {s : X → Prop}
   have right := (p.fit.sound i).1 (p.encode s) (p.raw x)
   rw [(p.fit.cost i).sym] at right
   have delta := h.sensing s hs x hx i
+  dsimp only at left right
   have sensor : iabs (teacher p x i - p.fit.teacher (p.encode s) i) ≤ p.blur s i := by
     apply (iabs_le_iff _ _).mpr
     unfold teacher
