@@ -37,7 +37,7 @@ def route (l : Nat) := offline d a c qs p N + (l+1)*step d a c qs N
 theorem within {l : Nat} (h : l ≤ N) :
     route d a c qs p N l ≤ reserve d a c qs p N := by
   have le := Price.permit d a c.rows qs (c.events.map Prod.snd) c.k N l h
-  have tail := Nat.mul_le_mul_right (2*rect a) (Nat.succ_le_succ h)
+  have tail : (l+1)*(2*rect a) ≤ (N+1)*(2*rect a) := Nat.mul_le_mul_right (2*rect a) (Nat.succ_le_succ h)
   unfold route offline step reserve
   rw [Nat.mul_add]
   omega
