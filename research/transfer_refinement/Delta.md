@@ -97,7 +97,7 @@ E_t\le\alpha_t E_{t-1}+\delta_t^{\rm loc},\qquad
 \delta_t^{\rm loc}=(\Delta_\alpha+|\alpha'|B_P)H'+B_J+\eta_t .
 $$
 
-可由初值和 $H'_t\le|\alpha'_t|\lVert P'_t\rVert H'_{t-1}+|\beta'_t|K'_t V'_t+\eta'_t$ 逐步更新 $H'$，或用有出处的缓存绝对区间。查询读出误差至多为 $\lVert q_t\rVert E_t+\Delta_q H'_t+\eta_t^{\rm read}$，按实际读出的写回时点取相应界。
+可由初值和 $H_t'\le|\alpha_t'|\lVert P_t'\rVert H_{t-1}'+|\beta_t'|K_t' V_t'+\eta_t'$ 逐步更新 $H'$，或用有出处的缓存绝对区间。查询读出误差至多为 $\lVert q_t\rVert E_t+\Delta_q H_t'+\eta_t^{\rm read}$，按实际读出的写回时点取相应界。
 
 对 $j$ 通道令 $M_{t,j}$ 界住 $|m_{t,j}|$。卷积输出在激活前的误差至多为
 
@@ -141,7 +141,7 @@ $$
 
 按实际算子设每个基本舍入在给定范围上满足 $|\mathrm{fl}(z)-z|\le u|z|+\nu$。对于二进制最近舍入、有效位 $p$、正规指数下限 $e_{\min}$ 且支持渐进下溢，可取 $u=2^{-p}$、 $\nu=2^{e_{\min}-p}$。理由是正规区半个间距至多为相对 $2^{-p}$，次正规区间距固定为 $2^{e_{\min}-p+1}$。在这个合同中，bfloat16 与 float32 的 $p$ 分别为 8 和 24。冲零须扩大 $\nu$ 并单算输入冲零，溢出、NaN、未获证的指数与倒平方根近似均不在该舍入结论内。
 
-若操作数由幅度界 $B_u,B'_u$ 与误差 $E_u$ 描述，设 $\rho(B)=u_{\rm round}B+\nu$。相对于精确参考，受控一次加、乘后的误差分别至多为
+若操作数由幅度界 $B_u,B_u'$ 与误差 $E_u$ 描述，设 $\rho(B)=u_{\rm round}B+\nu$。相对于精确参考，受控一次加、乘后的误差分别至多为
 
 $$
 E_u+E_v+\rho(B'_u+B'_v),\qquad
