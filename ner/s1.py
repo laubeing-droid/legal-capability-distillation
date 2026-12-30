@@ -97,7 +97,7 @@ def quick(model,rows):
 
 
 def train(root,data,out,mode,n,epochs):
-    require(mode in ['silver','gold','mix','flat','mask'],'mode')
+    require(mode in ['silver','gold','mix','flat','mask','matched'],'mode')
     require(n>=64 and epochs>=1,'training budget')
     out.mkdir(mode=0o700)
     tic=time.perf_counter()
@@ -111,6 +111,10 @@ def train(root,data,out,mode,n,epochs):
     hard=list(gold.project(codec,gold.TRAIN))
     val=list(gold.project(codec,gold.DEV))
     soft=silver(data,'silver')[:n] if mode!='gold' else []
+    if mode=='matched':
+        # Identical random draws, vocabulary support, padding, gold batches and LR as mix.
+        # Drop every teacher target before optimization; gradients come only from gold.
+        soft=[(ids,np.zeros_like(z)) for ids,z in soft]
     dev=silver(data,'dev')
     model=S1()
     seen=torch.zeros(21128,dtype=torch.bool)
@@ -141,7 +145,7 @@ def train(root,data,out,mode,n,epochs):
                 args[0][mask & (torch.rand(mask.shape)<.12)]=0
             z=model(*args)
             loss=0.
-            if mode!='gold':
+            if mode not in ('gold','matched'):
                 count=min(64,len(soft)-j*64)
                 loss=silver_loss(z[:count],t[:count],mask[:count],ramp)
             if mode!='silver':
@@ -159,7 +163,7 @@ def train(root,data,out,mode,n,epochs):
     dest=out/'parameters.npz'
     np.savez(dest,**{k:v.detach().numpy() for k,v in model.state_dict().items()})
     save(out/'train.json',dict(arm=mode,epochs=epochs,examples=len(soft),gold_rows=0 if mode=='silver' else len(hard),
-         init_seed=30171,seen_ids=int(seen.sum()),trained_params=sum(p.numel() for p in model.parameters()),
+         soft_targets=0 if mode=='matched' else len(soft),init_seed=30171,seen_ids=int(seen.sum()),trained_params=sum(p.numel() for p in model.parameters()),
          parameters_sha256=sha(dest),log=log,torch=torch.__version__,source=sha(__file__),gold=sha(gold.__file__),
          wall_s=time.perf_counter()-tic,cpu_s=time.process_time()-c0,rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss))
 
