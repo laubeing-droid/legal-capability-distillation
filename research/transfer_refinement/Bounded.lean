@@ -1,4 +1,5 @@
 import Trials
+import Kernel
 
 namespace Bounded
 open Fast Flow SystemProof EndToEnd Evolution Interfaces Total
@@ -9,8 +10,8 @@ variable {X Z I O K J R H : Type} [DecidableEq I] [DecidableEq O]
     satisfy both the original business theorem and the mixed-source bound.
     Offline attempts (including rejections) are charged in addition. -/
 theorem refinement
-    (p : Subject X Z I O K) (model : Frozen.Family Z I J) (A : Int)
-    (operators : Frozen.Ground p model A)
+    (p : Subject X Z I O K) (schema : Kernel.Schema I J) (A : Int)
+    (operators : Frozen.Ground p (Kernel.family p.cfg.front schema) A)
     (f : Format X Z I O K) (b : Release.Budget) (w : Policy X)
     (r : R → Trial X I) (audit : Audit R H) (fields : R → Assets.Manifest)
     (files : ∀ k, Release.Admission f b w (fields k) (job p (r k)))
@@ -35,13 +36,13 @@ theorem refinement
       ∀ j, (p.base.config s).protect j → result (net q s) j = cached (net q s) j) ∧
     (∀ s, Reach q s → funds q s → ∀ y, s y → ∀ j,
       LegalAnonymizer.Spec.DistillationBound.iabs
-        (Mixed.reference p (Frozen.signals p model) y j - score q s j) ≤ A + radiusAt q s j) ∧
+        (Mixed.reference p (Frozen.signals p (Kernel.family p.cfg.front schema)) y j - score q s j) ≤ A + radiusAt q s j) ∧
     ∀ t y z, (t,y,z) ∈ tree f (fields k) q w.fuel x →
       paid + (b.reader + Meter.spent f (fields k) q x t) ≤ life ∧
       ∀ rival, allowedRival q rival →
-        Mixed.regret p (Frozen.signals p model) a rival q.start x t ≤
+        Mixed.regret p (Frozen.signals p (Kernel.family p.cfg.front schema)) a rival q.start x t ≤
           (w.fuel : Int) * ((w.err+w.err)+(A+A)) := by
-  have link := Frozen.alignment p model operators
+  have link := Frozen.alignment p (Kernel.family p.cfg.front schema) operators
   obtain ⟨chain,width,used,attempts⟩ := Trials.simplify p r w audit log
   obtain ⟨descent,kept,_,cert,protect,total⟩ :=
     Release.endToEnd f b w p.base (src p) (design p.d) (Cover.versions p r)
