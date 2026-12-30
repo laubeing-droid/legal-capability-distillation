@@ -14,6 +14,7 @@ inductive Addr where
   | material (i : Nat)
   | weight (i : Nat)
   | receipt (i : Nat)
+  | present (i : Nat)
   | prior (back : Nat) (expected : Tag)
   | answer | future | table | rerun
   deriving DecidableEq
@@ -39,13 +40,25 @@ structure Image where
 abbrev Bank := List (Tag × Int)
 
 def allowed (d : Nat) : Addr → Bool
-  | .material _ | .weight _ | .receipt _ => true
+  | .material _ | .weight _ | .receipt _ | .present _ => true
   | .prior i _ => decide (i < d)
   | _ => false
 
+def atTime (tick : Nat) : Addr → Bool
+  | .receipt j | .present j => decide (j < tick)
+  | .prior _ t => decide (t.tick ≤ tick)
+  | _ => true
+
+def slot (x : Packet) (i : Nat) := (x.seen[i]?).getD 0
+def indicator (x : Packet) (i : Nat) : Int := if (x.seen[i]?).isSome then 1 else 0
+
+def issued (v d : Nat) (n : Node) :=
+  decide (n.tag.version = v ∧ n.tag.site = d) &&
+    allowed d n.left && allowed d n.right && atTime n.tag.tick n.left && atTime n.tag.tick n.right
+
 def valid (v : Nat) (d : Nat) : List Node → Bool
   | [] => true
-  | n :: ns => decide (n.tag.version = v) && allowed d n.left && allowed d n.right &&
+  | n :: ns => issued v d n &&
       valid v (d+1) ns
 
 def screen (f : Image) (submitted : List Node) : Bool :=
@@ -54,7 +67,8 @@ def screen (f : Image) (submitted : List Node) : Bool :=
 def read (f : Image) (x : Packet) (s : Bank) : Addr → Option Int
   | .material i => x.raw[i]?
   | .weight i => f.weights[i]?
-  | .receipt i => x.seen[i]?
+  | .receipt i => some (slot x i)
+  | .present i => some (indicator x i)
   | .prior i tag => do
     let k ← s[i]?
     if k.1 = tag then some k.2 else none
@@ -65,7 +79,8 @@ def read (f : Image) (x : Packet) (s : Bank) : Addr → Option Int
 inductive From (f : Image) (x : Packet) (s : Bank) : Addr → Int → Prop where
   | material {i v} : x.raw[i]? = some v → From f x s (.material i) v
   | weight {i v} : f.weights[i]? = some v → From f x s (.weight i) v
-  | receipt {i v} : x.seen[i]? = some v → From f x s (.receipt i) v
+  | receipt (i) : From f x s (.receipt i) (slot x i)
+  | present (i) : From f x s (.present i) (indicator x i)
   | prior {i t v} : s[i]? = some (t,v) → From f x s (.prior i t) v
 
 theorem source {f : Image} {x : Packet} {s : Bank} {a : Addr} {v : Int}
@@ -73,7 +88,14 @@ theorem source {f : Image} {x : Packet} {s : Bank} {a : Addr} {v : Int}
   cases a with
   | material _ => exact .material h
   | weight _ => exact .weight h
-  | receipt _ => exact .receipt h
+  | receipt i =>
+    have e : slot x i = v := Option.some.inj h
+    subst v
+    exact .receipt i
+  | present i =>
+    have e : indicator x i = v := Option.some.inj h
+    subst v
+    exact .present i
   | prior i t =>
     cases e : s[i]? with
     | none => simp [read,e] at h

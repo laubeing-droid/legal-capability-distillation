@@ -412,11 +412,135 @@ private theorem deliver (f : Format) (x r v : Int) (p : Prop)
     (rounded f x r p).value h.2.2.1 h.2.2.2.1 h.2.2.2.2
   exact distillation_pointwise_triangle _ _ _ _ _ a.2 (bound h.1)
 
+/- Each finite cache column is written at the end of every step. A
+   query at that same step reads the pre-write value. Later calls read
+   only the stored value; in particular their old-state error includes
+   the sum of the local representation budgets. -/
+def saved (f : Format) (x : Delta.Vec J) : Delta.Vec J :=
+  fun j => (rounded f (x j) 0 True).value
+
+def writes (f : Format) (x : Delta.Vec J) (js : List J) :=
+  ∀ j, j ∈ js → (rounded f (x j) 0 True).safe
+
+def storage (f : Format) (x : Delta.Vec J) : List J → Int
+  | [] => 0
+  | j :: js => (rounded f (x j) 0 True).cost + storage f x js
+
+private theorem squareBound (d r : Int) (ok : iabs d ≤ r) : d*d ≤ r*r := by
+  have nn := iabs_nonneg d
+  have l := Int.mul_le_mul_of_nonneg_right ok nn
+  have h := Int.mul_le_mul_of_nonneg_left ok (show 0 ≤ r by omega)
+  have eq : iabs d * iabs d = d*d := by
+    unfold iabs
+    split
+    · rfl
+    · exact Int.neg_mul_neg _ _
+  rw [eq] at l
+  exact Int.le_trans l h
+
+theorem written (f : Format) (x : Delta.Vec J) (js : List J) (ok : writes f x js) :
+    Delta.within js (Delta.diff (saved f x) x) (storage f x js) := by
+  induction js with
+  | nil => exact ⟨Int.le_refl _,Int.le_refl _⟩
+  | cons j js ih =>
+    have tail := ih (fun i m => ok i (List.mem_cons_of_mem _ m))
+    have h : iabs (Delta.diff (saved f x) x j) ≤ (rounded f (x j) 0 True).cost :=
+      deliver f (x j) 0 (x j) True (ok j (by simp)) (by simp [iabs])
+    have nn := Int.le_trans (iabs_nonneg _) h
+    refine ⟨Int.add_nonneg nn tail.1,?_⟩
+    rw [Delta.dot,storage]
+    have z := Int.add_le_add (squareBound _ _ h) tail.2
+    have cross := Int.mul_nonneg nn tail.1
+    have rev := Int.mul_nonneg tail.1 nn
+    rw [Int.add_mul,Int.mul_add,Int.mul_add]
+    omega
+
+theorem carry (f : Format) (x y : Delta.Vec J) (js : List J) (r : Int)
+    (ok : writes f x js) (old : Delta.within js (Delta.diff x y) r) :
+    Delta.within js (Delta.diff (saved f x) y) (r + storage f x js) := by
+  have localFee := written f x js ok
+  have cross := (iabs_le_iff _ _).mp (Delta.pairing js old localFee)
+  have eq : Delta.diff (saved f x) y =
+      Delta.mix 1 (-1) (Delta.diff x y) (Delta.diff (saved f x) x) := by
+    funext i
+    simp only [Delta.mix,Delta.diff,Int.one_mul,Int.neg_mul]
+    omega
+  refine ⟨Int.add_nonneg old.1 localFee.1,?_⟩
+  rw [eq,Delta.energy]
+  have a := old.2
+  have b := localFee.2
+  have ident (u v w : Int) :
+      1*1*u - 2*1*(-1)*v + (-1)*(-1)*w = u + v + v + w := by grind
+  rw [ident,Int.add_mul,Int.mul_add,Int.mul_add,Int.mul_comm (storage f x js) r]
+  omega
+
+def nextValue (f : Format) (x : Delta.Vec J) (ss : List (Delta.Step J)) :=
+  if ss.isEmpty then x else saved f x
+
+def nextCost (f : Format) (x : Delta.Vec J) (js : List J) (r : Int)
+    (ss : List (Delta.Step J)) :=
+  if ss.isEmpty then r else r + storage f x js
+
+private theorem nextBound (f : Format) (x y : Delta.Vec J) (js : List J) (r : Int)
+    (ss : List (Delta.Step J))
+    (ok : writes f x js) (old : Delta.within js (Delta.diff x y) r) :
+    Delta.within js (Delta.diff (nextValue f x ss) y) (nextCost f x js r ss) := by
+  cases ss with
+  | nil => exact old
+  | cons _ _ => exact carry _ _ _ _ _ ok old
+
+def runStored (f : Format) (js : List J) (q : Int) (p : Delta.Query J) :
+    List (Delta.Step J) → Delta.Vec J → Delta.Vec J → Int → Trace
+  | [], x, y, r =>
+    let c := refineQuery q p js y r
+    ⟨fineRead js q p x,c.error,Delta.ready js c (Delta.scale q y) r⟩
+  | s :: ss, x, y, r =>
+    let c := refineStep js q s y r
+    let u := Delta.update js (fineStep q s) true x
+    let z := runStored f js q p ss (nextValue f u ss)
+      (Delta.update js s true y) (nextCost f u js c.radius ss)
+    ⟨z.value,z.cost,(Delta.valid js c (Delta.scale q y) r ∧ writes f u js) ∧ z.safe⟩
+
+theorem storedPath (f : Format) (js : List J) (q : Int) (p : Delta.Query J)
+    (steps : List (Delta.Step J)) (x y : Delta.Vec J) (r : Int)
+    (h : (runStored f js q p steps x y r).safe)
+    (init : Delta.within js (Delta.diff x (Delta.scale q y)) r) :
+    iabs ((runStored f js q p steps x y r).value -
+      q * Delta.nearest p.den (Delta.raw js p true (Delta.scan js true steps y))) ≤
+      (runStored f js q p steps x y r).cost := by
+  induction steps generalizing x y r with
+  | nil =>
+    have check : Delta.ready js (refineQuery q p js y r) (Delta.scale q y) r := h
+    have z := Delta.readout js (refineQuery q p js y r) _ _ r check init
+    have hd : 0 < p.den := check.1
+    change iabs (fineRead js q p x - Delta.nearest p.den
+      (Delta.raw js (refineQuery q p js y r) false (Delta.scale q y))) ≤ _ at z
+    rw [coarseQuery q p js y r hd] at z
+    exact z
+  | cons s ss ih =>
+    rw [runStored] at h
+    have check : Delta.valid js (refineStep js q s y r) (Delta.scale q y) r := h.1.1
+    have hd : 0 < s.den := check.1.1
+    have z := Delta.advance js _ _ _ _ check init
+    rw [coarseStep js q s y r hd] at z
+    let u := Delta.update js (fineStep q s) true x
+    let v := Delta.update js s true y
+    let b := (refineStep js q s y r).radius
+    have step := nextBound f u (Delta.scale q v) js b ss h.1.2 z
+    exact ih (nextValue f u ss) v (nextCost f u js b ss) h.2 step
+
+def cacheStored (q : Int) (f : Format) (p : Delta.Run J) :=
+  runStored f p.sites q p.query p.steps (Delta.scale q (p.initial true)) (p.initial true) 0
+
+theorem writeBound (q : Int) (f : Format) (p : Delta.Run J) (h : (cacheStored q f p).safe) :
+    iabs ((cacheStored q f p).value - q*Delta.response p true) ≤ (cacheStored q f p).cost :=
+  storedPath f p.sites q p.query p.steps (Delta.scale q (p.initial true)) (p.initial true) 0 h (zero _ _)
+
 def simulate (q : Int) (f : Format) : Mixed.Expr J → Trace
   | .fixed x => rounded f (q*x) 0 True
   | .cache p =>
-    rounded f (cache q p) (cacheFee p.sites q p.query p.steps (p.initial true) 0)
-      (ready p.sites q p.query p.steps (p.initial true) 0)
+    let t := cacheStored q f p
+    rounded f t.value t.cost t.safe
   | .lookup g u =>
     let a := simulate q f u
     let k := Delta.nearest q a.value
@@ -457,7 +581,7 @@ theorem floatInside (q : Int) (e : Mixed.Expr J) (fmt : Format)
   | cache p =>
     rw [simulate] at ok ⊢
     apply deliver _ _ _ _ _ ok
-    exact fun h => cacheBound q p h
+    exact fun h => writeBound q fmt p h
   | lookup g u ih =>
     rw [simulate] at ok ⊢
     apply deliver _ _ _ _ _ ok
