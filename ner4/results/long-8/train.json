@@ -1,0 +1,76 @@
+{
+  "arm": "long",
+  "chunks": [
+    "9fe7f53b9d274f9729faea9a988b77a2894455bc5fff013c0b49c472335086dc",
+    "98f4e8fe9cc2fc5fb9805e65cf317d5ba683c39634a5f4d0493b8366465f8ce0",
+    "2cdb6c7e90dbcacb7c3b47f660bf040260f2730c4033d6b039423c875cff9deb"
+  ],
+  "cpu_s": 75.096919762,
+  "epochs": 8,
+  "init": "b5b8096cee65cdbe33ddab6ed97af4634806ff01024cfb56638f878bf02a1e7d",
+  "log": [
+    {
+      "epoch": 1,
+      "loss": 0.9996183415253957,
+      "tokens": 156439
+    },
+    {
+      "adapter": "c237120c68eecf0bf099d845f0c8ef55d09577b291bc54fbeb0571803903f732",
+      "epoch": 2,
+      "loss": 0.6295717221995195,
+      "nonzero": 21027,
+      "sha256": "20a9af3e4ed5fac8114a8e7d739bfda34da3e2001ffadcaa36cd9ff117ad60f8",
+      "tokens": 156439
+    },
+    {
+      "epoch": 3,
+      "loss": 0.5391393018265566,
+      "tokens": 156439
+    },
+    {
+      "epoch": 4,
+      "loss": 0.4748749795059363,
+      "tokens": 156439
+    },
+    {
+      "adapter": "3f76004509d35a8092594862cdaf5daec339a1a305dfd81a9ba82ff7fb08264b",
+      "epoch": 5,
+      "loss": 0.4387289018680652,
+      "nonzero": 21027,
+      "sha256": "36f948150bb350ae96f3f7ff63684584fd896f2af391fd7bd8142dda221de8ca",
+      "tokens": 156439
+    },
+    {
+      "epoch": 6,
+      "loss": 0.4262499927232663,
+      "tokens": 156439
+    },
+    {
+      "epoch": 7,
+      "loss": 0.3997734747827053,
+      "tokens": 156439
+    },
+    {
+      "adapter": "ff0c31de7b09bfa62e21eb6d01270ea34210aed12971ff0e04a4f29f0507f344",
+      "epoch": 8,
+      "loss": 0.39882331155240536,
+      "nonzero": 21027,
+      "sha256": "f3f632a16b5877a9b40ce189cdf3702c831c1623b6f0be0f2cc9a570f35cfaa6",
+      "tokens": 156439
+    }
+  ],
+  "masked_tail": 0,
+  "model": [
+    32,
+    4,
+    "lex"
+  ],
+  "records": 3072,
+  "rss_kib": 566700,
+  "seed": 42019,
+  "source": "3999f38805f111e47f5ecdb195f69a3f4d060dec3e9c2540bf23bf007f856251",
+  "steps": 384,
+  "teacher": "22182b3d3b7230ddd0a52eb4762a091466ca0493caa6e4547b465d43fde0546f",
+  "torch": "2.8.0+cpu",
+  "wall_s": 75.67225067099935
+}

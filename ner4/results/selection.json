@@ -1,0 +1,16 @@
+{
+  "dev": "ebee58cda4ffc38aaee4c6bb4fbee33caf0ebc1840e6473f02028b2f703907e9",
+  "models": "64ec733d6981c915a45abde86c921b38c1952963ee2a8b13c9e179f2a3891858",
+  "order": [
+    "lex-8",
+    "wide-8",
+    "long-8",
+    "free-8",
+    "shuffled-8",
+    "natural-12",
+    "tune",
+    "rows"
+  ],
+  "protocol": "81f5214729e3ffe405a57104517b097aaafe58085ac81302792d2e4f011c839c",
+  "winner": "lex-8"
+}

@@ -1,0 +1,76 @@
+{
+  "arm": "shuffled",
+  "chunks": [
+    "9fe7f53b9d274f9729faea9a988b77a2894455bc5fff013c0b49c472335086dc",
+    "98f4e8fe9cc2fc5fb9805e65cf317d5ba683c39634a5f4d0493b8366465f8ce0",
+    "2cdb6c7e90dbcacb7c3b47f660bf040260f2730c4033d6b039423c875cff9deb"
+  ],
+  "cpu_s": 54.559788714999996,
+  "epochs": 8,
+  "init": "b5b8096cee65cdbe33ddab6ed97af4634806ff01024cfb56638f878bf02a1e7d",
+  "log": [
+    {
+      "epoch": 1,
+      "loss": 1.3676727029184501,
+      "tokens": 156439
+    },
+    {
+      "adapter": "d44dd1a542e67f1c5b28caa3065e9126750e95b7deb11b4f10df3fd3bf1206da",
+      "epoch": 2,
+      "loss": 0.6642645498116811,
+      "nonzero": 21027,
+      "sha256": "ba95ea6595d8474e472e10d2af147a404d1d308c5a225b6224293f37dfd94925",
+      "tokens": 156439
+    },
+    {
+      "epoch": 3,
+      "loss": 0.5647292733192444,
+      "tokens": 156439
+    },
+    {
+      "epoch": 4,
+      "loss": 0.506285053367416,
+      "tokens": 156439
+    },
+    {
+      "adapter": "b39c711c961563c695206de0dfebb860d1297cf18bcc598f07f37fa2cd797787",
+      "epoch": 5,
+      "loss": 0.4702834449708462,
+      "nonzero": 21027,
+      "sha256": "6e8bfa7c38d5059519aa1164391b30116994d4f1b1a87862666c2975c4c6ffee",
+      "tokens": 156439
+    },
+    {
+      "epoch": 6,
+      "loss": 0.4405070474992196,
+      "tokens": 156439
+    },
+    {
+      "epoch": 7,
+      "loss": 0.4180541591097911,
+      "tokens": 156439
+    },
+    {
+      "adapter": "bd77aaf7099f0d376ff3af0c06eb52bc9730010ec94156697cf7563fb062c3c0",
+      "epoch": 8,
+      "loss": 0.4104695109029611,
+      "nonzero": 21027,
+      "sha256": "71804130cef5f95528179b15385f4ce0f737f76914af003d9c48e5e45fcd3220",
+      "tokens": 156439
+    }
+  ],
+  "masked_tail": 0,
+  "model": [
+    32,
+    3,
+    "shuffled"
+  ],
+  "records": 3072,
+  "rss_kib": 567588,
+  "seed": 42019,
+  "source": "3999f38805f111e47f5ecdb195f69a3f4d060dec3e9c2540bf23bf007f856251",
+  "steps": 384,
+  "teacher": "22182b3d3b7230ddd0a52eb4762a091466ca0493caa6e4547b465d43fde0546f",
+  "torch": "2.8.0+cpu",
+  "wall_s": 54.70156999599567
+}

@@ -1,0 +1,30 @@
+{
+  "bytes": 2794304,
+  "counts": {
+    "contract": {
+      "B": 588,
+      "I": 3586,
+      "O": 13486
+    },
+    "judgment": {
+      "B": 692,
+      "I": 3669,
+      "O": 13021
+    },
+    "letter": {
+      "B": 520,
+      "I": 2944,
+      "O": 13006
+    }
+  },
+  "cpu": 106.481307097,
+  "hard": 256,
+  "queries": "491303e1cd41f2bcc000c0ebf46164a91ee7da3a13b66226389066795e43d14b",
+  "rows": 1024,
+  "rss": 320768,
+  "sha256": "9fe7f53b9d274f9729faea9a988b77a2894455bc5fff013c0b49c472335086dc",
+  "source": "b2096d2ba4fa0d9ebf2e5c897d1a15a48694b87adac0fe8e40d5a2b5627fc221",
+  "teacher": "22182b3d3b7230ddd0a52eb4762a091466ca0493caa6e4547b465d43fde0546f",
+  "tokens": 51512,
+  "wall": 44.392821597000875
+}

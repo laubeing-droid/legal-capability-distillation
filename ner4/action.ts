@@ -1,5 +1,6 @@
 // Research JSONL adapter for pinned LCA d00f7a3f. The only NER source is input spans.
 // The resident process is sequential. No worker, release identity or output document.
+import { project,tok } from "./project.ts";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { registerHooks } from "node:module";
@@ -29,7 +30,7 @@ async function loadEngine() {
   const canon = url("src/rules/canon.ts");
   const parser = `
     import { execFileSync } from "node:child_process";
-    import { createHash } from "node:crypto";
+import { createHash } from "node:crypto";
     export function parse(source) {
       const json = execFileSync("python3", ["-I","-B","-c",
         'import json,sys,yaml; json.dump(yaml.safe_load(sys.stdin.buffer),sys.stdout,sort_keys=True,separators=(",",":"))'
@@ -80,6 +81,24 @@ function toNative(text: string, entities: Candidate[]) {
   return {cp, spans};
 }
 
+async function loadPipeline() {
+  for (const [name,hash] of Object.entries({
+    pipeline:"c69887000ee2d9791ab04b1e7fbe5068a5ac138bf86ef60517a33fc13633fa18",
+    purity:"ea92d171744cca6f488b1450d388f520b28a9ad7cd81034549afa9da6ac9db8c",
+    continuation:"afb1451347091671b43305dc9e13e2e9bad6d4a440b8112625453962273f2785",
+    segment:"e68cb73068c53a7e2de38a0e6e083197a8007c720d2074029563cf408fed9efe"
+  })) check(sha(readFileSync(resolve(root,"src/ner/"+name+".ts")))===hash);
+  const contract=url("src/ner/pipeline.ts");
+  const hook=registerHooks({
+    resolve(specifier,context,next){
+      if(context.parentURL===contract && specifier==="./inference.ts")
+        return {shortCircuit:true,url:new URL("./project.ts",import.meta.url).href};
+      return next(specifier,context);
+    }
+  });
+  try { return (await import(contract)).runNerPipeline; } finally {hook.deregister();}
+}
+
 async function run() {
   const flags = process.argv.slice(2);
   check(flags.every(f => f==="--strict" || f==="--partial"));
@@ -100,11 +119,30 @@ async function run() {
     return {ok:true, type:"spans", spans, meta:{modelSource:"external-research-spans",
       modelReleaseTag:"not-loaded"}};
   };
+  const pipeline=await loadPipeline();
   const engine = createEngine({mode, strictReview});
   try {
     const lines = createInterface({input:process.stdin,crlfDelay:Infinity});
-    for await (const line of lines) {
-      const {id,text,entities} = JSON.parse(line);
+    const reader=lines[Symbol.asyncIterator]();
+    for (;;) {
+      const part=await reader.next();
+      if (part.done) break;
+      const {id,text,entities:supplied,frame,model} = JSON.parse(part.value);
+      let projected=frame?project(text,frame):null;
+      if(model){
+        const session={...model,diff:0,exchange: async(batch:number[][])=>{
+          process.stdout.write(JSON.stringify({batch})+"\n");
+          const response=await reader.next();
+          check(!response.done);
+          return JSON.parse(response.value);
+        }};
+        const res=await pipeline(text,{session,tokenizer:tok,id2label:{},modelSource:"external-research-spans",
+             modelReleaseTag:"research",modelSha256:model.sha});
+        const cp=(n:number)=>[...text.slice(0,n)].length;
+        projected={entities:res.spans.map((s:any)=>({label:s.type,start:cp(s.start),end:cp(s.end),
+           score:s.score,entropy:s.entropy,reviewRequired:s.reviewRequired})),meta:res.meta,changed:session.diff};
+      }
+      const entities=projected?projected.entities:supplied;
       check(typeof id==="string" || Number.isSafeInteger(id));
       const {cp,spans} = toNative(text,entities);
       pending = {text,spans};
@@ -153,7 +191,7 @@ async function run() {
       }
       check(applyReplacements(text,edits)===result.text);
       process.stdout.write(JSON.stringify({id, masked, review:decision.status!=="ready", ms,
-        delivery:decision.status, reasons:decision.reasons, spanReview:spanReviews>0, spanReviews,
+        projected,rss_kib:process.resourceUsage().maxRSS,delivery:decision.status, reasons:decision.reasons, spanReview:spanReviews>0, spanReviews,
         defaultMasked,confirmed,propagated,protectedKeeps,mode,strictReview,actions,
         verify:r.verify.status,gates:r.verify.gates})+"\n");
     }
