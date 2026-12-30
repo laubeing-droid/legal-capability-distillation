@@ -31,7 +31,7 @@ theorem dotBill (x : Ports f) (w : Nat) (l : List (Reg f × Reg f)) :
   | cons e l ih =>
     obtain ⟨q,k⟩ := e
     simp only [dots,ih,dotOK,List.length_cons,triangle,Prod.mk.injEq]
-    exact ⟨rfl,by omega⟩
+    exact ⟨trivial,by omega⟩
 
 def probe (t : Int) : List (Int × Int) → Option Int × Nat
   | [] => (none,0)
@@ -135,7 +135,7 @@ theorem readiness (r : Row f) (x : Ports f) :
     (assess r x).1 = ready r x ∧ (assess r x).2 ≤ pre r := by
   have p := prefixBill r x (seen r.cols) 0 0
   simp only [assess,ready,pre,p.1]
-  exact ⟨rfl,by have i := p.2; have j := laneBound r x; omega⟩
+  exact ⟨trivial,by have i := p.2; have j := laneBound r x; omega⟩
 
 def meter (r : Row f) (x : Ports f) :=
   let a := assess r x
@@ -161,13 +161,13 @@ theorem metered (r : Row f) (x : Ports f) :
     have exactCall := issued r x h
     simp only [issue,h,if_true] at exactCall
     simp only [meter,p.1,h,if_true,issue,cap]
-    refine ⟨rfl,by omega,?_,?_⟩
+    refine ⟨trivial,by omega,?_,?_⟩
     · intro no; contradiction
     · intro v n eq
       have pair := Option.some.inj (exactCall.symm.trans eq)
       have en : calls r = n := congrArg Prod.snd pair
       unfold calls at en
-      unfold lane
+      simp only [lane]
       omega
 
 -- Test both formats. Five additional mass passes per side cover
@@ -217,7 +217,50 @@ theorem buildBound (d : Rig f J) (r : Row f) (l : List (Input f)) :
       construction d r l ≤ buildCap r l.length := by
   exact Nat.add_le_add (Nat.add_le_add_left (tableWork r.table) _) (built d r l)
 
+private def fixture : Origin.Image :=
+  let n : Origin.Node := ⟨⟨0,0,0,0,0⟩,.add,.material 0,.material 0⟩
+  ⟨3,0,[],[n,n,n]⟩
+
+private def values : Ports fixture := fun i => if i.val = 0 then 1 else if i.val = 1 then 7 else -7
+private def i0 : Reg fixture := ⟨0,by decide⟩
+private def i1 : Reg fixture := ⟨1,by decide⟩
+private def i2 : Reg fixture := ⟨2,by decide⟩
+private def line : List (Reg fixture × Reg fixture) := [(i0,i1),(i0,i1),(i0,i2)]
+
+theorem reversal :
+    dot values line = 7 ∧ dot values line.reverse = 7 ∧
+    dotOK values 3 line = true ∧ dotOK values 3 line.reverse = false := by decide
+
+private def leftOK : List (Reg fixture × Reg fixture) → Int → Bool
+  | [],_ => true
+  | (q,k)::l,t =>
+    let z := t + values q * values k
+    span 3 z && leftOK l z
+
+def OrderTest : Prop :=
+    dot values line = 7 ∧ dot values line.reverse = 7 ∧
+    dotOK values 3 line = true ∧ dotOK values 3 line.reverse = false ∧
+    leftOK line 0 = false ∧ leftOK line.reverse 0 = true
+
+theorem bothOrders : OrderTest := by
+  obtain ⟨a,b,c,d⟩ := reversal
+  exact ⟨a,b,c,d,by decide,by decide⟩
+
+-- Int on the checking side is wider than the streamed accumulator.
+private def testRow : Row fixture :=
+  ⟨i0,i0,1,[(0,1)],[⟨true,[],0,i2⟩,⟨true,[],0,i1⟩,⟨true,[],0,i1⟩],1,3⟩
+
+private def sample : Ports fixture := fun i => if i.val = 0 then 0 else values i
+
+theorem wideValidator :
+    ready testRow sample = true ∧
+    num testRow sample testRow.cols = 7 ∧
+    num testRow sample testRow.cols.tail = 14 ∧
+    span testRow.width (num testRow sample testRow.cols.tail) = false := by decide
+
 structure Accounted (d : Rig f J) (chart : Window.Chart f) (r : Row f) (F : Int) (p : Limit) : Prop where
+  suffix : ∀ n, 2*triangle n = n*(n+1)
+  orders : OrderTest
   fitsEmit : fits r p
   allInputs : ∀ x : Ports f, (meter r x).1 = issue r x ∧ (meter r x).2 ≤ cap r ∧
     (issue r x = none → (meter r x).2 ≤ pre r) ∧
@@ -231,17 +274,6 @@ structure Accounted (d : Rig f J) (chart : Window.Chart f) (r : Row f) (F : Int)
 theorem certificate (d : Rig f J) (chart : Window.Chart f) (r : Row f) (F : Int) (p : Limit)
     (attention : check d chart r F p = true) : Accounted d chart r F p := by
   simp only [check,Bool.and_eq_true,decide_eq_true_eq,List.all_eq_true] at attention
-  exact ⟨attention.1.1.1.1,metered r,built d r chart.rows,buildBound d r chart.rows,attention.2⟩
-
-private def fixture : Origin.Image :=
-  let n : Origin.Node := ⟨⟨0,0,0,0,0⟩,.add,.material 0,.material 0⟩
-  ⟨3,0,[],[n,n,n]⟩
-
-private def values : Ports fixture := fun i => if i.val = 0 then 1 else if i.val = 1 then 7 else -7
-private def line : List (Reg fixture × Reg fixture) := [(0,1),(0,1),(0,2)]
-
-theorem reversal :
-    dot values line = 7 ∧ dot values line.reverse = 7 ∧
-    dotOK values 3 line = true ∧ dotOK values 3 line.reverse = false := by decide
+  exact ⟨triangular,bothOrders,attention.1.1.1.1,metered r,built d r chart.rows,buildBound d r chart.rows,attention.2⟩
 
 end Issue17

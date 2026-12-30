@@ -86,6 +86,7 @@ private theorem oldBallot (t : Nat) (menu : List (Reg f)) :
     | nil => rfl
     | cons j l ih =>
       simp only [Rate.pick,ih]
+      rfl
 
 theorem same (heads : Tickets.full a = true)
     (eq : ∀ i j, Cut.score a j i = Panel.value a j i)

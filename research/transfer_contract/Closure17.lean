@@ -1,11 +1,11 @@
-import Agreement
+import Charge17
 
 namespace Closure17
 open Clocked Bridge Fast Walk Flow EndToEnd Evolution Interfaces Total SystemProof
 open LegalAnonymizer.Spec.DistillationBound
 variable {f : Origin.Image} {Y K J R H : Type} [DecidableEq J]
 
-set_option maxHeartbeats 1650000 in
+set_option maxHeartbeats 3100000 in
 theorem joint
     (d : Rig f J) (a : Slice f) (A B : Int)
     (p : Bind.Case f Y K) (init : Input f) (law : OriginLaw p.base init)
@@ -31,6 +31,7 @@ theorem joint
       Attach.extra d a chart qs reg init B (a.c.noise+F+A+w.err) F A w.fuel fan
         (data fmt (fields k) (machine p init (r k))).initial.length failures ≤ life)
     (book : Meaning.Book f) (textOK : Meaning.check d a chart book = true)
+    (registry : Schema17.Register) (registerOK : Schema17.check chart book registry = true)
     (row : Kernel17.Row f) (limit : Kernel17.Limit)
     (attention : Kernel17.check d chart row F limit = true)
     (pool : List Capacity16.Pair) (price : Nat)
@@ -44,6 +45,17 @@ theorem joint
     let E := a.c.noise+F+A+w.err
     let models := (Tickets.frozen a).c
     let suite := Cut.spec d a chart ed
+    Issue17.Accounted d chart row F limit ∧
+    Costs17.Covered backend fan w.fuel backend.initial x ∧
+    Charge17.Funded d chart row backend fan w.fuel x life ∧
+    (∀ (board : Guard17.Board (State f Y) (Reg f)) edit receipt,
+      Signed.safe backend q w u x { board with fixed := reg.bound } edit receipt) ∧
+    (∀ pair ∈ Swap17.reduced a row, pair.1 ≠ row.target) ∧
+    (∀ s, Reach q s → ∀ y, s y →
+       Schema17.Valid chart book registry y.1 ∧
+       (Swap17.check a row chart E = true →
+         Swap17.select row reg.bound (reg.current y) (reg.live y)
+           (Swap17.reduced a row) (index s) (Flow.menu q s) = some (Flow.select q s))) ∧
     Regression.Archive backend q w u x ∧
     (Journeys.collect backend w.fuel backend.initial x).length ≤
       (max 1 (backend.registers.length * fan))^w.fuel ∧
@@ -123,12 +135,32 @@ theorem joint
   have prior := Closure16.joint d a A B p init law frontOK sealedOps fmt b w r audit fields
     files grammar v noDrop depth log chart qs ed reg auth licensed host F ok fan branch
     failures life prepaid x hx
-  refine ⟨?_,Journeys.count backend fan branch w.fuel backend.initial x,?_,?_,
+  have history : Regression.Archive backend q w u x := by
+    obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,cert,_⟩ := prior
+    exact Regression.preserve q fmt (fields k) w u x (files k).bytes cert
+      ⟨v.anchor,v.cover,v.sound⟩ noDrop hx
+  have counted := Costs17.charge backend fan branch w.fuel backend.initial x
+  refine ⟨Issue17.certificate d chart row F limit attention, counted,
+    Charge17.pay d chart row backend fan w.fuel x life counted,
+    (fun _ _ _ => Signed.certify backend q w u x _ _ _ history),Swap17.absent a row,
+    ?_,history,Journeys.count backend fan branch w.fuel backend.initial x,?_,?_,
     Fitting.certify d a chart row.target pool price fit,?_,?_,prior⟩
   all_goals
     obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,same,_,_,_,_,cert,_,_,align,_⟩ := prior
-  · exact Regression.preserve q fmt (fields k) w u x (files k).bytes cert
-      ⟨v.anchor,v.cover,v.sound⟩ noDrop hx
+  · intro s rs y hy
+    have hit := ((align s rs).2 y hy).1
+    refine ⟨Schema17.liftRows d a chart book registry hit registerOK,?_⟩
+    intro checked
+    simp only [Attach.check,Bool.and_eq_true,Panel.verify,Tickets.check] at ok
+    have hd : Tickets.full a = true := ok.1.1.2.1.2.1.1.2
+    have repl := Swap17.same a row hd (fun i j => (same i j).1) hit checked (Flow.menu q s)
+    have eq : q.encode s = y.1 := Clocked.unique q (z := init) ⟨law.first,law.receipt⟩ s rs y hy
+    have choice := (align s rs).1
+    change Shadow.chooseAt (Surface.extract (Tickets.frozen a).c) (Panel.index a chart q s)
+      (Flow.menu q s) = Flow.select q s at choice
+    unfold Panel.index at choice ⊢
+    rw [eq] at choice ⊢
+    exact repl.trans (congrArg some choice)
   · intro t l z m
     have link := Total.connect fmt (fields k) q (files k).bytes
     have path := Journeys.sound backend q link w.fuel backend.initial x t l z m

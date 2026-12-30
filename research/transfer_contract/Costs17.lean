@@ -66,6 +66,7 @@ theorem nodes (p b fan n m : Nat) :
   | zero => rfl
   | succ n ih => simp [reserve,Price.nodes,ih,Nat.mul_assoc]
 
+omit [DecidableEq I] in
 theorem bound (fan : Nat) (branch : ∀ x i, (f.env x i).length ≤ fan)
     (plan : List X → List I) (b : Nat) (size : ∀ s, (plan s).length ≤ b)
     (weights : Bool) (n : Nat) (s : List X) (x : X) (m : Nat) (h : s.length ≤ m) :
