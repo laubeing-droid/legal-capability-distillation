@@ -1,8 +1,12 @@
 # 受控小网的反向构造与验收边界
 
-**[阅读论文和统一架构总图](METHOD.md)**　正文 §2.1 给出输入、接口、状态、读写权限与两条反馈路径。§2.2–2.7 集中论证**可观测性、可操作性、可解释性、稳定性、可组合性、资源约束**，§2.8 对照逐项证明与未证边界。
+**[阅读论文和统一架构总图](METHOD.md)**　正文 §2.1 给出输入、接口、状态、读写权限与两条反馈路径。§2.2–2.7 集中论证**可观测性、可操作性、可解释性、稳定性、可组合性、资源约束**，§2.8–2.9 对照一般条件、联合主定理与未证边界。
 
-[既有机检](https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52668348737)与[八项增补机检](https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52670650739)已通过。Lean 检查有前提的声明。正文另核可达域、反例、真实权重和工程回执。**尚未证明一个小网能够接管教师的真实工具纠错。** 本次没有下载模型、训练、运行模型、改盲测或替换生产系统。
+**[联合主定理](Closure.lean) · [证明与验收差异](CI.md) · [69 项公理原文](ci-axioms.txt)**
+
+§4 的同一整数算例在 4,913 个输入上满足六项合同，其中 1,271 个保留判断。两次精确查询的无旁路消息恰需 13 位。该算例的局部更新比直接重算多 4 次核心运算。§8 给出按可见前缀选择多条可行路径的条件和有限轨迹风险上界。
+
+[既有机检](https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52668348737)、[八项增补机检](https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52670650739)和[联合证明机检](https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52674795019)已通过。Lean 检查有前提的声明。正文另核可达域、反例、真实权重和工程回执。**尚未证明一个小网能够接管教师的真实工具纠错。** 本次没有下载模型、训练、运行模型、改盲测或替换生产系统。
 
 |问题|可复核结论|边界|
 |---|---|---|
@@ -45,40 +49,59 @@ cd /workspace/legal-capability-distillation
 
 ## Lean 交接
 
-仓相对路径为 [Controlled.lean](Controlled.lean) 与 [Contracts.lean](Contracts.lean)。前者导入 Std，后者复用前者，编译器为 **Lean 4.30.0**。原版云端本地脚本在缺编译器时返回 2，保留当时的记录。后续 [GitHub Actions](../../.github/workflows/lean-proof-check.yml) 在独立运行器校验发行包与原始依赖，编译原八条、容量声明、受控网络及增补声明。检查源码与公理输出，遇 `sorryAx` 失败。
+[联合主定理](Closure.lean)依次使用 [Joint](Joint.lean)、[Reach](Reach.lean)、[Contracts](Contracts.lean)、[Controlled](Controlled.lean) 和[既有容量证明](../capacity/Capacity.lean)。[反求](Hinges.lean)与[轨迹](Trajectory.lean)分别检验独立命题。原 T4、容量证明和其他原始文件不改写。正式版本使用 **Lean 4.30.0**。[工作流](../../.github/workflows/lean-proof-check.yml)在独立运行器核验编译器与依赖文件，[检查脚本](check_lean.sh)编译并按原 T4 检查名与各模块公开定理名生成公理表。任一缺失或出现 `sorryAx` 即失败。
 
-下列命令仅使用家机已安装编译器真路径，不能指向版本管理器。可在家机 Bash 中执行。
+本地只使用已有的编译器与固定源文件。`LCA` 为本地 `legal-cn-anonymizer` 检出根，须有[此版 T4](https://github.com/laubeing-droid/legal-cn-anonymizer/blob/d00f7a3f72add414946a770724993a7ca4ad2f58/research/math-verify/lean/AnonMathVerify/DistillationBound.lean)。用 Bash 和 GNU 工具在仓根运行，输出中的 `Build directory` 对应完整编译及公理日志目录。
 
 ```sh
 export LEAN_BIN=/absolute/path/to/lean-4.30.0/bin/lean
+export LCA=/absolute/path/to/legal-cn-anonymizer
 bash research/controlled/check_lean.sh
 ```
 
-若只有 Windows 原生工具，从仓根在 PowerShell 运行，替换首行实际位置。用空目录保留编译和公理清单。脚本不依赖 Lake。
+Windows 原生 PowerShell 可用以下等价编译清单，首两行换成本地真路径。该段供本机复核，云端 CI 实际执行 Bash。
 
 ```powershell
 $Lean = 'D:\path\to\lean-4.30.0\bin\lean.exe'
+$LcaRoot = 'D:\path\to\legal-cn-anonymizer'
+$ErrorActionPreference = 'Stop'
 $Version = & $Lean --version
 if ($LASTEXITCODE -ne 0 -or $Version -notmatch 'version 4\.30\.0([ ,)]|$)') { throw 'Lean version' }
+$Source = Join-Path $LcaRoot 'research/math-verify/lean/AnonMathVerify/DistillationBound.lean'
+if ((Get-FileHash $Source -Algorithm SHA256).Hash -ne '8f07121a7e27a7dc7c9bae610859750225aa374c578fc7e076b5a2deb81f88a1') { throw 'T4' }
 $Build = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
-New-Item -ItemType Directory -Path $Build | Out-Null
-Copy-Item research/controlled/Controlled.lean $Build
-Copy-Item research/controlled/Contracts.lean $Build
+$Dependency = 'AnonMathVerify/DistillationBound'
+New-Item -ItemType Directory -Path (Join-Path $Build 'AnonMathVerify') -Force | Out-Null
+Copy-Item $Source (Join-Path $Build "$Dependency.lean")
+$Modules = 'Controlled','Contracts','Reach','Trajectory','Hinges','Joint','Closure'
+Copy-Item research/capacity/Capacity.lean $Build
+foreach ($Module in $Modules) { Copy-Item "research/controlled/$Module.lean" $Build }
 $Previous = $env:LEAN_PATH
 Push-Location $Build
 try {
   $env:LEAN_PATH = $Build
-  & $Lean -o Controlled.olean Controlled.lean
-  if ($LASTEXITCODE -ne 0) { throw 'compile' }
-  & $Lean -o Contracts.olean Contracts.lean
-  if ($LASTEXITCODE -ne 0) { throw 'compile Contracts' }
-  $Names = 'necessary','descends','commonResponse','frame','twoPass','positiveGain','signedPass','hinge','recoverHeads','delayed'
-  $NewNames = 'logDiameter','localEqualsFull','certifiedChoice','retryStable','compatibleCuts','replacePair','protectedRead','fundedRetry'
-  $Lines = @('import Contracts') + @($Names | ForEach-Object { "#print axioms Controlled.$_" })
-  $Lines += @($NewNames | ForEach-Object { "#print axioms Contracts.$_" })
+  $All = @('Capacity') + $Modules
+  foreach ($Module in (@($Dependency) + $All)) {
+    & $Lean -o "$Module.olean" "$Module.lean"
+    if ($LASTEXITCODE -ne 0) { throw "compile $Module" }
+  }
+  $Lines = @($All | ForEach-Object { "import $_" })
+  $Lines += @(Get-Content "$Dependency.lean" -Encoding UTF8 | Where-Object { $_ -match '^#print axioms ' })
+  foreach ($Module in $All) {
+    foreach ($Line in (Get-Content "$Module.lean" -Encoding UTF8)) {
+      if ($Line -match '^theorem (\w+)') { $Lines += "#print axioms $Module.$($Matches[1])" }
+    }
+  }
   [IO.File]::WriteAllLines((Join-Path $Build 'Audit.lean'),[string[]]$Lines)
-  & $Lean Audit.lean | Tee-Object -FilePath audit.log
-  if ($LASTEXITCODE -ne 0 -or (Select-String -Path audit.log -Pattern 'sorryAx' -Quiet)) { throw 'audit' }
+  $Log = & $Lean Audit.lean
+  if ($LASTEXITCODE -ne 0 -or ($Log -match 'sorryAx')) { throw 'audit' }
+  [IO.File]::WriteAllLines((Join-Path $Build 'audit.log'),[string[]]$Log)
+  foreach ($Line in $Lines) {
+    if ($Line -match '^#print axioms (.+)$') {
+      $Name = $Matches[1]
+      if (-not (Select-String -Path audit.log -SimpleMatch "'$Name'" -Quiet)) { throw "missing $Name" }
+    }
+  }
   Write-Output $Build
 } finally {
   $env:LEAN_PATH = $Previous
@@ -86,8 +109,6 @@ try {
 }
 ```
 
-复核每条 `#print axioms`，留编译器版本、源码摘要、完整标准输出与错误、退出码。`necessary` 和 `descends` 是确定延续与像上读出，`commonResponse` 是同码共同响应，`frame` 是拓扑不干扰，`twoPass` 和 `positiveGain` 是两轮误差与区间收益，`signedPass`、`hinge`、`recoverHeads`、`delayed` 是整数实现及延迟差异。其余矩阵、实数、统计与工程前提属于正文推导和有限数值证书，未写成全套 Lean 定理。原八条、前作及数学仓 4.36 的源均未改写。
-
 ## 交付边界
 
-新增声明及其前提见正文 §2.8。实际覆盖、开关代价、整案条件失配率、产品安全与家机速度均未获证。核心缺口是同一教师在真实新回执前后的可对齐内部信号和合法动作证据。后续实机和工程验证须另经业主确认。
+[逐项公理记录与差异](CI.md)对应冻结证明提交，公开声明的前提见正文 §2.8–2.9。可执行整数定义用于数学证明，完整教师、真实工具响应、设备资源和产品安全均未由此测得。独立数学核验通过后按既定顺序进入隔离工程验收。旧 NER 产品实验不重开。

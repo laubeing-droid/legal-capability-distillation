@@ -1,0 +1,73 @@
+'LegalAnonymizer.Spec.DistillationBound.brier_excess_identity_scaled' depends on axioms: [propext, Quot.sound]
+'LegalAnonymizer.Spec.DistillationBound.distillation_pointwise_triangle' depends on axioms: [propext, Quot.sound]
+'LegalAnonymizer.Spec.DistillationBound.listL1_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegalAnonymizer.Spec.DistillationBound.distillation_payoff_error' depends on axioms: [propext, Quot.sound]
+'LegalAnonymizer.Spec.DistillationBound.distillation_decision_regret' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LegalAnonymizer.Spec.DistillationBound.pure_silver_blindspot_floor' depends on axioms: [propext, Quot.sound]
+'LegalAnonymizer.Spec.DistillationBound.gold_mixture_shrinks_blindspot_bias' depends on axioms: [propext, Quot.sound]
+'LegalAnonymizer.Spec.DistillationBound.finite_class_erm_soft_oracle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Capacity.separates' depends on axioms: [propext, Quot.sound]
+'Capacity.packing' depends on axioms: [propext, Quot.sound]
+'Capacity.bitFloor' depends on axioms: [propext, Quot.sound]
+'Capacity.stableWinner' depends on axioms: [propext, Quot.sound]
+'Capacity.chain' depends on axioms: [propext, Quot.sound]
+'Capacity.pairedRegret' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.imperfectMix' depends on axioms: [propext, Quot.sound]
+'Controlled.necessary' does not depend on any axioms
+'Controlled.descends' depends on axioms: [Classical.choice, Quot.sound]
+'Controlled.commonResponse' depends on axioms: [Classical.choice]
+'Controlled.frame' does not depend on any axioms
+'Controlled.twoPass' depends on axioms: [propext, Quot.sound]
+'Controlled.positiveGain' depends on axioms: [propext, Quot.sound]
+'Controlled.signedPass' depends on axioms: [propext, Quot.sound]
+'Controlled.hinge' depends on axioms: [propext, Quot.sound]
+'Controlled.recoverHeads' depends on axioms: [propext, Quot.sound]
+'Controlled.delayed' does not depend on any axioms
+'Contracts.logDiameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contracts.localEqualsFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contracts.certifiedChoice' depends on axioms: [propext, Quot.sound]
+'Contracts.retryStable' depends on axioms: [propext, Quot.sound]
+'Contracts.compatibleCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contracts.replacePair' does not depend on any axioms
+'Contracts.protectedRead' does not depend on any axioms
+'Contracts.fundedRetry' depends on axioms: [propext, Quot.sound]
+'Reach.count' depends on axioms: [propext, Quot.sound]
+'Reach.futureBits' depends on axioms: [propext, Quot.sound]
+'Trajectory.samePrefix' does not depend on any axioms
+'Trajectory.commonPlan' depends on axioms: [Classical.choice]
+'Trajectory.unseenBit' does not depend on any axioms
+'Trajectory.alternateRoutes' does not depend on any axioms
+'Trajectory.viableNecessary' does not depend on any axioms
+'Trajectory.onlineRoutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trajectory.splitMass' depends on axioms: [propext, Quot.sound]
+'Trajectory.survival' depends on axioms: [propext, Quot.sound]
+'Trajectory.terminal' depends on axioms: [propext, Quot.sound]
+'Trajectory.coupledRisk' depends on axioms: [propext, Quot.sound]
+'Hinges.recoverPieces' depends on axioms: [propext, Quot.sound]
+'Hinges.forcedMass' depends on axioms: [propext, Quot.sound]
+'Hinges.noisyMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hinges.glueCells' depends on axioms: [propext, Quot.sound]
+'Joint.interfaceFacts' depends on axioms: [propext, Quot.sound]
+'Joint.updateExact' depends on axioms: [propext, Quot.sound]
+'Joint.account' depends on axioms: [propext, Quot.sound]
+'Joint.invariant' depends on axioms: [propext, Quot.sound]
+'Joint.readBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.allQueries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.bitRequirement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.commonBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.sharedWinner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Closure.roundtrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Closure.bothReads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Closure.gainBound' depends on axioms: [propext, Quot.sound]
+'Closure.bill' depends on axioms: [propext]
+'Closure.linked' depends on axioms: [propext]
+'Closure.readLog' depends on axioms: [propext, Quot.sound]
+'Closure.charge' depends on axioms: [propext, Quot.sound]
+'Closure.compose' depends on axioms: [propext, Quot.sound]
+'Closure.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Closure.witnesses' depends on axioms: [propext]
