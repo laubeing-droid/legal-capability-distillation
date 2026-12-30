@@ -75,7 +75,12 @@ if grep -q 'sorryAx' audit.log; then exit 1; fi
 while read -r name; do
     grep -Fq "'$name'" audit.log || { echo "missing axiom result $name"; exit 1; }
 done < <(awk '/^#print axioms /{print $3}' Audit.lean)
-report notice "Lean axiom audit" audit.log
+# GitHub truncates an annotation at 4096 characters. Split on whole lines.
+split -l 16 -d audit.log axiom-part-
+for chunk in axiom-part-*; do
+    test "$(wc -c <"$chunk")" -lt 4096
+    report notice "Lean axiom audit ${chunk##*-}" "$chunk"
+done
 if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
     { echo '### Lean 4.30.0'; echo '~~~'; cat audit.log; echo '~~~'; } >>"$GITHUB_STEP_SUMMARY"
 fi

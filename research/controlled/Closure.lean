@@ -36,16 +36,80 @@ theorem gainBound (x : X) :
   by_cases a : x.a - x.b < 0 <;> by_cases b : x.a + x.c - x.b < 0 <;>
     simp [relu, a, b, absGap] <;> split <;> split <;> omega
 
-/-- Abstract serial accounting, in operation slots, ticks and live scalar
-    slots. Reserve eight terminal checks irrespective of the chosen branch.
-    These are not measured seconds or bytes. -/
-def pre : Stage := ⟨5+1+8, 5+1+8, 8⟩
-def extra : Stage := ⟨6+4, 6+4, 12⟩
-def limit : Stage := ⟨24,24,15⟩
+/-- Unit-cost integer schedule with an append-only audit arena. Each primitive
+    (including each comparison) deposits one scalar. Three input slots persist.
+    Code and literal operands are fixed, not charged as dynamic data. -/
+def beginLog (x : X) : List Int :=
+  let d := x.a - x.b
+  let h := relu d
+  let k := 2*h
+  [d, h, k, x.a + k, x.b - h, if x.c = 0 then 1 else 0]
+
+def changeLog (s : Tape) : List Int :=
+  if s.c = 0 then [] else
+    let r := s.u - s.v
+    let k := 3*s.h
+    let d := r - k
+    let y := d + s.c
+    let h := relu y
+    let dh := h - s.h
+    let a := s.u + s.c
+    let b := 2*dh
+    [r, k, d, y, h, dh, a, b, a + b, s.v - dh]
+
+def endLog (s : Tape) : List Int :=
+  let y := evaluate s
+  let dh := if s.c = 0 then 0 else delta s
+  let neg := -s.v
+  let weighted := 3*dh
+  let r := s.u + neg
+  let t := r + s.c
+  let g := t + weighted
+  let h := relu g
+  let k := 4*y.2
+  [neg, weighted, r, t, g, h, k, k+h,
+    if g > 4 then 1 else 0, if g < -4 then 1 else 0]
+
+def trace (x : X) (s : Tape) := beginLog x ++ changeLog s ++ endLog s
+
+def readChoice (tail : List Int) : Option Bool :=
+  if tail[8]? = some 1 then some true else
+  if tail[9]? = some 1 then some false else none
+
+/-- Prepayment includes the mandatory suffix. When appending the optional
+    middle block, ten extra slots are live through the end of the suffix. -/
+def pre : Stage := ⟨6+10, 6+10, 16⟩
+def extra : Stage := ⟨10, 10, 26⟩
+def limit : Stage := ⟨26,26,29⟩
 def used (s : Tape) := if s.c = 0 then pre else Serial pre extra
 def rounds (s : Tape) : Nat := if s.c = 0 then 1 else 2
 def gate (s : Tape) (j : Nat) :=
   Retry j 3 (s.c ≠ 0) (ready s) limit pre extra (2 * absGap s.c) 0 1
+
+/-- The bill is tied to the same recorded branch as the compared outputs. -/
+theorem bill (x : X) (s : Tape) :
+    let n := (trace x s).length
+    used s = (⟨n,n,n⟩ : Stage) := by
+  by_cases h : s.c = 0 <;>
+    simp [trace, beginLog, changeLog, endLog, used, h, Serial, pre, extra]
+
+theorem readLog (s : Tape) :
+    (endLog s)[4]? = some (terms s).sum ∧
+    (endLog s)[7]? = some (protect (evaluate s)) ∧
+    readChoice (endLog s) = decideGap (terms s).sum := by
+  let g := s.u + (-s.v) + s.c + 3*(if s.c = 0 then 0 else delta s)
+  have eq : g = (terms s).sum := by
+    by_cases h : s.c = 0 <;> simp [g, terms, h] <;> omega
+  have same : g = gap (evaluate s) := eq.trans (account s)
+  rw [← eq]
+  unfold protect
+  rw [← same]
+  change some g = some g ∧
+    some (4*(evaluate s).2 + relu g) = some (4*(evaluate s).2 + relu g) ∧
+    (if some (if g > 4 then (1 : Int) else 0) = some 1 then some true else
+     if some (if g < -4 then (1 : Int) else 0) = some 1 then some false else none)
+        = decideGap g
+  by_cases p : g > 4 <;> by_cases q : g < -4 <;> simp [decideGap, p, q]
 
 theorem charge (s : Tape) (ok : ready s) :
     Fits 3 limit (used s) ∧ rounds s ≤ 2 ∧
@@ -92,6 +156,11 @@ structure Result (x : X) (s : Tape) : Prop where
   explanation : (terms s).sum = gap (fresh x)
   protectedHead : protect (evaluate s) = protect (old s)
   strict : Robust x s
+  logged : (endLog s)[4]? = some (terms s).sum ∧
+    (endLog s)[7]? = some (protect (evaluate s)) ∧
+    readChoice (endLog s) = decideGap (terms s).sum
+  measured : let n := (trace x s).length
+             used s = (⟨n,n,n⟩ : Stage)
   work : Fits 3 limit (used s)
   stopped : rounds s ≤ 2 ∧ ¬ gate s (rounds s + 1)
   selected : gate s 1 ↔ s.c ≠ 0
@@ -105,7 +174,7 @@ theorem joint (x : X) (hx : inside x) : Result x (encode x) := by
     change protect (heads (x.a+x.c) x.b) = protect (heads x.a x.b)
     rw [invariant, invariant]
   refine ⟨(interfaceFacts x hx).1, roundtrip x hx, ok, same,
-    (account _).trans (congrArg gap same), protectedEq, stable x _ same, cost,
+    (account _).trans (congrArg gap same), protectedEq, stable x _ same, readLog _, bill x _, cost,
     ⟨boundedRounds, finalStop⟩, selected, ?_⟩
   intro trigger
   have zero : loss x (evaluate (encode x)) ≤ 0 := by
