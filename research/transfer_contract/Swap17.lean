@@ -21,6 +21,7 @@ private theorem keep (bank : Bank f) (i : Reg f) (ne : i ≠ r.target) :
   | nil => rfl
   | cons h l ih =>
     obtain ⟨j,w⟩ := h
+    simp only [ne_eq,decide_not] at ih
     by_cases t : j = r.target
     · subst j
       simp [Dispatch.find,Ne.symm ne,ih]
@@ -84,7 +85,7 @@ private theorem oldBallot (t : Nat) (menu : List (Reg f)) :
     induction l with
     | nil => rfl
     | cons j l ih =>
-      simp only [Rate.pick,ih,Panel.value]
+      simp only [Rate.pick,ih]
 
 theorem same (heads : Tickets.full a = true)
     (eq : ∀ i j, Cut.score a j i = Panel.value a j i)

@@ -34,13 +34,14 @@ def here (s : List X) :=
 
 def localCap (p fan m : Nat) := 1 + m + p*(1 + m + m*fan)
 
+omit [DecidableEq I] [DecidableEq O] in
 theorem scan (fan : Nat) (branch : ∀ x i, (f.env x i).length ≤ fan)
     (s : List X) (m : Nat) (h : s.length ≤ m) :
     here f s ≤ localCap f.registers.length fan m := by
   refine Nat.add_le_add (Nat.add_le_add_left h 1) (upper _ _ _ ?_)
   intro i
   refine Nat.add_le_add (Nat.add_le_add_left h 1) ?_
-  exact Nat.le_trans (upper _ _ fan (fun x => branch x i)) (Nat.mul_le_mul_right _ h)
+  exact Nat.le_trans (upper s (fun x => (f.env x i).length) fan (fun x => branch x i)) (Nat.mul_le_mul_right _ h)
 
 -- Each archive edge pays for every inspected posterior alternative.
 -- weights=false counts only entries (including all failed calls).
