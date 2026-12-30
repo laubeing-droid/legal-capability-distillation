@@ -241,6 +241,21 @@ theorem threshold : Verdict q x t old new prices := by
   simp only [grade,scaled] at *
   exact h
 
+-- Resource gate only. The legal, provenance and equivalence checks remain separate.
+def release (n num den ram fast : Nat) :=
+  decide (0 < n ∧ 0 < den ∧ den ≤ num) &&
+    within old ram fast && within new ram fast &&
+    decide (grade q x t old new prices n num den = some true)
+
+theorem inspected (n num den ram fast : Nat) :
+    release q x t old new prices n num den ram fast = true ↔
+    (((0 < n ∧ 0 < den ∧ den ≤ num) ∧ (resident old ≤ ram ∧ old.fastPeak ≤ fast)) ∧
+      (resident new ≤ ram ∧ new.fastPeak ≤ fast)) ∧
+    ∀ r, InBand prices r →
+      num * cost r (batch q x t new n) < den * cost r (batch q x t old n) := by
+  simp only [release,within,Bool.and_eq_true,decide_eq_true_eq]
+  rw [((threshold q x t old new prices).2 n num den).1]
+
 -- Critical number of identical sessions, with strict break-even.
 theorem breakeven (build run extra gain n : Nat) (positive : 0 < gain) :
     build + extra + n*run < build + n*(run+gain) ↔ extra / gain < n := by
