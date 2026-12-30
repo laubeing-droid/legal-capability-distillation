@@ -41,7 +41,7 @@ theorem envelope (setup per : Nat) (lens : List Nat) (maxLen leaves : Nat)
   induction lens with
   | nil => simp
   | cons k l ih =>
-    rw [List.map_cons,List.sum_cons,List.length_cons,Nat.succ_mul,Nat.add_comm (l.length*_)]
+    rw [List.map_cons,List.sum_cons,List.length_cons,Nat.succ_mul l.length,Nat.add_comm (l.length*_)]
     exact Nat.add_le_add
       (Nat.mul_le_mul_right _ (Nat.add_le_add_right (depth k (by simp)) 1))
       (ih (fun i m => depth i (List.mem_cons_of_mem _ m)))
