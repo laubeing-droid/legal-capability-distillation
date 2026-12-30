@@ -94,7 +94,7 @@ theorem activePort (u z eps : Int)
 def fanBound (eps : Int) (y : Bank I) (b : I → Int) (z : Int) : List (I × Int) → Int
   | [] => 0
   | e :: es =>
-    (iabs (e.2-z) + 2*eps) * b e.1 + 2*eps * iabs (read (y e.1)) +
+    (iabs (e.2-z) + 2*eps) * b e.1 + 2*eps * iabs (Program.read (y e.1)) +
       fanBound eps y b z es
 
 private theorem edge (w v x y r eps : Int)
@@ -127,7 +127,7 @@ private theorem edges (eps z bias : Int) (x y : Bank I) (b : I → Int)
 theorem localBound (d : Device I) (eps eta : Int) (x y : Bank I) (b : I → Int)
     (cal : Calibrated d eps) (rest : iabs (d.residual x) ≤ eta)
     (near : Near x y b) (side : Bool) :
-    iabs (read (record true x (actual d x)) - read (record side y (decode d.samples))) ≤
+    iabs (Program.read (record true x (actual d x)) - Program.read (record side y (decode d.samples))) ≤
       eps + eta + fanBound eps y b d.samples.origin d.samples.tests := by
   have linear := edges eps d.samples.origin d.bias x y b d.coeff d.samples.tests
     cal.1 cal.2 near side
@@ -136,7 +136,7 @@ theorem localBound (d : Device I) (eps eta : Int) (x y : Bank I) (b : I → Int)
     have g := (iabs_le_iff _ _).mp rest
     apply (iabs_le_iff _ _).mpr
     omega
-  simp only [read,record,actual,decode,List.sum_cons]
+  simp only [Program.read,record,actual,decode,List.sum_cons]
   exact Int.le_trans (nonexpansive _ _ _)
     (Int.le_trans (sumError _ _ _ _) (Int.add_le_add offset linear))
 
@@ -206,10 +206,10 @@ theorem impulse (es : List (I × Int)) (u : I → Int) (j : I)
     by_cases h : e.1 = j
     · have miss : j ∉ es.map Prod.fst := h ▸ unique.1
       simp only [terms,wired,List.map_cons,List.sum_cons,later]
-      simp [miss,pulse,seed,read,act,h]
+      simp [miss,pulse,seed,Program.read,act,h]
     · have dif : j ≠ e.1 := Ne.symm h
       simp only [terms,wired,List.map_cons,List.sum_cons,later]
-      simp [pulse,seed,read,act,h,dif]
+      simp [pulse,seed,Program.read,act,h,dif]
 
 def pre (d : Device I) (x : Bank I) :=
   d.bias + d.residual x + (terms true x (wired d.coeff d.samples.tests)).sum
@@ -228,7 +228,7 @@ theorem calibrate (d : Device I) (delta eta : Int)
     | cons e es ih =>
       unfold wired at ih
       simp only [terms,wired,List.map_cons,List.sum_cons,ih]
-      simp [seed,read,act]
+      simp [seed,Program.read,act]
   constructor
   · unfold pre at origin
     rw [sumZero] at origin
