@@ -48,9 +48,9 @@ theorem compare (qs : Points f) (init : Input f) (p : Cut.Plan f) (B E : Int)
   obtain ⟨w,mem,wi⟩ := List.mem_flatMap.mp hit
   obtain ⟨j,mj,e⟩ := List.mem_map.mp wi
   cases e
-  have check := v.2 w mem
+  have check := v.2 z mem
   simp only [Panel.row,Bool.and_eq_true,List.all_eq_true,decide_eq_true_eq] at check
-  simp only [material,test,decide_eq_true_eq,(Cut.realized d a c p active hd j _).1]
-  exact (check.2 j mj).2
+  simp only [material,test,decide_eq_true_eq,(Cut.realized d a c p active hd i _).1]
+  exact (check.2 i mj).2
 
 end Replay

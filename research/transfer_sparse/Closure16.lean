@@ -1,4 +1,6 @@
+import Saving
 import Replay
+import Closure15
 import Blind
 
 namespace Closure16
@@ -79,6 +81,10 @@ theorem joint
           F + (A + radiusAt q s j))) ∧
     (∀ t post z, (∃ l, (t,l,z) ∈ tree fmt (fields k) q w.fuel x ∧ Finite.view l = post) ↔
        Shadow.Route q models index w.fuel q.start x t post z) ∧
+    (∀ (old : Slice f) (G : Int), Couple.Domain d old q G →
+      Shadow.Margin q old.c (Couple.index old q) (old.c.noise+G+A+w.err) →
+      ∀ t post z, Shadow.Route q old.c (Couple.index old q) w.fuel q.start x t post z ↔
+        Shadow.Route q models index w.fuel q.start x t post z) ∧
     (tree fmt (fields k) q w.fuel x).length ≤ (max fan 1)^w.fuel ∧
     Price.visits (Finite.machine backend) backend.env w.fuel backend.initial x ≤ Price.nodes fan w.fuel ∧
     ∀ t l z, (t,l,z) ∈ tree fmt (fields k) q w.fuel x →
@@ -125,7 +131,7 @@ theorem joint
     Tickets.audited d a B frontOK ticket perm,back,
     Cut.realized d a chart ed cutOK hd,?_,Veto.determined,Cursor.registered,?_,cert,protect,?_,?_,
     Shadow.treeRoutes q (Tickets.frozen a).c (Panel.index a chart q) _ near gap cert hx,
-    paths.1,paths.2,?_⟩
+    ?_,paths.1,paths.2,?_⟩
   · simp only [Cut.test,Bool.and_eq_true] at cutOK
     exact Prune.minimal _ cutOK.1.2
   · intro z j
@@ -149,6 +155,13 @@ theorem joint
     have record := ev s hs y hy j
     exact ⟨record,fun funded => distillation_pointwise_triangle _ _ _ _ _
       record.2.1 (point s hs funded y hy j)⟩
+  · intro old G domain margin t post z
+    obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, prior,_⟩ :=
+      Closure15.joint d old A G p init law frontOK sealedOps fmt b w r audit fields
+        files grammar v noDrop depth log domain margin (paid+b.total+Couple.room d old w.fuel)
+        (Nat.le_refl _) x hx
+    exact (prior t post z).symm.trans
+      (Shadow.treeRoutes q (Tickets.frozen a).c (Panel.index a chart q) _ near gap cert hx t post z)
   · intro t l z mem
     have rep := (cert.actual t l z mem).2.2.2.1
     have base := whole t l z mem
