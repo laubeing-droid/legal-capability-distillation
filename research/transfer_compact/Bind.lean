@@ -84,6 +84,7 @@ theorem sensor (law : OriginLaw p.base init) :
   let u := original (bindCase p init)
   change (u.fit.cost i).d x.1 (visible init s) ≤ 0
   rw [e,(u.fit.cost i).diag]
+  exact Int.le_refl _
 
 theorem onState (law : OriginLaw p.base init) (a : Trial (State f Y) (Reg f))
     (s : State f Y → Prop) (h : Flow.Reach (job (bindCase p init) a) s)
