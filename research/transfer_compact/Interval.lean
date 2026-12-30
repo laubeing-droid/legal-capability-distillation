@@ -498,4 +498,88 @@ theorem floatBound (q : Int) (e : Mixed.Expr J) (fmt : Format)
     iabs (fscore q fmt e - Mixed.eval true e) ≤ fradius q fmt e :=
   project _ _ _ _ hp (floatInside _ _ _ hp ok)
 
+
+/-- A nonempty stable softmax row has one unmasked anchor. Omitted
+    coordinates are not evaluated. Both sides use the same support. -/
+structure Weights where
+  seen : Bool
+  left : Int
+  right : Int
+  fee : Int
+
+def mass (anchor : Int) (b : Bool) : List Weights → Int
+  | [] => anchor
+  | t :: ts => if t.seen then
+      (if b then t.left else t.right) + mass anchor b ts
+    else mass anchor b ts
+
+def total : List Weights → Int
+  | [] => 0
+  | t :: ts => if t.seen then t.fee + total ts else total ts
+
+def nonnegative : List Weights → Prop
+  | [] => True
+  | t :: ts => (t.seen = true →
+      0 ≤ t.left ∧ 0 ≤ t.right ∧ iabs (t.left-t.right) ≤ t.fee) ∧ nonnegative ts
+
+theorem supported (a : Int) (ts : List Weights) (ok : nonnegative ts) :
+    a ≤ mass a true ts ∧ a ≤ mass a false ts ∧
+    iabs (mass a true ts - mass a false ts) ≤ total ts := by
+  induction ts with
+  | nil => simp [mass,total,iabs]
+  | cons t ts ih =>
+    rw [nonnegative] at ok
+    obtain ⟨l,h,d⟩ := ih ok.2
+    cases mask : t.seen with
+    | false => simpa only [mass,total,mask,Bool.false_eq_true,if_false] using And.intro l (And.intro h d)
+    | true =>
+      obtain ⟨lo,hi,k⟩ := ok.1 mask
+      simp only [mass,total,mask,Bool.false_eq_true,if_false,if_true]
+      exact ⟨by omega,by omega,Int.le_trans (Program.sumError _ _ _ _) (Int.add_le_add k d)⟩
+
+theorem softComponent (a u v r : Int) (ts : List Weights)
+    (pos : 0 < a) (ok : nonnegative ts) (num : iabs (u-v) ≤ r) :
+    let b := mass a true ts
+    let c := mass a false ts
+    iabs (Delta.nearest b u - Delta.nearest c v) ≤
+      up (b/2+r+c/2+iabs (Delta.nearest c v)*total ts) a := by
+  obtain ⟨lo,hi,k⟩ := supported a ts ok
+  exact ratio _ _ _ _ _ _ _ pos lo hi num k
+
+-- Check an integer square-root bracket by two products, without
+-- attributing correct rounding to a library reciprocal square root.
+def bracket (u a : Int) := 0 ≤ a ∧ a*a ≤ u ∧ u < (a+1)*(a+1)
+
+theorem denominator (u a d : Int) (floorVal : d*d ≤ u) (ok : bracket u a) : d ≤ a := by
+  obtain ⟨nn,_,hi⟩ := ok
+  by_cases le : d ≤ a
+  · exact le
+  have lo : a+1 ≤ d := by omega
+  have l := Int.mul_le_mul_of_nonneg_right lo (show 0 ≤ a+1 by omega)
+  have r := Int.mul_le_mul_of_nonneg_left lo (show 0 ≤ d by omega)
+  omega
+
+private theorem slack (u a : Int) (ok : bracket u a) : iabs (a*a-u) ≤ 2*a := by
+  obtain ⟨_,l,h⟩ := ok
+  rw [Int.add_mul,Int.one_mul,Int.mul_add,Int.mul_one] at h
+  apply (iabs_le_iff _ _).mpr
+  omega
+
+theorem rootChange (u v a b d r : Int) (pos : 0 < d)
+    (flo : d*d ≤ u) (fhi : d*d ≤ v) (qa : bracket u a) (qb : bracket v b)
+    (diff : iabs (u-v) ≤ r) :
+    iabs (a-b) ≤ up (2*a+r+2*b) (2*d) := by
+  have l := denominator _ _ _ flo qa
+  have h := denominator _ _ _ fhi qb
+  have z := slack v b qb
+  rw [iabs_sub_comm] at z
+  have t := distillation_pointwise_triangle _ _ _ _ _
+    (distillation_pointwise_triangle _ _ _ _ _ (slack u a qa) diff) z
+  rw [show a*a-b*b = (a+b)*(a-b) by grind,iabs_mul,
+    show iabs (a+b) = a+b by unfold iabs; split <;> omega] at t
+  apply divideOut _ (2*d) _ (by omega)
+  rw [iabs_mul,show iabs (2*d) = 2*d by unfold iabs; split <;> omega]
+  exact Int.le_trans (Int.mul_le_mul_of_nonneg_right
+    (show 2*d ≤ a+b by omega) (iabs_nonneg _)) t
+
 end Interval

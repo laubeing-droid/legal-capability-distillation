@@ -415,6 +415,7 @@ private theorem sameSweep (c : Setup I) (q : Nat → I → Int) (k a : Nat)
         intro j mem
         have atJ := h j (List.mem_cons.mpr (Or.inr (List.mem_append.mpr (Or.inl mem))))
         simp only [change,slope,replaceSample,base.1,base.2,atJ.1,atJ.2]
+        rfl
       have tail := ih (nextCut c a).1 (fun j mem =>
         h j (List.mem_cons.mpr (Or.inr (List.mem_append.mpr (Or.inr mem)))))
       rw [← path,tail]

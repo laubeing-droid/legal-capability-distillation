@@ -73,7 +73,8 @@ theorem bound (w : Nat) (row : J → Expr) (js : List J) {p : Vec J × Nat}
   | cons j js ih =>
     simp only [List.map_cons,List.sum_cons,List.length_cons,Nat.succ_mul]
     have t := h j
-    omega
+    rw [Nat.add_comm (js.length*k)]
+    exact Nat.add_le_add t ih
 
 theorem retained [DecidableEq J] (js : List J) (v : J → Int) (i : J)
     (h : i ∈ js) (replacement : Int) :
