@@ -188,16 +188,15 @@ theorem tree (paths : List (List Bill)) (l : List Bill) (h : l ∈ paths) :
   induction paths with
   | nil => simp at h
   | cons v vs ih =>
-    simp only [List.map_cons,series]
+    simp only [below,List.map_cons,series]
     rw [List.mem_cons] at h
     cases h with
     | inl eq =>
       subst v
-      unfold below
       omega
     | inr mem =>
       have q := ih mem
-      unfold below at *
+      unfold below at q
       omega
 
 theorem retention (p : List Bill) (again : Bill)
