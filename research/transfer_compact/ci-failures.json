@@ -1,0 +1,126 @@
+[
+  {
+    "commit": "29b2bb63654315c84c8f366f3069770324c5d939",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52701440710/job/163101553682",
+    "compiler": [
+      {
+        "title": "Lean Binary",
+        "message": "Binary.lean:41:15: error: Application type mismatch: The argument\n  rfl\nhas type\n  ?m.101 = ?m.101\nbut is expected to have type\n  True\nin the application\n  ⟨?m.99, rfl⟩"
+      }
+    ]
+  },
+  {
+    "commit": "12f378d6402e5efec4c25985b2feff4f6372ffa1",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52701802795/job/163102758627",
+    "compiler": [
+      {
+        "title": "Lean Surface",
+        "message": "Surface.lean:376:4: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  k ≥ 0\n  j ≥ 0\n  i ≥ 0\n  h ≥ 0\n  h - i ≥ 0\n  g ≥ 0\n  f ≥ 0\n  f - g ≥ 0\n  2*f - 2*g - j + k ≤ -1\n  e ≥ 0\n  d ≥ 0\n  d - e ≥ 0\nwhere\n d := ↑c.fuel\n e := ↑(sweep c c.fuel 0).fst.length\n f := ↑c.fuel * ↑(c.depth + 1)\n g := ↑(sweep c c.fuel 0).snd.length\n h := ↑c.heads.length * ↑c.fuel.succ\n i := ↑c.heads.length * ↑(sweep c c.fuel 0).fst.length.succ\n j := ↑c.heads.length * ↑((sweep c c.fuel 0).fst.length + 1)\n k := ↑c.heads.length * ↑(c.fuel + 1)"
+      },
+      {
+        "title": "Lean Interval",
+        "message": "Interval.lean:125:6: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  g ≥ 0\n  g - h ≤ 0\n  f + i - j ≥ 0\n  c - f ≥ 0\n  b ≥ 0\n  b - g ≥ 1\n  b + c - k ≤ -1\n  a ≥ 1\n  0 ≤ a - 2*c ≤ 1\nwhere\n a := d\n b := threshold\n c := d / 2\n f := iabs (even d x - x)\n g := iabs (even d x)\n h := cap\n i := iabs (0 - even d x)\n j := iabs x\n k := iabs (0 - x)\nInterval.lean:284:5: error: unsolved goals\nq : Int\na b : Nat\nx y u v r t : Int\nhp : 0 < q\nl : iabs (x - q * u) ≤ r\nh : iabs (y - q * v) ≤ t\nleft : 0 ≤ q * ↑a\nright : 0 ≤ q * ↑b\np :\n  iabs\n      (Teacher.clamp (q * ↑a).toNat x * Teacher.clamp (q * ↑b).toNat y -\n        q * (q * (Teacher.clamp a u * Teacher.clamp b v))) ≤\n    q * ↑a * t + q * ↑b * r\n⊢ q * ↑a * t + q * ↑b * r ≤ q * ↑a * t + q * ↑b * r"
+      }
+    ]
+  },
+  {
+    "commit": "f53799763e377033abc484a30f2ba685e769ae14",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52702069761/job/163103633566",
+    "compiler": [
+      {
+        "title": "Lean Batch",
+        "message": "Batch.lean:76:4: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  d ≥ 0\n  c ≥ 0\n  b ≥ 0\n  a ≥ 0\n  a - b ≥ 0\n  a - b - c + d ≤ -1\nwhere\n a := ↑k\n b := ↑(size (row j))\n c := ↑(List.map (fun i => size (row i)) js).sum\n d := ↑js.length * ↑k"
+      },
+      {
+        "title": "Lean Surface",
+        "message": "Surface.lean:413:65: error: unsolved goals\nI : Type\nc : Setup I\nq : Nat → I → Int\nk : Nat\nih : ∀ (a : Nat), (∀ (j : Nat), j ∈ (sweep c k a).snd → pairRead c q j) → sweep c k a = sweep (replaceSample c q) k a\na : Nat\nsame : (replaceSample c q).n = c.n\nlt : a < c.n\nh : ∀ (j : Nat), j ∈ a :: ((nextCut c a).snd ++ (sweep c k (nextCut c a).fst).snd) → pairRead c q j\nbase : pairRead c q a\nj : Nat\nmem : j ∈ (seek (change c a) c.depth (a + 1) c.n).snd\natJ : pairRead c q j\n⊢ decide (q (a + 1) c.marker - q a c.marker + 4 * c.noise < q (j + 1) c.marker - q j c.marker) =\n    decide (q (a + 1) c.marker - q a c.marker + 4 * c.noise < q (j + 1) c.marker - q j c.marker)"
+      }
+    ]
+  },
+  {
+    "commit": "e6dd8be8a50072b80f7ad1d8caff91f3105d091b",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52702280266/job/163104328504",
+    "compiler": [
+      {
+        "title": "Lean Shared",
+        "message": "Shared.lean:1:0: error: unknown module prefix 'Batch'\n\nNo directory 'Batch' or file 'Batch.olean' in the search path entries:\n/tmp/tmp.yPEdfSYdpk\n/home/runner/work/_temp/lean-4.30.0-linux/lib/lean"
+      },
+      {
+        "title": "Lean Batch",
+        "message": "Batch.lean:77:27: error: Application type mismatch: The argument\n  ih\nhas type\n  (∀ (i : J), i ∈ js → safe w (row i)) → (List.map (fun i => size (row i)) js).sum ≤ js.length * k\nbut is expected to have type\n  (List.map (fun i => size (row i)) js).sum ≤ js.length * k\nin the application\n  Nat.add_le_add t ih"
+      }
+    ]
+  },
+  {
+    "commit": "6aa1d8b7e25f2cd7fca4adbfb9b19820b7750fcc",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52703041321/job/163106804909",
+    "compiler": [
+      {
+        "title": "Lean Clocked",
+        "message": "Clocked.lean:14:24: error: Invalid simp theorem: Expected a proposition, but found\n  Image → Packet → Bank → Addr → Option Int\nClocked.lean:14:18: error: `simp` made no progress\nClocked.lean:17:10: error: Ambiguous term\n  read\nPossible interpretations:\n  Origin.read : Image → Packet → Bank → Addr → Option Int\n  \n  MonadReader.read : ?m.58 ?m.57\nClocked.lean:17:4: error: `simp` made no progress\nClocked.lean:20:10: error: Ambiguous term\n  read\nPossible interpretations:\n  Origin.read : Image → Packet → Bank → Addr → Option Int\n  \n  MonadReader.read : ?m.74 ?m.73\nClocked.lean:20:4: error: `simp` made no progress"
+      }
+    ]
+  },
+  {
+    "commit": "4fcefc0e633d5c4ddf277e6d25622aafe5c4ed05",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52703252821/job/163107522558",
+    "compiler": [
+      {
+        "title": "Lean Bind",
+        "message": "Bind.lean:81:54: error: unsolved goals\nf : Origin.Image\nY K : Type\np : Case f Y K\ninit : Input f\nlaw : OriginLaw p.base init\ns : State f Y → Prop\nhs : Flow.Reach (original (bindCase p init)) s\nx : State f Y\nhx : s x\ni : Reg f\ne : visible init s = x.fst\nu : Flow.Job (State f Y) (Input f) (Reg f) Int K := original (bindCase p init)\n⊢ 0 ≤ 0"
+      }
+    ]
+  },
+  {
+    "commit": "480b943af913d66deec1f449d15a7e3ca1658d35",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52703441829/job/163108160549",
+    "compiler": [
+      {
+        "title": "Lean Tariff",
+        "message": "Tariff.lean:197:6: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b ≥ 0\n  a ≥ 0\n  a - b ≥ 1\nwhere\n a := ↑(series l).work\n b := ↑{ work := (series l).work + (series (List.map series vs)).work,\n      space := max (series l).space (series (List.map series vs)).space }.work\nTariff.lean:201:6: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  e ≥ 0\n  d ≥ 0\n  c ≥ 0\n  c - d ≥ 0\n  b ≥ 0\n  b - e ≥ 1\n  a ≥ 0\n  a - b ≥ 0\nwhere\n a := ↑(series (List.map series vs)).work\n b := ↑(series l).work\n c := ↑(series (List.map series vs)).space\n d := ↑(series l).space\n e := ↑{ work := (series v).work + (series (List.map series vs)).work,\n      space := max (series v).space (series (List.map series vs)).space }.work"
+      }
+    ]
+  },
+  {
+    "commit": "240a3f31b2e86871e6b3d0a63cac872349a72f56",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52703686809/job/163108924207",
+    "compiler": [
+      {
+        "title": "Lean Bridge",
+        "message": "Bridge.lean:42:13: error: don't know how to synthesize implicit argument `I`\n  @Heads.envelope (Reg (?m.24 d positive)) d.net.w (front z)\ncontext:\nf : Origin.Image\nJ : Type\nd : Rig f J\ninst✝ : DecidableEq J\npositive : 0 < d.scale\nz : Input (?m.24 d positive)\n⊢ Type\nBridge.lean:42:37: error: don't know how to synthesize implicit argument `f`\n  @front (?m.24 d positive) z\ncontext:\nf : Origin.Image\nJ : Type\nd : Rig f J\ninst✝ : DecidableEq J\npositive : 0 < d.scale\nz : Input (?m.24 d positive)\n⊢ Origin.Image\nBridge.lean:42:10: error(lean.inferBinderTypeFailed): Failed to infer type of binder `z`\nBridge.lean:51:34: error: Function expected at\n  Check\nbut this term has type\n  ?m.1\n\nNote: Expected a function because this term is being applied to the argument\n  d\n\nHint: The identifier `Check` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement."
+      }
+    ]
+  },
+  {
+    "commit": "570d6add7ded408af8947a2f626f679657f4cf79",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52704314033/job/163110951152",
+    "compiler": [
+      {
+        "title": "Lean Closure15",
+        "message": "Closure15.lean:78:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (job (Bind.bindCase p init) (Bind.install p init (r k))).fit.teacher z j\nin the target expression\n  (machine p init (r k)).fit.teacher z j = Mixed.eval false (expr d z j)\n\ncase refine_1\nf : Origin.Image\nY K J R H : Type\ninst✝ : DecidableEq J\nd : Rig f J\na : Slice f\nA B : Int\np : Bind.Case f Y K\ninit : Input f\nlaw : OriginLaw p.base init\nfrontOK : Check d\nsealedOps : Seal.Checks (Bind.bindCase p init) d.net A\nfmt : Format (State f Y) (Input f) (Reg f) Int K\nb : Release.Budget\nw : Policy (State f Y)\nr : R → Trial (State f Y) (Reg f)\naudit : Audit R H\nfields : R → Assets.Manifest\nfiles : ∀ (k : R), Release.Admission fmt b w (fields k) (machine p init (r k))\ngrammar : Grammar (original (Bind.bindCase p init))\nu : Interfaces.Task (State f Y) K\nv : Verifier (original (Bind.bindCase p init)) u\nnoDrop : conserved (original (Bind.bindCase p init)) u\ndepth : w.rank p.base.start ≤ w.fuel\ni : R\nm n paid : Nat\nk : R\nlog : Trials.Log (Bind.bindCase p init) (fun j => Bind.install p init (r j)) w audit i m n paid k\ndomain : Couple.Domain d a (machine p init (r k)) B\ngap : Shadow.Margin (machine p init (r k)) a.c (Couple.index a (machine p init (r k))) (a.c.noise + B + A + w.err)\nlife : Nat\nprepaid : paid + b.total + Couple.room d a w.fuel ≤ life\nx : State f Y\nhx : p.base.start x\nq : Job (State f Y) (Input f) (Reg f) Int K := machine p init (r k)\ndescent : audit.actual k audit.primary + m ≤ audit.actual i audit.primary\nkept : ∀ (j : H), audit.actual k j ≤ audit.actual i j\nattempts : m ≤ n\nprice : n ≤ paid\nzero : (job (Bind.bindCase p init) (Bind.install p init (r k))).fit.code = 0\nops :\n  (job (Bind.bindCase p init) (Bind.install p init (r k))).fit.ops =\n    Recover.compileGraph (rows (skeleton (Bind.bindCase p init)) (Bind.install p init (r k)))\nleft✝² :\n  Recover.bill (rows (skeleton (Bind.bindCase p init)) (Bind.install p init (r k))) =\n    Recover.work (rows (skeleton (Bind.bindCase p init)) (Bind.install p init (r k))) +\n      (rows (skeleton (Bind.bindCase p init)) (Bind.install p init (r k))).length\nleft✝¹ :\n  ∀ (op : Program.Op (Reg f)),\n    op ∈ (job (Bind.bindCase p init) (Bind.install p init (r k))).fit.ops →\n      ∀ (side : Bool),\n        Trials.fits (Bind.install p init (r k)).width (op.bias side) ∧\n          ∀ (edge : Program.Edge (Reg f)),\n            edge ∈ op.fan → Trials.fits ((Bind.install p init (r k)).width + 1) (edge.weight side)\nminCost :\n  ((Bind.install p init (r k)).width + 1) *\n        Recover.bill (rows (skeleton (Bind.bindCase p init)) (Bind.install p init (r k))) +\n      ((Bind.install p init (r k)).width + 2) *\n        Recover.work (rows (skeleton (Bind.bindCase p init)) (Bind.install p init (r k))) ≤\n    fitCost (skeleton (Bind.bindCase p init)) (Bind.install p init (r k))\ntied :\n  ∀ (y : Input f) (i : Reg f),\n    (job (Bind.bindCase p init) (Bind.install p init (r k))).fit.teacher y i =\n      Teacher.eval true ((Bind.bindCase p init).cfg.front y) (Frozen.proxy (d.net.plans i))\nleft✝ :\n  ∀ (y : Input f) (pin : Heads.Pin (Reg f)),\n    have d_1 := ↑pin.stride + 1;\n    Teacher.eval true ((Bind.bindCase p init).cfg.front y) (Heads.port d.net.w false pin) =\n      d_1 * Delta.nearest d_1 ((Bind.bindCase p init).cfg.front y pin.addr)\ncert : Realization fmt (fields k) (job (Bind.bindCase p init) (Bind.install p init (r k))) u w x\nprotect :\n  ∀ (s : State f Y → Prop),\n    funds (job (Bind.bindCase p init) (Bind.install p init (r k))) s →\n      (gate (net (job (Bind.bindCase p init) (Bind.install p init (r k))) s) 1 →\n          ((Bind.bindCase p init).base.config s).permit) ∧\n        ∀ (j : Reg f),\n          ((Bind.bindCase p init).base.config s).protect j →\n            result (net (job (Bind.bindCase p init) (Bind.install p init (r k))) s) j =\n              cached (net (job (Bind.bindCase p init) (Bind.install p init (r k))) s) j\npoint :\n  ∀ (s : State f Y "
+      }
+    ]
+  },
+  {
+    "commit": "b7eb7e76a468c68bb97c62dd733b20e41fbbc5c7",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52705096328/job/163113530194",
+    "compiler": [
+      {
+        "title": "Lean Closure15",
+        "message": "Closure15.lean:1:0: error: unknown module prefix 'Couple'\n\nNo directory 'Couple' or file 'Couple.olean' in the search path entries:\n/tmp/tmp.w3n8IjOWHg\n/home/runner/work/_temp/lean-4.30.0-linux/lib/lean"
+      },
+      {
+        "title": "Lean Couple",
+        "message": "Couple.lean:1:0: error: unknown module prefix 'Walk'\n\nNo directory 'Walk' or file 'Walk.olean' in the search path entries:\n/tmp/tmp.w3n8IjOWHg\n/home/runner/work/_temp/lean-4.30.0-linux/lib/lean"
+      },
+      {
+        "title": "Lean Walk",
+        "message": "Walk.lean:1:0: error: unknown module prefix 'Requests'\n\nNo directory 'Requests' or file 'Requests.olean' in the search path entries:\n/tmp/tmp.w3n8IjOWHg\n/home/runner/work/_temp/lean-4.30.0-linux/lib/lean"
+      },
+      {
+        "title": "Lean Requests",
+        "message": "Requests.lean:11:8: error: unsolved goals\ncase nil.cons\nr : Nat\nhead✝ : Int\ntail✝ : List Int\nh : 0 = 1 + zig head✝ + r * digits r tail✝\nhl : True\nhu : zig head✝ < r ∧ ∀ (a : Int), a ∈ tail✝ → zig a < r\n⊢ False"
+      }
+    ]
+  }
+]
