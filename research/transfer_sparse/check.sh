@@ -3,7 +3,7 @@ set -euo pipefail
 umask 077
 cd "$(dirname "$0")"
 echo 'fd0f6381c7d680c1434676553cc2adec6c3998e92c42d3dfacaf49bf36367b1d  ../transfer_compact/check.sh' | sha256sum -c
-modules=(Window Blind Price Validate)
+modules=(Window Blind Posterior Price Validate)
 test "$(find . -maxdepth 1 -name '*.lean' | wc -l)" = "${#modules[@]}"
 base=$(mktemp -d)
 cp -R ../controlled ../capacity ../transfer_math ../transfer_refinement ../transfer_compact "$base/"

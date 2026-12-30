@@ -77,7 +77,8 @@ def overhead :=
   let evals := (h+m+1)*(p+1)
   (build + connect + 8*(q+1)*(p+1) + 4*evals*(a.c.fuel+2))*v +
   2*evals*replay d a reps queries outputs k fuel +
-  3*archive d a reps queries outputs k fuel + d.evidence.checks.sum + a.auditWork
+  3*archive d a reps queries outputs k fuel + d.evidence.checks.sum + a.auditWork +
+  2*(h*p*p + l*l + q*l + p*h*(p+l+m+q+1))*(v+a.auditWork)
 
 def offline :=
   Surface.budget a.c + reps.length*a.c.heads.length*a.c.probeFee +
@@ -164,9 +165,120 @@ theorem edges {α β : Type} (states : List α) (outputs : List β) (test : α �
   rw [size] at h
   exact h.2
 
+-- No bound on a procedure's result is required to check its size.
+structure Sizes (s : Nat) : Prop where
+  base : 1024 ≤ s
+  header : static d a reps queries outputs k fuel ≤ s
+  address : Tariff.natBits
+    (static d a reps queries outputs k fuel + Surface.cap a.c + graph d a + fuel + k + 1) ≤ s
+  window : k ≤ s
+  steps : fuel ≤ s
+  cells : graph d a ≤ s
+  coarse : d.width ≤ s
+  front : f.width ≤ s
+  fine : d.format.span ≤ s
+  coord : a.coordinate ≤ s
+  width : a.c.width ≤ s
+  segments : a.c.fuel ≤ s
+  depth : a.c.depth ≤ s
+  rows : reps.length ≤ s
+  points : queries.length ≤ s
+  heads : a.c.heads.length ≤ s
+  ledger : a.readings.length ≤ s
+  events : outputs.length ≤ s
+  meter : d.ceiling.work ≤ s
+  memory : d.ceiling.space ≤ s
+  probe : a.c.probeFee ≤ s
+  audit : a.auditWork ≤ s
+  checks : d.evidence.checks.sum ≤ s
+
+private theorem atom {s x : Nat} (h : x ≤ s) : x ≤ s^1 := by simpa using h
+
+private theorem plus {s x y i j : Nat} (two : 2 ≤ s)
+    (a : x ≤ s^i) (b : y ≤ s^j) : x+y ≤ s^(max i j + 1) := by
+  have h : 0 < s := by omega
+  have l := Nat.le_trans a (Nat.pow_le_pow_right h (Nat.le_max_left i j))
+  have r := Nat.le_trans b (Nat.pow_le_pow_right h (Nat.le_max_right i j))
+  rw [Nat.pow_succ]
+  have u := Nat.mul_le_mul_left (s^(max i j)) two
+  omega
+
+private theorem times {s x y i j : Nat} (a : x ≤ s^i) (b : y ≤ s^j) :
+    x*y ≤ s^(i+j) := by
+  rw [Nat.pow_add]
+  exact Nat.mul_le_mul a b
+
+private theorem feeCap {s i w : Nat} (big : 1024 ≤ s) (h : w ≤ s^i) :
+    Binary.fee w ≤ s^(max (max (max i 1 + 1) (max i 1 + 1) + 1) 1 + 1 +
+                       (1 + (max (1+i) 1 + 1))) := by
+  have a := atom (Nat.le_trans (show 1 ≤ 1024 by decide) big)
+  have b := atom (Nat.le_trans (show 2 ≤ 1024 by decide) big)
+  have c := atom (Nat.le_trans (show 6 ≤ 1024 by decide) big)
+  have e := atom (Nat.le_trans (show 128 ≤ 1024 by decide) big)
+  have two : 2 ≤ s := by omega
+  exact times (plus two (plus two (plus two h b) (plus two h a)) b)
+    (times e (plus two (times b h) c))
+
+set_option maxHeartbeats 800000 in
+theorem polynomial (s : Nat) (h : Sizes d a reps queries outputs k fuel s) :
+    work d a reps queries outputs k fuel ≤ s^60 ∧
+    space d a reps queries outputs k fuel ≤ s^33 := by
+  have big := h.base
+  have two : 2 ≤ s := by omega
+  have bheader := atom h.header
+  have baddress := atom h.address
+  have bwindow := atom h.window
+  have bsteps := atom h.steps
+  have bcells := atom h.cells
+  have bcoarse := atom h.coarse
+  have bfront := atom h.front
+  have bfine := atom h.fine
+  have bcoord := atom h.coord
+  have bwidth := atom h.width
+  have bsegments := atom h.segments
+  have bdepth := atom h.depth
+  have brows := atom h.rows
+  have bpoints := atom h.points
+  have bheads := atom h.heads
+  have bledger := atom h.ledger
+  have bevents := atom h.events
+  have bmeter := atom h.meter
+  have bmemory := atom h.memory
+  have bprobe := atom h.probe
+  have baudit := atom h.audit
+  have bchecks := atom h.checks
+  have c1 := atom (Nat.le_trans (show 1 ≤ 1024 by decide) big)
+  have c2 := atom (Nat.le_trans (show 2 ≤ 1024 by decide) big)
+  have c3 := atom (Nat.le_trans (show 3 ≤ 1024 by decide) big)
+  have c4 := atom (Nat.le_trans (show 4 ≤ 1024 by decide) big)
+  have c8 := atom (Nat.le_trans (show 8 ≤ 1024 by decide) big)
+  have c16 := atom (Nat.le_trans (show 16 ≤ 1024 by decide) big)
+  have c64 := atom (Nat.le_trans (show 64 ≤ 1024 by decide) big)
+  have c128 := atom (Nat.le_trans (show 128 ≤ 1024 by decide) big)
+  have c1024 := atom (Nat.le_trans (show 1024 ≤ 1024 by decide) big)
+  have bQ := (plus two (times c2 (times bsegments (plus two bdepth c1))) (times bheads (plus two bsegments c1)))
+  have bW := (times (times c128 (plus two bcells c1)) (plus two (plus two (plus two (plus two (plus two (plus two bheader baddress) bcoarse) bfront) bwidth) (times (plus two bwindow c1) (plus two bcoord c1))) c1))
+  have bcert := (times brows (plus two (plus two c1 bevents) bheads))
+  have btrace := (plus two (plus two (times c2 (plus two bsteps c1)) bQ) (times bheads (plus two bsegments c1)))
+  have barc := (plus two bheader (times (times c8 (plus two (plus two bcert btrace) c1)) bW))
+  have btouch := (times c64 (plus two (plus two barc (feeCap big bW)) c1))
+  have breplay := (plus two (plus two (plus two bmeter bmeter) (times (times (times c1024 (plus two bcells c1)) (plus two (plus two bcells bfine) c2)) btouch)) baudit)
+  have bbuild := (times (times (times c2 (plus two brows c1)) (plus two bevents c1)) (plus two brows c1))
+  have bspan := (plus two (plus two (plus two (plus two (plus two (plus two bledger bpoints) bQ) brows) bheads) bevents) c1)
+  have bconnect := (times (times c2 bspan) bspan)
+  have bevals := (times (plus two (plus two brows bpoints) c1) (plus two bheads c1))
+  have bcheck := (times (times c2 (plus two (plus two (plus two (times (times brows bheads) bheads) (times bledger bledger)) (times bQ bledger)) (times (times bheads brows) (plus two (plus two (plus two (plus two bheads bledger) bpoints) bQ) c1)))) (plus two btouch baudit))
+  have bover := (plus two (plus two (plus two (plus two (plus two (times (plus two (plus two (plus two bbuild bconnect) (times (times c8 (plus two bQ c1)) (plus two bheads c1))) (times (times c4 bevals) (plus two bsegments c2))) btouch) (times (times c2 bevals) breplay)) (times c3 barc)) bchecks) baudit) bcheck)
+  have bbudget := (times bQ (plus two (plus two bprobe (times c16 (feeCap big bwidth))) c1))
+  have boffline := (plus two (plus two bbudget (times (times brows bheads) bprobe)) bover)
+  have bstep := (plus two (plus two (times bheads (plus two bmeter bmeter)) (times (times c8 (plus two (plus two (plus two (plus two (plus two brows bevents) bwindow) bsteps) (times (plus two bheads c1) (plus two (plus two bheads bsegments) c2))) c1)) btouch)) (times (plus two bheads c1) breplay))
+  have bwork := (plus two boffline (times (plus two bsteps c1) bstep))
+  have bspace := (plus two (plus two barc bmemory) (times (plus two (plus two bcells bfine) c1) btouch))
+  exact ⟨bwork,bspace⟩
+
 -- Independent check of finite interpreter work. Branching counts the
 -- actual list, including duplicates and hidden worlds with equal receipts.
-variable {X M I O : Type}
+variable {X M I O : Type} [DecidableEq I]
 variable (b : Interpreter.Machine M I O) (env : Interpreter.Env X I O)
 
 def nodes (fan : Nat) : Nat → Nat
