@@ -15,9 +15,19 @@ structure Revision (X I : Type) where
 
 def install (p : Job X Z I O K) (r : Revision X I) : Job X Z I O K :=
   { p with fit := { p.fit with bits := r.bits, decode := r.layout },
-           config := r.config, setup := r.setup, overhead := r.overhead }
+           config := fun s => { r.config s with
+             protect := fun i => (p.config s).protect i ∨ (r.config s).protect i
+             permit := (p.config s).permit ∧ (r.config s).permit },
+           setup := r.setup, overhead := r.overhead }
 
 variable (p : Job X Z I O K) (versions : R → Revision X I)
+theorem inherited (r : Revision X I) (s : X → Prop) (f : funds (install p r) s) :
+    let u := net (install p r) s
+    (gate u 1 → (p.config s).permit) ∧
+    ∀ i, (p.config s).protect i → result u i = cached u i := by
+  exact ⟨fun h => h.2.2.1.1.1,
+    fun i hi => (joint _ f).protectedHead i (Or.inl hi)⟩
+
 omit [DecidableEq I] in
 theorem sameDomain (r : Revision X I) (s : X → Prop) :
     Reach (install p r) s ↔ Reach p s := by

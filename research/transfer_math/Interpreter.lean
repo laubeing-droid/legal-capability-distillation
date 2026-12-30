@@ -27,7 +27,9 @@ def output (s : M) :=
 def action (s : M) : Option I :=
   match row b s with
   | [] => none
-  | a :: rest => some (Rate.pick (fun t i => -read (output b t i)) s a rest)
+  | a :: rest =>
+    let bank := output b s
+    some (Rate.pick (fun (_ : Unit) i => -read (bank i)) () a rest)
 
 inductive Event (I : Type) where
   | pass
@@ -75,7 +77,7 @@ theorem equivalent (r : Refines b p view) (m : M) :
   | nil => rfl
   | cons a t =>
     have eq (xs : List I) :
-        Rate.pick (fun j i => -read (output b j i)) m a xs =
+        Rate.pick (fun (_ : Unit) i => -read (output b m i)) () a xs =
         Rate.pick (fun j i => -score p j i) (view m) a xs := by
       induction xs with
       | nil => rfl

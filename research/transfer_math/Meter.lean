@@ -25,9 +25,14 @@ theorem meter (f : Finite.Data X I O K) (q : Job X Z I O K) (l : Link f q)
     have eq : charged (f.program s) ((machine f).retry s) = bill (net q (Finite.view s)) := by
       have test : (machine f).retry s = true ↔ gate (f.program s) 1 :=
         (implements f q l).retry s
-      simp only [charged, test, l.plan, bill, choose]
-    simp only [trace,charge,eq,l.price,ih,posterior f q l]
-    rw [l.plan]
+      by_cases g : gate (f.program s) 1
+      · have onPass := test.mpr g
+        rw [l.plan] at g
+        simp only [charged,onPass,if_true,l.plan,bill,choose,if_pos g]
+      · have off : ¬ (machine f).retry s = true := fun a => g (test.mp a)
+        rw [l.plan] at g
+        simp only [charged,if_neg off,l.plan,bill,choose,if_neg g]
+    simp only [trace,EndToEnd.charge,eq,l.price,ih,posterior f q l] <;> rw [l.plan]
 
 variable (f : Format X Z I O K) (delta : Assets.Manifest)
 variable (q : Job X Z I O K)
@@ -49,7 +54,7 @@ def spent (x : X) (t : History I O X) :=
   let v := f.vm (load f delta q)
   3*(bits f delta q).length + (v.setup + trace m v.overhead m.initial x t)
 
-theorem within (l : Certified f delta q) {u : Task X K} {w : Evolution.Policy X}
+theorem within (l : Certified f delta q) {u : Interfaces.Task X K} {w : Evolution.Policy X}
     {x : X} (cert : Realization f delta q u w x)
     (t : History I O X) (a : List X) (z : X) (member : (t,a,z) ∈ tree f delta q w.fuel x) :
     spent f delta q x t ≤ 3*(bits f delta q).length + w.limit := by
