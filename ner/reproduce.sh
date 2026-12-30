@@ -4,7 +4,8 @@ set -euo pipefail
 umask 077
 src=$(cd "$(dirname "$0")" && pwd -P)
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2
-export LCA=$(cd "${LCA:?set LCA to read-only LCA checkout}" && pwd -P)
+LCA=$(cd "${LCA:?set LCA to read-only LCA checkout}" && pwd -P)
+export LCA
 py=${PYTHON:-python3}
 model=$LCA/models/ner-cn-v3
 dest=$(realpath -m "${2:?expected command and output path}")
@@ -17,7 +18,7 @@ verify(){
 }
 build(){
   mkdir "$dest"
-  for arm in "${arms[@]}"; do
+  for arm in "${arms[@]}" tune; do
     run package_s1.py "$model" "$src/results/$arm" "$dest/exp-$arm"
   done
 }
@@ -36,13 +37,23 @@ fit(){
     done
     cmp "$src/results/$arm/manifest.json" "$dest/exp-$arm/manifest.json"
   done
+  run context_data.py "$model" "$dest/extra"
+  run refine.py "$model" "$dest/data" "$dest/extra" "$dest/tune"
+  run export.py "$model" "$dest/tune" "$dest/exp-tune"
+  cmp "$src/results/tune/manifest.json" "$dest/exp-tune/manifest.json"
+  for f in vocab.txt tokenizer_config.json special_tokens_map.json; do
+    cp "$model/$f" "$dest/exp-tune/"
+  done
   run diagnostics.py "$model" "$dest/data" "$src/results/mix" "$dest/diagnostics.json"
 }
 predict(){
-  local inputs="$dest/holdout/inputs.jsonl"
-  local out="$dest/trial"
+  local suffix=${1:-}
+  local inputs="$dest/holdout$suffix/inputs.jsonl"
+  local out="$dest/trial$suffix"
+  local selected=("${arms[@]}")
+  if [[ $suffix == 2 ]]; then selected=(matched mix mask tune); fi
   mkdir "$out"
-  for a in teacher "${arms[@]}"; do
+  for a in teacher "${selected[@]}"; do
     local asset=$dest/exp-$a
     if [[ $a == teacher ]]; then asset=teacher; fi
     run infer.py "$model" "$asset" "$inputs" "$out/$a"
@@ -59,12 +70,18 @@ case "${1:-}" in
   fit) verify; fit;;
   predict) verify; predict;;
   score) verify; score;;
+  predict2) verify; predict 2;;
+  score2) verify; run evaluate.py "$model" "$dest/holdout2" "$dest/trial2" "$dest/scored2";;
+
   benchmark)
     verify
     build
     run holdout.py build --source "$LCA" --out "$dest/holdout"
+    run holdout2.py build --out "$dest/holdout2"
     predict
+    predict 2
     score
+    run evaluate.py "$model" "$dest/holdout2" "$dest/trial2" "$dest/scored2"
     ;;
-  *) echo "Usage: bash ner/reproduce.sh {build|fit|predict|score|benchmark} OUT" >&2; exit 2;;
+  *) echo "Usage: bash ner/reproduce.sh {build|fit|predict|score|predict2|score2|benchmark} OUT" >&2; exit 2;;
 esac

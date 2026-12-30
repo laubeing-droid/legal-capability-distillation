@@ -1,0 +1,14 @@
+{
+  "cpu_s": 224.63643978800002,
+  "data": {
+    "context": {
+      "rows": 2048,
+      "sha256": "10334aedca04895778d52f82c9465da9fecf982083b459025e5117cf4cee5c81",
+      "tokens": 91920
+    }
+  },
+  "generator": "300b3efef0bd5a40f14f67c2f58d892d78d1c7b75d99521e9cbaf7a41bda3ed8",
+  "rss_kib": 338940,
+  "teacher": "22182b3d3b7230ddd0a52eb4762a091466ca0493caa6e4547b465d43fde0546f",
+  "wall_s": 92.84611716300424
+}

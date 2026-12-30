@@ -6,17 +6,17 @@ import json
 import numpy as np
 from teacher import load,sha,require,save,MODEL
 from codec import Codec
-from infer import FROZEN
+from infer import fixture
 
 HERE=Path(__file__).resolve().parent
 
 
 def check(root,inputs,trial,out):
-    require(sha(inputs)==FROZEN,'input digest')
+    lock=fixture(inputs)
     docs=[json.loads(s)['text'] for s in inputs.read_text().splitlines()]
     tok=Codec(root/'vocab.txt')
     results={}
-    for arm in ['teacher','mix','mask']:
+    for arm in ['teacher','mix','mask']+(['tune'] if lock['second'] else []):
         asset=root if arm=='teacher' else trial.parent/('exp-'+arm)
         ref=root/'manifest.json' if arm=='teacher' else HERE/'results'/arm/'manifest.json'
         model=asset/(MODEL if arm=='teacher' else 's1.onnx')
@@ -32,7 +32,7 @@ def check(root,inputs,trial,out):
         raw=subprocess.run(['node',str(HERE/'native.ts'),str(asset),str(ref)],input=data,
                            text=True,stdout=subprocess.PIPE,check=True)
         results[arm]=json.loads(raw.stdout)
-        require(results[arm]['docs']==59,'incomplete native review')
+        require(results[arm]['docs']==lock['docs'],'incomplete native review')
         print(arm,results[arm])
     save(out,results)
 

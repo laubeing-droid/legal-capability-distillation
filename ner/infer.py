@@ -70,8 +70,17 @@ def brief(values):
                 total_ms=sum(values),n=len(values))
 
 
+def fixture(inputs):
+    digest=sha(inputs)
+    if digest==FROZEN:
+        return dict(second=False,inputs=FROZEN,docs=59)
+    cfg=load(HERE/'results/second-lock.json')
+    require(digest==cfg['inputs'],'holdout input digest')
+    return cfg
+
+
 def evaluate(root,arm,inputs,out):
-    require(sha(inputs)==FROZEN,'holdout input digest')
+    lock=fixture(inputs)
     if arm=='teacher':
         verify(root)
         path,tau=root/MODEL,1.
@@ -119,7 +128,7 @@ def evaluate(root,arm,inputs,out):
                 ensure_ascii=False,separators=(',',':'))+'\n')
     np.savez(out/'raw.npz',scores=np.concatenate(z),sizes=sizes,solo=np.concatenate(solo))
     save(out/'cost.json',dict(ort=onnxruntime.__version__,cpu_threads=2,model_sha256=sha(path),bytes=path.stat().st_size,
-         raw_sha256=sha(out/'raw.npz'),pred_sha256=sha(out/'pred.jsonl'),inputs_sha256=FROZEN,decoder_sha256=sha(HERE/'viterbi.ts') if arm!='teacher' else None,
+         raw_sha256=sha(out/'raw.npz'),pred_sha256=sha(out/'pred.jsonl'),inputs_sha256=lock['inputs'],decoder_sha256=sha(HERE/'viterbi.ts') if arm!='teacher' else None,
          tokens=sum(sizes)-2*len(sizes),docs=len(rows),longest=max(sizes),tau=tau,tokenization_ms=1000*pre,
          load_ms=1000*load_s,batch16_59_docs=brief(times),single=brief([v/1e6 for v in pred_ns]),cpu_s=cpu,
          batch_vs_single_argmax_differences=diff,ts_process_decode_ms=decode_time*1000 if arm!='teacher' else None,

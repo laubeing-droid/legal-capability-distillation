@@ -7,7 +7,7 @@ import sys
 import numpy as np
 from codec import Codec,decode
 from teacher import load,sha,require,save,SHA,LABELS
-from infer import FROZEN,vit
+from infer import fixture,vit
 import distill_inputs as di
 import gold
 
@@ -26,16 +26,17 @@ def keys(rows):
 
 
 def freeze_check(holdout,trial,codec):
-    require(sha(holdout/'inputs.jsonl')==FROZEN,'input hash')
+    lock=fixture(holdout/'inputs.jsonl')
+    arms=['teacher','matched','mix','mask','tune'] if lock['second'] else ARMS
     docs=read(holdout/'inputs.jsonl')
-    require(len(docs)==len(set(keys(docs)))==59,'document IDs')
+    require(len(docs)==len(set(keys(docs)))==lock['docs'],'document IDs')
     encoded=[codec.encode(d['text']) for d in docs]
     sizes=[len(r[0]) for r in encoded]
     data={'rules':read(trial/'rules.jsonl')}
     cost={'rules':load(trial/'rules_cost.json')}
-    require(keys(data['rules'])==keys(docs) and len(cost['rules']['scan_ms'])==59,'incomplete rules')
+    require(keys(data['rules'])==keys(docs) and len(cost['rules']['scan_ms'])==lock['docs'],'incomplete rules')
     scores={}
-    for name in ARMS:
+    for name in arms:
         p=trial/name
         cost[name]=c=load(p/'cost.json')
         if name=='teacher':
@@ -44,7 +45,7 @@ def freeze_check(holdout,trial,codec):
             m=load(HERE/'results'/name/'manifest.json')
             require(c['model_sha256']==m['files']['s1.onnx']['sha256'] and c['tau']==m['tau_cal']
                 and c['decoder_sha256']==sha(HERE/'viterbi.ts'),'frozen identity '+name)
-        require(c['inputs_sha256']==FROZEN and c['pred_sha256']==sha(p/'pred.jsonl')
+        require(c['inputs_sha256']==lock['inputs'] and c['pred_sha256']==sha(p/'pred.jsonl')
                 and c['raw_sha256']==sha(p/'raw.npz'),'trace hash')
         data[name]=rows=read(p/'pred.jsonl')
         require(keys(rows)==keys(docs),'incomplete predictions')
@@ -60,10 +61,10 @@ def freeze_check(holdout,trial,codec):
             require(row['greedy']==greedy and row['labels']==(greedy if name=='teacher' else paths[i]),'decode')
             for field,labels in [('entities',row['labels']),('argmax_entities',greedy)]:
                 require(row[field]==decode(labels,offset,token_ids=ids,with_review=True),'projection')
-    require(len({c['model_sha256'] for k,c in cost.items() if k!='rules'})==len(ARMS),'duplicate model')
+    require(len({c['model_sha256'] for k,c in cost.items() if k!='rules'})==len(arms),'duplicate model')
     data['mix_argmax']=[dict(id=r['id'],entities=r['argmax_entities']) for r in data['mix']]
     p=holdout/'holdout.jsonl'
-    require(sha(p)==EXPECTED,'label hash')
+    require(sha(p)==lock.get('gold',EXPECTED),'label hash')
     truth=read(p)
     require([dict(id=x['id'],text=x['text']) for x in truth]==docs,'unaligned gold')
     return truth,encoded,data,cost,scores
@@ -83,9 +84,12 @@ def ngrams(s):
     return {s[i:i+5] for i in range(len(s)-4)}
 
 
-def pool():
+def pool(second=False):
     src={'silver':di.generate(20261230,4096,di.PATTERNS),'dev':di.generate(9084,192,di.DEV)}
     src.update({k:[x for x,_ in gold.annotated(getattr(gold,k))] for k in ['TRAIN','DEV','CAL']})
+    if second:
+        import context_data
+        src['context']=context_data.generate()
     parts={k:set(map(compact,v)) for k,v in src.items()}
     require(sum(map(len,parts.values()))==len(set.union(*parts.values())),'training split collision')
     return parts
@@ -206,9 +210,15 @@ def probabilities(records,scores,cost):
 
 def evaluate(root,holdout,trial,out):
     truth,encoded,data,cost,scores=freeze_check(holdout,trial,Codec(root/'vocab.txt'))
-    pools=pool()
+    lock=fixture(holdout/'inputs.jsonl')
+    pools=pool(lock['second'])
     trained=pools['TRAIN']|pools['silver']
     all_docs=set.union(*pools.values())
+    if lock['second']:
+        trained|=pools['context']
+        prior=holdout.parent/'holdout'/'inputs.jsonl'
+        require(not fixture(prior)['second'],'first set lock')
+        all_docs.update(compact(d['text']) for d in read(prior))
     gramsets=[ngrams(x) for x in all_docs]
     ids=set(np.flatnonzero(np.load(HERE/'results/mix/weights.npz',allow_pickle=False)['emb.weight'].any(axis=1)))
     records=[]
@@ -237,13 +247,15 @@ def evaluate(root,holdout,trial,out):
         trace.append(dict(id=d['id'],group=d['group'],length=len(text),gold=sorted(g),max_5gram_jaccard=near,
                      slices={k:sorted(v) for k,v in slices.items()},arms={n:detail(g,p) for n,p in pred.items()}))
     result={}
-    for s,n in [('new',40),('lca',19)]:
+    groups=[('new',lock['docs'])] if lock['second'] else [('new',40),('lca',19)]
+    pairs=[('teacher','mix'),('matched','mix'),('mix','mask'),('teacher','mask'),('mix_argmax','mix')]
+    pairs+=([('mask','tune'),('teacher','tune')] if lock['second'] else [('silver','mix'),('flat','mix')])
+    for s,n in groups:
         r=[d for d in records if d['group']==s]
         require(len(r)==n,'group count')
         result[s]=dict(docs=n,max_5gram_jaccard=max(d['near'] for d in r),exact_doc_overlap=0,
                  metrics={k:score(r,k) for k in data},tokens=probabilities(r,scores,cost),
-                 pairs={a+'__'+b:pair(r,a,b) for a,b in [('teacher','mix'),('silver','mix'),('matched','mix'),
-                                   ('mix','mask'),('teacher','mask'),('mix_argmax','mix'),('flat','mix')]})
+                 pairs={a+'__'+b:pair(r,a,b) for a,b in pairs})
         print(s,[(k,*(a['exact'][v] for v in ['tp','fp','fn'])) for k,a in result[s]['metrics'].items()])
     out.mkdir(mode=0o700)
     save(out/'scores.json',result)

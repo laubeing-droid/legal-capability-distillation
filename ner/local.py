@@ -7,7 +7,7 @@ from teacher import sha,require
 
 
 def main(arm,path):
-    require(arm in {'mix','mask'},'unsupported arm')
+    require(arm in {'mix','mask','tune'},'unsupported arm')
     reference=Path(__file__).resolve().parent/'results'/arm/'manifest.json'
     require(sha(path/'manifest.json')==sha(reference),'untrusted manifest')
     x=sys.stdin.read(16385)
