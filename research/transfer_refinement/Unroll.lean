@@ -63,8 +63,8 @@ theorem execute (i : I) (m : Nat) (x : I → Int) (u : Term I) (h : room m x u) 
     have lim := h.2
     unfold box at lim
     rw [emit,val,Wiring.substitution x _ (fun _ => val x u) (fun _ => ih h.1)]
-    rw [Stair.saturating _ _ _ _ _ lim.1]
-    exact congrArg _ (by omega)
+    rw [Stair.saturating i (Delta.nearest d) (-(m:Int)) (m+m) (fun _ => val x u) lim.1]
+    exact congrArg (Delta.nearest d) (by omega)
 
 def inner : List J → (J → Term I) → (J → Teacher.Expr I) → Term I
   | [], _, _ => lit 0
