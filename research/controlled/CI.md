@@ -6,7 +6,9 @@
 
 以 [93000ef](https://github.com/laubeing-droid/legal-capability-distillation/commit/93000efff8916c699614524e5188be2753f02420) 为本轮起点。冻结证明源码为 [db01d70d815415d7e813c8463c8f9c3cb740b2aa](https://github.com/laubeing-droid/legal-capability-distillation/tree/db01d70d815415d7e813c8463c8f9c3cb740b2aa/research/controlled)。在 [Actions 52674795019](https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52674795019) 的 [lean 作业 163014392503](https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52674795019/job/163014392503) 中，校验官方 Lean 4.30.0、原始依赖及容量声明、受控网络声明三个步骤均成功。作业起止为 UTC 2026-12-30 03:55:24 至 03:55:50。此时间包含 CI 准备工作，不是网络推理延迟。
 
-**原件口径。** [ci-axioms.txt](ci-axioms.txt) 是上述作业五条 `Lean axiom audit 00` 至 `04` 注解的消息正文，按编号重排，每段末尾还原换行。完整运行日志以 GitHub 作业页为准。文件 SHA-256 为 `02c266e7726bd7159ed4c2288d0ee08eb285ecc1fbdb1e79e62439df27c36f9a`。逐名与 T4 原有八个检查名和其余模块公开定理核对，69 名无重漏。所列依赖只见 `propext`、`Quot.sound`、`Classical.choice`，无 `sorryAx`。私有辅助引理通过调用它们的公开定理检查，未单独计数。检查没有覆盖正文全部实数证明，也不校验真实环境前提。
+[论文与证明合卷 944d827](https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52675509506)再次通过。已按相同顺序回读全部公理，内容与证明冻结提交逐字节相同。后续排版、实数插值推导与阅读链接独立于此机检。
+
+**原件口径。** [ci-axioms.txt](ci-axioms.txt) 是作业 163014392503 五条 `Lean axiom audit 00` 至 `04` 注解的消息正文，按编号重排，每段末尾还原换行。完整运行日志以 GitHub 作业页为准。文件 SHA-256 为 `02c266e7726bd7159ed4c2288d0ee08eb285ecc1fbdb1e79e62439df27c36f9a`。逐名与 T4 原有八个检查名和其余模块公开定理核对，69 名无重漏。所列依赖只见 `propext`、`Quot.sound`、`Classical.choice`，无 `sorryAx`。私有辅助引理通过调用它们的公开定理检查，未单独计数。检查没有覆盖正文全部实数证明，也不校验真实环境前提。
 
 |检查组|公开检查数|验证内容|
 |---|---:|---|
