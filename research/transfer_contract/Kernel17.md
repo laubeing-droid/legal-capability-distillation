@@ -42,7 +42,7 @@ $$
 令 $x$ 为原细格式分数向量， $y$ 为原格点参考。由 [Panel.Hit](../transfer_sparse/Panel.lean) 得每个输入分量差至多 $F$，且每个可达包有同前端的代表。记 $a=Z(x)$、 $b=Z(y)$。两侧在相同掩码上独立算查表键并得到实际质量差。对每个可见项加减 $a_j(x)y_{v_j}$，归纳得到分子差不超过
 
 $$
-R=\sum_{j\in J}\left(|a_j(x)|F+|a_j(x)-a_j(y)|\,|y_{v_j}|\right).
+R=\sum_{j\in J}\left(|a_j(x)|F+|a_j(x)-a_j(y)|\cdot|y_{v_j}|\right).
 $$
 
 分母误差直接取 $|a-b|$，可保留列间抵消。给定经过检查的公共正下界 $d_0$，复用 [Interval.ratio](../transfer_compact/Interval.lean) 的双侧半格余量，含残差的最终差不超过
@@ -50,7 +50,7 @@ $$
 $$
 D_{\text{row}}= F+
 \left\lceil
-\frac{\lfloor a/2\rfloor + R +\lfloor b/2\rfloor +|N_b(U(y))|\,|a-b|}
+\frac{\lfloor a/2\rfloor + R +\lfloor b/2\rfloor +|N_b(U(y))|\cdot|a-b|}
 {d_0}\right\rceil .
 $$
 

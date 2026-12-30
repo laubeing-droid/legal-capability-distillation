@@ -26,6 +26,12 @@ for module in mods:
     expected += [module + "." + n for n in re.findall(r"^theorem (\w+)", source, re.M)]
 assert names(body) == expected and len(expected) == len(set(expected))
 assert names(body)[-1] == "Closure17.joint"
+# The retained conclusion is a literal suffix, not merely a similarly named lemma.
+def inherited(source):
+    start = source.index("    audit.actual k audit.primary + m")
+    return source[start:source.index(" := by\n  let q := machine", start)]
+
+assert inherited(read("Closure17.lean")) == inherited(read("../transfer_sparse/Closure16.lean"))
 deps = set()
 for line in re.sub(r",\n\s+", ", ", body).splitlines():
     parsed = re.fullmatch(r"'[^']+' (?:does not depend on any axioms|depends on axioms: \[([^]]*)\])", line)
