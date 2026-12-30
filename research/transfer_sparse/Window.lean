@@ -108,7 +108,7 @@ theorem covers (c : Chart f) (q : Task f Y K) {init : Input f}
       rw [w,law.receipt y a o x t,u]
       exact commute c.k y.1.val a o
   obtain ⟨z,m,e⟩ := find
-  exact ⟨z,m,e,preserve c.k h z x.1 e,congrArg Packet.raw e⟩
+  exact ⟨z,m,e,preserve c.k h z x.1 e,by simp only [e,trim]⟩
 
 -- One local check per representative supplies the numerical part of
 -- every head. The bill for the full visible record is kept separate.
@@ -161,5 +161,103 @@ theorem built (k depth : Nat) (es : List (Reg f × Int)) (init : Input f) (c : C
   split at h
   · next ok => exact (Option.some.inj h) ▸ ok
   · contradiction
+
+private theorem grouped {α : Type} (g : α → List Packet) (l : List α) (p : Packet) :
+    p ∈ burst g l ↔ ∃ e ∈ l, p ∈ g e := by
+  induction l with
+  | nil => simp [burst]
+  | cons a l ih =>
+    rw [burst,List.mem_append,ih]
+    constructor
+    · rintro (m | ⟨e,he,hp⟩)
+      · exact ⟨a,by simp,m⟩
+      · exact ⟨e,List.mem_cons.mpr (Or.inr he),hp⟩
+    · rintro ⟨e,he,hp⟩
+      rcases List.mem_cons.mp he with rfl | h
+      · exact Or.inl hp
+      · exact Or.inr ⟨e,h,hp⟩
+
+private theorem firstRow (k : Nat) (es : List (Reg f × Int)) (depth : Nat) (z : Packet) :
+    trim k z ∈ grow k es depth z := by
+  cases depth <;> simp [grow]
+
+private theorem saturated (k : Nat) (l r : List Int) (h : k ≤ l.length) :
+    (l ++ r).take k = l.take k := by
+  induction k generalizing l with
+  | zero => simp
+  | succ k ih =>
+    cases l with
+    | nil => simp at h
+    | cons x xs =>
+      rw [List.length_cons] at h
+      exact congrArg (List.cons x) (ih xs (by omega))
+
+private theorem repeatTrim (k : Nat) (z : Packet) : trim k (trim k z) = trim k z := by
+  have e := extend k z.seen []
+  simp only [List.append_nil] at e
+  exact congrArg (Packet.mk z.raw) e
+
+-- The suffix of any continuation lies outside the observable window
+-- once the tree reaches saturation.
+theorem closure (k : Nat) (es : List (Reg f × Int)) (depth : Nat) (z : Packet)
+    (enough : k ≤ z.seen.length + 2*depth) (x : Packet) (m : x ∈ grow k es depth z)
+    (e : Reg f × Int) (he : e ∈ es) : advance k x e ∈ grow k es depth z := by
+  induction depth generalizing z x with
+  | zero =>
+    have eq : x = trim k z := List.mem_singleton.mp m
+    rw [eq,grow]
+    apply List.mem_singleton.mpr
+    unfold advance
+    rw [commute]
+    exact congrArg (Packet.mk z.raw) (saturated k z.seen [(e.1.val:Int),e.2] (by omega))
+  | succ d ih =>
+    rw [grow,List.mem_cons,grouped] at m ⊢
+    apply Or.inr
+    rcases m with eq | ⟨a,m,p⟩
+    · refine ⟨e,he,?_⟩
+      have t : advance k x e = advance k z e := by rw [eq]; exact commute k z e.1 e.2
+      rw [t]
+      have u := firstRow k es d (advance k z e)
+      have r : trim k (advance k z e) = advance k z e := repeatTrim k (Clocked.append z e.1 e.2)
+      rw [r] at u
+      exact u
+    · refine ⟨a,m,ih (advance k z a) ?_ x p⟩
+      simp only [advance,trim,Clocked.append,List.length_take,List.length_append,
+        List.length_cons,List.length_nil]
+      omega
+
+private theorem recoverRows (l : List Packet) (h : ∀ p ∈ l, usable f p) :
+    (l.filterMap (admitInput f)).map Subtype.val = l := by
+  induction l with
+  | nil => rfl
+  | cons p l ih =>
+    have hp : (load f p f.code).isSome = true := h p (by simp)
+    have yes : admitInput f p = some ⟨p,hp⟩ := by simp [admitInput,hp]
+    rw [List.filterMap_cons,yes]
+    exact congrArg (List.cons p) (ih (fun x m => h x (List.mem_cons.mpr (Or.inr m))))
+
+theorem constructs (k depth : Nat) (es : List (Reg f × Int)) (init : Input f)
+    (ticks : early f k = true) (enough : k ≤ init.val.seen.length + 2*depth)
+    (live : ∀ z ∈ grow k es depth init.val, usable f z) :
+    ∃ c, build k depth es init = some c ∧ check c init = true ∧
+      c.rows.length = count es.length depth := by
+  let l := grow k es depth init.val
+  let rs := l.filterMap (admitInput f)
+  let c : Chart f := ⟨k,rs,es⟩
+  have image : rs.map Subtype.val = l := recoverRows l live
+  have good : check c init = true := by
+    simp only [check,c,Bool.and_eq_true,List.all_eq_true,contains,decide_eq_true_eq,image]
+    refine ⟨⟨ticks,firstRow k es depth init.val⟩,?_⟩
+    intro z mz e me
+    have mem : z.val ∈ l := by
+      rw [← image]
+      exact List.mem_map.mpr ⟨z,mz,rfl⟩
+    exact closure k es depth init.val enough _ mem e me
+  refine ⟨c,?_,good,?_⟩
+  · change (if check c init then some c else none) = some c
+    rw [if_pos good]
+  · have len := congrArg List.length image
+    rw [List.length_map] at len
+    exact len.trans (generated k es depth init.val)
 
 end Window
