@@ -64,10 +64,10 @@ theorem parallel (w : Nat) (row : J → Expr) (js : List J) {p : Vec J × Nat}
 theorem bound (w : Nat) (row : J → Expr) (js : List J) {p : Vec J × Nat}
     (ok : write w row js = some p) (k : Nat) (h : ∀ i, size (row i) ≤ k) :
     p.1.length = js.length ∧ p.2 ≤ js.length*k := by
-  obtain ⟨a,b,_⟩ := parallel w row js ok
+  obtain ⟨a,b,ready⟩ := parallel w row js ok
   rw [a,b]
   refine ⟨by simp [freeze],?_⟩
-  clear ok a b
+  clear ok a b ready
   induction js with
   | nil => simp
   | cons j js ih =>
