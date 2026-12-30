@@ -852,15 +852,19 @@ private theorem maskedWeight19_zero_of_count_zero {Q : Type} :
     simp only [natSumList19] at hCnt ⊢
     cases hm : mask q with
     | true =>
+      rw [hm] at hCnt
       rw [if_pos rfl] at hCnt
       omega
     | false =>
       have hFT : ¬ (false = true) := fun h => by cases h
+      rw [hm] at hCnt
       rw [if_neg hFT] at hCnt ⊢
       have hTail : maskedCount19 qs mask ≤ 0 := by
         unfold maskedCount19
         omega
-      rw [maskedWeight19_zero_of_count_zero qs fw mask hTail]
+      have hTailZero : natSumList19 qs (fun q' => if mask q' = true then fw q' else 0) = 0 :=
+        maskedWeight19_zero_of_count_zero qs fw mask hTail
+      rw [hTailZero]
 
 private theorem maskedWeight19_le_topKSum19 {Q : Type} :
     ∀ (qs : List Q) (fw : Q → Nat) (mask : Q → Bool) (k : Nat),
@@ -882,6 +886,7 @@ private theorem maskedWeight19_le_topKSum19 {Q : Type} :
       simp only [natSumList19, topKSum19] at hCnt ⊢
       cases hm : mask q with
       | true =>
+        rw [hm] at hCnt
         rw [if_pos rfl] at hCnt ⊢
         have hCntTail : maskedCount19 qs mask ≤ k := by
           unfold maskedCount19
@@ -891,6 +896,7 @@ private theorem maskedWeight19_le_topKSum19 {Q : Type} :
         omega
       | false =>
         have hFT : ¬ (false = true) := fun h => by cases h
+        rw [hm] at hCnt
         rw [if_neg hFT] at hCnt ⊢
         have hCntTail : maskedCount19 qs mask ≤ k + 1 := by
           unfold maskedCount19
@@ -1991,7 +1997,6 @@ theorem refutePowerLawSkewedAuthorityTail19
           Bool.eq_false_iff.mpr (fun ht => hi (of_decide_eq_true ht).symm)
         have hFT : ¬ (false = true) := fun h => by cases h
         rw [if_neg hi, hDec, if_neg hFT, if_neg hFT]
-        omega
     rw [hHit1, hHitM, hLenLs] at hSplitSum
     unfold totalWeight19
     have hHead0 : skewedAuthorityWeight19 r (9999 * 2 ^ r) z0 = 9999 * 2 ^ r := rfl

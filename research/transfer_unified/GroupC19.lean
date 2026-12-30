@@ -737,7 +737,7 @@ theorem shared_fanout_coupled_dependency_on_MultiDAG19 (x dx : Int) :
         (Delta.nearest 1 (0 + (1 * (x + dx) + 0)) + 0)) -
       (Delta.nearest 1 (0 + (1 * x + 0)) +
         (Delta.nearest 1 (0 + (1 * x + 0)) + 0)) = 2 * dx
-    rw [nearest_one, nearest_one, nearest_one, nearest_one]
+    rw [nearest_one, nearest_one]
     -- Exact linear doubling `2 * (x + dx) - 2 * x = 2 * dx`
     omega
 

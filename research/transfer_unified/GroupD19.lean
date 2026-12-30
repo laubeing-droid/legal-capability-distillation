@@ -570,7 +570,7 @@ private theorem buildStarCheckerDAG19_isTopo (n : Nat) :
       change (inputNodes19 n ++ [chkNode])[v]? = some node at hv
       rw [heq, hat] at hv
       have hnd : chkNode = node := Option.some.inj hv
-      rw [← hnd, heq] at hp ⊢
+      rw [← hnd] at hp; rw [heq]
       exact List.mem_range.mp hp
     · let chkNode : MultiNode19 :=
         { parents := List.range n, op := .residualAdd, domainBox := [],
@@ -2829,7 +2829,7 @@ private theorem compactLoop19_sound (inputs : List Int) (gRem : MultiDAG19) :
       have hKeepAssoc : keepPrefix ++ (flag :: restK) = keepNext ++ restK :=
         (List.append_assoc keepPrefix [flag] restK).symm
       have hRelocNextLen : relocNext.length = reloc.length + 1 :=
-        List.length_append reloc [gOut.length]
+        @List.length_append Nat reloc [gOut.length]
       cases flag with
       | false =>
         simp only [compactLoop19, Bool.false_eq_true, ↓reduceIte, evalMultiLoop19_cons]
@@ -3237,7 +3237,7 @@ private theorem compactLoop19_preserves_wf_and_boxes (numInputs : Nat) (inputs :
       have hKeepAssoc : keepPrefix ++ (flag :: restK) = keepNext ++ restK :=
         (List.append_assoc keepPrefix [flag] restK).symm
       have hRelocNextLen : relocNext.length = reloc.length + 1 :=
-        List.length_append reloc [gOut.length]
+        @List.length_append Nat reloc [gOut.length]
       cases flag with
       | false =>
         simp only [compactLoop19, Bool.false_eq_true, ↓reduceIte]
