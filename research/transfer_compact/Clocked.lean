@@ -11,13 +11,13 @@ theorem prefixRead {x y : Packet} {t : Nat} (h : agree t x y)
     (f : Image) (s : Bank) (a : Addr) (r : Nat) (l : r ≤ t)
     (horizon : atTime r a = true) : read f x s a = read f y s a := by
   cases a with
-  | material i => simp [read,h.1]
+  | material i => simp [Origin.read,h.1]
   | receipt i =>
     simp [atTime] at horizon
-    simp [read,slot,h.2 i (by omega)]
+    simp [Origin.read,slot,h.2 i (by omega)]
   | present i =>
     simp [atTime] at horizon
-    simp [read,indicator,h.2 i (by omega)]
+    simp [Origin.read,indicator,h.2 i (by omega)]
   | _ => rfl
 
 theorem prefixRun {x y : Packet} {t : Nat} (h : agree t x y)
