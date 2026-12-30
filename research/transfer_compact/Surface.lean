@@ -82,8 +82,9 @@ structure Setup (I : Type) where
 
 def slope (f : Nat → I → Int) (i : I) (a : Nat) := f (a+1) i - f a i
 
-def change (c : Setup I) (a : Nat) (j : Nat) :=
-  decide (slope c.sample c.marker a + 4*c.noise < slope c.sample c.marker j)
+def change (c : Setup I) (a : Nat) : Nat → Bool :=
+  let low := slope c.sample c.marker a + 4*c.noise
+  fun j => decide (low < slope c.sample c.marker j)
 
 def nextCut (c : Setup I) (a : Nat) := seek (change c a) c.depth (a+1) c.n
 
@@ -198,6 +199,8 @@ structure Auth (c : Setup I) (f : Nat → I → Int) : Prop where
   heads : ∀ i, i ∈ c.heads
   address : (c.n:Int) < 2^c.width
   peakPos : 0 ≤ c.peak
+  threshold : 0 ≤ c.noise ∧ c.noise < 2^c.width
+  counters : c.fuel + c.depth + c.heads.length < 2^c.width
   amplitude : c.peak < 2^c.width
   product : (c.n:Int)*c.peak < 2^c.width
   range : ∀ j, j ≤ c.n → ∀ i, iabs (c.sample j i) ≤ c.peak
@@ -372,8 +375,83 @@ theorem metered (c : Setup I) :
   have a := traceBound c c.fuel 0
   have b := Nat.mul_le_mul_left c.heads.length (Nat.succ_le_succ a.1)
   have le : calls c ≤ cap c := by
-    simp only [calls,cap]
-    omega
+    exact Nat.add_le_add (Nat.mul_le_mul_left 2 a.2.1) b
   exact ⟨le,Nat.mul_le_mul_right _ le⟩
+
+private theorem samePath (p q : Nat → Bool) (k a b : Nat)
+    (h : ∀ j, j ∈ (seek p k a b).2 → p j = q j) :
+    seek p k a b = seek q k a b := by
+  induction k generalizing a b with
+  | zero => rfl
+  | succ k ih =>
+    by_cases lt : a < b
+    · simp only [seek,if_pos lt] at h ⊢
+      have m := h ((a+b)/2) (by simp)
+      rw [← m]
+      by_cases test : p ((a+b)/2) = true
+      · simp only [if_pos test] at h ⊢
+        rw [ih a ((a+b)/2) (fun j mem => h j (List.mem_cons.mpr (Or.inr mem)))]
+      · simp only [if_neg test] at h ⊢
+        rw [ih ((a+b)/2+1) b (fun j mem => h j (List.mem_cons.mpr (Or.inr mem)))]
+    · simp [seek,lt]
+
+def replaceSample (c : Setup I) (q : Nat → I → Int) : Setup I := { c with sample := q }
+
+def pairRead (c : Setup I) (q : Nat → I → Int) (j : Nat) :=
+  c.sample j c.marker = q j c.marker ∧ c.sample (j+1) c.marker = q (j+1) c.marker
+
+private theorem sameSweep (c : Setup I) (q : Nat → I → Int) (k a : Nat)
+    (h : ∀ j, j ∈ (sweep c k a).2 → pairRead c q j) :
+    sweep c k a = sweep (replaceSample c q) k a := by
+  induction k generalizing a with
+  | zero => rfl
+  | succ k ih =>
+    have same : (replaceSample c q).n = c.n := rfl
+    by_cases lt : a < c.n
+    · simp only [sweep,same,if_pos lt] at h ⊢
+      have base := h a (by simp)
+      have path : nextCut c a = nextCut (replaceSample c q) a := by
+        apply samePath (change c a) (change (replaceSample c q) a) c.depth (a+1) c.n
+        intro j mem
+        have atJ := h j (List.mem_cons.mpr (Or.inr (List.mem_append.mpr (Or.inl mem))))
+        simp only [change,slope,replaceSample,base.1,base.2,atJ.1,atJ.2]
+      have tail := ih (nextCut c a).1 (fun j mem =>
+        h j (List.mem_cons.mpr (Or.inr (List.mem_append.mpr (Or.inr mem)))))
+      rw [← path,tail]
+    · simp only [sweep,same,if_neg lt]
+
+def Transcript (c : Setup I) (q : Nat → I → Int) :=
+  (∀ j, j ∈ (sweep c c.fuel 0).2 → pairRead c q j) ∧
+  ∀ j, j ∈ 0 :: (sweep c c.fuel 0).1 → ∀ i, c.sample j i = q j i
+
+-- Unqueried values of the replacement oracle may differ arbitrarily.
+theorem replay (c : Setup I) (q : Nat → I → Int) (h : Transcript c q) (i : I) :
+    extract c i = extract (replaceSample c q) i := by
+  have e := sameSweep c q c.fuel 0 h.1
+  have all (bs : List Nat) (same : ∀ j, j ∈ bs → c.sample j i = q j i) :
+      bs.map (fun j => (j,c.sample j i)) = bs.map (fun j => (j,q j i)) := by
+    induction bs with
+    | nil => rfl
+    | cons j bs ih =>
+      rw [List.map_cons,List.map_cons,same j (by simp),
+        ih (fun k mem => same k (List.mem_cons.mpr (Or.inr mem)))]
+  have same : (replaceSample c q).fuel = c.fuel := rfl
+  unfold extract
+  rw [same,← e]
+  unfold store
+  rw [all (sweep c c.fuel 0).1 (fun j mem => h.2 j (List.mem_cons.mpr (Or.inr mem)) i),
+      h.2 0 (by simp) i] <;> rfl
+
+theorem identified (c : Setup I) (q f g : Nat → I → Int)
+    (h : Transcript c q) (u : Auth c f) (v : Auth (replaceSample c q) g)
+    (t : Nat) (ht : t ≤ c.n) (i : I) :
+    iabs (f t i - g t i) ≤ 2*c.noise := by
+  have a := (iabs_le_iff _ _).mp (accuracy c f u t ht i)
+  have fit : iabs (g t i - eval (extract (replaceSample c q) i) t) ≤ c.noise :=
+    accuracy _ g v t ht i
+  rw [← replay c q h i] at fit
+  have b := (iabs_le_iff _ _).mp fit
+  apply (iabs_le_iff _ _).mpr
+  omega
 
 end Surface

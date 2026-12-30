@@ -1,4 +1,5 @@
 import Delta
+import Heads
 
 namespace Binary
 open LegalAnonymizer.Spec.DistillationBound
@@ -301,5 +302,36 @@ theorem peak (w : Nat) (d a : Int) (hd : 0 < d ∧ d < (2^w:Int))
   · unfold box; omega
   · unfold box; omega
   · unfold span; omega
+
+theorem mul_fee (w : Nat) (a b : Int) (h : span w b) :
+    scanFee w (times a w b).calls ≤ fee w := by
+  rw [(product_scan a w b h).2]
+  unfold fee scanFee
+  exact Nat.mul_le_mul_right _ (by omega)
+
+theorem nearest_fee (w : Nat) (d a : Int) (hd : 0 < d ∧ d < (2^w:Int))
+    (ha : -(2^w:Int) < a ∧ a < (2^w:Int)) :
+    scanFee w (divide d (w+1) (a+d/2)).calls ≤ fee w := by
+  have h : span (w+1) (a+d/2) := by unfold span; rw [Int.pow_succ]; omega
+  rw [(division_scan d (w+1) _ hd.1 h).2.2.2]
+  unfold fee scanFee
+  exact Nat.mul_le_mul_right _ (by omega)
+
+/- Neither old staircase needs to be evaluated by the scan. -/
+theorem stair_eq {I : Type} (i : I) (lo hi : Int) (w : Nat) (d a : Int)
+    (hd : 0 < d ∧ d < (2^w:Int)) (ha : -(2^w:Int) < a ∧ a < (2^w:Int))
+    (x : lo ≤ a) (y : a ≤ hi) :
+    nearest w d a = Teacher.eval true (fun _ => a)
+      (Stair.lower i (Delta.nearest d) lo (hi-lo).toNat) :=
+  (nearest_eq w d a hd ha).trans (Stair.primitive i _ lo hi a x y)
+
+theorem pin_eq {I : Type} (p : Heads.Pin I) (w m : Nat) (x : I → Int)
+    (h : Heads.envelope m x) (hm : (m:Int) < 2^w)
+    (hd : (p.stride:Int)+1 < 2^w) :
+    quantize w ((p.stride:Int)+1) (x p.addr) =
+      Teacher.eval true x (Heads.port m false p) := by
+  have e := h p.addr
+  rw [quantize_eq w _ _ (by omega) (by omega)]
+  exact (Heads.pinValue p m x h).2.symm
 
 end Binary

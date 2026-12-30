@@ -118,7 +118,7 @@ theorem finiteStore (d threshold cap x y : Int) (hd : 0 < d) (ht : 0 ≤ thresho
   · contradiction
   · split at ok
     · have l := iabs_triangle 0 (even d x) x
-      rw [iabs_sub_comm 0,Int.sub_zero] at l
+      rw [iabs_sub_comm 0 (even d x),Int.sub_zero] at l
       have e := Option.some.inj ok
       rw [← e]
       have zero : iabs 0 = 0 := by simp [iabs]
@@ -281,7 +281,7 @@ theorem liftedProduct (q : Int) (a b : Nat) (x y u v r t : Int)
     show ((q*(b:Int)).toNat:Int) = q*b by omega,
     show ∀ g k : Int, q*g*(q*k) = q*(q*(g*k)) by intros; ac_rfl] at p
   have z := Lattice.cast q _ _ _ ((a:Int)*t+(b:Int)*r) hp p
-    (by rw [Int.mul_add,← Int.mul_assoc,← Int.mul_assoc q (b:Int)])
+    (by rw [Int.mul_add,← Int.mul_assoc,← Int.mul_assoc q (b:Int)]; exact Int.le_refl _)
   rw [exactScale _ _ hp] at z
   exact z
 
@@ -374,5 +374,128 @@ theorem strict (u v a b r t : Int)
   have x := (iabs_le_iff _ _).mp l
   have y := (iabs_le_iff _ _).mp h
   omega
+
+
+/- Each format is specified in fine integer units. fraction counts
+   explicit fraction bits, span counts upward normal exponent steps. -/
+structure Format where
+  minStep : Int
+  fraction : Nat
+  span : Nat
+  flush : Bool
+
+def pitch (normal : Int) (x : Int) : Nat → Int → Int
+  | 0, d => d
+  | n+1, d =>
+      if normal*(2*d) ≤ iabs x then pitch normal x n (2*d) else d
+
+def spacing (f : Format) (x : Int) := pitch (2^f.fraction) x f.span f.minStep
+def floorSize (f : Format) := if f.flush then f.minStep * 2^f.fraction else 0
+def largest (f : Format) := f.minStep * 2^f.span * (2^(f.fraction+1)-1)
+
+structure Trace where
+  value : Int
+  cost : Int
+  safe : Prop
+
+def rounded (f : Format) (x r : Int) (prior : Prop) : Trace :=
+  let d := spacing f x
+  let z := store d (floorSize f) (largest f) x
+  ⟨z.getD 0, floorSize f + d/2 + r,
+    prior ∧ 0 < f.minStep ∧ 0 < d ∧ 0 ≤ floorSize f ∧ z = some (z.getD 0)⟩
+
+private theorem deliver (f : Format) (x r v : Int) (p : Prop)
+    (h : (rounded f x r p).safe)
+    (bound : p → iabs (x-v) ≤ r) :
+    iabs ((rounded f x r p).value - v) ≤ (rounded f x r p).cost := by
+  have a := finiteStore (spacing f x) (floorSize f) (largest f) x
+    (rounded f x r p).value h.2.2.1 h.2.2.2.1 h.2.2.2.2
+  exact distillation_pointwise_triangle _ _ _ _ _ a.2 (bound h.1)
+
+def simulate (q : Int) (f : Format) : Mixed.Expr J → Trace
+  | .fixed x => rounded f (q*x) 0 True
+  | .cache p =>
+    rounded f (cache q p) (cacheFee p.sites q p.query p.steps (p.initial true) 0)
+      (ready p.sites q p.query p.steps (p.initial true) 0)
+  | .lookup g u =>
+    let a := simulate q f u
+    let k := Delta.nearest q a.value
+    rounded f (q*g.ref k) (iabs q * (g.slope * up a.cost q))
+      (a.safe ∧ g.lo ≤ k ∧ k ≤ g.hi ∧ g.lo ≤ Mixed.eval true u ∧ Mixed.eval true u ≤ g.hi)
+  | .cast d _ u =>
+    let a := simulate q f u
+    rounded f (Delta.nearest d a.value) (castFee q d a.cost) (a.safe ∧ 0 < d)
+  | .weight k u =>
+    let a := simulate q f u
+    rounded f (k*a.value) (iabs k*a.cost) a.safe
+  | .add u v =>
+    let a := simulate q f u
+    let b := simulate q f v
+    rounded f (a.value+b.value) (a.cost+b.cost) (a.safe ∧ b.safe)
+  | .product m n u v =>
+    let a := simulate q f u
+    let b := simulate q f v
+    let z := Delta.nearest q (Teacher.clamp (q*m).toNat a.value * Teacher.clamp (q*n).toNat b.value)
+    rounded f z ((m:Int)*b.cost + (n:Int)*a.cost) (a.safe ∧ b.safe)
+  | .relu u =>
+    let a := simulate q f u
+    rounded f (Program.act true a.value) a.cost a.safe
+
+def prepared (q : Int) (f : Format) (e : Mixed.Expr J) := (simulate q f e).safe
+def fscore (q : Int) (f : Format) (e : Mixed.Expr J) := Delta.nearest q (simulate q f e).value
+def fradius (q : Int) (f : Format) (e : Mixed.Expr J) := up (simulate q f e).cost q
+
+theorem floatInside (q : Int) (e : Mixed.Expr J) (fmt : Format)
+    (hp : 0 < q) (ok : (simulate q fmt e).safe) :
+    iabs ((simulate q fmt e).value - q * Mixed.eval true e) ≤ (simulate q fmt e).cost := by
+  induction e with
+  | fixed x =>
+    rw [simulate] at ok ⊢
+    apply deliver _ _ _ _ _ ok
+    intro _
+    simp [Mixed.eval,iabs]
+  | cache p =>
+    rw [simulate] at ok ⊢
+    apply deliver _ _ _ _ _ ok
+    exact fun h => cacheBound q p h
+  | lookup g u ih =>
+    rw [simulate] at ok ⊢
+    apply deliver _ _ _ _ _ ok
+    intro h
+    have a := project _ _ _ _ hp (ih h.1)
+    exact times q _ _ _ (lookup g _ _ _ h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2 a)
+  | cast d t u ih =>
+    rw [simulate] at ok ⊢
+    apply deliver _ _ _ _ _ ok
+    intro h
+    exact scaleRound q d _ _ _ h.2 (ih h.1)
+  | weight k u ih =>
+    rw [simulate] at ok ⊢
+    apply deliver _ _ _ _ _ ok
+    intro h
+    rw [Mixed.eval,show q*(k*Mixed.eval true u) = k*(q*Mixed.eval true u) by ac_rfl]
+    exact times k _ _ _ (ih h)
+  | add u v ih ik =>
+    rw [simulate] at ok ⊢
+    apply deliver _ _ _ _ _ ok
+    intro h
+    rw [Mixed.eval,Int.mul_add]
+    exact Int.le_trans (Program.sumError _ _ _ _) (Int.add_le_add (ih h.1) (ik h.2))
+  | product a b u v ih ik =>
+    rw [simulate] at ok ⊢
+    apply deliver _ _ _ _ _ ok
+    intro h
+    exact liftedProduct q a b _ _ _ _ _ _ hp (ih h.1) (ik h.2)
+  | relu u ih =>
+    rw [simulate] at ok ⊢
+    apply deliver _ _ _ _ _ ok
+    intro h
+    rw [Mixed.eval,← scaledRelu q _ hp]
+    exact Int.le_trans (Program.nonexpansive true _ _) (ih h)
+
+theorem floatBound (q : Int) (e : Mixed.Expr J) (fmt : Format)
+    (hp : 0 < q) (ok : prepared q fmt e) :
+    iabs (fscore q fmt e - Mixed.eval true e) ≤ fradius q fmt e :=
+  project _ _ _ _ hp (floatInside _ _ _ hp ok)
 
 end Interval
