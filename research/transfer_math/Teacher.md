@@ -6,24 +6,24 @@
 
 固定计算模式、任务条件、读出位置与单位。对每个头，按实际前向图和张量索引展开需要的标量运算。仿射行 $b+\sum_j W_{ij}u_j$ 对应偏置、逐项系数和加法，卷积共享同一组张量索引，残差对应两路相加，分支只在确定的掩码或有独立支撑证明的条件下展开。一个头可以是两条原始 logit 的差。若比较不同候选的差，须固定同一参考项。展开将同一节点的重复使用画成多棵子树，实际存储和核验可按带版本的有向无环图共用，代价须按所采用的表示收取。由拓扑归纳，每个叶子使用相同输入，每个父节点使用相同系数与运算，故展开读数等于原图读数。该归纳要求逐边对照，不能用输出几例相同代替。
 
-`Teacher.Source X I J` 的 $X$ 是输入域，$I$ 是读出索引，$J$ 是原始特征索引。`front` 给输入特征，`head` 给每头的带权表达式。`site` 是探针点，`measured` 是仪器实际接收的特征。表达式中的 `true` 与 `false` 分别指冻结教师和观测仪器，两套系数按节点对齐。学生的参考图和部署图在 `Program` 中单独定义。测量可使用教师精确前向或已对齐的近似前向。理想同版本同算术、输入完全相同时，下面每项观测半径皆为零。
+`Teacher.Source X I J` 的 $X$ 是输入域， $I$ 是读出索引， $J$ 是原始特征索引。`front` 给输入特征，`head` 给每头的带权表达式。`site` 是探针点，`measured` 是仪器实际接收的特征。表达式中的 `true` 与 `false` 分别指冻结教师和观测仪器，两套系数按节点对齐。学生的参考图和部署图在 `Program` 中单独定义。测量可使用教师精确前向或已对齐的近似前向。理想同版本同算术、输入完全相同时，下面每项观测半径皆为零。
 
 `front`、布局、词表、探针、头索引和分支信息都须满足[资产约束](Assets.md)。例如教师专属嵌入表可以编入输入后的第一仿射层，或按专属表计费。把教师本身藏进 `front`、探针或 `Design.center` 仍可能满足以下误差式，故不能单凭误差证明容量节省。
 
 ## 2　一般深度的整数算子证明
 
-以下所有量按同一节点的整数尺度计。对每个节点 $u$ 计算伪度量 $D_u(x,y)$ 和误差半径 $E_u$。令 $u$ 为教师读数，$\tilde u$ 为仪器读数。计算 $D_u$ 仅需教师系数、输入差和已给的振幅范围。计算 $E_u$ 还可读仪器的实际激活。
+以下所有量按同一节点的整数尺度计。对每个节点 $u$ 计算伪度量 $D_u(x,y)$ 和误差半径 $E_u$。令 $u$ 为教师读数， $\tilde u$ 为仪器读数。计算 $D_u$ 仅需教师系数、输入差和已给的振幅范围。计算 $E_u$ 还可读仪器的实际激活。
 
-|写入|$D$ 的递推|$E$ 的递推|
+|写入| $D$ 的递推| $E$ 的递推|
 |---|---|---|
-|输入 $j$|$\lvert f_j(x)-f_j(y)\rvert$|$\lvert f_j(x)-\tilde f_j\rvert$|
-|偏置 $b$|$0$|$\lvert b-\tilde b\rvert$|
-|$w u$|$\lvert w\rvert D_u$|$\lvert w\rvert E_u+\lvert w-\tilde w\rvert\lvert\tilde u\rvert$|
-|$u+v$|$D_u+D_v$|$E_u+E_v$|
-|$\max(0,u)$|$D_u$|$E_u$|
-|$c_a(u)c_b(v)$|$aD_v+bD_u$|$aE_v+bE_u$|
+|输入 $j$| $\lvert f_j(x)-f_j(y)\rvert$| $\lvert f_j(x)-\tilde f_j\rvert$|
+|偏置 $b$| $0$| $\lvert b-\tilde b\rvert$|
+| $w u$| $\lvert w\rvert D_u$| $\lvert w\rvert E_u+\lvert w-\tilde w\rvert\lvert\tilde u\rvert$|
+| $u+v$| $D_u+D_v$| $E_u+E_v$|
+| $\max(0,u)$| $D_u$| $E_u$|
+| $c_a(u)c_b(v)$| $aD_v+bD_u$| $aE_v+bE_u$|
 
-这里 $c_a(t)=\min(a,\max(-a,t))$，$a,b$ 为非负整数。若原模型直接相乘，只有在双方均已证明对应振幅界时才可加入这些裁剪。振幅界可从输入盒递推，加法相加，仿射乘绝对系数，乘法取乘积，正部保留原界。无界输入上的普通乘法不能冒充裁剪乘法。
+这里 $c_a(t)=\min(a,\max(-a,t))$， $a,b$ 为非负整数。若原模型直接相乘，只有在双方均已证明对应振幅界时才可加入这些裁剪。振幅界可从输入盒递推，加法相加，仿射乘绝对系数，乘法取乘积，正部保留原界。无界输入上的普通乘法不能冒充裁剪乘法。
 
 **证明。** 输入距离、零距离、非负加权和均保持对角为零、对称和三角关系。乘系数时展开 $wu-\tilde w\tilde u=w(u-\tilde u)+(w-\tilde w)\tilde u$。裁剪及正部不扩大差异，双线性节点在中间插入 $c_a(u)c_b(\tilde v)$，两项分别由 $aE_v,bE_u$ 控制。把仪器换成另一教师输入时得到相同的距离递推。于是结构归纳给出任意有限深度、任意输入域上的
 
@@ -37,35 +37,35 @@ $$
 
 ## 3　含注意力与归一化的实数教师
 
-**算子合成定理，纸证。** 在固定的非空合法注意力支持上，给定有界输入、有限张量、确定性前向、有效的尺度及下述分母下界，可从原张量构造每个指定读出的变化代价与观测外区间。它们只用特征、参数、输入盒及逐算子实现误差。下表达式按 token 及坐标取最大范数。令 $B_u,\tilde B_u$ 分别控制教师与仪器的振幅，$D_u$ 控制教师的输入间距离，$E_u$ 控制两图偏差。以下先在精确实数算术下比较两套参数。在每项仪器结果后，若实现另有绝对误差上界，须将它加入该项 $E$ 和 $\tilde B$ 再向下游传播。
+**算子合成定理，纸证。** 在固定的非空合法注意力支持上，给定有界输入、有限张量、确定性前向、有效的尺度及下述分母下界，可从原张量构造每个指定读出的变化代价与观测外区间。它们只用特征、参数、输入盒及逐算子实现误差。下表达式按 token 及坐标取最大范数。令 $B_u,\tilde B_u$ 分别控制教师与仪器的振幅， $D_u$ 控制教师的输入间距离， $E_u$ 控制两图偏差。以下先在精确实数算术下比较两套参数。在每项仪器结果后，若实现另有绝对误差上界，须将它加入该项 $E$ 和 $\tilde B$ 再向下游传播。
 
 **仿射、门与位置。** 取矩阵最大绝对行和 $L_W=\max_i\sum_j|W_{ij}|$。应用三角不等式得
 
 $$
-B_{Wu+b}=L_W B_u+\|b\|_\infty,\quad
+B_{Wu+b}=L_W B_u+\lVert b\rVert_\infty,\quad
 D_{Wu+b}=L_W D_u,\quad
-E_{Wu+b}=L_W E_u+L_{W-\tilde W}\tilde B_u+\|b-\tilde b\|_\infty .
+E_{Wu+b}=L_W E_u+L_{W-\tilde W}\tilde B_u+\lVert b-\tilde b\rVert_\infty .
 $$
 
-式中等号表示所选上界的定义。仪器振幅用自身系数另算。固定旋转位置矩阵逐位置采用同法，二维正交旋转的行和至多 $\sqrt 2$。对残差取界的和。逐元素乘积用 $B_u B_v$、$B_uD_v+B_vD_u$、$B_uE_v+\tilde B_v E_u$。逐元素连续激活 $\phi$ 在涵盖两侧输入的区间上若为 $L$-Lipschitz，振幅可取 $|\phi(0)|+LB_u$（区间并入零），其余取 $LD_u$ 与 $LE_u+\sup|\phi-\tilde\phi|$。例如 SiLU 的导数为 $\sigma(t)+t\sigma'(t)$，由 $\sigma'(t)\le e^{-|t|}$ 可取 $L=1+1/e$。正态累积分布形式的 GELU 导数为 $\Phi(t)+t\varphi(t)$，可取 $1+1/\sqrt{2\pi e}$。其他近似实现单计近似差。
+式中等号表示所选上界的定义。仪器振幅用自身系数另算。固定旋转位置矩阵逐位置采用同法，二维正交旋转的行和至多 $\sqrt 2$。对残差取界的和。逐元素乘积用 $B_u B_v$、 $B_uD_v+B_vD_u$、 $B_uE_v+\tilde B_v E_u$。逐元素连续激活 $\phi$ 在涵盖两侧输入的区间上若为 $L$-Lipschitz，振幅可取 $|\phi(0)|+LB_u$（区间并入零），其余取 $LD_u$ 与 $LE_u+\sup|\phi-\tilde\phi|$。例如 SiLU 的导数为 $\sigma(t)+t\sigma'(t)$，由 $\sigma'(t)\le e^{-|t|}$ 可取 $L=1+1/e$。正态累积分布形式的 GELU 导数为 $\Phi(t)+t\varphi(t)$，可取 $1+1/\sqrt{2\pi e}$。其他近似实现单计近似差。
 
 **归一化。** 令 $P$ 为恒等或减去均值的正交投影，维数为 $m$。记
 
 $$
-N_\epsilon(u)=\frac{Pu}{\sigma},\quad \sigma^2=\|Pu\|_2^2/m+\epsilon,\qquad
+N_\epsilon(u)=\frac{Pu}{\sigma},\quad \sigma^2=\lVert Pu\rVert_2^2/m+\epsilon,\qquad
 y=\gamma\odot N_\epsilon(u)+\beta .
 $$
 
-两图的 $\epsilon,\tilde\epsilon$ 均至少为 $\lambda>0$。由于 $\|N_\epsilon(u)\|_2\le\sqrt m$，可取 $B_y=\|\gamma\|_\infty\sqrt m+\|\beta\|_\infty$。关于输入的导数为 $(I-(Pu)(Pu)^\top/(m\sigma^2))P/\sigma$，其二范数至多 $1/\sqrt{\lambda}$。关于 $\epsilon$ 的导数二范数至多 $\sqrt m/(2\lambda)$。沿线段积分并换范数得
+两图的 $\epsilon,\tilde\epsilon$ 均至少为 $\lambda>0$。由于 $\lVert N_\epsilon(u)\rVert_2\le\sqrt m$，可取 $B_y=\lVert \gamma\rVert_\infty\sqrt m+\lVert \beta\rVert_\infty$。关于输入的导数为 $(I-(Pu)(Pu)^\top/(m\sigma^2))P/\sigma$，其二范数至多 $1/\sqrt{\lambda}$。关于 $\epsilon$ 的导数二范数至多 $\sqrt m/(2\lambda)$。沿线段积分并换范数得
 
 $$
-D_y=\|\gamma\|_\infty\sqrt{m/\lambda}\,D_u,
+D_y=\lVert \gamma\rVert_\infty\sqrt{m/\lambda}\thinspace D_u,
 $$
 
 $$
-E_y=\|\gamma\|_\infty
-\left(\sqrt{m/\lambda}\,E_u+\frac{\sqrt m}{2\lambda}|\epsilon-\tilde\epsilon|\right)
-+\sqrt m\|\gamma-\tilde\gamma\|_\infty+\|\beta-\tilde\beta\|_\infty .
+E_y=\lVert \gamma\rVert_\infty
+\left(\sqrt{m/\lambda}\thinspace E_u+\frac{\sqrt m}{2\lambda}|\epsilon-\tilde\epsilon|\right)
++\sqrt m\lVert \gamma-\tilde\gamma\rVert_\infty+\lVert \beta-\tilde\beta\rVert_\infty .
 $$
 
 这同时覆盖 RMSNorm 和相应的 LayerNorm 定义。去掉正下界后若只能证明数据点方差非零，还须检查连接路径或改证直接差分界。
@@ -78,7 +78,7 @@ D_s=\sqrt d(B_qD_k+B_kD_q)+D_b,\quad
 E_s=\sqrt d(B_qE_k+\tilde B_k E_q)+E_b.
 $$
 
-若另除正温度或加缩放，按实际仿射系数传播。$p=\mathrm{softmax}(s)$，$y=\sum_jp_jv_j$。按 [A3](A.md) 对 softmax 的导数积分，输入最大范数到概率一范数的增益至多一。加权平均与两次差分分别给出
+若另除正温度或加缩放，按实际仿射系数传播。 $p=\mathrm{softmax}(s)$， $y=\sum_jp_jv_j$。按 [A3](A.md) 对 softmax 的导数积分，输入最大范数到概率一范数的增益至多一。加权平均与两次差分分别给出
 
 $$
 B_y=B_v,\qquad D_y=D_v+B_vD_s,\qquad E_y=E_v+\tilde B_v E_s .
@@ -104,7 +104,7 @@ $$
 **支路变化。** 假定读出振幅统一有界 $B$，支路标签 $c$ 可独立核定，支路内均有同一个 $Ld_0$ 上界。可把总距离改为
 
 $$
-D(x,y)=L d_0(x,y)+2B\,\mathbf 1_{\{c(x)\ne c(y)\}}.
+D(x,y)=L d_0(x,y)+2B\thinspace \mathbf 1_{\lbrace c(x)\ne c(y)\rbrace}.
 $$
 
 第二项是离散标签距离，跨支路时直接覆盖最大跳变。分支标签若需运行完整教师才能知道，不能将其当作廉价的在线输入。可退回到对所有不同输入收费 $2B$ 的离散界，通常无法外推。对硬切换、动态掩码或专家路由，在未证余量且不能排除分支变化时，不能套用单支路公式。
