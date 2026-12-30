@@ -132,10 +132,10 @@ theorem survival (wt : Ω → Nat) (m : Nat → Ω → Bool) (ws : List Ω)
   | succ t ih =>
     have prev := ih (fun i hi => caps i (Nat.lt_succ_of_lt hi))
     obtain ⟨limit, localCap⟩ := caps t (Nat.lt_succ_self t)
-    have split := congrArg (fun k : Nat => k * scale) (splitMass wt m t ws)
+    have balance := congrArg (fun k : Nat => k * scale) (splitMass wt m t ws)
     change (mass wt (kept m (t+1)) ws + mass wt (lost m t) ws) * scale =
-      mass wt (kept m t) ws * scale at split
-    rw [Nat.add_mul] at split
+      mass wt (kept m t) ws * scale at balance
+    rw [Nat.add_mul] at balance
     have step : mass wt (kept m t) ws * (scale - bad t) ≤
         mass wt (kept m (t+1)) ws * scale := by
       rw [Nat.mul_sub]
@@ -172,7 +172,7 @@ theorem terminal (wt : Ω → Nat) (ws : List Ω) (m : Nat → Ω → Bool)
     have atom : (if candidate w then wt w else 0) + (if kept m n w then wt w else 0)
         ≤ (if teacher w then wt w else 0) + wt w := by
       cases a : candidate w
-      · simp <;> omega
+      · cases b : kept m n w <;> cases c : teacher w <;> simp
       · cases b : kept m n w
         · simp <;> omega
         · rw [sound w (finalMatch b) a]
