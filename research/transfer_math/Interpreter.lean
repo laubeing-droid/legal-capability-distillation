@@ -64,7 +64,8 @@ theorem equivalent (r : Refines b p view) (m : M) :
   have list : row b m = menu p (view m) := by
     have pred : b.legal m = fun a => decide ((obs p).legal (view m) a) := by
       funext a
-      simp [Bool.eq_iff_iff, r.legal]
+      apply Bool.eq_iff_iff.mpr
+      simp only [r.legal,decide_eq_true_eq]
     simp only [row, menu, r.go m, r.options m, pred]
   have values : output b m = result (net p (view m)) := by
     simp only [output,r.retry m,r.plan m,result,choose]

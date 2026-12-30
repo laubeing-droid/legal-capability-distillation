@@ -8,7 +8,7 @@ sandbox=$(mktemp -d)
 mkdir "$sandbox/controlled" "$sandbox/capacity"
 cp ../controlled/*.lean ./*.lean "$sandbox/controlled/"
 cp ../capacity/Capacity.lean "$sandbox/capacity/"
-modules=(Inverse Rate Dynamics Program SystemProof Compiler Flow Gain EndToEnd Interfaces Evolution Interpreter)
+modules=(Inverse Rate Dynamics Program SystemProof Compiler Flow Gain EndToEnd Interfaces Evolution Interpreter Finite Teacher Assets)
 test "$(find . -maxdepth 1 -name '*.lean' | wc -l)" = "${#modules[@]}"
 for mod in "${modules[@]}"; do
   test -f "$mod.lean"
@@ -17,6 +17,7 @@ for mod in "${modules[@]}"; do
 done
 sed -e "s/^modules=(\\(.*\\))$/modules=(\\1 ${modules[*]})/" \
     -e 's/Lean axiom audit/General transfer audit/' \
+    -e "s/split -l 16/split -l 22/" \
     -e 's/head -c 48000/head -c 4000/' \
     ../controlled/check_lean.sh > "$sandbox/controlled/check_lean.sh"
 grep -F "Closure ${modules[*]})" "$sandbox/controlled/check_lean.sh"
