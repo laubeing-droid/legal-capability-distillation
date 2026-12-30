@@ -115,6 +115,7 @@ theorem noisyMass (terms : List (Int × Int)) (a b x e : Int) (f : Int → Int)
     let observed := f (x+1) - f x - (f x - f (x-1))
     observed - 4*e ≤ mass terms x ∧ mass terms x ≤ observed + 4*e := by
   have exactFit := forcedMass terms a b x (fun y => a*y+b + bank terms y) (by intros; rfl)
+  dsimp only at exactFit
   have left := fits (x-1) (by omega) (by omega)
   have mid := fits x (by omega) (by omega)
   have right := fits (x+1) (by omega) (by omega)
