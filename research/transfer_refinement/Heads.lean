@@ -81,6 +81,6 @@ structure Bundle (I J : Type) where
 
 def schema (s : Bundle I J) : Kernel.Schema I J :=
   ⟨s.plans,fun n => tape s.w (s.group (s.route n).1) (s.route n).2,
-   fun n => s.legal _ _⟩
+   fun n => s.legal (s.route n).1 (s.route n).2⟩
 
 end Heads
