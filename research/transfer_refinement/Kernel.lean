@@ -57,7 +57,7 @@ theorem noBypass :
     (run t x).steps.length = t.steps.length ∧
     (∀ b i, (run t x).initial b i = 0) ∧
     ∀ b, (run t x).query.bias b = 0 := by
-  exact ⟨List.length_map,fun _ _ => rfl,fun _ => rfl⟩
+  exact ⟨List.length_map _,fun _ _ => rfl,fun _ => rfl⟩
 
 structure Schema (I J : Type) where
   heads : I → Frozen.Plan I
