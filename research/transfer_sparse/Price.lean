@@ -41,7 +41,7 @@ def word :=
   let bits := static d a reps queries outputs k fuel
   let addr := Tariff.natBits (bits + Surface.cap a.c + graph d a + fuel + k + 1)
   128 * (graph d a + 1) * (bits + addr + d.width + f.width +
-    a.c.width + (k+1)*(a.coordinate+1) + 1)
+    a.c.width + (k+bits+1)*(a.coordinate+1) + 1)
 
 -- Reserve space for every endpoint, audit entry and index, even if the
 -- checker subsequently rejects the file, plus all attempted history slots.
@@ -257,7 +257,7 @@ theorem polynomial (s : Nat) (h : Sizes d a reps queries outputs k fuel s) :
   have c128 := atom (Nat.le_trans (show 128 ≤ 1024 by decide) big)
   have c1024 := atom (Nat.le_trans (show 1024 ≤ 1024 by decide) big)
   have bQ := (plus two (times c2 (times bsegments (plus two bdepth c1))) (times bheads (plus two bsegments c1)))
-  have bW := (times (times c128 (plus two bcells c1)) (plus two (plus two (plus two (plus two (plus two (plus two bheader baddress) bcoarse) bfront) bwidth) (times (plus two bwindow c1) (plus two bcoord c1))) c1))
+  have bW := (times (times c128 (plus two bcells c1)) (plus two (plus two (plus two (plus two (plus two (plus two bheader baddress) bcoarse) bfront) bwidth) (times (plus two (plus two bwindow bheader) c1) (plus two bcoord c1))) c1))
   have bcert := (times brows (plus two (plus two c1 bevents) bheads))
   have btrace := (plus two (plus two (times c2 (plus two bsteps c1)) bQ) (times bheads (plus two bsegments c1)))
   have barc := (plus two bheader (times (times c8 (plus two (plus two bcert btrace) c1)) bW))
