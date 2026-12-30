@@ -85,6 +85,7 @@ inductive Link (J : Type) : Int → Int → Int → Prop where
       Link J (g.ref u) (g.approx v) (g.slope*r + g.localError)
   | scale (d : Int) {u v r t} : Link J u v r → 0 < d → r ≤ d*t →
       Link J (Delta.nearest d u) (Delta.nearest d v) t
+  | weight (w : Int) {u v r} : Link J u v r → Link J (w*u) (w*v) (iabs w * r)
   | add {u v x y r t} : Link J u v r → Link J x y t → Link J (u+x) (v+y) (r+t)
   | product {u v x y r t} (a b : Nat) : Link J u v r → Link J x y t →
       Link J (Teacher.clamp a u * Teacher.clamp b x)
@@ -98,6 +99,9 @@ theorem sound {u v r : Int} (cert : Link J u v r) : iabs (u-v) ≤ r := by
   | cache run h => exact Delta.rollout run h
   | unary g _ a b c d ih => exact transfer g a b c d ih
   | scale d _ hd ht ih => exact cast d _ _ _ _ hd ih ht
+  | weight w _ ih =>
+    rw [← Int.mul_sub,iabs_mul]
+    exact Int.mul_le_mul_of_nonneg_left ih (iabs_nonneg _)
   | add _ _ left right =>
     exact Int.le_trans (Program.sumError _ _ _ _) (Int.add_le_add left right)
   | product a b _ _ left right => exact Teacher.gateBound a b _ _ _ _ _ _ left right

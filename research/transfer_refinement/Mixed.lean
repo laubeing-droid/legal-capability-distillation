@@ -12,6 +12,7 @@ inductive Expr (J : Type) where
   | cache (r : Delta.Run J)
   | lookup (g : Lattice.Grid) (u : Expr J)
   | cast (d t : Int) (u : Expr J)
+  | weight (k : Int) (u : Expr J)
   | add (u v : Expr J)
   | product (a b : Nat) (u v : Expr J)
   | relu (u : Expr J)
@@ -21,6 +22,7 @@ def eval (side : Bool) : Expr J → Int
   | .cache r => Delta.response r side
   | .lookup g u => (if side then g.ref else g.approx) (eval side u)
   | .cast d _ u => Delta.nearest d (eval side u)
+  | .weight k u => k * eval side u
   | .add u v => eval side u + eval side v
   | .product a b u v => Teacher.clamp a (eval side u) * Teacher.clamp b (eval side v)
   | .relu u => Program.act true (eval side u)
@@ -30,6 +32,7 @@ def radius : Expr J → Int
   | .cache r => r.query.error
   | .lookup g u => g.slope * radius u + g.localError
   | .cast _ t _ => t
+  | .weight k u => iabs k * radius u
   | .add u v => radius u + radius v
   | .product a b u v => (a : Int)*radius v + (b : Int)*radius u
   | .relu u => radius u
@@ -40,6 +43,7 @@ def ok : Expr J → Prop
   | .lookup g u => ok u ∧ g.lo ≤ eval true u ∧ eval true u ≤ g.hi ∧
       g.lo ≤ eval false u ∧ eval false u ≤ g.hi
   | .cast d t u => ok u ∧ 0 < d ∧ radius u ≤ d*t
+  | .weight _ u => ok u
   | .add u v => ok u ∧ ok v
   | .product _ _ u v => ok u ∧ ok v
   | .relu u => ok u
@@ -55,6 +59,7 @@ theorem derive (e : Expr J) (h : ok e) :
   | cast d t u ih =>
     rw [ok] at h
     exact .scale d (ih h.1) h.2.1 h.2.2
+  | weight k u ih => exact .weight k (ih h)
   | add u v ih ik =>
     rw [ok] at h
     exact .add (ih h.1) (ik h.2)
