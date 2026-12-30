@@ -166,8 +166,9 @@ theorem joint (funds : Fits r.resident r.budget (before r)) : Certificate r := b
       rw [h]
       exact (unchanged i (a.2.2 i safe)).symm
     · rw [h]
+      intro i
       simp only [deviation,choose,if_pos g]
-      exact enclose false _ _ _ _ ok
+      exact enclose false r.ops _ _ _ ok i
     · simp only [bill,choose,if_pos g]
       exact (priced r.proposed ok).1
     · intro _ x hx

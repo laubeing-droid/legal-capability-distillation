@@ -199,12 +199,12 @@ def spend (w η : Nat → Int) : Nat → Int
   | j+1 => spend w η j + w (j+1) * η j
 
 theorem backwardBudget (L η w : Nat → Int) (initial : Int)
-    (adjoint : ∀ j, w j = w (j+1) * L j) (n : Nat) :
+    (n : Nat) (adjoint : ∀ j, j < n → w j = w (j+1) * L j) :
     w n * Capacity.propagate L η initial n = w 0 * initial + spend w η n := by
   induction n with
   | zero => simp [Capacity.propagate, spend]
   | succ j ih =>
-    rw [Capacity.propagate, Int.mul_add, ← Int.mul_assoc, ← adjoint j, ih,
+    rw [Capacity.propagate, Int.mul_add, ← Int.mul_assoc, ← adjoint j (by omega), ih (fun k hk => adjoint k (by omega)),
         spend, Int.add_assoc]
 
 /-- Certify all marginal choices by monotonicity of successive differences. -/
