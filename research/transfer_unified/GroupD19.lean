@@ -566,9 +566,9 @@ private theorem buildStarCheckerDAG19_isTopo (n : Nat) :
           localDef := 0, jacobian := List.replicate n 1, hessian2 := 0 }
       have hat : (inputNodes19 n ++ [chkNode])[(inputNodes19 n).length]? = some chkNode :=
         getElem?_append_at (inputNodes19 n) chkNode []
-      rw [hlenIn, ← heq] at hat
+      rw [hlenIn] at hat
       change (inputNodes19 n ++ [chkNode])[v]? = some node at hv
-      rw [hat] at hv
+      rw [heq, hat] at hv
       have hnd : chkNode = node := Option.some.inj hv
       rw [← hnd, heq] at hp ⊢
       exact List.mem_range.mp hp
@@ -732,6 +732,8 @@ theorem bilinear_mul_exact_second_order19 (x1 x2 x1c x2c : Int) :
     have hexp2 : (a + b) * (a + b) = a * a + a * b + (b * a + b * b) := by
       rw [Int.add_mul, Int.mul_add, Int.mul_add]
     have hcomm : b * a = a * b := Int.mul_comm b a
+    have habNonneg : 0 ≤ a * b :=
+      Int.mul_nonneg (iabs_nonneg (x1 - x1c)) (iabs_nonneg (x2 - x2c))
     rw [hcomm] at hexp1 hexp2
     change 2 * (a * b) ≤ (a + b) * (a + b)
     omega
@@ -1573,25 +1575,25 @@ private theorem diamondLadder19_dp_pow (k : Nat) :
       getElem?_append_left tbl _ (by omega)
     rw [hp0, hhub]
     generalize hvA : (1 * ((2 ^ k : Nat) : Int) + 0 : Int) = vA
-    have hpA1 : ((tbl ++ [vA]) ++ [1 * vA + 0])[3 * k + 1]? = some vA := by
+    have hpA1 : ((tbl ++ [vA]) ++ [vA])[3 * k + 1]? = some vA := by
       rw [getElem?_append_left (tbl ++ [vA]) _
         (by simp only [List.length_append, List.length_cons, List.length_nil, hlen]; omega)]
       have h := getElem?_append_at tbl vA []
       simpa only [hlen] using h
-    have hpA2 : ((tbl ++ [vA]) ++ [1 * vA + 0])[3 * k + 2]? = some (1 * vA + 0) := by
-      have h := getElem?_append_at (tbl ++ [vA]) (1 * vA + 0) []
+    have hpA2 : ((tbl ++ [vA]) ++ [vA])[3 * k + 2]? = some vA := by
+      have h := getElem?_append_at (tbl ++ [vA]) vA []
       have hl : (tbl ++ [vA]).length = 3 * k + 2 := by
         simp only [List.length_append, List.length_cons, List.length_nil, hlen]
       simpa only [hl] using h
-    have hpEnd : (((tbl ++ [vA]) ++ [1 * vA + 0]) ++
-        [1 * (((tbl ++ [vA]) ++ [1 * vA + 0])[3 * k + 1]?).getD 0 +
-          (1 * (((tbl ++ [vA]) ++ [1 * vA + 0])[3 * k + 2]?).getD 0 + 0)])[3 * (k + 1)]? =
-        some (1 * (((tbl ++ [vA]) ++ [1 * vA + 0])[3 * k + 1]?).getD 0 +
-          (1 * (((tbl ++ [vA]) ++ [1 * vA + 0])[3 * k + 2]?).getD 0 + 0)) := by
-      have h := getElem?_append_at ((tbl ++ [vA]) ++ [1 * vA + 0])
-        (1 * (((tbl ++ [vA]) ++ [1 * vA + 0])[3 * k + 1]?).getD 0 +
-          (1 * (((tbl ++ [vA]) ++ [1 * vA + 0])[3 * k + 2]?).getD 0 + 0)) []
-      have hl : ((tbl ++ [vA]) ++ [1 * vA + 0]).length = 3 * (k + 1) := by
+    have hpEnd : (((tbl ++ [vA]) ++ [vA]) ++
+        [1 * (((tbl ++ [vA]) ++ [vA])[3 * k + 1]?).getD 0 +
+          (1 * (((tbl ++ [vA]) ++ [vA])[3 * k + 2]?).getD 0 + 0)])[3 * (k + 1)]? =
+        some (1 * (((tbl ++ [vA]) ++ [vA])[3 * k + 1]?).getD 0 +
+          (1 * (((tbl ++ [vA]) ++ [vA])[3 * k + 2]?).getD 0 + 0)) := by
+      have h := getElem?_append_at ((tbl ++ [vA]) ++ [vA])
+        (1 * (((tbl ++ [vA]) ++ [vA])[3 * k + 1]?).getD 0 +
+          (1 * (((tbl ++ [vA]) ++ [vA])[3 * k + 2]?).getD 0 + 0)) []
+      have hl : ((tbl ++ [vA]) ++ [vA]).length = 3 * (k + 1) := by
         simp only [List.length_append, List.length_cons, List.length_nil, hlen]
         omega
       simpa only [hl] using h
@@ -1716,6 +1718,7 @@ private theorem evalEdgeFn19_sumRange_swap (m : Nat) (s : Nat → Nat → Int)
     | zero => rfl
     | succ _ ih =>
       unfold sumRangeInt19
+      dsimp only
       rw [← ih, Int.zero_mul, Int.add_zero]
   | cons hd tl ih =>
     rcases hd with ⟨x, j⟩
@@ -2735,7 +2738,7 @@ private theorem revMarkFrom19_parent_closed (base : Nat) (gSub : MultiDAG19) (in
     simp only [List.length_cons] at hLen
     let afterMask := revMarkFrom19 (base + 1) tl initMask
     have hAfterLen : afterMask.length = initMask.length := revMarkFrom19_length (base + 1) tl initMask
-    have hResGe : ∀ j, base ≤ j → (revMarkFrom19 base (hd :: tl) initMask)[j]? = afterMask[j]? := by
+    have hResGe : ∀ (j : Nat), base ≤ j → (revMarkFrom19 base (hd :: tl) initMask)[j]? = afterMask[j]? := by
       intro j hj
       unfold revMarkFrom19
       change (if (afterMask[base]?).getD false then setManyTrue19 afterMask hd.parents else afterMask)[j]? =
@@ -2743,7 +2746,7 @@ private theorem revMarkFrom19_parent_closed (base : Nat) (gSub : MultiDAG19) (in
       split
       · exact setManyTrue19_unchanged_ge afterMask hd.parents hHdPar hj
       · rfl
-    have hResMono : ∀ j, afterMask[j]? = some true →
+    have hResMono : ∀ (j : Nat), afterMask[j]? = some true →
         (revMarkFrom19 base (hd :: tl) initMask)[j]? = some true := by
       intro j hj
       unfold revMarkFrom19
@@ -2823,10 +2826,10 @@ private theorem compactLoop19_sound (inputs : List Int) (gRem : MultiDAG19) :
       let accNext := evalMultiStep19 inputs accOrig node
       let relocNext := reloc ++ [gOut.length]
       let keepNext := keepPrefix ++ [flag]
-      have hKeepAssoc : keepPrefix ++ (flag :: restK) = keepNext ++ restK := by
-        simp
-      have hRelocNextLen : relocNext.length = reloc.length + 1 := by
-        simp
+      have hKeepAssoc : keepPrefix ++ (flag :: restK) = keepNext ++ restK :=
+        (List.append_assoc keepPrefix [flag] restK).symm
+      have hRelocNextLen : relocNext.length = reloc.length + 1 :=
+        List.length_append reloc [gOut.length]
       cases flag with
       | false =>
         simp only [compactLoop19, Bool.false_eq_true, ↓reduceIte, evalMultiLoop19_cons]
@@ -2839,8 +2842,11 @@ private theorem compactLoop19_sound (inputs : List Int) (gRem : MultiDAG19) :
           rw [hRelocNextLen, show reloc.length + 1 + idx = reloc.length + (idx + 1) by omega] at hkp
           exact hClosed (idx + 1) nd hnd hkp p hp
         · refine ⟨?_, ?_, hOutTopo, ?_, ?_⟩
-          · simp [evalMultiStep19, hAccLen]
-          · simp [hKeepLen]
+          · change (accOrig ++ [evalMultiOp19 inputs node.op (node.parents.map (fun p => (accOrig[p]?).getD 0))]).length =
+              (reloc ++ [gOut.length]).length
+            simp only [List.length_append, List.length_cons, List.length_nil, hAccLen]
+          · change (keepPrefix ++ [false]).length = (reloc ++ [gOut.length]).length
+            simp only [List.length_append, List.length_cons, List.length_nil, hKeepLen]
           · change gOut.length ≤ (reloc ++ [gOut.length]).length
             simp only [List.length_append, List.length_cons, List.length_nil]
             omega
@@ -2934,7 +2940,7 @@ private theorem compactLoop19_sound (inputs : List Int) (gRem : MultiDAG19) :
           obtain ⟨uNew, hRelU, _, hEvalU⟩ := hMap u (hNodeParLt u huPar) (hNodeClosed u huPar)
           change (outPrev[((reloc[u]?).getD 0)]?).getD 0 = (accOrig[u]?).getD 0
           rw [hRelU]
-          dsimp only
+          simp only [Option.getD_some]
           change ((evalMulti19 gOut inputs)[uNew]?).getD 0 = (accOrig[u]?).getD 0
           rw [hEvalU]
         rw [hKeepAssoc]
@@ -2946,8 +2952,11 @@ private theorem compactLoop19_sound (inputs : List Int) (gRem : MultiDAG19) :
           rw [hRelocNextLen, show reloc.length + 1 + idx = reloc.length + (idx + 1) by omega] at hkp
           exact hClosed (idx + 1) nd hnd hkp p hp
         · refine ⟨?_, ?_, hOutNextTopo, ?_, ?_⟩
-          · simp [evalMultiStep19, hAccLen]
-          · simp [hKeepLen]
+          · change (accOrig ++ [evalMultiOp19 inputs node.op (node.parents.map (fun p => (accOrig[p]?).getD 0))]).length =
+              (reloc ++ [gOut.length]).length
+            simp only [List.length_append, List.length_cons, List.length_nil, hAccLen]
+          · change (keepPrefix ++ [true]).length = (reloc ++ [gOut.length]).length
+            simp only [List.length_append, List.length_cons, List.length_nil, hKeepLen]
           · change (gOut ++ [nodeNew]).length ≤ relocNext.length
             simp only [List.length_append, List.length_cons, List.length_nil, hRelocNextLen]
             omega
@@ -3225,17 +3234,20 @@ private theorem compactLoop19_preserves_wf_and_boxes (numInputs : Nat) (inputs :
       let accNext := evalMultiStep19 inputs accOrig node
       let relocNext := reloc ++ [gOut.length]
       let keepNext := keepPrefix ++ [flag]
-      have hKeepAssoc : keepPrefix ++ (flag :: restK) = keepNext ++ restK := by
-        simp
-      have hRelocNextLen : relocNext.length = reloc.length + 1 := by
-        simp
+      have hKeepAssoc : keepPrefix ++ (flag :: restK) = keepNext ++ restK :=
+        (List.append_assoc keepPrefix [flag] restK).symm
+      have hRelocNextLen : relocNext.length = reloc.length + 1 :=
+        List.length_append reloc [gOut.length]
       cases flag with
       | false =>
         simp only [compactLoop19, Bool.false_eq_true, ↓reduceIte]
         have hInvNext : CompactLoopInv19 inputs accNext keepNext relocNext gOut := by
           refine ⟨?_, ?_, hOutTopo, ?_, ?_⟩
-          · simp [evalMultiStep19, hAccLen]
-          · simp [hKeepLen]
+          · change (accOrig ++ [evalMultiOp19 inputs node.op (node.parents.map (fun p => (accOrig[p]?).getD 0))]).length =
+              (reloc ++ [gOut.length]).length
+            simp only [List.length_append, List.length_cons, List.length_nil, hAccLen]
+          · change (keepPrefix ++ [false]).length = (reloc ++ [gOut.length]).length
+            simp only [List.length_append, List.length_cons, List.length_nil, hKeepLen]
           · change gOut.length ≤ (reloc ++ [gOut.length]).length
             simp only [List.length_append, List.length_cons, List.length_nil]
             omega
@@ -3318,7 +3330,7 @@ private theorem compactLoop19_preserves_wf_and_boxes (numInputs : Nat) (inputs :
           obtain ⟨uNew, hRelU, _, hEvalU⟩ := hMap u (hNodeParLt u huPar) (hNodeClosed u huPar)
           change ((evalMulti19 gOut inputs)[((reloc[u]?).getD 0)]?).getD 0 = (accOrig[u]?).getD 0
           rw [hRelU]
-          dsimp only
+          simp only [Option.getD_some]
           rw [hEvalU]
         have hBoxOutNext : AllNodesInDomainBox19 gOutNext inputs = true := by
           unfold AllNodesInDomainBox19 at hBoxOut ⊢
@@ -3345,7 +3357,7 @@ private theorem compactLoop19_preserves_wf_and_boxes (numInputs : Nat) (inputs :
               rw [getElem?_append_left keepPrefix [true] (by omega)]
               exact hNodeClosed p hp
             | succ idx' => cases idx' <;> contradiction)
-          hInv
+          ⟨hAccLen, hKeepLen, hOutTopo, hOutLe, hMap⟩
         simp only [compactLoop19, ↓reduceIte, evalMultiLoop19_cons, evalMultiLoop19_nil] at hOneStep
         apply ih restK keepNext accNext relocNext gOutNext hLen hInLen
         · rw [hRelocNextLen]; exact hWfRest
@@ -3635,8 +3647,10 @@ theorem full_layernorm_subgraph_edges_and_cost19
       rw [listSumNat_map_const, hRangeLen]
     rw [hC, hSq, hOut]
     dsimp only [List.map]
-    simp only [List.length_map, hRangeLen, List.length_cons, List.length_nil,
+    simp only [List.length_map, rangeFrom19_length, List.length_cons, List.length_nil,
       listSumNat_cons, listSumNat_nil]
+    have hkDef : inParents.length = k := rfl
+    rw [hkDef]
     omega
   have hWidenLt : bitWidth < lnAccBits := by
     change bitWidth < layerNormWidenedAccBits19 bitWidth kBits

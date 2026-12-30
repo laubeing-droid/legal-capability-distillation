@@ -1229,6 +1229,7 @@ theorem expectedNotImpliesHighProb19 :
     ExpectedDominance19 D w cand nat ∧
     ¬ HighProbDominance19 D w cand nat 1 10 := by
   dsimp only
+  unfold ExpectedDominance19 HighProbDominance19
   decide
 
 /-- Separation counterexample 2: high-probability dominance does NOT imply expected dominance
@@ -1242,6 +1243,7 @@ theorem highProbNotImpliesExpected19 :
     HighProbDominance19 D w cand nat 1 100 ∧
     ¬ ExpectedDominance19 D w cand nat := by
   dsimp only
+  unfold HighProbDominance19 ExpectedDominance19
   decide
 
 /-- Separation counterexample 3: joint expected AND `(1 - delta)` high-probability dominance
@@ -1257,7 +1259,7 @@ theorem expectedAndHighProbNotImpliesDeterministic19 :
     HighProbDominance19 D w cand nat 1 100 ∧
     ¬ DeterministicDominance19 D cand nat := by
   dsimp only
-  refine ⟨by decide, by decide, ?_⟩
+  refine ⟨by unfold ExpectedDominance19; decide, by unfold HighProbDominance19; decide, ?_⟩
   intro hDet
   have hBad := hDet true (List.mem_cons_of_mem false List.mem_cons_self)
   dsimp only at hBad
@@ -1699,7 +1701,7 @@ theorem execSharedLayerNormVec19_eq_and_bitBound19
     rw [hVarNatEq]
     exact fastIntSqrt19_eq_intSqrt19 (layerNormWidenedAccBits19 bitWidth lnDimBits)
       (fullLayerNormVarNat19 xs + f * f) hVarStrict
-  exact congrArg (fun s =>
+  exact congrArg (fun (s : Nat) =>
     xs.map (fun xi =>
       beta + Delta.nearest ((s : Int) * effScale19 scaleDiv)
         (gamma * (xs.length : Int) * centerCoord19 xs.length (listSumInt xs) xi))) hFastEq
@@ -2009,6 +2011,15 @@ theorem dagNodesCost_append19 (wordBytes bitWidth fanBits roundCostCoeff : Nat)
 private theorem dagNodesCost_rescueZero19 (wordBytes bitWidth fanBits roundCostCoeff : Nat)
     (g : MultiDAG19) :
     (dagNodesCost19 wordBytes bitWidth fanBits roundCostCoeff g).rescueOps = 0 := by
+  induction g with
+  | nil => rfl
+  | cons node rest ih =>
+    unfold dagNodesCost19 CostVec19.add dagNodeArrayCost19
+    cases node.op <;> dsimp only <;> omega
+
+private theorem dagNodesCost_humanZero19 (wordBytes bitWidth fanBits roundCostCoeff : Nat)
+    (g : MultiDAG19) :
+    (dagNodesCost19 wordBytes bitWidth fanBits roundCostCoeff g).humanOps = 0 := by
   induction g with
   | nil => rfl
   | cons node rest ih =>
@@ -2720,12 +2731,15 @@ theorem dagExecutionBoundedByGrammarArch19
   · rw [htHum]
     omega
 
-private theorem mulLtCancelLeftNat19 {g x y : Nat} (h : g * x < g * y) : x < y := by
-  by_cases hlt : x < y
-  · exact hlt
-  · have hge : y ≤ x := by omega
-    have hmul := Nat.mul_le_mul_left g hge
-    omega
+private theorem mulLtCancelLeftNat19 {g x y : Nat} (hg : 0 < g) (h : g * x < g * y) : x < y := by
+  cases g with
+  | zero => exact False.elim (Nat.lt_irrefl 0 hg)
+  | succ k =>
+    by_cases hlt : x < y
+    · exact hlt
+    · have hge : y ≤ x := by omega
+      have hmul := Nat.mul_le_mul_left (k + 1) hge
+      omega
 
 private theorem grammarStepUnitsSplit19 (a : GrammarDotArch19)
     (hGrammarSlice : a.activeRows < a.vocabTotal)
@@ -2892,8 +2906,8 @@ theorem structuralGrammarDotSaving19
         gammaNum * (b.natBitMin * (a.stepsK * (retU * (wNatSq - wCandSq)) +
           a.stepsK * (elimU * wCandSq))) := by
       omega
-    have hCancel1 := mulLtCancelLeftNat19 hScaledLt
-    have hCancel2 := mulLtCancelLeftNat19 hCancel1
+    have hCancel1 := mulLtCancelLeftNat19 hGammaPos hScaledLt
+    have hCancel2 := mulLtCancelLeftNat19 hNatBitPos hCancel1
     omega
   have hAssetShrink :
       (candOffFromGrammarArch19 a).assetBytes < natV.memBytes := by
@@ -3266,17 +3280,34 @@ theorem concreteGraphPairGrammarCert19
         gammaNum * (b.natBitMin * (stepsK * (retGraphU * (wNatSq - wCandSq)) +
           stepsK * (elimGraphU * wCandSq))) := by
       omega
-    have hC1 := mulLtCancelLeftNat19 hScaledLt
-    have hC2 := mulLtCancelLeftNat19 hC1
+    have hC1 := mulLtCancelLeftNat19 hGammaPos hScaledLt
+    have hC2 := mulLtCancelLeftNat19 hNatBitPos hC1
     omega
-  refine ⟨hSound.1, hSound.2.1, hSound.2.2, hFitBits, hBitStrict, ?_⟩
+  have hElimGraphPos : 0 < stepsK * elimGraphU := by
+    unfold elimGraphU
+    have hRowDiff : 1 ≤ fullVocabRows.length - activeVocabRows.length := by omega
+    have h1 : 1 * 1 ≤ (fullVocabRows.length - activeVocabRows.length) * outDim :=
+      mul_le_mul_nat19 hRowDiff hOutDim
+    have h2 : 1 * 1 ≤ stepsK * ((fullVocabRows.length - activeVocabRows.length) * outDim) :=
+      mul_le_mul_nat19 hSteps (by omega)
+    omega
+  have hBitStrictChecked : candRunV.bitOps < natRunV.bitOps :=
+    Nat.lt_of_lt_of_le hBitStrict
+      (Nat.le_of_eq
+        ((if_pos hElimGraphPos :
+            (if 0 < stepsK * elimGraphU then natRunV.bitOps else 0) = natRunV.bitOps).symm.trans
+          (if_pos hElimGraphPos)))
+  refine ⟨hSound.1, hSound.2.1, hSound.2.2, hFitBits, hBitStrictChecked, ?_⟩
   unfold CostCertificateCriterion19
   dsimp only
   have hMem : MemGate19 candOff candRunV candRamPeak candFastPeak ramCapBytes b.fastCapBytes :=
     ⟨hBuildRam, hRunRam, hFastRam⟩
   have hHum : HumanNonIncrease19 candRunV natRunV := by
     unfold HumanNonIncrease19
-    exact Nat.le_refl humanFlag
+    change stepsK * (0 + ((dagNodesCost19 candWordBytes candBitWidth fanBits roundCostCoeff gCand).humanOps +
+        lnBlocks * 0)) + humanFlag ≤ humanFlag
+    rw [dagNodesCost_humanZero19]
+    omega
   refine ⟨hBatch, hMem, hHum, ?_⟩
   have hGammaSplit :
       gammaDen * (b.natBitMin * candRunV.bitOps) =
@@ -3436,9 +3467,9 @@ theorem structuralGrammarSavingWitness19 :
     (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
     (by decide) (by decide) (by decide) (by decide)
     (by dsimp only; decide)
-    (by dsimp only; decide)
     (by decide)
-    (by dsimp only; decide)
+    (by decide)
+    (by decide)
     (by decide)
 
 private theorem memReplicateEq19 {α : Type} (n : Nat) (x y : α)
@@ -3654,9 +3685,9 @@ theorem concreteDAGStructuralSavingWitness19 :
     (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
     (by decide) (by decide) (by decide) (by decide)
     (by dsimp only; decide)
-    (by dsimp only; decide)
     (by decide)
-    (by dsimp only; decide)
+    (by decide)
+    (by decide)
     (by decide)).2.2.2.2.2
 
 /-- Inhabited concrete `(gNat, gCand)` graph-pair witness discharging `concreteGraphPairGrammarCert19`

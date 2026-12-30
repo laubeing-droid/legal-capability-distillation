@@ -724,21 +724,21 @@ theorem shared_fanout_coupled_dependency_on_MultiDAG19 (x dx : Int) :
     ((evalMulti19 gCancel [x + dx])[3]?).getD 0 - ((evalMulti19 gCancel [x])[3]?).getD 0 = 0 ∧
     ((evalMulti19 gDouble [x + dx])[3]?).getD 0 - ((evalMulti19 gDouble [x])[3]?).getD 0 = 2 * dx := by
   refine ⟨by decide, by decide, ?_, ?_⟩
-  · have hc1 : ((evalMulti19 gCancel [x + dx])[3]?).getD 0 =
-        Delta.nearest 1 (0 + (1 * (x + dx) + 0)) +
-          (Delta.nearest 1 (0 + (-1 * (x + dx) + 0)) + 0) := rfl
-    have hc2 : ((evalMulti19 gCancel [x])[3]?).getD 0 =
-        Delta.nearest 1 (0 + (1 * x + 0)) +
-          (Delta.nearest 1 (0 + (-1 * x + 0)) + 0) := rfl
-    rw [hc1, hc2, nearest_one, nearest_one, nearest_one, nearest_one]
+  · change
+      (Delta.nearest 1 (0 + (1 * (x + dx) + 0)) +
+        (Delta.nearest 1 (0 + (-1 * (x + dx) + 0)) + 0)) -
+      (Delta.nearest 1 (0 + (1 * x + 0)) +
+        (Delta.nearest 1 (0 + (-1 * x + 0)) + 0)) = 0
+    rw [nearest_one, nearest_one, nearest_one, nearest_one]
+    -- Exact linear cancellation `(x + dx - (x + dx)) - (x - x) = 0`
     omega
-  · have hd1 : ((evalMulti19 gDouble [x + dx])[3]?).getD 0 =
-        Delta.nearest 1 (0 + (1 * (x + dx) + 0)) +
-          (Delta.nearest 1 (0 + (1 * (x + dx) + 0)) + 0) := rfl
-    have hd2 : ((evalMulti19 gDouble [x])[3]?).getD 0 =
-        Delta.nearest 1 (0 + (1 * x + 0)) +
-          (Delta.nearest 1 (0 + (1 * x + 0)) + 0) := rfl
-    rw [hd1, hd2, nearest_one, nearest_one, nearest_one, nearest_one]
+  · change
+      (Delta.nearest 1 (0 + (1 * (x + dx) + 0)) +
+        (Delta.nearest 1 (0 + (1 * (x + dx) + 0)) + 0)) -
+      (Delta.nearest 1 (0 + (1 * x + 0)) +
+        (Delta.nearest 1 (0 + (1 * x + 0)) + 0)) = 2 * dx
+    rw [nearest_one, nearest_one, nearest_one, nearest_one]
+    -- Exact linear doubling `2 * (x + dx) - 2 * x = 2 * dx`
     omega
 
 /-! ## 3. Normalization (`LayerNorm` / `RMSNorm`) Domain, Full Vector Operator & Singular Boundary -/
@@ -1319,7 +1319,7 @@ theorem fullLayerNorm19_endToEnd_shift_invariance_and_boundedness
     have hNotLe : ¬ (epsVar ≤ 0) := by omega
     rw [if_neg hNotLe]
     dsimp only
-    rw [hcOpt]
+    rw [hcOpt]; rfl
   · have htri := iabs_add_le beta (Delta.nearest (sigmaHat * S) (gamma * cVal))
     omega
 

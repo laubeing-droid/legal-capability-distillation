@@ -486,11 +486,12 @@ theorem hellyThreePointGapCounterexample19 :
   · refine ⟨fun i => if i.val = 2 then ⟨1, by decide⟩ else ⟨0, by decide⟩,
             fun c => if c.val = 0 then ⟨2, by decide⟩ else ⟨0, by decide⟩, ?_⟩
     intro i
+    dsimp only
     by_cases h2 : i.val = 2
     · rw [if_pos h2]
       change hellyThreePointLoss19 i ⟨0, by decide⟩ ≤ 0
       unfold hellyThreePointLoss19
-      have hne0 : i.val ≠ 0 := by dsimp only; omega
+      have hne0 : i.val ≠ 0 := by omega
       rw [if_neg hne0]
       exact Int.le_refl 0
     · rw [if_neg h2]
@@ -851,12 +852,11 @@ private theorem maskedWeight19_zero_of_count_zero {Q : Type} :
     simp only [natSumList19] at hCnt ⊢
     cases hm : mask q with
     | true =>
-      rw [hm] at hCnt
-      dsimp only at hCnt
+      rw [if_pos rfl] at hCnt
       omega
     | false =>
-      rw [hm] at hCnt ⊢
-      dsimp only at hCnt ⊢
+      have hFT : ¬ (false = true) := fun h => by cases h
+      rw [if_neg hFT] at hCnt ⊢
       have hTail : maskedCount19 qs mask ≤ 0 := by
         unfold maskedCount19
         omega
@@ -882,8 +882,7 @@ private theorem maskedWeight19_le_topKSum19 {Q : Type} :
       simp only [natSumList19, topKSum19] at hCnt ⊢
       cases hm : mask q with
       | true =>
-        rw [hm] at hCnt ⊢
-        dsimp only at hCnt ⊢
+        rw [if_pos rfl] at hCnt ⊢
         have hCntTail : maskedCount19 qs mask ≤ k := by
           unfold maskedCount19
           omega
@@ -891,8 +890,8 @@ private theorem maskedWeight19_le_topKSum19 {Q : Type} :
         unfold maskedWeight19 at ih
         omega
       | false =>
-        rw [hm] at hCnt ⊢
-        dsimp only at hCnt ⊢
+        have hFT : ¬ (false = true) := fun h => by cases h
+        rw [if_neg hFT] at hCnt ⊢
         have hCntTail : maskedCount19 qs mask ≤ k + 1 := by
           unfold maskedCount19
           omega
@@ -1044,11 +1043,20 @@ theorem discreteFanoTopMassFloor19 {Sample Q Action : Type}
       funext q
       cases mask q with
       | true =>
-        dsimp only
+        rw [if_pos rfl]
         have hTrueAnd : ∀ (b : Bool), (true && b) = b := fun b => by cases b <;> rfl
         simp only [hTrueAnd]
       | false =>
-        dsimp only
+        have hFT : ¬ (false = true) := fun h => by cases h
+        rw [if_neg hFT]
+        have hZeroRhs :
+            (natSumList19 samples fun x => if (false && beqQ (cls x) q) = true then w x else 0) =
+            natSumList19 samples (fun _ => 0) := by
+          apply congrArg (natSumList19 samples)
+          funext x
+          change (if false = true then w x else 0) = 0
+          exact if_neg hFT
+        rw [hZeroRhs]
         exact (natSumList19_const_zero samples).symm
     rw [hRewriteMask]
     unfold totalWeight19 errWeight19
@@ -1077,7 +1085,7 @@ theorem discreteFanoTopMassFloor19 {Sample Q Action : Type}
       omega
     · rw [if_neg hOk]
       omega
-  dsimp only [fiberWt] at hMaskLeTop ⊢
+  dsimp only [fiberWt] at hMaskLeTop hGoodLeMask ⊢
   omega
 
 /-- Executable binary prefix test on `List Bool`. -/
@@ -1586,18 +1594,22 @@ theorem prefixFreeBoundedFiberBitFloor19 {Sample : Type}
     rw [hTotalMass]
   have hBitSum : (natSumList19 samples (fun x => w x * (code (enc x)).length) : Int) =
       intSumList19 samples (fun x => (w x : Int) * ((code (enc x)).length : Int)) := by
-    clear hCancel hCombined hStep1 hStep2 hPartition hTotalMass hFiberCap
-    induction samples with
-    | nil => rfl
-    | cons x rest ih =>
-      simp only [natSumList19, intSumList19]
-      have hAddCast :
-          ((w x * (code (enc x)).length +
-            natSumList19 rest (fun y => w y * (code (enc y)).length) : Nat) : Int) =
-          ((w x * (code (enc x)).length : Nat) : Int) +
-          (natSumList19 rest (fun y => w y * (code (enc y)).length) : Int) := by
-        omega
-      rw [hAddCast, nat_mul_cast_int, ih]
+    have hGen : ∀ (xs : List Sample),
+        (natSumList19 xs (fun x => w x * (code (enc x)).length) : Int) =
+        intSumList19 xs (fun x => (w x : Int) * ((code (enc x)).length : Int)) := by
+      intro xs
+      induction xs with
+      | nil => rfl
+      | cons x rest ih =>
+        simp only [natSumList19, intSumList19]
+        have hAddCast :
+            ((w x * (code (enc x)).length +
+              natSumList19 rest (fun y => w y * (code (enc y)).length) : Nat) : Int) =
+            ((w x * (code (enc x)).length : Nat) : Int) +
+            (natSumList19 rest (fun y => w y * (code (enc y)).length) : Int) := by
+          omega
+        rw [hAddCast, nat_mul_cast_int, ih]
+    exact hGen samples
   have hLhsCast : (((r - m) * (2 ^ r) : Nat) : Int) =
       ((2 ^ r : Nat) : Int) * ((r - m : Nat) : Int) := by
     rw [Nat.mul_comm (r - m) (2 ^ r)]
@@ -1977,8 +1989,8 @@ theorem refutePowerLawSkewedAuthorityTail19
         rfl
       · have hDec : decide (z0.val = i.val) = false :=
           Bool.eq_false_iff.mpr (fun ht => hi (of_decide_eq_true ht).symm)
-        rw [if_neg hi, hDec]
-        dsimp only
+        have hFT : ¬ (false = true) := fun h => by cases h
+        rw [if_neg hi, hDec, if_neg hFT, if_neg hFT]
         omega
     rw [hHit1, hHitM, hLenLs] at hSplitSum
     unfold totalWeight19
@@ -2220,11 +2232,12 @@ private theorem packCube19_congr :
       (∀ j : Fin d, c1 j = c2 j) → packCube19 d B c1 = packCube19 d B c2
   | 0, _, _, _, _ => rfl
   | k + 1, B, c1, c2, hEq => by
+    apply Fin.ext
     simp only [packCube19]
-    have hHead := packCube19_congr k B
+    have hHead := congrArg Fin.val (packCube19_congr k B
       (fun j => c1 ⟨j.val, by omega⟩) (fun j => c2 ⟨j.val, by omega⟩)
-      (fun j => hEq ⟨j.val, by omega⟩)
-    have hLast := hEq ⟨k, by omega⟩
+      (fun j => hEq ⟨j.val, by omega⟩))
+    have hLast := congrArg Fin.val (hEq ⟨k, by omega⟩)
     rw [hHead, hLast]
 
 private theorem packCube19_unpackCube19 :
@@ -3080,8 +3093,8 @@ theorem distributionalMarginViolationBound19 {Sample Action : Type}
     simp
   · have hDecUnsafe : decide (2 * (epsUnreal x + layerErrorBudget19 sens deltas) < deltaMargin x) = false :=
       decide_false_of_not19 hSafe
-    rw [hDecUnsafe]
-    dsimp only
+    have hFT : ¬ (false = true) := fun h => by cases h
+    rw [hDecUnsafe, if_neg hFT]
     split <;> omega
 
 /-- Target legal claim-offset XOR score on `{(0,0), (1,0), (0,1), (1,1)}` with margin `20`:

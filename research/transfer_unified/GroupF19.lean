@@ -334,6 +334,17 @@ private theorem dotChecked19_eq_dotInt :
   | [], _ :: _, _, h => by simp [dotChecked19] at h
   | _ :: _, [], _, h => by simp [dotChecked19] at h
 
+private theorem getElem?_some_lt_length {α : Type} :
+    ∀ (xs : List α) (i : Nat) (val : α), xs[i]? = some val → i < xs.length
+  | [], i, _, h => by cases i <;> cases h
+  | _ :: tl, 0, _, _ => by
+    simp only [List.length_cons]
+    omega
+  | _ :: tl, i + 1, val, h => by
+    simp only [List.length_cons]
+    have hSub := getElem?_some_lt_length tl i val h
+    omega
+
 private theorem lookupCheckedList19_sound (xs : List Int) :
     ∀ (idxs : List Nat) (vs : List Int),
       lookupCheckedList19 xs idxs = some vs →
@@ -353,22 +364,7 @@ private theorem lookupCheckedList19_sound (xs : List Int) :
         simp only [lookupCheckedList19, hAt, hRest, Option.some.injEq] at h
         subst h
         obtain ⟨hBounds, hMap⟩ := lookupCheckedList19_sound xs rest tailVs hRest
-        have hIdxLt : idx < xs.length := by
-          revert idx
-          induction xs with
-          | nil =>
-            intro idx hNone
-            cases idx <;> cases hNone
-          | cons _ tl ih =>
-            intro idx hSome
-            cases idx with
-            | zero =>
-              simp only [List.length_cons]
-              omega
-            | succ idx' =>
-              simp only [List.length_cons]
-              have hSub := ih idx' hSome
-              omega
+        have hIdxLt : idx < xs.length := getElem?_some_lt_length xs idx val hAt
         refine ⟨?_, ?_⟩
         · intro j hj
           rcases List.mem_cons.mp hj with hEq | hInRest
@@ -376,7 +372,7 @@ private theorem lookupCheckedList19_sound (xs : List Int) :
             exact hIdxLt
           · exact hBounds j hInRest
         · rw [List.map_cons, hAt]
-          dsimp only
+          change val :: rest.map (fun idx => (xs[idx]?).getD 0) = val :: tailVs
           rw [hMap]
 
 private theorem evalOpStrict19_eq_evalMultiOp19 (inputs : List Int) (op : MultiOp19)
@@ -411,6 +407,7 @@ private theorem evalOpStrict19_eq_evalMultiOp19 (inputs : List Int) (op : MultiO
         simp [evalMultiOp19, hEq, hStrict]
   | elemMul scaleDiv =>
     unfold evalOpStrict19 at hStrict
+    dsimp only at hStrict
     by_cases hZero : scaleDiv = 0
     · rw [if_pos hZero] at hStrict
       cases hStrict
@@ -422,11 +419,7 @@ private theorem evalOpStrict19_eq_evalMultiOp19 (inputs : List Int) (op : MultiO
         | nil => cases hStrict
         | cons y tail2 =>
           cases tail2 with
-          | nil =>
-            dsimp only at hStrict
-            injection hStrict with hEq
-            rw [← hEq]
-            rfl
+          | nil => exact Option.some.inj hStrict
           | cons _ _ => cases hStrict
   | layerNorm scaleDiv epsFloor gamma beta =>
     unfold evalOpStrict19 at hStrict
@@ -442,14 +435,11 @@ private theorem evalOpStrict19_eq_evalMultiOp19 (inputs : List Int) (op : MultiO
         | nil => cases hStrict
         | cons d0 tail2 =>
           cases tail2 with
-          | nil =>
-            dsimp only at hStrict
-            injection hStrict with hEq
-            rw [← hEq]
-            rfl
+          | nil => exact Option.some.inj hStrict
           | cons _ _ => cases hStrict
   | pwlUnary scaleDiv bias knots =>
     unfold evalOpStrict19 at hStrict
+    dsimp only at hStrict
     by_cases hZero : scaleDiv = 0
     · rw [if_pos hZero] at hStrict
       cases hStrict
@@ -458,11 +448,7 @@ private theorem evalOpStrict19_eq_evalMultiOp19 (inputs : List Int) (op : MultiO
       | nil => cases hStrict
       | cons x tail1 =>
         cases tail1 with
-        | nil =>
-          dsimp only at hStrict
-          injection hStrict with hEq
-          rw [← hEq]
-          rfl
+        | nil => exact Option.some.inj hStrict
         | cons _ _ => cases hStrict
   | residualAdd =>
     cases pVals with
@@ -1969,7 +1955,6 @@ private theorem evalMultiLoop19_lockstep_activeCone
             subst hbTrue
             obtain ⟨hG2Same, hParents⟩ := hRemSpec 0 n1 rfl rfl
             have hNodeEq : n2 = n1 := Option.some.inj hG2Same
-            subst hNodeEq
             have hPValsEq :
                 List.map (fun p => (acc1[p]?).getD 0) n1.parents =
                 List.map (fun p => (acc2[p]?).getD 0) n1.parents := by
@@ -1986,7 +1971,9 @@ private theorem evalMultiLoop19_lockstep_activeCone
               exact getElem?_append_at_local acc1 _
             have hAt2 : acc2Next[maskDone.length]? =
                 some (evalMultiOp19 inputs n1.op (List.map (fun p => (acc2[p]?).getD 0) n1.parents)) := by
-              unfold acc2Next evalMultiStep19
+              change (evalMultiStep19 inputs acc2 n2)[maskDone.length]? = _
+              rw [hNodeEq]
+              unfold evalMultiStep19
               dsimp only
               rw [← hAcc2]
               exact getElem?_append_at_local acc2 _
@@ -2014,22 +2001,7 @@ private theorem evalMulti19_activeCone_eq
     ∀ (v : Nat), activeMask[v]? = some true →
       (evalMulti19 g1 inputs)[v]? = (evalMulti19 g2 inputs)[v]? := by
   intro v hActV
-  have hvLt : v < activeMask.length := by
-    revert v
-    induction activeMask with
-    | nil =>
-      intro v h
-      cases v <;> cases h
-    | cons _ tl ih =>
-      intro v h
-      cases v with
-      | zero =>
-        simp only [List.length_cons]
-        omega
-      | succ v' =>
-        simp only [List.length_cons]
-        have hSub := ih v' h
-        omega
+  have hvLt : v < activeMask.length := getElem?_some_lt_length activeMask v true hActV
   exact evalMultiLoop19_lockstep_activeCone inputs activeMask activeMask [] g1 g2 [] []
     rfl hCone.1 hCone.2.1 rfl rfl (fun i hi => by simp at hi)
     (fun j node hM hG1 => by
@@ -2101,7 +2073,6 @@ theorem activeConeReplayInvariance {f : Origin.Image}
     intro s
     unfold chooseActionFromState19 evalRepState19
     rw [hHeadsStateInv s]
-    rfl
   have hRunInv : ∀ (w : World19 f) (t : Nat),
       runState19 m w t = runState19 mPerturbed w t := by
     intro w t
@@ -2674,7 +2645,7 @@ theorem malformedDAGNeverPrimarySuccess19 {f : Origin.Image}
       mode := .primary, phase := { id := 1, rank := 2, isTerminal := false } })) with
   | escalateHumanHold checklist code =>
     dsimp only
-    cases specPermitsHold w <;> (dsimp only; intro h; cases h)
+    cases specPermitsHold w <;> (intro h; cases h)
   | proceedDetermined _ _ =>
     dsimp only
     rw [hBadDAG]
@@ -2873,8 +2844,9 @@ theorem pipeline12PostToPreChain19 {f : Origin.Image}
         by_cases hCheck : m.terminalChecker19 s0.1 sPrim formalCand = true
         · rw [if_pos hCheck]
           have hStep : GuardedTransition19 s0 (.phaseAdvance none none) sPrim := by
-            refine ⟨rfl, rfl, rfl, fun h => by cases h, ?_⟩
-            exact ⟨Nat.le_refl _, by dsimp only [s0, sPrim]; omega, Nat.zero_le _⟩
+            refine ⟨rfl, rfl, rfl, ?_, ?_⟩
+            · intro h; cases h
+            · exact ⟨Nat.le_refl _, by dsimp only [s0, sPrim]; omega, Nat.zero_le _⟩
           refine ⟨.cons hStep (.nil sPrim), rfl, ?_, ?_, ?_, ?_⟩
           · intro _
             exact ⟨rfl, formalCand, rfl, rfl, rfl, rfl, hCheck⟩
@@ -2953,8 +2925,9 @@ theorem pipeline12PostToPreChain19 {f : Origin.Image}
                    openObligations := [],
                    phase := { id := 10, rank := 0, isTerminal := true } })
         have hStep : GuardedTransition19 s0 (.phaseAdvance none none) sHold := by
-          refine ⟨rfl, rfl, rfl, fun h => by cases h, ?_⟩
-          exact ⟨Nat.le_refl _, by dsimp only [s0, sHold]; omega, Nat.zero_le _⟩
+          refine ⟨rfl, rfl, rfl, ?_, ?_⟩
+          · intro h; cases h
+          · exact ⟨Nat.le_refl _, by dsimp only [s0, sHold]; omega, Nat.zero_le _⟩
         refine ⟨.cons hStep (.nil sHold), rfl, ?_, ?_, ?_, ?_⟩
         · intro h; cases h
         · intro h; cases h

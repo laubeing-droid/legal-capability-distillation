@@ -1910,7 +1910,7 @@ theorem fieldName_safe_still_smuggles_gold (t : Nat) :
     · refine ⟨by decide, by decide, by decide, by decide,
               by decide, by decide, by decide, by decide, ?_⟩
       intro _ _
-      exact ⟨fun h => by cases h, fun h => by cases h⟩
+      dsimp only; constructor <;> (intro h; cases h)
     · cases hNil
   · intro w
     exact Closure18.framed semInt id (fun _ => rfl) (smuggledRawPacket19 w)
