@@ -81,7 +81,7 @@ theorem equivalent (r : Refines b p view) (m : M) :
         Rate.pick (fun j i => -score p j i) (view m) a xs := by
       induction xs with
       | nil => rfl
-      | cons i xs ih => simp only [Rate.pick,ih,values,score]
+      | cons i xs ih => simp only [Rate.pick,ih] <;> simp only [values,score]
     exact congrArg some (eq t)
 
 /- This finite-support interpreter branches only AFTER action selection.
