@@ -209,7 +209,14 @@ theorem impulse (es : List (I × Int)) (u : I → Int) (j : I)
       simp [miss,pulse,seed,Program.read,act,h]
     · have dif : j ≠ e.1 := Ne.symm h
       simp only [terms,wired,List.map_cons,List.sum_cons,later]
-      simp [pulse,seed,Program.read,act,h,dif,List.mem_cons]
+      by_cases present : j ∈ es.map Prod.fst
+      · have yes : j ∈ e.1 :: es.map Prod.fst := List.mem_cons.mpr (.inr present)
+        rw [if_pos present,if_pos yes]
+        simp [pulse,seed,Program.read,act,h]
+      · have no : j ∉ e.1 :: es.map Prod.fst :=
+          fun k => present ((List.mem_cons.mp k).resolve_left dif)
+        rw [if_neg present,if_neg no]
+        simp [pulse,seed,Program.read,act,h]
 
 def pre (d : Device I) (x : Bank I) :=
   d.bias + d.residual x + (terms true x (wired d.coeff d.samples.tests)).sum
