@@ -206,7 +206,7 @@ theorem observed (qs : Tickets.Points f) (init : Input f) (B E : Int) (ed : Cut.
   have t := verified.1.2
   simp only [Tickets.check,Bool.and_eq_true] at t
   have hd := t.1.1.2
-  have len : (data d a c j).length = c.rows.length := List.length_map
+  have len : (data d a c j).length = c.rows.length := by simp [data]
   rw [← len]
   apply upper
   intro z m
@@ -216,5 +216,108 @@ theorem observed (qs : Tickets.Points f) (init : Input f) (B E : Int) (ed : Cut.
   change iabs (Cut.score a (pos a u) j - Bridge.score d u j) ≤ a.c.noise
   rw [(Cut.realized d a c ed cutOK hd j (pos a u)).1]
   exact (h.2 j (Tickets.allHeads a hd j)).2
+
+-- Every strict sign column is realizable for the identity data matrix.
+-- This concerns an explicit sign table, not every optimization method.
+theorem patterns {I : Type} [DecidableEq I] (cols : List I) (tbl : List (I → Int))
+    (nd : cols.Nodup) (valid : ∀ w ∈ tbl, ∀ k ∈ cols, w k = 0 ∨ w k = 1)
+    (complete : ∀ w : I → Int, ∃ u ∈ tbl, ∀ i ∈ cols, u i = if 0 < w i then 1 else 0) :
+    2^cols.length ≤ tbl.length := by
+  let x : I → Int := fun _ => 1
+  let c : Prune.Spec I := ⟨[x],[],tbl,cols,(fun _ _ => none),0⟩
+  have mix : Prune.spliceOK c = true := by
+    simp only [Prune.spliceOK,c,List.mem_singleton,List.all_eq_true,
+      List.any_eq_true,decide_eq_true_eq]
+    intro y e v mv i _
+    subst y
+    obtain ⟨u,m,h⟩ := complete (fun j => if j = i then 1 else v j)
+    refine ⟨u,m,?_⟩
+    intro j hj
+    rw [h j hj]
+    by_cases e : j = i
+    · simp [e,x]
+    · simp only [if_neg e]
+      have r : v j = 0 ∨ v j = 1 := by
+        exact valid v mv j hj
+      split <;> omega
+  obtain ⟨v,m,h⟩ := complete (fun _ => -1)
+  exact Prune.editFloor c mix x (by simp [c]) v m nd (by
+    intro j hj
+    rw [h j hj]
+    simp [x])
+
+-- A per-summand second mask collapses the signed branch. This calculation
+-- does not apply to a shared mask constraint on the sum of the branches.
+def gate (b : Bool) (t : Int) := if b then t else 0
+def aligned (b : Bool) (t : Int) := if b then 0 ≤ t else t ≤ 0
+
+theorem column (first second pos : Bool) (t : Int)
+    (localSign : aligned first (if pos then t else -t))
+    (outer : aligned second (gate first t)) :
+    gate second (gate first t) = if pos then Controlled.relu t else 0 := by
+  cases first <;> cases second <;> cases pos <;>
+    simp [aligned,gate,Controlled.relu] at * <;> (first | omega | split <;> omega)
+
+structure Plane where
+  a : Int
+  b : Int
+  c : Int
+
+def oddNet (l : List Plane) (x y : Int) :=
+  Rate.total l (fun u => u.c * Controlled.relu (u.a*x + u.b*y))
+
+private theorem anti (x : Int) : Controlled.relu x - Controlled.relu (-x) = x := by
+  unfold Controlled.relu
+  split <;> split <;> omega
+
+theorem six (l : List Plane) :
+    oddNet l 1 0 - oddNet l (-1) 0 + oddNet l 0 1 - oddNet l 0 (-1) =
+      oddNet l 1 1 - oddNet l (-1) (-1) := by
+  induction l with
+  | nil => rfl
+  | cons u l ih =>
+    have n (a b : Int) : -a + -b = -(a+b) := by omega
+    simp only [oddNet,Rate.total,Int.mul_zero,Int.mul_one,Int.mul_neg,Int.add_zero,
+      Int.zero_add,n] at ih ⊢
+    have a := congrArg (fun z => u.c*z) (anti u.a)
+    have b := congrArg (fun z => u.c*z) (anti u.b)
+    have c := congrArg (fun z => u.c*z) (anti (u.a+u.b))
+    simp only [Int.mul_sub,Int.mul_add] at a b c
+    omega
+
+private theorem lower (a b c d e f s : Int) (h : a+b+c+d+e+f = s) :
+    s*s ≤ 6*(square a + square b + square c + square d + square e + square f) := by
+  have step (v : Int) : 12*(s*v) ≤ 36*square v + s*s := by
+    have t := nonneg (6*v-s)
+    unfold square at *
+    grind
+  have u := congrArg (fun z => s*z) h
+  simp only [Int.mul_add] at u
+  have i := step a
+  have j := step b
+  have k := step c
+  have m := step d
+  have n := step e
+  have p := step f
+  omega
+
+def penalty (l : List Plane) (s : Int) :=
+  square (s - oddNet l 1 0) + square (oddNet l (-1) 0) +
+  square (-oddNet l 0 1) + square (oddNet l 0 (-1)) +
+  square (oddNet l 1 1) + square (-oddNet l (-1) (-1))
+
+theorem maskGap (l : List Plane) (s : Int) (pos : 0 < s) : s*s < 8*penalty l s := by
+  have h := six l
+  have up : s*s ≤ 6*penalty l s := by
+    unfold penalty
+    apply lower
+    omega
+  have nz := Int.mul_pos pos pos
+  omega
+
+def deep (x y : Int) := Controlled.relu (Controlled.relu x - Controlled.relu y)
+
+theorem target : [deep 1 0, deep (-1) 0, deep 0 1, deep 0 (-1), deep 1 1, deep (-1) (-1)] =
+    [1,0,0,0,0,0] := by decide
 
 end Fitting

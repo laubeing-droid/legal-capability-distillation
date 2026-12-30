@@ -136,7 +136,7 @@ structure Guarantee (x : Input f) : Prop where
     iabs (score d x i - u) ≤ b.bias ∧
     iabs (Panel.value a (Panel.coordinate a c.k x) i - u) ≤ a.c.noise + b.bias
 
-theorem transfer {g : Panel.Registry f Y} {F E : Int} {x : State f Y}
+theorem transfer [DecidableEq J] {g : Panel.Registry f Y} {F E : Int} {x : State f Y}
     (hit : Panel.Hit d a c g F E x) (ok : check d a c b = true) :
     Guarantee d a c b x.1 := by
   simp only [check,Bool.and_eq_true,List.all_eq_true] at ok

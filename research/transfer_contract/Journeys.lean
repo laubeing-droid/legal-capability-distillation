@@ -78,7 +78,7 @@ theorem complete (h : Finite.Link f q) {n : Nat} {d : X → Prop} {x : X}
       List.mem_flatMap.mpr ⟨(o,y),(h.moves x i o y).mpr mv,
         List.mem_map.mpr ⟨(t,l,z),m,rfl⟩⟩⟩
 
-omit [DecidableEq I] [DecidableEq O] in
+omit [DecidableEq O] in
 theorem terminal {n : Nat} {d : X → Prop} {x : X}
     {t : History I O X} {u : X → Prop} {z : X} (path : Done q n d x t u z)
     {task : Interfaces.Task X K} (v : Verifier q task) (retain : conserved q task) (hx : d x) :

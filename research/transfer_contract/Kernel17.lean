@@ -137,17 +137,18 @@ def ready (r : Row f) (x : Ports f) :=
     decide (0 < r.floorVal ∧ r.floorVal ≤ a ∧ a < (2^r.width:Int) ∧
       -(2^r.width:Int) < u ∧ u < (2^r.width:Int))
 
-def issue (r : Row f) (x : Ports f) :=
+def emit (r : Row f) (x : Ports f) :=
   let v := run r x r.cols 0 0 0
-  if ready r x then
-    some (x r.residual + Binary.nearest r.width v.2.1 v.1, v.2.2 + 1)
-  else none
+  (x r.residual + Binary.nearest r.width v.2.1 v.1, v.2.2 + 1)
+
+def issue (r : Row f) (x : Ports f) :=
+  if ready r x then some (emit r x) else none
 
 theorem issued (r : Row f) (x : Ports f) (ok : ready r x = true) :
     issue r x = some (out r x,calls r) := by
   have h := ok
   simp only [ready,Bool.and_eq_true,decide_eq_true_eq] at h
-  simp only [issue,ok,if_true,streamed,Int.zero_add,Nat.zero_add,calls,out]
+  simp only [issue,ok,if_true,emit,streamed,Int.zero_add,Nat.zero_add,calls,out]
   rw [Binary.nearest_eq r.width _ _ ⟨Int.lt_of_lt_of_le h.2.1 h.2.2.1,h.2.2.2.1⟩
     h.2.2.2.2]
 
@@ -221,6 +222,43 @@ theorem distortion (r : Row f) (x y : Ports f) (F : Int)
   exact twoTerms (h r.residual) (Interval.ratio _ _ _ _ _ _ _
     hx.2.1 hx.2.2.1 hy.2.2.1 (numerator r x y F h (seen r.cols)) (Int.le_refl _))
 
+def apart (r : Row f) :=
+  decide (r.residual ≠ r.target) && r.cols.all fun c =>
+    decide (c.value ≠ r.target) &&
+    c.keys.all (fun e => decide (e.1 ≠ r.target ∧ e.2 ≠ r.target))
+
+-- The calibration target is reserved for the verifier. Altering that
+-- port alone, with all other addresses fixed, cannot change execution.
+theorem independent (r : Row f) (ok : apart r = true) (x y : Ports f)
+    (same : ∀ i, i ≠ r.target → x i = y i) :
+    emit r x = emit r y := by
+  simp only [apart,Bool.and_eq_true,List.all_eq_true,decide_eq_true_eq] at ok
+  have eq : ∀ l : List (Reg f × Reg f),
+      (∀ e ∈ l, e.1 ≠ r.target ∧ e.2 ≠ r.target) → dot x l = dot y l := by
+    intro l
+    induction l with
+    | nil => intro _; rfl
+    | cons e l ih =>
+      obtain ⟨q,k⟩ := e
+      intro h
+      have z := h (q,k) (List.mem_cons_self)
+      rw [dot,dot,same q z.1,same k z.2,ih (fun i m => h i (List.mem_cons_of_mem _ m))]
+  have trace : ∀ (l : List (Column f)) (u v : Int) (n : Nat),
+      (∀ c ∈ l, c ∈ r.cols) → run r x l u v n = run r y l u v n := by
+    intro l
+    induction l with
+    | nil => intros; rfl
+    | cons c l ih =>
+      intro u v n sub
+      have good := ok.2 c (sub c List.mem_cons_self)
+      have addr : mass r x c = mass r y c := by
+        simp only [mass,address,eq c.keys good.2]
+      have rest := fun (a b : Int) (j : Nat) => ih a b j (fun i m => sub i (List.mem_cons_of_mem _ m))
+      rw [run,run,addr,same c.value good.1]
+      split <;> exact rest _ _ _
+  unfold emit
+  rw [trace r.cols 0 0 0 (fun _ m => m),same r.residual ok.1]
+
 -- Only the reference row is compared with the target projection.
 -- The changed computation inherits the bound by composition.
 def test (r : Row f) (x y : Ports f) (F : Int) (p : Limit) :=
@@ -229,7 +267,7 @@ def test (r : Row f) (x y : Ports f) (F : Int) (p : Limit) :=
 
 def check (d : Rig f J) (chart : Window.Chart f) (r : Row f) (F : Int) (p : Limit) :=
   decide (fits r p ∧ 0 < r.divisor ∧ r.divisor < (2^r.width:Int) ∧
-    (r.table.map Prod.fst).Nodup ∧ peak r < 2^r.width) &&
+    (r.table.map Prod.fst).Nodup ∧ peak r < 2^r.width ∧ apart r = true) &&
     r.table.all (fun pair => span r.width pair.1 && span r.width pair.2) &&
     r.cols.all (fun c => span r.width c.bias) &&
     chart.rows.all (fun z => test r (score d z) (ideal d z) F p)
@@ -237,12 +275,13 @@ def check (d : Rig f J) (chart : Window.Chart f) (r : Row f) (F : Int) (p : Limi
 structure Cert (d : Rig f J) (r : Row f) (F : Int) (p : Limit) (z : Input f) : Prop where
   resources : fits r p
   scale : 0 < r.divisor
+  disjoint : apart r = true
   lane : issue r (score d z) = some (out r (score d z),calls r)
   reference : issue r (ideal d z) = some (out r (ideal d z),calls r)
   both : iabs (out r (score d z) - out r (ideal d z)) ≤ radius r (score d z) (ideal d z) F
   bound : iabs (out r (score d z) - score d z r.target) ≤ p.error
 
-theorem verify (d : Rig f J) (chart : Window.Chart f) (r : Row f) (F : Int) (p : Limit)
+theorem verify [DecidableEq J] (d : Rig f J) (chart : Window.Chart f) (r : Row f) (F : Int) (p : Limit)
     {a : Slice f} {g : Panel.Registry f Y} {E : Int} {y : State f Y}
     (ok : check d chart r F p = true) (hit : Panel.Hit d a chart g F E y) :
     Cert d r F p y.1 := by
@@ -260,7 +299,7 @@ theorem verify (d : Rig f J) (chart : Window.Chart f) (r : Row f) (F : Int) (p :
   have input : ∀ i, iabs (score d y.1 i - ideal d y.1 i) ≤ F :=
     fun i => (hit.result i).1.2.1
   have e := distortion r _ _ F input value.1.1 value.1.2
-  refine ⟨ok.1.1.1.1,ok.1.1.1.2.1,issued r _ value.1.1,issued r _ value.1.2,e,?_⟩
+  refine ⟨ok.1.1.1.1,ok.1.1.1.2.1,ok.1.1.1.2.2.2.2.2,issued r _ value.1.1,issued r _ value.1.2,e,?_⟩
   have tail := input r.target
   rw [iabs_sub_comm] at tail
   exact Int.le_trans (distillation_pointwise_triangle _ _ _ _ _
@@ -270,5 +309,56 @@ theorem point (d : Rig f J) (r : Row f) (F : Int) (p : Limit) {z : Input f}
     (h : Cert d r F p z) {x budget : Int} (near : iabs (score d z r.target - x) ≤ budget) :
     iabs (out r (score d z) - x) ≤ p.error + budget :=
   distillation_pointwise_triangle _ _ _ _ _ h.bound near
+
+
+def binaryDot (x : Ports f) (w : Nat) : List (Reg f × Reg f) → Int
+  | [] => 0
+  | (q,k)::l => Binary.mul w (x q) (x k) + binaryDot x w l
+
+theorem scaledDot (r : Row f) (x : Ports f) (c : Column f)
+    (scale : 0 < r.divisor ∧ r.divisor < (2^r.width:Int))
+    (ok : dotOK x r.width c.keys = true) :
+    Binary.nearest r.width r.divisor (binaryDot x r.width c.keys) + c.bias =
+      address r x c := by
+  have eq : ∀ l, dotOK x r.width l = true →
+      binaryDot x r.width l = dot x l ∧ span r.width (dot x l) = true := by
+    intro l
+    induction l with
+    | nil =>
+      intro _
+      have pos := Int.lt_trans scale.1 scale.2
+      simp only [binaryDot,dot,span,decide_eq_true_eq]
+      omega
+    | cons e l ih =>
+      obtain ⟨q,k⟩ := e
+      intro testOK
+      simp only [dotOK,Bool.and_eq_true] at testOK
+      refine ⟨?_,testOK.1.2⟩
+      rw [binaryDot,dot,
+        Binary.mul_eq _ _ _ (of_decide_eq_true testOK.1.1.1.1)
+          (of_decide_eq_true testOK.1.1.1.2),(ih testOK.2).1]
+  obtain ⟨same,range⟩ := eq _ ok
+  rw [same,Binary.nearest_eq _ _ _ scale (of_decide_eq_true range),address]
+
+-- A fixed streamed schedule with cold initialization and no data-port
+-- reuse between rows. Only frozen layout reads can be amortized.
+def resident (r : Row f) (n : Nat) := assets r + n*((calls r + 1)*word r)
+
+theorem reuse (r : Row f) (n : Nat) :
+    (n+1)*traffic r = resident r (n+1) + n*assets r := by
+  unfold resident traffic
+  rw [Nat.mul_add,Nat.succ_mul n (assets r)]
+  omega
+
+theorem issuedTraffic (r : Row f) (x : Ports f) (n : Nat) (v : Int)
+    (ok : issue r x = some (v,n)) :
+    assets r + (n+1)*word r = traffic r := by
+  cases h : ready r x with
+  | false => simp [issue,h] at ok
+  | true =>
+    rw [issued _ _ h] at ok
+    have he := congrArg Prod.snd (Option.some.inj ok)
+    change calls r = n at he
+    rw [← he,traffic]
 
 end Kernel17
