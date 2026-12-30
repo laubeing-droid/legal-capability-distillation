@@ -1,0 +1,134 @@
+[
+  {
+    "commit": "9e72630ca74beb81241a1cb682a1300a06dcb4a8",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52708626614/job/163125070800",
+    "compiler": [
+      {
+        "title": "Lean Window",
+        "message": "Window.lean:111:58: error: Application type mismatch: The argument\n  e\nhas type\n  z.val = trim c.k x.fst.val\nbut is expected to have type\n  z.val = x.fst.val\nin the application\n  congrArg Packet.raw e"
+      }
+    ]
+  },
+  {
+    "commit": "77deb51472e29685d9e9c40915d2d36d2f2f1196",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52708890602/job/163125945882",
+    "compiler": [
+      {
+        "title": "Lean Price",
+        "message": "Price.lean:179:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  DecidableEq I\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\nPrice.lean:182:58: error: Invalid projection: Type of\n  p\nis not known; cannot resolve projection `1`\nPrice.lean:182:63: error: Invalid projection: Type of\n  p\nis not known; cannot resolve projection `2`\nPrice.lean:206:5: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  DecidableEq I\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\nPrice.lean:209:9: error: unsolved goals\ncase zero\nX M I O : Type\nb : Interpreter.Machine M I O\nenv : Interpreter.Env X I O\nfan : Nat\nbound : ∀ (x : X) (i : I), (env x i).length ≤ fan\ns : M\nx : X\n⊢ sorry () ≤ 1\nPrice.lean:211:15: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  DecidableEq I\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\nPrice.lean:212:4: error: Invalid alternative name `none`: Expected `zero` or `succ`\nPrice.lean:215:4: error: Invalid alternative name `some`: Expected `zero` or `succ`\nPrice.lean:211:4: error: Alternative `zero` has not been provided\nPrice.lean:211:4: error: Alternative `succ` has not been provided\nPrice.lean:209:35: warning: declaration uses `sorry`\nPrice.lean:209:35: warning: declaration uses `sorry`\nPrice.lean:209:18: warning: This simp argument is unused:\n  Interpreter.walk\n\nHint: Omit it from the simp argument list.\n  simp [̵I̵n̵t̵e̵r̵p̵r̵e̵t̵e̵r̵.̵w̵a̵l̵k̵,̵v̵i̵s̵i̵t̵s̵,̵n̵o̵d̵e̵s̵]̵[̲v̲i̲s̲i̲t̲s̲,̲ ̲n̲o̲d̲e̲s̲]̲\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`"
+      }
+    ]
+  },
+  {
+    "commit": "07ab49c9ffb94dc10a5d6851dd07d25ab3ccbb5a",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52709876546/job/163129208518",
+    "compiler": [
+      {
+        "title": "Lean Prune",
+        "message": "Prune.lean:52:6: error: unsolved goals\ncase pos\nI : Type\ninst✝ : DecidableEq I\nc : Spec I\nx : I → Int\nhx : x ∈ c.rows\nv : I → Int\nhv : v ∈ c.edits\nmix :\n  ∀ (x : I → Int),\n    x ∈ c.rows →\n      ∀ (x_1 : I → Int),\n        x_1 ∈ c.edits →\n          ∀ (x_2 : I),\n            x_2 ∈ c.ports →\n              ∃ x_3, x_3 ∈ c.edits ∧ ∀ (x_4 : I), x_4 ∈ c.ports → x_3 x_4 = if x_4 = x_2 then x x_4 else x_1 x_4\ni : I\nrest : List I\nu : I → Int\nhu : u ∈ c.edits\nprev : ∀ (j : I), j ∈ c.ports → u j = if j ∈ rest then x j else v j\nh : i ∈ c.ports\nw : I → Int\nhw : w ∈ c.edits\neq : ∀ (x_1 : I), x_1 ∈ c.ports → w x_1 = if x_1 = i then x x_1 else u x_1\nj : I\nhj : j ∈ c.ports\ne : j = i\n⊢ w i = x i\nPrune.lean:52:14: warning: This simp argument is unused:\n  eq j hj\n\nHint: Omit it from the simp argument list.\n  simp [eq̵ ̵j̵ ̵h̵j̵,̵e̵]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`"
+      },
+      {
+        "title": "Lean Panel",
+        "message": "Panel.lean:36:34: error: unsolved goals\nf : Origin.Image\na : Slice f\nk : Nat\nz x : Input f\ne : z.val = Window.trim k x.val\n⊢ (match (Window.trim k x.val).seen with\n    | [] => ((Window.trim k x.val).raw[0]?.getD 0).toNat\n    | l => digits (2 ^ a.coordinate) l) =\n    have pkt := Window.trim k x.val;\n    match pkt.seen with\n    | [] => (pkt.raw[0]?.getD 0).toNat\n    | l => digits (2 ^ a.coordinate) l\nPanel.lean:81:23: error: Application type mismatch: The argument\n  List.length_filter_le\nhas type\n  ∀ (p : ?m.39 → Bool) (l : List ?m.39), (List.filter p l).length ≤ l.length\nbut is expected to have type\n  (List.filter (fun a => decide ((Flow.obs q).legal s a)) (q.options s)).length ≤ ?m.37\nin the application\n  Nat.le_trans List.length_filter_le\nPanel.lean:106:13: error(lean.unknownIdentifier): Unknown constant `Bool.and_eq_true.mpr`\nPanel.lean:107:10: error: No goals to be solved\nPanel.lean:113:30: error(lean.unknownIdentifier): Unknown constant `Bool.and_eq_true.mp`\nPanel.lean:115:18: error(lean.unknownIdentifier): Unknown constant `Bool.and_eq_true.mp`\nPanel.lean:115:9: error: Tactic `rcases` failed: `x✝ : ?m.195` is not an inductive datatype"
+      }
+    ]
+  },
+  {
+    "commit": "ea29b94bea75710078a4ee9951f92739beabb407",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52709936839/job/163129405198",
+    "compiler": [
+      {
+        "title": "Lean Capacity16",
+        "message": "Capacity16.lean:151:21: error(lean.unknownIdentifier): Unknown constant `Bool.and_eq_true.mp`"
+      },
+      {
+        "title": "Lean Prune",
+        "message": "Prune.lean:52:6: error: unsolved goals\ncase pos\nI : Type\ninst✝ : DecidableEq I\nc : Spec I\nx : I → Int\nhx : x ∈ c.rows\nv : I → Int\nhv : v ∈ c.edits\nmix :\n  ∀ (x : I → Int),\n    x ∈ c.rows →\n      ∀ (x_1 : I → Int),\n        x_1 ∈ c.edits →\n          ∀ (x_2 : I),\n            x_2 ∈ c.ports →\n              ∃ x_3, x_3 ∈ c.edits ∧ ∀ (x_4 : I), x_4 ∈ c.ports → x_3 x_4 = if x_4 = x_2 then x x_4 else x_1 x_4\ni : I\nrest : List I\nu : I → Int\nhu : u ∈ c.edits\nprev : ∀ (j : I), j ∈ c.ports → u j = if j ∈ rest then x j else v j\nh : i ∈ c.ports\nw : I → Int\nhw : w ∈ c.edits\neq : ∀ (x_1 : I), x_1 ∈ c.ports → w x_1 = if x_1 = i then x x_1 else u x_1\nj : I\nhj : j ∈ c.ports\ne : j = i\n⊢ w i = x i\nPrune.lean:52:14: warning: This simp argument is unused:\n  eq j hj\n\nHint: Omit it from the simp argument list.\n  simp [eq̵ ̵j̵ ̵h̵j̵,̵e̵]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`"
+      },
+      {
+        "title": "Lean Panel",
+        "message": "Panel.lean:36:34: error: unsolved goals\nf : Origin.Image\na : Slice f\nk : Nat\nz x : Input f\ne : z.val = Window.trim k x.val\n⊢ (match (Window.trim k x.val).seen with\n    | [] => ((Window.trim k x.val).raw[0]?.getD 0).toNat\n    | l => digits (2 ^ a.coordinate) l) =\n    have pkt := Window.trim k x.val;\n    match pkt.seen with\n    | [] => (pkt.raw[0]?.getD 0).toNat\n    | l => digits (2 ^ a.coordinate) l\nPanel.lean:81:23: error: Application type mismatch: The argument\n  List.length_filter_le\nhas type\n  ∀ (p : ?m.39 → Bool) (l : List ?m.39), (List.filter p l).length ≤ l.length\nbut is expected to have type\n  (List.filter (fun a => decide ((Flow.obs q).legal s a)) (q.options s)).length ≤ ?m.37\nin the application\n  Nat.le_trans List.length_filter_le\nPanel.lean:106:13: error(lean.unknownIdentifier): Unknown constant `Bool.and_eq_true.mpr`\nPanel.lean:107:10: error: No goals to be solved\nPanel.lean:113:30: error(lean.unknownIdentifier): Unknown constant `Bool.and_eq_true.mp`\nPanel.lean:115:18: error(lean.unknownIdentifier): Unknown constant `Bool.and_eq_true.mp`\nPanel.lean:115:9: error: Tactic `rcases` failed: `x✝ : ?m.195` is not an inductive datatype"
+      }
+    ]
+  },
+  {
+    "commit": "91d28039491db30f212f5f8aa52d6f569ca1854e",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52710158178/job/163130125359",
+    "compiler": [
+      {
+        "title": "Lean Align",
+        "message": "Align.lean:1:0: error: unknown module prefix 'Panel'\n\nNo directory 'Panel' or file 'Panel.olean' in the search path entries:\n/tmp/tmp.vQhQcFSFjv\n/home/runner/work/_temp/lean-4.30.0-linux/lib/lean"
+      },
+      {
+        "title": "Lean Panel",
+        "message": "Panel.lean:128:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  Decidable (Tariff.below (limit d x.fst i) d.ceiling)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+      }
+    ]
+  },
+  {
+    "commit": "8abebbc71569969111c257dcb1e8cae42ae2ff79",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52710760064/job/163132120827",
+    "compiler": [
+      {
+        "title": "Lean Invoice",
+        "message": "Invoice.lean:43:2: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  q ≥ 0\n  o ≥ 0\n  n ≥ 0\n  m ≥ 0\n  k ≥ 0\n  k - m ≥ 0\n  j ≥ 0\n  i ≥ 0\n  g ≥ 0\n  g - i - j ≥ 0\n  g - i - j - o + q ≤ -1\n  e ≥ 0\n  b ≥ 0\n  b - e ≥ 0\nwhere\n b := ↑N\n e := ↑l\n g := ↑(Price.work d a c.rows qs (List.map Prod.snd c.events) c.k N)\n i := ↑(Price.offline d a c.rows qs (List.map Prod.snd c.events) c.k N)\n j := ↑(l + 1) * ↑(Price.step d a c.rows qs (List.map Prod.snd c.events) c.k N)\n k := ↑N.succ * ↑(2 * rect a)\n m := ↑l.succ * ↑(2 * rect a)\n n := ↑(extra d a c qs p N)\n o := ↑(l + 1) * ↑(2 * rect a)\n q := ↑(N + 1) * ↑(2 * rect a)"
+      }
+    ]
+  },
+  {
+    "commit": "b029a19b6ced8bf26dfec440bc5d22dfece2fffa",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52711038220/job/163133036899",
+    "compiler": [
+      {
+        "title": "Lean Closure16",
+        "message": "Closure16.lean:1:0: error: unknown module prefix 'Attach'\n\nNo directory 'Attach' or file 'Attach.olean' in the search path entries:\n/tmp/tmp.OCA9vG4RU2\n/home/runner/work/_temp/lean-4.30.0-linux/lib/lean"
+      },
+      {
+        "title": "Lean Attach",
+        "message": "Attach.lean:13:2: error(lean.unknownIdentifier): Unknown identifier `pinned`"
+      }
+    ]
+  },
+  {
+    "commit": "e8cbd7bbb6349ee769059145ee3d6457feba4e73",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52711260358/job/163133796558",
+    "compiler": [
+      {
+        "title": "Lean Closure16",
+        "message": "Closure16.lean:1:0: error: unknown module prefix 'Replay'\n\nNo directory 'Replay' or file 'Replay.olean' in the search path entries:\n/tmp/tmp.Mj5nWoLukz\n/home/runner/work/_temp/lean-4.30.0-linux/lib/lean"
+      },
+      {
+        "title": "Lean Replay",
+        "message": "Replay.lean:51:20: error(lean.unknownIdentifier): Unknown identifier `w`\nReplay.lean:53:77: error(lean.unknownIdentifier): Unknown identifier `j`\nReplay.lean:54:17: error(lean.unknownIdentifier): Unknown identifier `j`"
+      }
+    ]
+  },
+  {
+    "commit": "c3a2096fd73b33f7f1ee466090f5579253213634",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52711646043/job/163135106494",
+    "compiler": [
+      {
+        "title": "Lean Closure16",
+        "message": "Closure16.lean:1:0: error: unknown module prefix 'Saving'\n\nNo directory 'Saving' or file 'Saving.olean' in the search path entries:\n/tmp/tmp.E1iHVVWpLK\n/home/runner/work/_temp/lean-4.30.0-linux/lib/lean"
+      },
+      {
+        "title": "Lean Saving",
+        "message": "Saving.lean:44:66: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  l.length * ?m.82 + ?m\nin the target expression\n  k * per + per + (List.map (fun l => (l + 1) * per) l).sum ≤ (l.length + 1) * ((maxLen + 1) * per)\n\ncase h.cons\nsetup per maxLen leaves k : Nat\nl : List Nat\nih :\n  (∀ (l_1 : Nat), l_1 ∈ l → l_1 ≤ maxLen) → (List.map (fun l => (l + 1) * per) l).sum ≤ l.length * ((maxLen + 1) * per)\ndepth : ∀ (l_1 : Nat), l_1 ∈ k :: l → l_1 ≤ maxLen\n⊢ k * per + per + (List.map (fun l => (l + 1) * per) l).sum ≤ (l.length + 1) * ((maxLen + 1) * per)"
+      }
+    ]
+  },
+  {
+    "commit": "dcb72683b5e906d0d4b5179d03804e13b0b06378",
+    "job": "https://github.com/laubeing-droid/legal-capability-distillation/actions/runs/52712568493/job/163138176477",
+    "compiler": [
+      {
+        "title": "Lean Closure16",
+        "message": "Closure16.lean:1:0: error: unknown module prefix 'Balance'\n\nNo directory 'Balance' or file 'Balance.olean' in the search path entries:\n/tmp/tmp.uVSso74A1W\n/home/runner/work/_temp/lean-4.30.0-linux/lib/lean"
+      },
+      {
+        "title": "Lean Balance",
+        "message": "Balance.lean:83:8: error(lean.unknownIdentifier): Unknown identifier `max_eq_right`"
+      }
+    ]
+  }
+]
