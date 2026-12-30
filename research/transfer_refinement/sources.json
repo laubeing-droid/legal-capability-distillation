@@ -1,0 +1,24 @@
+{
+  "model": "Qwen/Qwen3.5-0.8B",
+  "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "transformers_version_in_config": "4.57.0.dev0",
+  "metadata_sha256": {
+    "config.json": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+    "model.safetensors.index.json": "d8a08838a613b025eb7952ed9db11696213e57e76a375661ef5c12f9dd5dcf4e"
+  },
+  "index_counts": {
+    "model.language_model.": 320,
+    "model.visual.": 153,
+    "mtp.": 15
+  },
+  "implementation": "https://github.com/huggingface/transformers/tree/6ffbb07f93d9e44457450d1150136309b0dc966b/src/transformers",
+  "tag": "v5.7.0",
+  "implementation_sha256": {
+    "models/qwen3_5/modeling_qwen3_5.py": "eff35b5e7039ffdfa1c01ec30a58f50c4279a5ae6d2eb159eb23c64dd7c02422",
+    "models/qwen3_5/configuration_qwen3_5.py": "e2ca3e05c3f3e7ed2c4f452043bc33640c67a24799adb054ba24fab6badfbd8c",
+    "cache_utils.py": "a51d2cd525f4458941a20cb5b3b8a8d989d8ca5bcd451855a27bb41743fed586",
+    "masking_utils.py": "7fd2bf34f3abc87953a500c0d53e3e633e5efba10aebcc4dc11422e5769092dd"
+  },
+  "external_reading": "https://arxiv.org/html/2612.38982v1",
+  "html_sha256": "27aa80b0b7fd7494ea596508b1298e56b67199210324d67b2343a649b863b7d2"
+}
