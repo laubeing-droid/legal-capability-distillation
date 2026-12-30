@@ -46,6 +46,7 @@ def chain : (State f Y → Prop) → State f Y → Walk.Log f Y → Prop
   | s, x, (i,o,y)::l => Reach q s ∧ s x ∧ Claim d a chart book row limit F x.1 ∧
       q.rights x i ∧ q.transfer x i o y ∧ chain (next q s i o) y l
 
+omit [DecidableEq J] in
 theorem along (ok : ∀ s, Reach q s → ∀ x, s x → Claim d a chart book row limit F x.1)
     {n s x t u z} (path : Done q n s x t u z) (rs : Reach q s) (hx : s x) :
     chain d a chart book row limit F q s x t ∧ rerun q s (publicLog t) = u := by
