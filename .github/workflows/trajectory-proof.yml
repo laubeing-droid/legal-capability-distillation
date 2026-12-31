@@ -59,3 +59,6 @@ jobs:
       - name: Check R9 through R17 revisions, scope failures and joined kernel replay
         shell: bash
         run: bash research/trajectory_verification/r917.sh "$A_BUILD"
+      - name: Check R18 alternatives, authority, observations and full cost attribution
+        shell: bash
+        run: bash research/trajectory_verification/r18.sh "$A_BUILD"
