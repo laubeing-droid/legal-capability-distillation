@@ -38,4 +38,15 @@ jobs:
           echo "LCA=$lca" >> "$GITHUB_ENV"
       - name: Rebuild A from source and replay both closures with a fresh kernel
         shell: bash
-        run: bash research/trajectory_verification/frozen-a.sh
+        run: |
+          set -euo pipefail
+          log="$RUNNER_TEMP/frozen-a.log"
+          bash research/trajectory_verification/frozen-a.sh | tee "$log"
+          grep -Fx 'A_FROZEN_OUTPUTS_OK 1064 1120 1211' "$log"
+          test "$(grep -c '^Build directory ' "$log")" = 1
+          dir=$(sed -n 's/^Build directory //p' "$log")
+          test -d "$dir"
+          echo "A_BUILD=$dir" >> "$GITHUB_ENV"
+      - name: Compile reviewed handoff and replay the entire joined import graph
+        shell: bash
+        run: bash research/trajectory_verification/joined.sh "$A_BUILD"
