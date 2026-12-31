@@ -77,3 +77,6 @@ jobs:
       - name: Verify changing evidence, receipt reuse, elapsed events and full conditional path charges
         shell: bash
         run: bash research/trajectory_verification/chronicle.sh "$A_BUILD"
+      - name: Verify replica closure, dispatch, recovery, settlement and retained observation conditions
+        shell: bash
+        run: bash research/trajectory_verification/sharedrun.sh "$A_BUILD"
