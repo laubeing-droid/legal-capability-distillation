@@ -62,3 +62,6 @@ jobs:
       - name: Check R18 alternatives, authority, observations and full cost attribution
         shell: bash
         run: bash research/trajectory_verification/r18.sh "$A_BUILD"
+      - name: Check R19 through R21 timed updates, conflict cores and guarded alternatives
+        shell: bash
+        run: bash research/trajectory_verification/r1921.sh "$A_BUILD"
