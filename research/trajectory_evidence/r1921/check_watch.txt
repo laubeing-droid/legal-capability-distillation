@@ -1,0 +1,4 @@
+Watch snapshot pairs 104976 reconciled ticks 314928
+Reordered indexes (book pairs) 95 redundant wake entries 519696
+Wrong caches (snapshot pairs): old postings alone 62548 edits but omit key 1 3116
+Register reply pairs 36864 order-preserving streams 221184 both assent 6 exactly one assent 2292

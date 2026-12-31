@@ -1,0 +1,10 @@
+exhaustive m,n=0..4 m+n<=7 matrices 9427 ordered runs 133660
+matrices with multiple minimal cores 3447 different core sizes 1092
+consistent runs 29822 conflicts 103838 empty background 34
+returned core size 0..4 34 43616 57200 2988 0 larger than minimum 7920
+initial calls 133660 deletion calls 398043 all calls 531703
+keys in deletion calls 741836 all matrix cells 3805430
+positive n,m conflicts attaining n*m*m cells 3160
+fixture row IDs (0, 1) key 0 answers [0] keys 0+1 conflict cells 8
+fixture row IDs (0, 0, 1) key 0 answers [0, 0] keys 0+1 conflict cells 12
+diagonal fixture one order per m=0..12 exact m^3 cells incl. initial test
