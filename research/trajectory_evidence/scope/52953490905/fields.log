@@ -1,0 +1,12 @@
+2026-12-31T11:40:16.9325876Z Checking FieldGate
+2026-12-31T11:40:18.1884528Z 'FieldGate.exactFrame' depends on axioms: [propext, Quot.sound]
+2026-12-31T11:40:18.1885404Z 'FieldGate.completeLog' depends on axioms: [propext, Quot.sound]
+2026-12-31T11:40:18.1886027Z 'FieldGate.preserves' depends on axioms: [propext, Quot.sound]
+2026-12-31T11:40:18.1886675Z 'FieldGate.applied' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T11:40:18.1887417Z 'FieldGate.sealedRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T11:40:18.1888007Z 'FieldGate.everyPrefix' depends on axioms: [propext, Quot.sound]
+2026-12-31T11:40:18.1888466Z 'FieldGate.extraWrite' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T11:40:18.1889001Z A_FIELDS_AUDIT 2007 7 4517c6a8dabcb7c8dea94f139674d33a9ca093a0e0f766fad570d60e19d84098
+2026-12-31T11:40:18.1947496Z ReviewFields.out: OK
+2026-12-31T11:43:36.4174303Z replaying ReviewFields with --fresh
+2026-12-31T11:43:36.4243248Z A_FIELDS_FRESH_OK
