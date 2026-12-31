@@ -1,0 +1,5 @@
+# G → A provisional handoff, 2026-12-31
+
+Coordinator preserved 11 research artifacts at the current handoff point, based on `d356bbe8446b526dbf9839ac4f46c52cf271b9c1`. G is being redirected to theory exploration; A owns all formal verification, code repair, and CI. This snapshot is an **unverified draft** and does not represent an accepted proof, real task success, or resource saving. No workflow change or CI trigger is intended on this branch. Original A/G branches remain unchanged.
+
+Six Lean files and five equation notes are byte-preserved. Closure20 is a draft; corresponding Closure20 mathematics and final static audit are outstanding at this snapshot. The existing base proof corpus remains frozen. A should use the known module interfaces, reconcile static findings, verify each file and dependent theorem, record all remaining conditions and counterexamples, and only run the user-authorized A candidate workflow after independent review. See the public coordination issue #1 for task boundaries and updates. A later final G checkpoint may supplement this provisional snapshot; do not mistake it for the final G delivery.
