@@ -65,3 +65,6 @@ jobs:
       - name: Check R19 through R21 timed updates, conflict cores and guarded alternatives
         shell: bash
         run: bash research/trajectory_verification/r1921.sh "$A_BUILD"
+      - name: Check branching watch replay, dependencies, conflict repair and lawful information value
+        shell: bash
+        run: bash research/trajectory_verification/continuation.sh "$A_BUILD"
