@@ -1544,11 +1544,21 @@ private theorem runFallbackSteps19_invariants {f : Origin.Image} {TaskState : Ty
         obtain ⟨_hValid, hNextEq⟩ := processIncomingReceipt19_true_eq
           (fun st payload => applyObligationStepState19 st obRest aFb payload)
           s (sys.authExpiryOf sInit.1) env hChk
-        change checked.2 = applyObligationStepState19 s obRest aFb (w.receipts curT) at hNextEq
+        have hNextEq' :
+            (GroupF19.processIncomingReceipt19
+              (fun st payload => applyObligationStepState19 st obRest aFb payload)
+              s (sys.authExpiryOf sInit.1)
+              (mkStepIncomingReceipt19 sys s curT (w.receipts curT))).2 =
+            applyObligationStepState19 s obRest aFb (w.receipts curT) := hNextEq
+        have hPay :
+            (mkStepIncomingReceipt19 sys s curT (w.receipts curT)).payload = w.receipts curT := rfl
+        rw [hNextEq', hPay]
+        unfold addStepCost19 prependTraceEvent19
+        dsimp only
+        let sNext := applyObligationStepState19 s obRest aFb (w.receipts curT)
         obtain ⟨hGuardStep, hNextSt⟩ :=
           guarded_obligationStep_local19 hSt (sys.actionRegOf aFb) aFb (w.receipts curT)
-        rw [← hNextEq] at hGuardStep hNextSt
-        have hSub := ih checked.2 (spec.transition ts aFb (w.receipts curT))
+        have hSub := ih sNext (spec.transition ts aFb (w.receipts curT))
           (curT + 1) pubLogNext hNextSt hLenNext hAtNext
         rcases hSub with ⟨hSubTraj, hTerm, hMode, hNoPrim, hNoHold,
           hCurLe, hLogAt, hUnvSnd, hFbSnd, hAbSnd⟩
@@ -1580,6 +1590,133 @@ private theorem runFallbackSteps19_invariants {f : Origin.Image} {TaskState : Ty
         Nat.le_refl _, hAt, fun hUnv => False.elim (hUnv rfl), ?_, ?_⟩
       · intro hFb; cases hFb
       · intro _; rfl
+
+private def PrimaryRunInvariant19 {f : Origin.Image} {TaskState : Type}
+    (sys : BoundUnifiedSystem19 f TaskState)
+    (w : World19 f) (sInit s : State19 f) (curT : Nat)
+    (r : BoundCaseRun19 f) : Prop :=
+  GroupF19.ValidTrajectory19 s r.record.traceEvents r.record.terminalState ∧
+  r.record.terminalState.2.phase.isTerminal = true ∧
+  r.record.outcome ≠ .lawfulHoldOrReview ∧
+  curT ≤ r.receiptsConsumed ∧
+  (∀ k, k < r.executedLog.length → (r.executedLog[k]?).map Prod.snd = some (w.receipts k)) ∧
+  (r.unverifiedDispatches ≠ [] →
+    r.record.outcome = .faultOrBudgetAbort ∧
+    r.record.releasedArtifact = none ∧
+    r.record.workChecklist ≠ [] ∧
+    r.record.terminalState.2.openObligations ≠ [] ∧
+    ∀ entry ∈ r.unverifiedDispatches, (entry.2.1, entry.2.2) ∈ r.executedLog) ∧
+  (r.record.outcome = .primarySuccess →
+    r.record.terminalState.2.mode = .primary ∧
+    ∃ art, r.record.releasedArtifact = some art ∧
+      derivedTerminalAccept19 sys sInit r.record.terminalState r.executedLog art = true) ∧
+  (r.record.outcome = .fallbackSuccess →
+    r.record.terminalState.2.mode = .fallback ∧
+    ∃ art, r.record.releasedArtifact = some art ∧
+      derivedTerminalAccept19 sys sInit r.record.terminalState r.executedLog art = true) ∧
+  (r.record.outcome = .faultOrBudgetAbort →
+    r.record.releasedArtifact = none)
+
+private theorem latchPreDispatchFallback19_invariants {f : Origin.Image} {TaskState : Type}
+    (sys : BoundUnifiedSystem19 f TaskState)
+    (w : World19 f) (sInit s : State19 f)
+    (stepCost : CostVec19) (rc : Nat) (remObls : List Nat)
+    (ts : TaskState) (curT : Nat) (pubLog : List (Nat × Int))
+    (hSt : NonTermExecState19 sInit s remObls .primary)
+    (hLen : pubLog.length = curT)
+    (hAt : ∀ k, k < pubLog.length → (pubLog[k]?).map Prod.snd = some (w.receipts k)) :
+    PrimaryRunInvariant19 sys w sInit s curT
+      (addStepCost19 stepCost
+        (latchPreDispatchFallback19 sys w sInit rc remObls s ts curT pubLog)) := by
+  unfold PrimaryRunInvariant19 addStepCost19 latchPreDispatchFallback19 prependTraceEvent19
+  dsimp only
+  obtain ⟨hSw, hFbSt⟩ := guarded_fallbackSwitch_local19 hSt rc
+  have hSub := runFallbackSteps19_invariants sys w sInit remObls
+    (latchFallbackState19 s) ts curT pubLog hFbSt hLen hAt
+  rcases hSub with ⟨hSubTraj, hTerm, hMode, hNoPrim, hNoHold,
+    hCurLe, hLogAt, hUnvSnd, hFbSnd, hAbSnd⟩
+  refine ⟨.cons hSw hSubTraj, hTerm, hNoHold, hCurLe, hLogAt, hUnvSnd, ?_, ?_, hAbSnd⟩
+  · intro hPr; exact False.elim (hNoPrim hPr)
+  · intro hFb; exact ⟨hMode, hFbSnd hFb⟩
+
+private theorem latchPostReceiptFaultFallback19_invariants {f : Origin.Image} {TaskState : Type}
+    (sys : BoundUnifiedSystem19 f TaskState)
+    (w : World19 f) (sInit s : State19 f)
+    (ob : Nat) (obRest : List Nat) (aCand : Nat) (rcpt : Int)
+    (tsNext : TaskState) (curT : Nat) (pubLogNext : List (Nat × Int))
+    (hSt : NonTermExecState19 sInit s (ob :: obRest) .primary)
+    (hLenNext : pubLogNext.length = curT + 1)
+    (hAtNext : ∀ k, k < pubLogNext.length → (pubLogNext[k]?).map Prod.snd = some (w.receipts k)) :
+    PrimaryRunInvariant19 sys w sInit s curT
+      (addStepCost19 sys.primarySingleStepFullUB19
+        (prependTraceEvent19 (.obligationStep (sys.actionRegOf aCand) rcpt)
+          (latchPostReceiptFaultFallback19 sys w sInit 7 obRest
+            (applyObligationStepState19 s obRest aCand rcpt)
+            tsNext (curT + 1) pubLogNext))) := by
+  let sNext := applyObligationStepState19 s obRest aCand rcpt
+  obtain ⟨hGuardStep, hNextSt⟩ :=
+    guarded_obligationStep_local19 hSt (sys.actionRegOf aCand) aCand rcpt
+  unfold latchPostReceiptFaultFallback19
+  by_cases hRepPos : 0 < sNext.2.repairRemaining
+  · rw [if_pos hRepPos]
+    unfold PrimaryRunInvariant19 addStepCost19 prependTraceEvent19
+    dsimp only
+    obtain ⟨hRepGuard, hRepSt⟩ := guarded_internalRepair_local19 hNextSt hRepPos 7
+    obtain ⟨hSwGuard, hFbSt⟩ := guarded_fallbackSwitch_local19 hRepSt 7
+    have hSub := runFallbackSteps19_invariants sys w sInit obRest
+      (latchFallbackState19 (consumeRepairBudgetState19 sNext))
+      tsNext (curT + 1) pubLogNext hFbSt hLenNext hAtNext
+    rcases hSub with ⟨hSubTraj, hTerm, hMode, hNoPrim, hNoHold,
+      hCurLe, hLogAt, hUnvSnd, hFbSnd, hAbSnd⟩
+    refine ⟨.cons hGuardStep (.cons hRepGuard (.cons hSwGuard hSubTraj)),
+      hTerm, hNoHold, by omega, hLogAt, hUnvSnd, ?_, ?_, hAbSnd⟩
+    · intro hPr; exact False.elim (hNoPrim hPr)
+    · intro hFb; exact ⟨hMode, hFbSnd hFb⟩
+  · rw [if_neg hRepPos]
+    unfold PrimaryRunInvariant19 addStepCost19 prependTraceEvent19
+    dsimp only
+    obtain ⟨hSwGuard, hFbSt⟩ := guarded_fallbackSwitch_local19 hNextSt 7
+    have hSub := runFallbackSteps19_invariants sys w sInit obRest
+      (latchFallbackState19 sNext)
+      tsNext (curT + 1) pubLogNext hFbSt hLenNext hAtNext
+    rcases hSub with ⟨hSubTraj, hTerm, hMode, hNoPrim, hNoHold,
+      hCurLe, hLogAt, hUnvSnd, hFbSnd, hAbSnd⟩
+    refine ⟨.cons hGuardStep (.cons hSwGuard hSubTraj),
+      hTerm, hNoHold, by omega, hLogAt, hUnvSnd, ?_, ?_, hAbSnd⟩
+    · intro hPr; exact False.elim (hNoPrim hPr)
+    · intro hFb; exact ⟨hMode, hFbSnd hFb⟩
+
+private theorem postDispatchPrimaryHalt19_invariants {f : Origin.Image} {TaskState : Type}
+    (sys : BoundUnifiedSystem19 f TaskState)
+    (w : World19 f) (sInit s : State19 f)
+    (ob : Nat) (obRest : List Nat) (aCand : Nat)
+    (curT : Nat) (pubLog : List (Nat × Int))
+    (hSt : NonTermExecState19 sInit s (ob :: obRest) .primary)
+    (hAtNext : ∀ k, k < (pubLog ++ [(aCand, w.receipts curT)]).length →
+      ((pubLog ++ [(aCand, w.receipts curT)])[k]?).map Prod.snd = some (w.receipts k)) :
+    PrimaryRunInvariant19 sys w sInit s curT
+      (prependTraceEvent19 (.fallbackSwitch 6)
+        (mkPostDispatchBindingHalt19 sys (latchFallbackState19 s) (ob :: obRest)
+          sys.primarySingleStepFullUB19 curT aCand (w.receipts curT) pubLog)) := by
+  have hOblEq : s.2.openObligations = ob :: obRest := hSt.2.2.2.2.2.2.2.1
+  obtain ⟨hSw, hFbSt⟩ := guarded_fallbackSwitch_local19 hSt 6
+  obtain ⟨hAbTraj, hTerm⟩ :=
+    guarded_postDispatchBindingHalt_local19 hFbSt (sys.actionRegOf aCand) aCand
+      (w.receipts curT) (ob :: obRest)
+  unfold PrimaryRunInvariant19 prependTraceEvent19 mkPostDispatchBindingHalt19
+  dsimp only
+  refine ⟨.cons hSw hAbTraj, hTerm, (fun h => by cases h), Nat.le_succ curT,
+    hAtNext, ?_, (fun hPr => by cases hPr), (fun hFb => by cases hFb), (fun _ => rfl)⟩
+  intro _
+  refine ⟨rfl, rfl, (fun h => by cases h), ?_, ?_⟩
+  · unfold finalizePostDispatchBindingHaltState19 latchFallbackState19
+    dsimp only
+    rw [hOblEq]
+    intro h; cases h
+  · intro entry hMem
+    rcases List.mem_cons.mp hMem with rfl | hNil
+    · exact List.mem_append.mpr (Or.inr List.mem_cons_self)
+    · cases hNil
 
 /-- Inductive multi-step structural invariants of `runPrimarySteps19`. -/
 private theorem runPrimarySteps19_invariants {f : Origin.Image} {TaskState : Type}
@@ -1616,77 +1753,35 @@ private theorem runPrimarySteps19_invariants {f : Origin.Image} {TaskState : Typ
   induction remObls with
   | nil =>
     intro s ts curT pubLog lastOutArr hSt hLen hAt
-    dsimp only
+    change PrimaryRunInvariant19 sys w sInit s curT
+      (runPrimarySteps19 sys w sInit [] s ts curT pubLog lastOutArr)
     unfold runPrimarySteps19
     have hModePr : s.2.mode = .primary := hSt.2.2.2.2.2.2.2.2
     let sPrimTerm := finalizeTerminalState19 s 9 []
     let artCand := stampFormalArtifact19 sInit (sys.buildArtifactOf sPrimTerm ts pubLog lastOutArr)
     by_cases hAcc : derivedTerminalAccept19 sys sInit sPrimTerm pubLog artCand = true
     · rw [if_pos hAcc]
+      unfold PrimaryRunInvariant19
+      dsimp only
       obtain ⟨hTraj, hTerm⟩ := guarded_finalizeTerminal_local19 hSt 9 []
       refine ⟨hTraj, hTerm, (fun h => by cases h), Nat.le_refl _, hAt,
-        fun hUnv => False.elim (hUnv rfl), ?_, ?_, ?_⟩
-      · intro _; exact ⟨hModePr, artCand, rfl, hAcc⟩
-      · intro hFb; cases hFb
-      · intro hAb; cases hAb
+        fun hUnv => False.elim (hUnv rfl), ?_,
+        (fun hFb => by cases hFb), (fun hAb => by cases hAb)⟩
+      intro _
+      exact ⟨hModePr, artCand, rfl, hAcc⟩
     · rw [if_neg hAcc]
-      unfold addStepCost19 latchPreDispatchFallback19
-      dsimp only
-      obtain ⟨hSw, hFbSt⟩ := guarded_fallbackSwitch_local19 hSt 2
-      have hSub := runFallbackSteps19_invariants sys w sInit []
-        (latchFallbackState19 s) ts curT pubLog hFbSt hLen hAt
-      rcases hSub with ⟨hSubTraj, hTerm, hMode, hNoPrim, hNoHold,
-        hCurLe, hLogAt, hUnvSnd, hFbSnd, hAbSnd⟩
-      refine ⟨.cons hSw hSubTraj, hTerm, hNoHold, hCurLe, hLogAt, hUnvSnd, ?_, ?_, ?_⟩
-      · intro hPr; exact False.elim (hNoPrim hPr)
-      · intro hFb; exact ⟨hMode, hFbSnd hFb⟩
-      · intro hAb; exact hAbSnd hAb
+      exact latchPreDispatchFallback19_invariants sys w sInit s
+        (sys.terminalReplayCertCost19 pubLog.length) 2 [] ts curT pubLog hSt hLen hAt
   | cons ob obRest ih =>
-    intro s ts curT pubLog _prevOutArr hSt hLen hAt
-    dsimp only
+    intro s ts curT pubLog prevOutArr hSt hLen hAt
+    change PrimaryRunInvariant19 sys w sInit s curT
+      (runPrimarySteps19 sys w sInit (ob :: obRest) s ts curT pubLog prevOutArr)
     unfold runPrimarySteps19
-    have hOblEq : s.2.openObligations = ob :: obRest := hSt.2.2.2.2.2.2.2.1
-    have hPreFb : ∀ rc : Nat,
-        let r := addStepCost19 sys.primaryAttemptStepCost19
-          (latchPreDispatchFallback19 sys w sInit rc (ob :: obRest) s ts curT pubLog)
-        GroupF19.ValidTrajectory19 s r.record.traceEvents r.record.terminalState ∧
-        r.record.terminalState.2.phase.isTerminal = true ∧
-        r.record.outcome ≠ .lawfulHoldOrReview ∧
-        curT ≤ r.receiptsConsumed ∧
-        (∀ k, k < r.executedLog.length → (r.executedLog[k]?).map Prod.snd = some (w.receipts k)) ∧
-        (r.unverifiedDispatches ≠ [] →
-          r.record.outcome = .faultOrBudgetAbort ∧
-          r.record.releasedArtifact = none ∧
-          r.record.workChecklist ≠ [] ∧
-          r.record.terminalState.2.openObligations ≠ [] ∧
-          ∀ entry ∈ r.unverifiedDispatches, (entry.2.1, entry.2.2) ∈ r.executedLog) ∧
-        (r.record.outcome = .primarySuccess →
-          r.record.terminalState.2.mode = .primary ∧
-          ∃ art, r.record.releasedArtifact = some art ∧
-            derivedTerminalAccept19 sys sInit r.record.terminalState r.executedLog art = true) ∧
-        (r.record.outcome = .fallbackSuccess →
-          r.record.terminalState.2.mode = .fallback ∧
-          ∃ art, r.record.releasedArtifact = some art ∧
-            derivedTerminalAccept19 sys sInit r.record.terminalState r.executedLog art = true) ∧
-        (r.record.outcome = .faultOrBudgetAbort →
-          r.record.releasedArtifact = none) := by
-      intro rc
-      dsimp only
-      unfold addStepCost19 latchPreDispatchFallback19
-      dsimp only
-      obtain ⟨hSw, hFbSt⟩ := guarded_fallbackSwitch_local19 hSt rc
-      have hSub := runFallbackSteps19_invariants sys w sInit (ob :: obRest)
-        (latchFallbackState19 s) ts curT pubLog hFbSt hLen hAt
-      rcases hSub with ⟨hSubTraj, hTerm, hMode, hNoPrim, hNoHold,
-        hCurLe, hLogAt, hUnvSnd, hFbSnd, hAbSnd⟩
-      refine ⟨.cons hSw hSubTraj, hTerm, hNoHold, hCurLe, hLogAt, hUnvSnd, ?_, ?_, ?_⟩
-      · intro hPr; exact False.elim (hNoPrim hPr)
-      · intro hFb; exact ⟨hMode, hFbSnd hFb⟩
-      · intro hAb; exact hAbSnd hAb
     cases hArr : derivedCheckedArrayOutAt19 sys sInit.1 pubLog with
     | none =>
       dsimp only
-      exact hPreFb 4
+      exact latchPreDispatchFallback19_invariants sys w sInit s
+        sys.primaryAttemptStepCost19 4 (ob :: obRest) ts curT pubLog hSt hLen hAt
     | some outArr =>
       dsimp only
       by_cases hHeads : allActionHeadsInBounds19 sys outArr = true
@@ -1694,7 +1789,8 @@ private theorem runPrimarySteps19_invariants {f : Origin.Image} {TaskState : Typ
         cases hMenu : derivedLegalMenuAt19 sys sInit.1 ts with
         | nil =>
           dsimp only
-          exact hPreFb 3
+          exact latchPreDispatchFallback19_invariants sys w sInit s
+            sys.primaryAttemptStepCost19 3 (ob :: obRest) ts curT pubLog hSt hLen hAt
         | cons a0 aRest =>
           dsimp only
           let spec := sys.trueTaskSpecOf sInit.1
@@ -1722,75 +1818,43 @@ private theorem runPrimarySteps19_invariants {f : Origin.Image} {TaskState : Typ
               rw [hEq, getElem?_append_self_local19 pubLog (aCand, w.receipts curT)]
               dsimp only [Option.map]
               rw [hLen]
+          have hPay :
+              (mkStepIncomingReceipt19 sys s curT (w.receipts curT)).payload = w.receipts curT := rfl
           by_cases hChk : checked.1 = true
           · rw [if_pos hChk]
             obtain ⟨_hValid, hNextEq⟩ := processIncomingReceipt19_true_eq
               (fun st payload => applyObligationStepState19 st obRest aCand payload)
               s (sys.authExpiryOf sInit.1) env hChk
-            change checked.2 = applyObligationStepState19 s obRest aCand (w.receipts curT) at hNextEq
-            obtain ⟨hGuardStep, hNextSt⟩ :=
-              guarded_obligationStep_local19 hSt (sys.actionRegOf aCand) aCand (w.receipts curT)
-            rw [← hNextEq] at hGuardStep hNextSt
-            by_cases hAdm : decide (env.payload ∈ spec.admissibleReceipts) = true
+            have hNextEq' :
+                (GroupF19.processIncomingReceipt19
+                  (fun st payload => applyObligationStepState19 st obRest aCand payload)
+                  s (sys.authExpiryOf sInit.1)
+                  (mkStepIncomingReceipt19 sys s curT (w.receipts curT))).2 =
+                applyObligationStepState19 s obRest aCand (w.receipts curT) := hNextEq
+            rw [hNextEq', hPay]
+            by_cases hAdm : decide (w.receipts curT ∈ spec.admissibleReceipts) = true
             · rw [if_pos hAdm]
-              have hSub := ih checked.2 (spec.transition ts aCand (w.receipts curT))
+              unfold PrimaryRunInvariant19 addStepCost19 prependTraceEvent19
+              dsimp only
+              let sNext := applyObligationStepState19 s obRest aCand (w.receipts curT)
+              obtain ⟨hGuardStep, hNextSt⟩ :=
+                guarded_obligationStep_local19 hSt (sys.actionRegOf aCand) aCand (w.receipts curT)
+              have hSub := ih sNext (spec.transition ts aCand (w.receipts curT))
                 (curT + 1) pubLogNext outArr hNextSt hLenNext hAtNext
               rcases hSub with ⟨hSubTraj, hTerm, hNoHold, hCurLe, hLogAt, hUnvS, hPrS, hFbS, hAbS⟩
               exact ⟨.cons hGuardStep hSubTraj, hTerm, hNoHold, by omega, hLogAt,
                 hUnvS, hPrS, hFbS, hAbS⟩
             · rw [if_neg hAdm]
-              unfold latchPostReceiptFaultFallback19
-              by_cases hRepPos : 0 < checked.2.2.repairRemaining
-              · rw [if_pos hRepPos]
-                obtain ⟨hRepGuard, hRepSt⟩ := guarded_internalRepair_local19 hNextSt hRepPos 7
-                obtain ⟨hSwGuard, hFbSt⟩ := guarded_fallbackSwitch_local19 hRepSt 7
-                have hSub := runFallbackSteps19_invariants sys w sInit obRest
-                  (latchFallbackState19 (consumeRepairBudgetState19 checked.2))
-                  (spec.transition ts aCand (w.receipts curT)) (curT + 1) pubLogNext
-                  hFbSt hLenNext hAtNext
-                rcases hSub with ⟨hSubTraj, hTerm, hMode, hNoPrim, hNoHold,
-                  hCurLe, hLogAt, hUnvSnd, hFbSnd, hAbSnd⟩
-                refine ⟨.cons hGuardStep (.cons hRepGuard (.cons hSwGuard hSubTraj)),
-                  hTerm, hNoHold, by omega, hLogAt, hUnvSnd, ?_, ?_, ?_⟩
-                · intro hPr; exact False.elim (hNoPrim hPr)
-                · intro hFb; exact ⟨hMode, hFbSnd hFb⟩
-                · intro hAb; exact hAbSnd hAb
-              · rw [if_neg hRepPos]
-                obtain ⟨hSwGuard, hFbSt⟩ := guarded_fallbackSwitch_local19 hNextSt 7
-                have hSub := runFallbackSteps19_invariants sys w sInit obRest
-                  (latchFallbackState19 checked.2)
-                  (spec.transition ts aCand (w.receipts curT)) (curT + 1) pubLogNext
-                  hFbSt hLenNext hAtNext
-                rcases hSub with ⟨hSubTraj, hTerm, hMode, hNoPrim, hNoHold,
-                  hCurLe, hLogAt, hUnvSnd, hFbSnd, hAbSnd⟩
-                refine ⟨.cons hGuardStep (.cons hSwGuard hSubTraj),
-                  hTerm, hNoHold, by omega, hLogAt, hUnvSnd, ?_, ?_, ?_⟩
-                · intro hPr; exact False.elim (hNoPrim hPr)
-                · intro hFb; exact ⟨hMode, hFbSnd hFb⟩
-                · intro hAb; exact hAbSnd hAb
-          · rw [if_neg hChk]
-            obtain ⟨hSw, hFbSt⟩ := guarded_fallbackSwitch_local19 hSt 6
-            unfold mkPostDispatchBindingHalt19
-            obtain ⟨hAbTraj, hTerm⟩ :=
-              guarded_postDispatchBindingHalt_local19 hFbSt (sys.actionRegOf aCand) aCand
-                (w.receipts curT) (ob :: obRest)
-            refine ⟨.cons hSw hAbTraj, hTerm, (fun h => by cases h), Nat.le_succ curT,
-              hAtNext, ?_, ?_, ?_, ?_⟩
-            · intro _
-              refine ⟨rfl, rfl, (fun h => by cases h), ?_, ?_⟩
-              · unfold finalizePostDispatchBindingHaltState19 latchFallbackState19
-                dsimp only
-                rw [hOblEq]
-                intro h; cases h
-              · intro entry hMem
-                rcases List.mem_cons.mp hMem with rfl | hNil
-                · exact List.mem_append.mpr (Or.inr List.mem_cons_self)
-                · cases hNil
-            · intro hPr; cases hPr
-            · intro hFb; cases hFb
-            · intro _; rfl
+              exact latchPostReceiptFaultFallback19_invariants sys w sInit s
+                ob obRest aCand (w.receipts curT)
+                (spec.transition ts aCand (w.receipts curT))
+                curT pubLogNext hSt hLenNext hAtNext
+          · rw [if_neg hChk, hPay]
+            exact postDispatchPrimaryHalt19_invariants sys w sInit s
+              ob obRest aCand curT pubLog hSt hAtNext
       · rw [if_neg hHeads]
-        exact hPreFb 5
+        exact latchPreDispatchFallback19_invariants sys w sInit s
+          sys.primaryAttemptStepCost19 5 (ob :: obRest) ts curT pubLog hSt hLen hAt
 
 private def fbSuffixCostUB19 {f : Origin.Image} {TaskState : Type}
     (sys : BoundUnifiedSystem19 f TaskState) (remLen : Nat) : CostVec19 :=
@@ -1891,7 +1955,8 @@ private theorem runFallbackSteps19_costUB {f : Origin.Image} {TaskState : Type}
           omega
         have hSub := ih checked.2 (spec.transition ts aFb env.payload)
           (curT + 1) (pubLog ++ [(aFb, env.payload)]) hNextFit
-        unfold fbSuffixCostUB19 leCostVec19 CostVec19.add at hSub ⊢
+        unfold fbSuffixCostUB19 at hSub
+        unfold leCostVec19 CostVec19.add at hSub ⊢
         dsimp only at hSub ⊢
         omega
       · rw [if_neg hChk]
@@ -1932,11 +1997,13 @@ private theorem runPrimarySteps19_costUB {f : Origin.Image} {TaskState : Type}
     by_cases hAcc : derivedTerminalAccept19 sys sInit sPrimTerm pubLog artCand = true
     · rw [if_pos hAcc]
       refine ⟨fun _ => ?_, ?_⟩
-      · unfold primOnlySuffixCostUB19 leCostVec19 CostVec19.add at hTermLe ⊢
+      · unfold leCostVec19 at hTermLe
+        unfold primOnlySuffixCostUB19 leCostVec19 CostVec19.add
         dsimp only at hTermLe ⊢
         omega
-      · unfold anyPrimaryRunSuffixCostUB19 primOnlySuffixCostUB19 fbSuffixCostUB19
-          leCostVec19 CostVec19.add at hTermLe ⊢
+      · unfold leCostVec19 at hTermLe
+        unfold anyPrimaryRunSuffixCostUB19 primOnlySuffixCostUB19 fbSuffixCostUB19
+          leCostVec19 CostVec19.add
         dsimp only at hTermLe ⊢
         omega
     · rw [if_neg hAcc]
@@ -1948,8 +2015,10 @@ private theorem runPrimarySteps19_costUB {f : Origin.Image} {TaskState : Type}
       unfold addStepCost19 latchPreDispatchFallback19 prependTraceEvent19
       dsimp only
       refine ⟨fun hP => False.elim (hNoPrim hP), ?_⟩
-      unfold anyPrimaryRunSuffixCostUB19 primOnlySuffixCostUB19
-        leCostVec19 CostVec19.add at hTermLe hFbCost ⊢
+      unfold leCostVec19 at hTermLe
+      unfold fbSuffixCostUB19 leCostVec19 CostVec19.add at hFbCost
+      unfold anyPrimaryRunSuffixCostUB19 primOnlySuffixCostUB19 fbSuffixCostUB19
+        leCostVec19 CostVec19.add
       dsimp only at hTermLe hFbCost ⊢
       omega
   | cons ob obRest ih =>
@@ -1986,8 +2055,9 @@ private theorem runPrimarySteps19_costUB {f : Origin.Image} {TaskState : Type}
       refine ⟨fun hP => False.elim (hNoPrim hP), ?_⟩
       unfold anyPrimaryRunSuffixCostUB19
       rw [hPrimSucc]
+      unfold leCostVec19 at hFbCost
       unfold BoundUnifiedSystem19.primarySingleStepFullUB19
-        leCostVec19 CostVec19.add at hFbCost ⊢
+        leCostVec19 CostVec19.add
       dsimp only at hFbCost ⊢
       omega
     cases hArr : derivedCheckedArrayOutAt19 sys sInit.1 pubLog with
@@ -2012,7 +2082,6 @@ private theorem runPrimarySteps19_costUB {f : Origin.Image} {TaskState : Type}
             s (sys.authExpiryOf sInit.1) env
           by_cases hChk : checked.1 = true
           · rw [if_pos hChk]
-            dsimp only
             obtain ⟨_hValid, hNextEq⟩ := processIncomingReceipt19_true_eq
               (fun st payload => applyObligationStepState19 st obRest aCand payload)
               s (sys.authExpiryOf sInit.1) env hChk
@@ -2099,7 +2168,7 @@ private theorem runPrimarySteps19_costUB {f : Origin.Image} {TaskState : Type}
           · rw [if_neg hChk]
             unfold prependTraceEvent19 mkPostDispatchBindingHalt19
             dsimp only
-            refine ⟨fun hP => by cases hP, ?_⟩
+            refine ⟨(fun hP => by cases hP), ?_⟩
             unfold anyPrimaryRunSuffixCostUB19
             rw [hPrimSucc]
             unfold leCostVec19 CostVec19.add
@@ -2127,9 +2196,16 @@ private theorem runFallbackSteps19_curT_le_consumed {f : Origin.Image} {TaskStat
     intro s ts curT pubLog
     unfold runFallbackSteps19
     dsimp only
+    let spec := sys.trueTaskSpecOf sInit.1
+    let aFb := sys.nativeSolver19 sInit.1 ts pubLog
+    let env := mkStepIncomingReceipt19 sys s curT (w.receipts curT)
+    let checked := GroupF19.processIncomingReceipt19
+      (fun st payload => applyObligationStepState19 st obRest aFb payload)
+      s (sys.authExpiryOf sInit.1) env
     split
     · split
-      · have hSub := ih _ _ (curT + 1) _
+      · have hSub := ih checked.2 (spec.transition ts aFb env.payload)
+          (curT + 1) (pubLog ++ [(aFb, env.payload)])
         unfold addStepCost19 prependTraceEvent19
         dsimp only
         omega
@@ -2175,9 +2251,17 @@ private theorem runPrimarySteps19_curT_le_consumed {f : Origin.Image} {TaskState
           exact runFallbackSteps19_curT_le_consumed sys w sInit (ob :: obRest) _ _ curT pubLog
         | cons a0 aRest =>
           dsimp only
+          let spec := sys.trueTaskSpecOf sInit.1
+          let aCand := argmaxMenu19 (derivedHeadScore19 sys outArr) a0 aRest
+          let env := mkStepIncomingReceipt19 sys s curT (w.receipts curT)
+          let checked := GroupF19.processIncomingReceipt19
+            (fun st payload => applyObligationStepState19 st obRest aCand payload)
+            s (sys.authExpiryOf sInit.1) env
+          let tsNext := spec.transition ts aCand env.payload
+          let pubLogNext := pubLog ++ [(aCand, env.payload)]
           split
           · split
-            · have hSub := ih _ _ (curT + 1) _ outArr
+            · have hSub := ih checked.2 tsNext (curT + 1) pubLogNext outArr
               unfold addStepCost19 prependTraceEvent19
               dsimp only
               omega
@@ -2186,11 +2270,15 @@ private theorem runPrimarySteps19_curT_le_consumed {f : Origin.Image} {TaskState
               split
               · unfold addStepCost19 prependTraceEvent19
                 dsimp only
-                have hSub := runFallbackSteps19_curT_le_consumed sys w sInit obRest _ _ (curT + 1) _
+                have hSub := runFallbackSteps19_curT_le_consumed sys w sInit obRest
+                  (latchFallbackState19 (consumeRepairBudgetState19 checked.2))
+                  tsNext (curT + 1) pubLogNext
                 omega
               · unfold prependTraceEvent19
                 dsimp only
-                have hSub := runFallbackSteps19_curT_le_consumed sys w sInit obRest _ _ (curT + 1) _
+                have hSub := runFallbackSteps19_curT_le_consumed sys w sInit obRest
+                  (latchFallbackState19 checked.2)
+                  tsNext (curT + 1) pubLogNext
                 omega
           · unfold prependTraceEvent19 mkPostDispatchBindingHalt19
             dsimp only
@@ -2484,6 +2572,43 @@ private theorem runPrimarySteps19_prefixNonClairvoyant {f : Origin.Image} {TaskS
         rw [if_neg hHeads]
         exact ht
 
+private theorem runBoundSystem19_of_determined {f : Origin.Image} {TaskState : Type}
+    (sys : BoundUnifiedSystem19 f TaskState) (w : World19 f)
+    (facts : List (Nat × Int)) (claims : List ClaimDebt19)
+    (hDet : derivedDetStatus19 sys w.xObs = .determined facts claims) :
+    runBoundSystem19 sys w =
+      let s0 := derivedInitState19 sys w.xObs
+      addStepCost19 (CostVec19.add sys.baseSharedCaseCost19 sys.intakeAndDetStepCost19)
+        (runPrimarySteps19 sys w s0 s0.2.openObligations s0
+          (sys.initTaskStateOf w.xObs) 0 [] #[]) := by
+  unfold runBoundSystem19
+  dsimp only
+  have hs0 : (derivedInitState19 sys w.xObs).2.determination = .determined facts claims := hDet
+  rw [hs0]
+  rfl
+
+private theorem runBoundSystem19_of_escalateHold {f : Origin.Image} {TaskState : Type}
+    (sys : BoundUnifiedSystem19 f TaskState) (w : World19 f)
+    (checklist : List Nat) (code : Nat)
+    (hRoute : GroupF19.stage3Route19 (derivedDetStatus19 sys w.xObs) none =
+      .escalateHumanHold checklist code) :
+    runBoundSystem19 sys w =
+      let s0 := derivedInitState19 sys w.xObs
+      { record :=
+          { outcome          := .lawfulHoldOrReview
+            terminalState    := finalizeTerminalState19 s0 10 checklist
+            releasedArtifact := none
+            workChecklist    := checklist
+            incurredCost     := sys.holdInspectionCost19
+            traceEvents      := [.phaseAdvance none none] }
+        executedLog          := []
+        unverifiedDispatches := []
+        receiptsConsumed     := 0 } := by
+  unfold runBoundSystem19
+  dsimp only
+  have hs0 : (derivedInitState19 sys w.xObs).2.determination = derivedDetStatus19 sys w.xObs := rfl
+  rw [hs0, hRoute]
+
 /-- Universal `GroupF19.CertifiedRunContract19`, causal prefix non-clairvoyance, fresh receipt
     cursor alignment, offline replay soundness, and post-dispatch receipt-binding fault retention
     theorem for `runBoundSystem19 sys w`. -/
@@ -2538,12 +2663,14 @@ private theorem runBoundSystem19_multiStepExecutionLaw {f : Origin.Image} {TaskS
     | escalateHumanHold checklist code =>
       rfl
     | proceedDetermined facts claims =>
+      rw [hRoute] at hPast
       dsimp only [addStepCost19] at hPast
       apply congrArg (addStepCost19 _)
       exact runPrimarySteps19_prefixNonClairvoyant sys w w2 (derivedInitState19 sys w.xObs)
         (derivedInitState19 sys w.xObs).2.openObligations (derivedInitState19 sys w.xObs)
         (sys.initTaskStateOf w.xObs) 0 [] #[] hPast
     | invokeAuthorizedSkillGapStep keys actId =>
+      rw [hRoute] at hPast
       dsimp only [addStepCost19] at hPast
       apply congrArg (addStepCost19 _)
       exact runPrimarySteps19_prefixNonClairvoyant sys w w2 (derivedInitState19 sys w.xObs)
@@ -2564,18 +2691,13 @@ private theorem runBoundSystem19_multiStepExecutionLaw {f : Origin.Image} {TaskS
         r.record.terminalState.2.openObligations ≠ [] ∧
         ∀ entry ∈ r.unverifiedDispatches, (entry.2.1, entry.2.2) ∈ r.executedLog) := by
     dsimp only [r]
-    unfold runBoundSystem19
     cases hD : derivedDetStatus19 sys w.xObs with
     | determined facts claims =>
-      have hs0Det : s0.2.determination = .determined facts claims := hD
-      change GroupF19.CertifiedRunContract19 s0 _ _ _
-        ((match GroupF19.stage3Route19 s0.2.determination none with
-          | .escalateHumanHold _ _ => _
-          | _ => _) : BoundCaseRun19 f).record ∧ _
-      rw [hs0Det]
-      dsimp only [GroupF19.stage3Route19]
+      rw [runBoundSystem19_of_determined sys w facts claims hD]
+      unfold addStepCost19
+      dsimp only
       have hInv := runPrimarySteps19_invariants sys w s0 s0.2.openObligations s0
-        (sys.initTaskStateOf w.xObs) 0 [] #[] hs0St rfl (fun _ hk => by simp at hk)
+        (sys.initTaskStateOf w.xObs) 0 [] #[] hs0St rfl (fun _ hk => by cases hk)
       rcases hInv with ⟨hTraj, hTerm, hNoHold, _hCur, hLogAt, hUnvS, hPrS, hFbS, hAbS⟩
       refine ⟨?_, hLogAt, hUnvS⟩
       refine
@@ -2597,17 +2719,15 @@ private theorem runBoundSystem19_multiStepExecutionLaw {f : Origin.Image} {TaskS
             rw [hA]
             rfl }
     | missingRequired keys =>
-      have hs0Det : s0.2.determination = .missingRequired keys := hD
       have hPerm : derivedSpecPermitsHold19 sys w.xObs = true := by
         unfold derivedSpecPermitsHold19; rw [hD]
-      change GroupF19.CertifiedRunContract19 s0 _ _ _
-        ((match GroupF19.stage3Route19 s0.2.determination none with
-          | .escalateHumanHold _ _ => _
-          | _ => _) : BoundCaseRun19 f).record ∧ _
-      rw [hs0Det]
-      dsimp only [GroupF19.stage3Route19]
+      have hRoute : GroupF19.stage3Route19 (derivedDetStatus19 sys w.xObs) none =
+          .escalateHumanHold keys 1 := by
+        rw [hD]; rfl
+      rw [runBoundSystem19_of_escalateHold sys w keys 1 hRoute]
+      dsimp only
       obtain ⟨hTraj, hTerm⟩ := guarded_finalizeTerminal_local19 hs0St 10 keys
-      refine ⟨?_, fun _ hk => by simp at hk, fun hUnv => False.elim (hUnv rfl)⟩
+      refine ⟨?_, (fun _ hk => by cases hk), fun hUnv => False.elim (hUnv rfl)⟩
       exact
         { validTrace    := hTraj
           terminalPhase := hTerm
@@ -2616,17 +2736,15 @@ private theorem runBoundSystem19_multiStepExecutionLaw {f : Origin.Image} {TaskS
           holdGate      := fun _ => ⟨rfl, hPerm⟩
           abortGate     := fun hA => by cases hA }
     | conflictUnresolved k e1 e2 =>
-      have hs0Det : s0.2.determination = .conflictUnresolved k e1 e2 := hD
       have hPerm : derivedSpecPermitsHold19 sys w.xObs = true := by
         unfold derivedSpecPermitsHold19; rw [hD]
-      change GroupF19.CertifiedRunContract19 s0 _ _ _
-        ((match GroupF19.stage3Route19 s0.2.determination none with
-          | .escalateHumanHold _ _ => _
-          | _ => _) : BoundCaseRun19 f).record ∧ _
-      rw [hs0Det]
-      dsimp only [GroupF19.stage3Route19]
+      have hRoute : GroupF19.stage3Route19 (derivedDetStatus19 sys w.xObs) none =
+          .escalateHumanHold [k] 2 := by
+        rw [hD]; rfl
+      rw [runBoundSystem19_of_escalateHold sys w [k] 2 hRoute]
+      dsimp only
       obtain ⟨hTraj, hTerm⟩ := guarded_finalizeTerminal_local19 hs0St 10 [k]
-      refine ⟨?_, fun _ hk => by simp at hk, fun hUnv => False.elim (hUnv rfl)⟩
+      refine ⟨?_, (fun _ hk => by cases hk), fun hUnv => False.elim (hUnv rfl)⟩
       exact
         { validTrace    := hTraj
           terminalPhase := hTerm
@@ -2635,17 +2753,15 @@ private theorem runBoundSystem19_multiStepExecutionLaw {f : Origin.Image} {TaskS
           holdGate      := fun _ => ⟨rfl, hPerm⟩
           abortGate     := fun hA => by cases hA }
     | openExtensionHold rawCode =>
-      have hs0Det : s0.2.determination = .openExtensionHold rawCode := hD
       have hPerm : derivedSpecPermitsHold19 sys w.xObs = true := by
         unfold derivedSpecPermitsHold19; rw [hD]
-      change GroupF19.CertifiedRunContract19 s0 _ _ _
-        ((match GroupF19.stage3Route19 s0.2.determination none with
-          | .escalateHumanHold _ _ => _
-          | _ => _) : BoundCaseRun19 f).record ∧ _
-      rw [hs0Det]
-      dsimp only [GroupF19.stage3Route19]
+      have hRoute : GroupF19.stage3Route19 (derivedDetStatus19 sys w.xObs) none =
+          .escalateHumanHold [rawCode] 3 := by
+        rw [hD]; rfl
+      rw [runBoundSystem19_of_escalateHold sys w [rawCode] 3 hRoute]
+      dsimp only
       obtain ⟨hTraj, hTerm⟩ := guarded_finalizeTerminal_local19 hs0St 10 [rawCode]
-      refine ⟨?_, fun _ hk => by simp at hk, fun hUnv => False.elim (hUnv rfl)⟩
+      refine ⟨?_, (fun _ hk => by cases hk), fun hUnv => False.elim (hUnv rfl)⟩
       exact
         { validTrace    := hTraj
           terminalPhase := hTerm
@@ -2654,17 +2770,15 @@ private theorem runBoundSystem19_multiStepExecutionLaw {f : Origin.Image} {TaskS
           holdGate      := fun _ => ⟨rfl, hPerm⟩
           abortGate     := fun hA => by cases hA }
     | temporalInapplicable ct ef =>
-      have hs0Det : s0.2.determination = .temporalInapplicable ct ef := hD
       have hPerm : derivedSpecPermitsHold19 sys w.xObs = true := by
         unfold derivedSpecPermitsHold19; rw [hD]
-      change GroupF19.CertifiedRunContract19 s0 _ _ _
-        ((match GroupF19.stage3Route19 s0.2.determination none with
-          | .escalateHumanHold _ _ => _
-          | _ => _) : BoundCaseRun19 f).record ∧ _
-      rw [hs0Det]
-      dsimp only [GroupF19.stage3Route19]
+      have hRoute : GroupF19.stage3Route19 (derivedDetStatus19 sys w.xObs) none =
+          .escalateHumanHold [] 4 := by
+        rw [hD]; rfl
+      rw [runBoundSystem19_of_escalateHold sys w [] 4 hRoute]
+      dsimp only
       obtain ⟨hTraj, hTerm⟩ := guarded_finalizeTerminal_local19 hs0St 10 []
-      refine ⟨?_, fun _ hk => by simp at hk, fun hUnv => False.elim (hUnv rfl)⟩
+      refine ⟨?_, (fun _ hk => by cases hk), fun hUnv => False.elim (hUnv rfl)⟩
       exact
         { validTrace    := hTraj
           terminalPhase := hTerm
@@ -2971,6 +3085,7 @@ private theorem primaryStepsSucceed19_executes {f : Origin.Image} {TaskState : T
             decide ((mkStepIncomingReceipt19 sys s curT (w.receipts curT)).payload ∈
               (sys.trueTaskSpecOf sInit.1).admissibleReceipts) = true := hAdmDec
         rw [if_pos hChk1, hChk2, if_pos hAdmEnv]
+        rfl
       dsimp only
       rw [hStepEq]
       unfold addStepCost19 prependTraceEvent19
@@ -3128,35 +3243,32 @@ private theorem undeterminedHoldCase_routes_to_hold19 {f : Origin.Image} {TaskSt
     | conflictUnresolved _ _ _ => rfl
     | openExtensionHold _ => rfl
     | temporalInapplicable _ _ => rfl
-  let s0 := derivedInitState19 sys w.xObs
-  have hs0Det : s0.2.determination = derivedDetStatus19 sys w.xObs := rfl
-  unfold runBoundSystem19
   cases hD : derivedDetStatus19 sys w.xObs with
   | determined facts claims =>
     exact False.elim (hUndet facts claims hD)
   | missingRequired keys =>
-    change _ ∧ ((match GroupF19.stage3Route19 s0.2.determination none with
-      | .escalateHumanHold checklist _ => _
-      | _ => _) : BoundCaseRun19 f).record.outcome = _ ∧ _
-    rw [hs0Det, hD]
+    have hRoute : GroupF19.stage3Route19 (derivedDetStatus19 sys w.xObs) none =
+        .escalateHumanHold keys 1 := by
+      rw [hD]; rfl
+    rw [runBoundSystem19_of_escalateHold sys w keys 1 hRoute]
     exact ⟨hPerm, rfl, rfl, rfl, rfl⟩
   | conflictUnresolved k e1 e2 =>
-    change _ ∧ ((match GroupF19.stage3Route19 s0.2.determination none with
-      | .escalateHumanHold checklist _ => _
-      | _ => _) : BoundCaseRun19 f).record.outcome = _ ∧ _
-    rw [hs0Det, hD]
+    have hRoute : GroupF19.stage3Route19 (derivedDetStatus19 sys w.xObs) none =
+        .escalateHumanHold [k] 2 := by
+      rw [hD]; rfl
+    rw [runBoundSystem19_of_escalateHold sys w [k] 2 hRoute]
     exact ⟨hPerm, rfl, rfl, rfl, rfl⟩
   | openExtensionHold rawCode =>
-    change _ ∧ ((match GroupF19.stage3Route19 s0.2.determination none with
-      | .escalateHumanHold checklist _ => _
-      | _ => _) : BoundCaseRun19 f).record.outcome = _ ∧ _
-    rw [hs0Det, hD]
+    have hRoute : GroupF19.stage3Route19 (derivedDetStatus19 sys w.xObs) none =
+        .escalateHumanHold [rawCode] 3 := by
+      rw [hD]; rfl
+    rw [runBoundSystem19_of_escalateHold sys w [rawCode] 3 hRoute]
     exact ⟨hPerm, rfl, rfl, rfl, rfl⟩
   | temporalInapplicable ct ef =>
-    change _ ∧ ((match GroupF19.stage3Route19 s0.2.determination none with
-      | .escalateHumanHold checklist _ => _
-      | _ => _) : BoundCaseRun19 f).record.outcome = _ ∧ _
-    rw [hs0Det, hD]
+    have hRoute : GroupF19.stage3Route19 (derivedDetStatus19 sys w.xObs) none =
+        .escalateHumanHold [] 4 := by
+      rw [hD]; rfl
+    rw [runBoundSystem19_of_escalateHold sys w [] 4 hRoute]
     exact ⟨hPerm, rfl, rfl, rfl, rfl⟩
 
 private theorem fallbackStepsSucceed19_executes {f : Origin.Image} {TaskState : Type}
@@ -4409,7 +4521,7 @@ private theorem solvableDepositWorld19_isSolvable :
   · intro outArr' hOutEq aCand hCandViable
     rw [hInit1, hChk0] at hOutEq
     have hArrEq : outArr' = outArr := (Option.some.inj hOutEq).symm
-    subst hArrEq
+    rw [hArrEq]
     rw [hInit1, hLen0, hViab] at hCandViable
     rcases List.mem_cons.mp hCandViable with rfl | hNil
     · have hArt :
@@ -4612,13 +4724,13 @@ theorem nonVacuousConcreteInstance :
         derivedDetStatus19 concreteDepositSystem19 missingEvidenceHoldWorld19.xObs =
           .missingRequired [2] := by
       decide
-    unfold runBoundSystem19
-    let s0 := derivedInitState19 concreteDepositSystem19 missingEvidenceHoldWorld19.xObs
-    have hs0 : s0.2.determination = .missingRequired [2] := hDetMiss
-    change ((match GroupF19.stage3Route19 s0.2.determination none with
-      | .escalateHumanHold checklist _ => _
-      | _ => _) : BoundCaseRun19 GroupA19.sampleImg19).record.workChecklist = [2]
-    rw [hs0]
+    have hRouteMiss :
+        GroupF19.stage3Route19
+          (derivedDetStatus19 concreteDepositSystem19 missingEvidenceHoldWorld19.xObs) none =
+        .escalateHumanHold [2] 1 := by
+      rw [hDetMiss]; rfl
+    rw [runBoundSystem19_of_escalateHold
+      concreteDepositSystem19 missingEvidenceHoldWorld19 [2] 1 hRouteMiss]
     rfl
   let recFn := fun w => (runBoundSystem19 concreteDepositSystem19 w).record
   have hCountTag : ∀ tag : OutcomeTag19,
@@ -4660,8 +4772,9 @@ theorem nonVacuousConcreteInstance :
     have hNoHoldNe :
         ¬ (derivedSpecPermitsHold19 concreteDepositSystem19 solvableDepositWorld19.xObs = true) := by
       rw [hSolvNoHold]; decide
-    unfold batchNatTotalModelTicksLB19 batchCandTotalModelTicksUB19
-      GroupE19.batchCaseCostSum19 caseNatModelTicksLB19
+    simp only [batchNatTotalModelTicksLB19, batchCandTotalModelTicksUB19,
+      GroupE19.batchCaseCostSum19]
+    unfold caseNatModelTicksLB19
     rw [if_neg hNoHoldNe]
     omega
   have hCases :
@@ -5312,7 +5425,7 @@ private theorem twoStepPostDebitFailWorld19_traceAndFallback :
     rw [hH, h0At4]
   have hArg0 :
       argmaxMenu19 (derivedHeadScore19 twoStepPaymentSystem19 outArr0) 0 [3] = 0 := by
-    unfold argmaxMenu19
+    simp only [argmaxMenu19]
     rw [hSc0_0, hSc0_3]
     decide
   have hArg0Dbl :
@@ -5349,7 +5462,6 @@ private theorem twoStepPostDebitFailWorld19_traceAndFallback :
               twoStepFailInitState19.1).admissibleReceipts) = true) := by
         decide
       rw [if_neg hNotAdm]
-      dsimp only
       have hRepPos0 :
           0 < (applyObligationStepState19 twoStepFailInitState19 [2] 0
             (twoStepPostDebitFailWorld19.receipts 0)).2.repairRemaining := by
@@ -5660,11 +5772,11 @@ theorem twoStepAndPostDebitStatefulClosure19 :
     rw [hH, h1At4]
   have hArg0 :
       argmaxMenu19 (derivedHeadScore19 twoStepPaymentSystem19 outArr0) 0 [3] = 0 := by
-    unfold argmaxMenu19
+    simp only [argmaxMenu19]
     rw [hSc0_0, hSc0_3]; decide
   have hArg1 :
       argmaxMenu19 (derivedHeadScore19 twoStepPaymentSystem19 outArr1) 1 [3] = 1 := by
-    unfold argmaxMenu19
+    simp only [argmaxMenu19]
     rw [hSc1_1, hSc1_3]; decide
   have hMenu0 :
       derivedLegalMenuAt19 twoStepPaymentSystem19 twoStepNormalWorld19.xObs 0 = [0, 3] := by
