@@ -1,0 +1,15 @@
+R1.2 in-domain survivors [0] after outside probe []
+R1.3 marginal miss 3/16 conditional on calibration=0 3/4
+R1.4 hold probability 1 draft bound 1/2
+R1.4 amortized cost for N=100,101,1000 1000 100260/101 334
+R2 fixed pair (0, 1) cannot distinguish (1, 0, 0) (1, 0, 1)
+R2 fixed pair (0, 2) cannot distinguish (0, 0, 0) (0, 1, 0)
+R2 fixed pair (1, 2) cannot distinguish (0, 0, 1) (1, 0, 1)
+R2 adaptive selector certified worlds 8
+R2.2 expected lookup cost, greedy and B,C,A 11 7
+R2.2 teacher with extra D, mean cost and redundant part 9 1
+R2.1 inclusion-minimal cost and cheaper certificate 4 3
+R2.3 all pairs intersect, whole class empty
+R2.4 expected missing mass 1/2
+R2.6 distinct tools, adjacent rule allows scopes D public D
+R2.6 actual retry cost 1 first-step bound 0
