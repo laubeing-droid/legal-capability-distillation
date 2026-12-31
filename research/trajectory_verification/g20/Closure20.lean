@@ -1320,8 +1320,47 @@ structure WhiteBoxEndToEndCertificate20
     (∀ c ∈ batch, classify c = .primaryInBox →
       AllNodesInDomainBox19 boundSys.sharedDAG19 (cutInputs c).toList = true ∧
       (outArrOf c).toList = evalMulti19 boundSys.sharedDAG19 (cutInputs c).toList)
-  /-- Failure of the empty policy and three numerical comparisons on fixed cost vectors. -/
+  /-- (10) Finite weighted box-breach and cost bound under a moment and penalty envelope. -/
+  openInputChebyshevBreachEnvelope :
+    ∀ (wDist : Case → Nat) (center : Int) (radius : Nat) (valDist : Case → Int)
+      (natDistCost candFastDist fbPenDist : Case → Int)
+      (m2Env maxPen : Int) (distSupport : List Case),
+      GeneralizationCost20.weightedSqDevSum20 wDist center valDist distSupport ≤ m2Env →
+      0 ≤ maxPen →
+      (∀ u ∈ distSupport, GeneralizationCost20.boxCenteredBreach20 center radius (valDist u) = true →
+        fbPenDist u ≤ maxPen) →
+      m2Env * maxPen <
+        (((radius + 1) * (radius + 1) : Nat) : Int) *
+          GroupE19.weightedSum19 wDist (fun u => natDistCost u - candFastDist u) distSupport →
+      let inBreach : Case → Bool := fun u =>
+        GeneralizationCost20.boxCenteredBreach20 center radius (valDist u)
+      GroupE19.eventWeight19 wDist inBreach distSupport *
+          (((radius + 1) * (radius + 1) : Nat) : Int) ≤ m2Env ∧
+      GroupE19.weightedSum19 wDist
+          (GroupE19.candDecompCostInt19 inBreach candFastDist fbPenDist) distSupport <
+        GroupE19.weightedSum19 wDist natDistCost distSupport
+  /-- (11) Three separate counterexamples to extrapolating the conclusion
+      (always-refuse completion failure, tiled-GEMM vs irregular-DAG wall-clock inversion despite
+      strictly fewer arithmetic/bits/bytes, and $2^L - 1$ depth-gain blowup). -/
   trichotomyCounterexampleBoundaries :
+    GroupA19.SatisfiesTrueTask19 Closure19.twoActionCouplingSpec19 false [] = false ∧
+    (∀ (nBatch : Nat), 0 < nBatch →
+      let natVec : CostVec19 := ⟨100, 100, 100, 0, 0, 0, 0⟩
+      let candVec : CostVec19 := ⟨60, 60, 60, 0, 0, 0, 0⟩
+      let hw : GeneralizationCost20.TiledGemmHardwareConstant20 := ⟨1, 1, 4, 4, 4⟩
+      candVec.arithOps < natVec.arithOps ∧
+      candVec.bitOps < natVec.bitOps ∧
+      candVec.memBytes + candVec.lutBytes < natVec.memBytes ∧
+      GeneralizationCost20.natTiledSerialWallClockUB20 hw nBatch natVec <
+        GeneralizationCost20.candIrregularRooflineWallClockLB20 hw nBatch candVec) ∧
+    (∀ (depthL : Nat),
+      WellFormedDAG19 0 (TransformerStackDAG20.compileGain2BlowupDAG20 depthL) = true ∧
+      ∃ outArr : Array Int,
+        evalMultiArrayChecked19 (TransformerStackDAG20.compileGain2BlowupDAG20 depthL) #[] =
+          some outArr ∧
+        outArr.toList[depthL + 1]? = some (((2 ^ depthL - 1 : Nat) : Int)))
+  /-- Failure of the empty policy and three numerical comparisons on fixed cost vectors. -/
+  provisionalCostVectorComparison :
     GroupA19.SatisfiesTrueTask19 Closure19.twoActionCouplingSpec19 false [] = false ∧
     (∃ nBatch : Nat, 0 < nBatch ∧
       let natVec : CostVec19 := ⟨100, 100, 100, 0, 0, 0, 0⟩
@@ -1329,7 +1368,7 @@ structure WhiteBoxEndToEndCertificate20
       candVec.arithOps < natVec.arithOps ∧
       candVec.bitOps < natVec.bitOps ∧
       candVec.memBytes + candVec.lutBytes < natVec.memBytes)
-  /-- (11) Conditional external obligations (`EXT-4` commit-time revocation + `EXT-5` tiled-GEMM silicon). -/
+  /-- (12) Conditional external obligations (`EXT-4` commit-time revocation + `EXT-5` tiled-GEMM silicon). -/
   conditionalExternalRevocationAndTiledSilicon :
     ∀ (trRev : CommitTimeRevocationTransportAudit20 f)
       (obs : GroupE19.EmpiricalHardwareReadings19)
@@ -1351,7 +1390,7 @@ structure WhiteBoxEndToEndCertificate20
       candOffMeasured + GroupE19.batchCaseCostSum19 caseCandMeasured batch <
         GroupE19.batchCaseCostSum19 caseNatMeasured batch
 
-/-- Conditional conjunction of the 11 fields above. The theorem does not equate case labels with computed outcomes. -/
+/-- Conditional conjunction of the twelve final fields and the earlier vector comparison. The theorem does not equate case labels with computed outcomes. -/
 
 theorem openTransformerWhiteBoxToControlledEndToEnd20
     {Case : Type} {f : Origin.Image} {TaskState : Type}
@@ -1620,7 +1659,9 @@ theorem openTransformerWhiteBoxToControlledEndToEnd20
          hResDom.2.2.2.2.2.2.2.2.2.2.1, hResDom.2.2.2.2.2.2.2.2.2.2.2.1,
          fun c hc hK =>
            ⟨(hResDom.2.2.1 c hc hK).2.1, (hResDom.2.2.1 c hc hK).2.2⟩⟩
+      openInputChebyshevBreachEnvelope := ?_
       trichotomyCounterexampleBoundaries := ?_
+      provisionalCostVectorComparison := ?_
       conditionalExternalRevocationAndTiledSilicon := ?_ }
   · refine ⟨by rw [← hReadout.2.1]; exact hReadout.2.2.1, ?_, ?_⟩
     · rw [hHeadBound]
@@ -1633,6 +1674,22 @@ theorem openTransformerWhiteBoxToControlledEndToEnd20
     exact (compiledStackExecEquivGrammarHeadDAG20
       stackSpec (cutInputs c) costSpec.candWordBytes costSpec.candBitWidth
       costSpec.fanInBits costSpec.roundCostCoeff).2.2.1
+  · intro wDist center radius valDist natDistCost candFastDist fbPenDist m2Env maxPen distSupport
+      hM2 hPen hEnv hClear
+    have hCheb := GeneralizationCost20.openInputBoxBreachRateBound20
+      wDist center radius valDist natDistCost candFastDist fbPenDist m2Env maxPen distSupport
+      hM2 hPen hEnv hClear
+    exact ⟨hCheb.2.1, hCheb.2.2.2.2⟩
+  · refine ⟨by decide, ?_, ?_⟩
+    · intro nBatch hPos
+      have hInv :=
+        GeneralizationCost20.tiledGemmThroughputConstantInversionCounterexample20 nBatch hPos
+      exact ⟨hInv.2.2.2.1, hInv.2.2.2.2.1, hInv.2.2.2.2.2.1, hInv.2.2.2.2.2.2.2.2.2.2⟩
+    · intro depthL
+      have hBlow :=
+        TransformerStackDAG20.uncontrolledDepthGainBlowsUpMarginCounterexample20
+          depthL 1 (Nat.zero_lt_succ 0)
+      exact ⟨hBlow.1.1, hBlow.1.2.1⟩
   · refine ⟨by decide, 1, by decide, ?_⟩
     dsimp only
     exact ⟨by decide, by decide, by decide⟩

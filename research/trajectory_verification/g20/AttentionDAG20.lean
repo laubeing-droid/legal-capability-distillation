@@ -469,10 +469,11 @@ theorem concreteDecayingExpSample20_spec (expScale tau : Nat) (tailCutoff : Int)
     (hScale : 1 ≤ expScale) (hCut : tailCutoff < 0) :
     concreteDecayingExpSample20 expScale tau tailCutoff 0 = (expScale : Int) ∧
     concreteDecayingExpSample20 expScale tau tailCutoff tailCutoff = 0 ∧
-    ∀ z : Int, z ≤ 0 →
+    (∀ z : Int, z ≤ 0 →
       0 ≤ concreteDecayingExpSample20 expScale tau tailCutoff z ∧
-      concreteDecayingExpSample20 expScale tau tailCutoff z ≤ (expScale : Int) := by
-  refine ⟨?_, ?_, ?_⟩
+      concreteDecayingExpSample20 expScale tau tailCutoff z ≤ (expScale : Int)) ∧
+    1 ≤ concreteDecayingExpSample20 expScale tau tailCutoff 0 := by
+  refine ⟨?_, ?_, ?_, ?_⟩
   · unfold concreteDecayingExpSample20
     rw [if_pos (Int.le_refl 0)]
   · unfold concreteDecayingExpSample20
@@ -501,6 +502,9 @@ theorem concreteDecayingExpSample20_spec (expScale tau : Nat) (tailCutoff : Int)
           exact Int.mul_le_mul_of_nonneg_left (by omega : tPos ≤ tPos - z) (by omega : 0 ≤ (expScale : Int))
         have hHi := nearest_le_of_mul_le20 hDenPos hMulLe
         exact ⟨hLo, hHi⟩
+  · unfold concreteDecayingExpSample20
+    rw [if_pos (Int.le_refl 0)]
+    omega
 
 private theorem synthLast_sampleTail20 (fSample : Int → Int) (d : Int) :
     ∀ (m : Nat) (a : Int),
@@ -5088,7 +5092,6 @@ theorem compiledAttentionPointwiseErrorBound20
       0 ≤ expTrue u ∧ expTrue u ≤ epsTail)
     (hQLen : qHat.length = dHead)
     (hKNe : kHatRows ≠ [])
-    (hKVLen : kHatRows.length = vHatRows.length)
     (hQClose : VecClose19 deltaQ qHat qRef)
     (hKClose : MatrixClose20 deltaK kHatRows kRefRows)
     (hVClose : MatrixClose20 deltaV vHatRows vRefRows)
@@ -6247,7 +6250,6 @@ theorem longSequenceArbitraryNeedleLowerBound20
     (decPos : Fin S → CutRepresentation19 → Int)
     (encPay : Fin (2 ^ S) → CutRepresentation19)
     (decPay : Fin S → CutRepresentation19 → Int)
-    (hSPos : 1 ≤ S)
     (hScale : 1 ≤ expScale)
     (hBV : 1 ≤ bV)
     (hGap : 0 < spikeGap)
@@ -6287,7 +6289,6 @@ theorem longSequenceArbitraryNeedleLowerBound20
       bV / 2 ≤ iabs (yCand - yTrue) ∧
       bV ≤ iabs (yCand - yTrue) ∧
       decide (0 < yCand) ≠ decide (0 < yTrue)) := by
-  by_cases hz : S = 0; · exact False.elim ((Nat.ne_of_gt hSPos) hz)
   refine ⟨?_, ?_, ?_⟩
   · obtain ⟨pStar, hpLt, hpNotMem⟩ := exists_omitted_slot_below20 S keptSlots hKeptLt
     let scores := needleSpikeScores20 S pStar spikeGap
@@ -6546,7 +6547,7 @@ theorem concreteCompiledMultiHeadAttentionWitness20 :
   have hSampleSpec := concreteDecayingExpSample20_spec 4 2 (-4) (by decide) (by decide)
   have hMain := compileMultiHeadAttentionToDAG20_wellFormed_and_semantics
     miniLegalAttnConfig20 miniLegalExpSample20 1 (AttnBoxes20.uniform 64) [2, 1, 1, 3]
-    hValid rfl hSampleSpec.1 hSampleSpec.2.2
+    hValid rfl hSampleSpec.1 hSampleSpec.2.2.1
   obtain ⟨outArr, hChkEq, _⟩ := hMain.2.2.2.2.2.2 hInBox
   refine ⟨hValid, hLen, hMain.1, hMain.2.1, hMain.2.2.1, hMain.2.2.2.1,
     hBound7, hInBox, ?_, hMain.2.2.2.2.1⟩
