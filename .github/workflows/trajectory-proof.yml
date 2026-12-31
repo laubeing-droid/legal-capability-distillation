@@ -68,3 +68,6 @@ jobs:
       - name: Check branching watch replay, dependencies, conflict repair and lawful information value
         shell: bash
         run: bash research/trajectory_verification/continuation.sh "$A_BUILD"
+      - name: Reject extraneous frame writes and check protection at every prefix
+        shell: bash
+        run: bash research/trajectory_verification/fields.sh "$A_BUILD"
