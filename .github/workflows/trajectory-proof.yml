@@ -86,3 +86,6 @@ jobs:
       - name: Check direct serial placement, current authority reuse, tariff bounds and joint substitution
         shell: bash
         run: bash research/trajectory_verification/slotindex.sh "$A_BUILD"
+      - name: Verify closed group reuse, incremental receipts, snapshot equivalence and joint prices
+        shell: bash
+        run: bash research/trajectory_verification/relay.sh "$A_BUILD"
