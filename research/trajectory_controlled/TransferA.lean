@@ -176,7 +176,7 @@ theorem capacity {m bits : Nat} (codes : Fin m → Fin (2^bits)) (states : Fin m
   intro ne
   exact apart i j ne _ (works i).1 (works i).2 (by rw [e]; exact (works j).2)
 
--- Two distinct decisions can tie, but a new unsafe winner cannot enter under this gap.
+-- Two distinct decisions can tie, but a nonviable winner cannot enter under this gap.
 theorem scoreGate (q : TraceA.Task S) (n : Nat) (s : S) (mu obs : Nat → Int) (rad : Nat → Nat)
     (gap : ∀ b ∈ q.menu, safe q n s b ≠ true →
       ∃ a ∈ q.menu, safe q n s a = true ∧ (rad a : Int) + rad b < mu a - mu b)
@@ -247,5 +247,64 @@ theorem tested (domain : List S) (full : ∀ x, x ∈ domain) :
           simp only [Bool.and_eq_true,decide_eq_true_eq] at bad
           exact ok bad
     · exact .inl (Bool.eq_false_iff.mpr e)
+
+end TransferA
+
+namespace TransferA
+open TraceA
+variable {S : Type} (q : TraceA.Task S)
+
+-- A strategy picks one action BEFORE the reply; the continuation may depend on that reply.
+inductive Plan : Nat → S → Prop where
+  | stop {n s} : q.spec.terminalGoal s = true → Plan n s
+  | ask {n s a} : a ∈ q.menu → a ∈ q.auth → q.spec.stepLegal s a = true →
+      (!q.spec.admissibleReceipts.isEmpty) = true →
+      (∀ r ∈ q.spec.admissibleReceipts, Plan n (q.spec.transition s a r)) → Plan (n+1) s
+
+theorem exactPlan (n : Nat) (s : S) : win q n s = true ↔ Plan q n s := by
+  constructor
+  · induction n generalizing s with
+    | zero => exact fun h => .stop h
+    | succ n ih =>
+      intro h
+      rcases (bellman q n s).mp h with g | ⟨a,m,v⟩
+      · exact .stop g
+      · obtain ⟨⟨au,l⟩,t⟩ := (localStep q n s a).mp v
+        exact .ask m au.1 l au.2 (fun r b => ih _ (t r b))
+  · intro plan
+    induction plan with
+    | @stop n s g =>
+      cases n with
+      | zero => exact g
+      | succ n => exact (bellman q n s).mpr (.inl g)
+    | @ask n s a m au l live _ ih =>
+      exact (bellman q n s).mpr (.inr ⟨a,m,(localStep q n s a).mpr ⟨⟨⟨au,live⟩,l⟩,ih⟩⟩)
+
+-- If no policy is offered on an open state, even a branching plan is impossible in the stated game.
+theorem noPlan {bank : List (Row S)} {rel : S → S → Bool} (sim : Simulation q rel)
+    (ok : Valid q bank) (n : Nat) (s : S) (guess : Option Nat)
+    (g : q.spec.terminalGoal s ≠ true) (h : choose q bank rel n s guess = none) :
+    ¬ Plan q (n+1) s := by
+  have v := choice sim ok n s guess
+  rw [h] at v
+  exact fun p => v g ((exactPlan q _ _).mpr p)
+
+-- Full expansion charges one vertex per state call, even when identical states recur.
+def volume : Nat → Nat
+  | 0 => 1
+  | n+1 => 1 + (q.menu.length * q.spec.admissibleReceipts.length) * volume n
+
+theorem volumeBound (n : Nat) :
+    let b := q.menu.length * q.spec.admissibleReceipts.length
+    b ^ n ≤ volume q n ∧ volume q n ≤ (1 + b) ^ n := by
+  let b := q.menu.length * q.spec.admissibleReceipts.length
+  induction n with
+  | zero => exact ⟨Nat.le_refl _,Nat.le_refl _⟩
+  | succ n ih =>
+    change b ^ (n+1) ≤ 1 + b * volume q n ∧ 1 + b * volume q n ≤ (1+b) ^ (n+1)
+    rw [Nat.pow_succ,Nat.pow_succ,Nat.mul_comm (b ^ n),Nat.mul_comm ((1+b) ^ n),Nat.add_mul,
+      Nat.one_mul]
+    exact ⟨Nat.le_trans (Nat.mul_le_mul_left b ih.1) (Nat.le_add_left _ _),
+      Nat.add_le_add (Nat.one_le_pow n _ (by omega)) (Nat.mul_le_mul_left b ih.2)⟩
 
 end TransferA
