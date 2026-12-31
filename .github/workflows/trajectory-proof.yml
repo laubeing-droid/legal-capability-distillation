@@ -71,3 +71,6 @@ jobs:
       - name: Reject extraneous frame writes and check protection at every prefix
         shell: bash
         run: bash research/trajectory_verification/fields.sh "$A_BUILD"
+      - name: Verify clock sensitivity, command isolation, frozen orders and feasible observation policies
+        shell: bash
+        run: bash research/trajectory_verification/scope.sh "$A_BUILD"
