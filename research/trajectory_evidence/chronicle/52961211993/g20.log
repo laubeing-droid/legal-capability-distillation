@@ -1,0 +1,161 @@
+2026-12-31T12:12:55.8834237Z Checking Transport20
+2026-12-31T12:12:58.0603462Z Checking TeacherSufficiency20
+2026-12-31T12:13:02.0769266Z Checking AttentionDAG20
+2026-12-31T12:13:25.7316139Z Checking TransformerStackDAG20
+2026-12-31T12:13:44.3327557Z Checking GeneralizationCost20
+2026-12-31T12:13:48.7366004Z Checking Closure20
+2026-12-31T12:13:53.1028612Z 'Transport20.verifyOperationBoundReceipt20_accepted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:13:53.1029970Z 'Transport20.mismatchedOperationOrParamReceiptRejected20' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:13:53.1031053Z 'Transport20.externalReceiptTransport19_blind_to_operation20' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1031968Z 'Transport20.sameCursorCrossOperationCollisionCounterexample20' depends on axioms: [propext,
+2026-12-31T12:13:53.1032589Z  Classical.choice,
+2026-12-31T12:13:53.1032840Z  Quot.sound]
+2026-12-31T12:13:53.1033476Z 'Transport20.strictTransportImpliesClosure19Transport20' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:13:53.1034762Z 'Transport20.syntheticTransportSchemaConsistent20' depends on axioms: [propext]
+2026-12-31T12:13:53.1035531Z 'Transport20.studentAtLeastTeacherTrueSuccess20' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1036381Z 'Transport20.studentExceedsImperfectTeacherOnTrueTask20' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1037286Z 'Transport20.concreteStudentExceedsTeacherBatchWitness20' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1038280Z 'Transport20.pigeonholeInsufficientCodesFailsLegalTask20' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:13:53.1039262Z 'Transport20.pigeonholeInsufficientCodesFailsTaskEquivFamily20' depends on axioms: [propext,
+2026-12-31T12:13:53.1039853Z  Classical.choice,
+2026-12-31T12:13:53.1040092Z  Quot.sound]
+2026-12-31T12:13:53.1040462Z 'Transport20.pow2_strict_mono20' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1041243Z 'Transport20.informationConservationTaskQuotientSeparation20' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1042138Z 'Transport20.concreteCorpusVsLegalQuotientWitness20' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1043154Z 'TeacherSufficiency20.extractLegalReadoutSlice20_zeroResidualAndSavings' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1044174Z 'TeacherSufficiency20.extractLegalReadoutSlice20_preservesLegalArgmax' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1045561Z 'TeacherSufficiency20.compileSlicedReadoutToDAG20_wellFormed_and_sound' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1046235Z 'TeacherSufficiency20.matMul20_assoc_vec' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1046865Z 'TeacherSufficiency20.certifyLowRankFactorization20_sound' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1047812Z 'TeacherSufficiency20.certifyLowRankFactorization20_exactBoxIff' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1048584Z 'TeacherSufficiency20.certifyLowRankFactorization20_savingsAndMarginStability' depends on axioms: [propext,
+2026-12-31T12:13:53.1049110Z  Classical.choice,
+2026-12-31T12:13:53.1049314Z  Quot.sound]
+2026-12-31T12:13:53.1049726Z 'TeacherSufficiency20.blackBoxPolynomialQueryUnidentifiable20' depends on axioms: [propext,
+2026-12-31T12:13:53.1050204Z  Classical.choice,
+2026-12-31T12:13:53.1050397Z  Quot.sound]
+2026-12-31T12:13:53.1050879Z 'TeacherSufficiency20.siegelNonzeroIntegerKernel20' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:13:53.1051740Z 'TeacherSufficiency20.fullRankOrthogonalTaskIncompressible20' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:13:53.1052562Z 'TeacherSufficiency20.compileWhiteBoxSlicedLowRankHead20_sound' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1053360Z 'TeacherSufficiency20.syntheticMiniTransformerSufficiencyWitness20' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1054015Z 'AttentionDAG20.reluMaxStep20_eq' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1054661Z 'AttentionDAG20.listMaxNonEmpty20_ge_all' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1055168Z 'AttentionDAG20.listMaxNonEmpty20_mem' does not depend on any axioms
+2026-12-31T12:13:53.1055743Z 'AttentionDAG20.listMaxNonEmpty20_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:13:53.1056465Z 'AttentionDAG20.shiftedSoftmaxDenominatorStrictlyPositive20' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1057210Z 'AttentionDAG20.concreteDecayingExpSample20_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:13:53.1057978Z 'AttentionDAG20.constructiveExpPWL20_range_and_zero_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:13:53.1058694Z 'AttentionDAG20.constructiveExpPWL20_global_nonpos_error_bound' depends on axioms: [propext,
+2026-12-31T12:13:53.1059141Z  Classical.choice,
+2026-12-31T12:13:53.1059334Z  Quot.sound]
+2026-12-31T12:13:53.1059719Z 'AttentionDAG20.evalLinearRows20_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:13:53.1060281Z 'AttentionDAG20.applyRoPEVec20_length' depends on axioms: [propext]
+2026-12-31T12:13:53.1060779Z 'AttentionDAG20.evalShiftedSoftmaxRowVec20_length' depends on axioms: [propext]
+2026-12-31T12:13:53.1061411Z 'AttentionDAG20.compileMultiHeadAttentionSubgraph20_wellFormed_and_seam' depends on axioms: [propext,
+2026-12-31T12:13:53.1061904Z  Classical.choice,
+2026-12-31T12:13:53.1062102Z  Quot.sound]
+2026-12-31T12:13:53.1062522Z 'AttentionDAG20.compileMultiHeadAttentionToDAG20_wellFormed_and_semantics' depends on axioms: [propext,
+2026-12-31T12:13:53.1063004Z  Classical.choice,
+2026-12-31T12:13:53.1063191Z  Quot.sound]
+2026-12-31T12:13:53.1063507Z 'AttentionDAG20.dagEdgeCount20_append' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1064053Z 'AttentionDAG20.dagLutKnotCount20_append' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1064697Z 'AttentionDAG20.dagArrayExecCost19_lutBytes_eq20' depends on axioms: [propext]
+2026-12-31T12:13:53.1065340Z 'AttentionDAG20.compileMultiHeadAttentionToDAG20_exact_complexity_and_accBits' depends on axioms: [propext,
+2026-12-31T12:13:53.1065841Z  Classical.choice,
+2026-12-31T12:13:53.1066036Z  Quot.sound]
+2026-12-31T12:13:53.1066495Z 'AttentionDAG20.compiledAttentionPointwiseErrorBound20' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:13:53.1067442Z 'AttentionDAG20.causalVsWindowLandmarkActivePairs20' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:13:53.1068253Z 'AttentionDAG20.compileWindowLandmarkAttentionToDAG20_linear_scale_and_truncation_bound' depends on axioms: [propext,
+2026-12-31T12:13:53.1068961Z  Classical.choice,
+2026-12-31T12:13:53.1069264Z  Quot.sound]
+2026-12-31T12:13:53.1070266Z 'AttentionDAG20.longSequenceArbitraryNeedleLowerBound20' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:13:53.1072153Z 'AttentionDAG20.concreteCompiledMultiHeadAttentionWitness20' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:13:53.1073664Z 'TransformerStackDAG20.modularDAGBlockComposition20' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1075261Z 'TransformerStackDAG20.compileEmbeddingStage20_wellFormed_and_complexity' depends on axioms: [propext,
+2026-12-31T12:13:53.1075959Z  Classical.choice,
+2026-12-31T12:13:53.1076162Z  Quot.sound]
+2026-12-31T12:13:53.1076613Z 'TransformerStackDAG20.spliceSubDAGNodes20_wellFormed_and_eval_eq' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1077351Z 'TransformerStackDAG20.certifyMatrixResidualLinf20_sound_and_zero_self' depends on axioms: [propext,
+2026-12-31T12:13:53.1077838Z  Classical.choice,
+2026-12-31T12:13:53.1078030Z  Quot.sound]
+2026-12-31T12:13:53.1078452Z 'TransformerStackDAG20.compileSwiGLUFFNToDAG20_wellFormed_and_complexity' depends on axioms: [propext,
+2026-12-31T12:13:53.1078942Z  Classical.choice,
+2026-12-31T12:13:53.1079126Z  Quot.sound]
+2026-12-31T12:13:53.1079526Z 'TransformerStackDAG20.compileSwiGLUFFNToDAG20_domainBox_and_semantics' depends on axioms: [propext,
+2026-12-31T12:13:53.1080001Z  Classical.choice,
+2026-12-31T12:13:53.1080183Z  Quot.sound]
+2026-12-31T12:13:53.1080674Z 'TransformerStackDAG20.swiGLUHadamardCrossLipschitzBound20' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:13:53.1081457Z 'TransformerStackDAG20.compiledSwiGLUFFNLocalPerturbationBound20' depends on axioms: [propext,
+2026-12-31T12:13:53.1081939Z  Classical.choice,
+2026-12-31T12:13:53.1082127Z  Quot.sound]
+2026-12-31T12:13:53.1082529Z 'TransformerStackDAG20.compileSeqRoPE20_wellFormed_and_perturbation' depends on axioms: [propext,
+2026-12-31T12:13:53.1082991Z  Classical.choice,
+2026-12-31T12:13:53.1083177Z  Quot.sound]
+2026-12-31T12:13:53.1083647Z 'TransformerStackDAG20.seqLayerNorm_fastBinarySqrt_bridge20' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:13:53.1084626Z 'TransformerStackDAG20.mkSplicedAttnSubgraph20_cert' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1085307Z 'TransformerStackDAG20.mkBuiltinShiftedSoftmaxAttnBuilder20_cert' depends on axioms: [propext,
+2026-12-31T12:13:53.1085784Z  Classical.choice,
+2026-12-31T12:13:53.1085974Z  Quot.sound]
+2026-12-31T12:13:53.1086441Z 'TransformerStackDAG20.compiledStackIsWellFormedDAG20' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:13:53.1087202Z 'TransformerStackDAG20.compiledStackCrossLayerErrorMeetsMargin20' depends on axioms: [propext,
+2026-12-31T12:13:53.1087684Z  Classical.choice,
+2026-12-31T12:13:53.1087877Z  Quot.sound]
+2026-12-31T12:13:53.1088333Z 'TransformerStackDAG20.uncontrolledDepthGainBlowsUpMarginCounterexample20' depends on axioms: [propext,
+2026-12-31T12:13:53.1088857Z  Classical.choice,
+2026-12-31T12:13:53.1089047Z  Quot.sound]
+2026-12-31T12:13:53.1089501Z 'GeneralizationCost20.centeredBoxCheckIffNoBreach20' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:13:53.1090716Z 'GeneralizationCost20.multiCoordBoxCheckIffNoBreach20' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:13:53.1091790Z 'GeneralizationCost20.weightedSqDevSumNonneg20' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1093076Z 'GeneralizationCost20.openInputBoxBreachRateBound20' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:13:53.1094904Z 'GeneralizationCost20.multiCoordUnionChebyshevExpectedSaving20' depends on axioms: [propext,
+2026-12-31T12:13:53.1096107Z  Classical.choice,
+2026-12-31T12:13:53.1096404Z  Quot.sound]
+2026-12-31T12:13:53.1096829Z 'GeneralizationCost20.calibratedQuantileEnvelopeExpectedSaving20' depends on axioms: [propext,
+2026-12-31T12:13:53.1097313Z  Classical.choice,
+2026-12-31T12:13:53.1097503Z  Quot.sound]
+2026-12-31T12:13:53.1097954Z 'GeneralizationCost20.heavyTailCovariateShiftFlipsResourceCounterexample20' depends on axioms: [propext]
+2026-12-31T12:13:53.1098921Z 'GeneralizationCost20.denseUnprunedControlledGraphStrictlyCostlier20' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1099715Z 'GeneralizationCost20.denseUnprunedConcreteDAGCostlierWitness20' does not depend on any axioms
+2026-12-31T12:13:53.1100508Z 'GeneralizationCost20.tiledGemmThroughputConstantInversionCounterexample20' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1101278Z 'GeneralizationCost20.tiledThroughputBarrierIff20' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1101974Z 'GeneralizationCost20.nativeTeacherLB_le_fallbackFullRescueUB20' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1102695Z 'GeneralizationCost20.compiledBatchOutcomeConservation20' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1103433Z 'GeneralizationCost20.studentTrueTaskSuccessDominatesTeacher20' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1104246Z 'GeneralizationCost20.whiteBoxStructuralEliminationClearsPrimaryGain20' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1105304Z 'GeneralizationCost20.compiledControlledSameBatchResourceDominance20' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1106092Z 'GeneralizationCost20.chebyshevDischargesBatchAmortization20' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1106861Z 'GeneralizationCost20.compiledControlledResourceDominanceWitness20' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1107598Z 'Closure20.alwaysRefuseZeroUnauthorizedYetZeroTaskCompletion20' depends on axioms: [propext,
+2026-12-31T12:13:53.1108073Z  Classical.choice,
+2026-12-31T12:13:53.1108266Z  Quot.sound]
+2026-12-31T12:13:53.1108683Z 'Closure20.certifiedFourBucketZeroUnauthorizedAndNonDegradedGate20' depends on axioms: [propext,
+2026-12-31T12:13:53.1109177Z  Classical.choice,
+2026-12-31T12:13:53.1109364Z  Quot.sound]
+2026-12-31T12:13:53.1109756Z 'Closure20.verifyCommitTimeRevocationBoundReceipt20_accepted_iff' depends on axioms: [propext,
+2026-12-31T12:13:53.1110220Z  Classical.choice,
+2026-12-31T12:13:53.1110410Z  Quot.sound]
+2026-12-31T12:13:53.1110822Z 'Closure20.applyCommitTimeRevocationBoundStep20_rejected_preservesState' depends on axioms: [propext]
+2026-12-31T12:13:53.1111539Z 'Closure20.strictCommitTimeRevocationImpliesTransport20AndClosure19' depends on axioms: [propext,
+2026-12-31T12:13:53.1112022Z  Classical.choice,
+2026-12-31T12:13:53.1112206Z  Quot.sound]
+2026-12-31T12:13:53.1112694Z 'Closure20.midFlightAuthRevocationStaleFlagCounterexample20' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:13:53.1113493Z 'Closure20.mkStackReadoutFromWhiteBox20_valid_and_zeroResidual' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1114185Z 'Closure20.mkCompiledMultiHeadAttnStackBuilder20_cert_and_denomPos' depends on axioms: [propext,
+2026-12-31T12:13:53.1114875Z  Classical.choice,
+2026-12-31T12:13:53.1115065Z  Quot.sound]
+2026-12-31T12:13:53.1115403Z 'Closure20.compiledStackExecEquivGrammarHeadDAG20' depends on axioms: [propext]
+2026-12-31T12:13:53.1116107Z 'Closure20.openTransformerWhiteBoxToControlledEndToEnd20' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:13:53.1116772Z 'Closure20.actualSlicedCharge20' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1117206Z 'Closure20.labelMismatch20' depends on axioms: [propext]
+2026-12-31T12:13:53.1117604Z 'Closure20.priceScopeMismatch20' does not depend on any axioms
+2026-12-31T12:13:53.1118062Z 'Closure20.draftWitnessRejected20' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:13:53.1118672Z 'Closure20.firstRejectionIff20' depends on axioms: [propext]
+2026-12-31T12:13:53.1119066Z 'Closure20.rejectedOperands20' depends on axioms: [propext]
+2026-12-31T12:13:53.1119568Z 'Closure20.wellFormedYetRejected20' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:13:53.1120250Z 'Closure20.draftPrimaryObligationImpossible20' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:13:53.1120922Z 'Closure20.uncheckedOnly20' depends on axioms: [propext]
+2026-12-31T12:13:53.1121322Z 'Closure20.draftMarginFails20' depends on axioms: [propext]
+2026-12-31T12:13:53.1121796Z A_G_AUDIT 1312 101 d86d9d8fe94549275f39199f17f8e99b2b295003bfc48b2f3ca43cedf2e92997
+2026-12-31T12:13:53.1122204Z Joined.out: OK
+2026-12-31T12:16:38.4440571Z replaying Joined with --fresh
+2026-12-31T12:16:38.4501778Z A_G_FRESH_OK

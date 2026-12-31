@@ -1,0 +1,108 @@
+2026-12-31T12:19:38.4486956Z Checking Domain78
+2026-12-31T12:19:39.3610145Z Checking Width78
+2026-12-31T12:19:39.8876407Z Checking Bill78
+2026-12-31T12:19:40.6358712Z Checking Ledger78
+2026-12-31T12:19:41.1729797Z Checking Cal78
+2026-12-31T12:19:41.6757984Z Checking Proxy78
+2026-12-31T12:19:42.7371299Z Checking Receipt78
+2026-12-31T12:19:43.7314173Z Checking Repair78
+2026-12-31T12:19:44.9134741Z Checking Score78
+2026-12-31T12:19:45.7963893Z Checking Joint78
+2026-12-31T12:19:46.7159375Z 'Domain78.domainError' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7160375Z 'Domain78.effectiveDomain' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7161148Z 'Domain78.best' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7161976Z 'Domain78.logBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:19:46.7162809Z 'Domain78.ceilingAlone' does not depend on any axioms
+2026-12-31T12:19:46.7164586Z 'Domain78.logarithmicWithoutBalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:19:46.7165478Z 'Width78.count' depends on axioms: [propext]
+2026-12-31T12:19:46.7166184Z 'Width78.membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:19:46.7166856Z 'Width78.scheduleSize' depends on axioms: [propext]
+2026-12-31T12:19:46.7167562Z 'Width78.labelLeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:19:46.7168406Z 'Width78.variableCost' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7169122Z 'Width78.bounded' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7169835Z 'Width78.exactInverseCalls' depends on axioms: [propext]
+2026-12-31T12:19:46.7170672Z 'Width78.noUniformUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:19:46.7171522Z 'Bill78.split' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7172164Z 'Bill78.noneCharged' depends on axioms: [propext]
+2026-12-31T12:19:46.7172812Z 'Bill78.exactCondition' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7173710Z 'Bill78.validSpecialCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:19:46.7174697Z 'Bill78.joint' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7175280Z 'Bill78.finiteBatches' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7175958Z 'Bill78.capped' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7176580Z 'Bill78.falsePositive' does not depend on any axioms
+2026-12-31T12:19:46.7177196Z 'Bill78.falseNegative' does not depend on any axioms
+2026-12-31T12:19:46.7178119Z 'Ledger78.pairsTwice' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7178980Z 'Ledger78.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:19:46.7179880Z 'Ledger78.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:19:46.7180709Z 'Ledger78.splitReads' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7181371Z 'Ledger78.audit' does not depend on any axioms
+2026-12-31T12:19:46.7181997Z 'Ledger78.comparison' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7182652Z 'Ledger78.shortTask' does not depend on any axioms
+2026-12-31T12:19:46.7183311Z 'Ledger78.latencyNotDetermined' does not depend on any axioms
+2026-12-31T12:19:46.7183998Z 'Cal78.permuted' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7185030Z 'Cal78.boundary' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7185853Z 'Cal78.radiusBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:19:46.7186848Z 'Cal78.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:19:46.7187671Z 'Cal78.scaleEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:19:46.7188637Z 'Cal78.centerError' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7189453Z 'Proxy78.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:19:46.7190397Z 'Proxy78.graphPort' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:19:46.7191293Z 'Proxy78.exactStop' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7191995Z 'Proxy78.lawful' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7192624Z 'Proxy78.sourceFailure' does not depend on any axioms
+2026-12-31T12:19:46.7193268Z 'Proxy78.netBill' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7194117Z 'Proxy78.strictCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:19:46.7195499Z 'Proxy78.coupledProxyContraction_strictlyReducesQueryCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:19:46.7196523Z 'Proxy78.dependence' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7197230Z 'Proxy78.missingSupport' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7197885Z 'Proxy78.priceBoundary' does not depend on any axioms
+2026-12-31T12:19:46.7198742Z 'Proxy78.eraseTrace' depends on axioms: [propext]
+2026-12-31T12:19:46.7199430Z 'Proxy78.productElimination' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7200251Z 'Proxy78.independentProduct' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7200937Z 'Receipt78.uniqueKey' depends on axioms: [propext]
+2026-12-31T12:19:46.7201531Z 'Receipt78.supported' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7202195Z 'Receipt78.onePerEvent' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7202889Z 'Receipt78.exactSupport' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7203600Z 'Receipt78.receiptBacked' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7204485Z 'Receipt78.conserved' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7205299Z 'Receipt78.pairWorlds' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:19:46.7206224Z 'Receipt78.pairHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:19:46.7207037Z 'Receipt78.crossing' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7207830Z 'Receipt78.exactSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:19:46.7208658Z 'Receipt78.threeCases' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7209429Z 'Receipt78.namespaceAndAliases' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7210190Z 'Receipt78.holds' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7211132Z 'Repair78.accumulatedRevokedScope_blocksTransitiveReentry' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7212142Z 'Repair78.allDispatched' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7213032Z 'Repair78.adjacentFails' does not depend on any axioms
+2026-12-31T12:19:46.7213612Z 'Repair78.splice' depends on axioms: [propext]
+2026-12-31T12:19:46.7214098Z 'Repair78.downstreamInvalid' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7214879Z 'Repair78.resumeExact' depends on axioms: [propext]
+2026-12-31T12:19:46.7215229Z 'Repair78.staleParent' does not depend on any axioms
+2026-12-31T12:19:46.7215618Z 'Repair78.costAtVisits' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7216055Z 'Repair78.localBudget' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7216466Z 'Repair78.microBudget' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7216891Z 'Repair78.chargedRepair' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7217359Z 'Repair78.reentryFailure' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7217844Z 'Repair78.fullBill' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7218607Z 'Repair78.globalBudget' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7219419Z 'Repair78.noLatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:19:46.7220338Z 'Repair78.noTrigger' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:19:46.7220950Z 'Repair78.inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:19:46.7221433Z 'Score78.sameGate' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7221911Z 'Score78.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:19:46.7222444Z 'Score78.exposure' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:19:46.7222958Z 'Score78.callBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:19:46.7223480Z 'Score78.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:19:46.7223922Z 'Score78.falseMissing' does not depend on any axioms
+2026-12-31T12:19:46.7224591Z 'Joint78.enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:19:46.7225123Z 'Joint78.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:19:46.7225573Z 'Joint78.aligned' depends on axioms: [propext, Quot.sound]
+2026-12-31T12:19:46.7226209Z 'Joint78.reviewed' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T12:19:46.7226635Z 'Joint78.costsAlone' does not depend on any axioms
+2026-12-31T12:19:46.7226988Z 'Joint78.injectedCache' does not depend on any axioms
+2026-12-31T12:19:46.7227334Z 'Joint78.arithmetic' does not depend on any axioms
+2026-12-31T12:19:46.7227773Z A_R78_AUDIT 1477 94 441afa53c2dd0d3254eeefc860bc648a9d9ec345432638fa8dd62ca4d3c9a359
+2026-12-31T12:19:46.7234919Z Review78.out: OK
+2026-12-31T12:22:40.5756738Z replaying Review78 with --fresh
+2026-12-31T12:22:40.5817672Z A_R78_FRESH_OK
