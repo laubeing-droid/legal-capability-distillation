@@ -1,0 +1,53 @@
+2026-12-31T14:21:02.6123172Z Checking CutScan
+2026-12-31T14:21:03.1799058Z Checking CutBill
+2026-12-31T14:21:03.8716023Z Checking EndWitness
+2026-12-31T14:21:08.3824691Z Checking OneVisit
+2026-12-31T14:21:08.8833884Z Checking FrontGate
+2026-12-31T14:21:09.2539879Z Checking ScanCost
+2026-12-31T14:21:09.8308585Z Checking FrontResult
+2026-12-31T14:21:21.1422790Z Checking FrontRates
+2026-12-31T14:21:21.9993025Z 'CutScan.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:21.9993553Z 'CutScan.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:21.9993915Z 'CutScan.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:21.9994282Z 'CutScan.identical' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:21.9994691Z 'CutScan.recorded' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:21.9995007Z 'CutBill.rows' depends on axioms: [propext]
+2026-12-31T14:21:21.9995479Z 'CutBill.continuous' depends on axioms: [propext, Quot.sound]
+2026-12-31T14:21:21.9995752Z 'CutBill.visits' depends on axioms: [propext]
+2026-12-31T14:21:21.9996045Z 'CutBill.domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:21.9996399Z 'CutBill.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:21.9996762Z 'CutBill.work' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:21.9997089Z 'CutBill.partition' depends on axioms: [propext, Quot.sound]
+2026-12-31T14:21:21.9997424Z 'CutBill.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:21.9997779Z 'CutBill.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:21.9998132Z 'EndWitness.binding' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:21.9998788Z 'EndWitness.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:21.9999160Z 'EndWitness.lostTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:21.9999636Z 'EndWitness.reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:22.0000021Z 'EndWitness.blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:22.0000393Z 'OneVisit.finish_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:22.0000727Z 'OneVisit.bound' depends on axioms: [propext, Quot.sound]
+2026-12-31T14:21:22.0001051Z 'OneVisit.ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:22.0001414Z 'OneVisit.stress' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:22.0001780Z 'FrontGate.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:22.0002192Z 'FrontGate.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:22.0002564Z 'FrontGate.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:22.0002956Z 'FrontGate.replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:22.0003343Z 'FrontGate.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:22.0003717Z 'ScanCost.guardBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:22.0004100Z 'ScanCost.alignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:22.0004460Z 'ScanCost.saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:22.0004811Z 'ScanCost.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:22.0005316Z 'ScanCost.cheaper' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:22.0005694Z 'FrontResult.reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:22.0006078Z 'FrontResult.included' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:22.0006455Z 'FrontResult.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:22.0006817Z 'FrontResult.trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:22.0007202Z 'FrontResult.pricesFlip' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:22.0007545Z 'FrontRates.cap' depends on axioms: [propext, Quot.sound]
+2026-12-31T14:21:22.0007984Z 'FrontRates.guarded' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:22.0008379Z 'FrontRates.strictFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T14:21:22.0008797Z A_FRONTIER_AUDIT 2334 41 69f9faa9d897a43a4b465f604f7cac93376755a665959d91701b7501edbb3662
+2026-12-31T14:21:22.0041523Z ReviewFrontier.out: OK
+2026-12-31T14:24:29.2788057Z replaying ReviewFrontier with --fresh
+2026-12-31T14:24:29.2926550Z A_FRONTIER_FRESH_OK
