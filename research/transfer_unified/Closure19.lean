@@ -2127,7 +2127,6 @@ private theorem runPrimarySteps19_costUB {f : Origin.Image} {TaskState : Type}
                 unfold leCostVec19 CostVec19.add at hSubP ⊢
                 dsimp only [checked, spec, aCand, env, pubLogNext] at hSubP
                 dsimp only [mkStepIncomingReceipt19] at hSubP ⊢
-                dsimp only at hSubP ⊢
                 omega
               · unfold anyPrimaryRunSuffixCostUB19 at hSubAny ⊢
                 rw [hPrimSucc]
