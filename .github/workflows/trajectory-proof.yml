@@ -83,3 +83,6 @@ jobs:
       - name: Check bounded incremental scans, independent endpoints and full execution prices
         shell: bash
         run: bash research/trajectory_verification/frontier.sh "$A_BUILD"
+      - name: Check direct serial placement, current authority reuse, tariff bounds and joint substitution
+        shell: bash
+        run: bash research/trajectory_verification/slotindex.sh "$A_BUILD"
