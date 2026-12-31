@@ -1,0 +1,32 @@
+{
+  "changed_box_values": 0,
+  "changed_logits": 156,
+  "different_from_each": [
+    200,
+    400
+  ],
+  "disjoint_initializers": 12,
+  "intervened_margin": 1.6052566766738892,
+  "old_margin": 2.385226011276245,
+  "pages": [
+    {
+      "logits": 0.0,
+      "page": 2,
+      "px": 4.291534423828125e-05,
+      "reassembled_sha256": "f09dc673eafdaf4f275f5b2c5cfb1cf1bfa026694686a3f9078ff5d093d39807",
+      "shared_sha256": "92038b685217c4a409464ed719e61a52d4198ef73bb9120dd882828ea0c8dd5d"
+    },
+    {
+      "logits": 0.0,
+      "page": 3,
+      "px": 4.76837158203125e-05,
+      "reassembled_sha256": "662a1fbf37dba2a0c0bd6d176922000a6c1b934fe9c1a8aa70af1ea838eb334b",
+      "shared_sha256": "0ab5c6d1a1c441e77e40f9c92a885dd62e3c3144833180eef86a2db8d06746bf"
+    }
+  ],
+  "predicted_change": 0.7799695770815305,
+  "query": 16,
+  "removed_unit": 135,
+  "restoration": "bitwise",
+  "wrong_context_margin": -9.066482067108154
+}

@@ -1,0 +1,23 @@
+{
+  "EXP-8.3": {
+    "exact_plans": 1,
+    "plan_valuations": 256,
+    "subplans": 16,
+    "wrong_against_spec": 91
+  },
+  "EXP-8.4": {
+    "bare_hiding_disagreement": 24,
+    "bare_singletons": 38,
+    "certified_singletons": 14,
+    "cutoff_hidden": 6,
+    "label_subset_pairs": 64,
+    "label_tables": 8,
+    "one_hop_hidden": 2
+  },
+  "EXP-8.5": {
+    "bad_denominator_extra_triggers": 3733,
+    "positive": 3775,
+    "tuples": 22295,
+    "zero": 865
+  }
+}

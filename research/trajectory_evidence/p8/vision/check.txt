@@ -1,0 +1,24 @@
+frozen_files=7 pages=24 masks=48 result_files=20 results_sha256=8628c333a6206c91835458c759c8788d6ad5c2874210393447a920aac2449505
+step cpu_seconds wall_ns peak_kib read_blocks write_blocks
+build 1.752397 1755491415 173396 8 50216
+original0_incl_score 20.252877 20419067966 219232 0 136
+circuit0_incl_score 25.760540 25966523245 195380 0 144
+original1_incl_score 18.832204 18977832577 221280 0 136
+circuit1_incl_score 31.276229 31687524644 190016 0 144
+original2_incl_score 31.679658 31932192660 219224 0 144
+circuit2_incl_score 22.586789 22791013247 194752 0 144
+original_total 70.764739 71329093203 221280 0 416
+circuit_excl_build 79.623558 80445061136 195380 0 432
+circuit_total 81.375955 82200552551 195380 8 50648
+resource_gate=False
+failed_page=00 query=16 box=[266, 378, 473, 469] ink=2075 print=0
+failed_page=00 query=43 box=[58, 415, 162, 449] ink=0 print=491
+failed_page=08 query=16 box=[257, 378, 453, 462] ink=2040 print=0
+failed_page=08 query=43 box=[72, 416, 164, 446] ink=0 print=373
+failed_page=15 query=43 box=[48, 376, 159, 405] ink=0 print=496
+group=0 changed=13343/14400 logit=0.00010263919830322266 pixel=0.03261566162109375 corner=0.03055572509765625 protected_outputs=True passed_each=21/24 failed=[0, 8, 15]
+group=1 changed=13343/14400 logit=0.00010263919830322266 pixel=0.03261566162109375 corner=0.03055572509765625 protected_outputs=True passed_each=21/24 failed=[0, 8, 15]
+group=2 changed=13343/14400 logit=0.00010263919830322266 pixel=0.03261566162109375 corner=0.03055572509765625 protected_outputs=True passed_each=21/24 failed=[0, 8, 15]
+four_matrices_per_batch dense=179712000 ideal=91264668 grouped=160459000
+reported_parameter_bytes=25697483 build_record_bytes=549
+business_gate=False overall_acceptance=False

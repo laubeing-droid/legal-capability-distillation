@@ -1,0 +1,15 @@
+OFFLINE selector replay on two real archives. Archived status replaces the API check.
+Synthetic one-file edits test invalidation only. They are not approved builds.
+archive 15 53013045564 8c632ff9f2d351ff2bd92dc2259778c3cf314a820825f2d9d9f1bd105684e52d recorded prefix 0
+unchanged kept 15 redo 3 matrix p8core p8state p8rules
+p8core/Mat8Calc.lean kept 15 redo 3 matrix p8core p8state p8rules
+p8state/P8Messages.lean kept 15 redo 3 matrix p8core p8state p8rules
+p8rules/BranchRules.lean kept 15 redo 3 matrix p8core p8state p8rules
+relay/GroupReuse.lean kept 14 redo 4 matrix relay p8core p8state p8rules
+archive 18 53018488262 ecc0f83f8a636af3e0d5413b63b0b8ab22752717417c14a4639a611b712590b5 recorded prefix 15
+unchanged kept 18 redo 0 matrix retained
+p8core/Mat8Calc.lean kept 15 redo 3 matrix p8core p8state p8rules
+p8state/P8Messages.lean kept 16 redo 2 matrix p8state p8rules
+p8rules/BranchRules.lean kept 17 redo 1 matrix p8rules
+relay/GroupReuse.lean kept 14 redo 4 matrix relay p8core p8state p8rules
+Both non-exact hits bypassed. All retained and removed files checked.

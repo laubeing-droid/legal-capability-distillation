@@ -1,0 +1,4 @@
+2026-12-31T18:39:19.6582450Z Lean (version 4.30.0, x86_64-unknown-linux-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+2026-12-31T18:42:26.3470499Z replaying ReviewP8Rules with --fresh
+2026-12-31T18:42:26.4486680Z A_P8RULES_FRESH_OK
+2026-12-31T18:42:26.4490382Z A_RECEIPT {'gate': 'p8rules', 'artifact': 'ecc0f83f8a636af3e0d5413b63b0b8ab22752717417c14a4639a611b712590b5', 'commit': '751686babfd75b71932ac95f7489903b84bc89d3', 'run': '53018488262', 'build_attempt': 1, 'key': 'e18753dd8992ecf391a7e47b906d5eb219f688bda9b26000fe2f44cd2683c916', 'replay_attempt': 1}

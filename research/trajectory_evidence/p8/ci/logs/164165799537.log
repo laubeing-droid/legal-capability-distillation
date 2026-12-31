@@ -1,0 +1,4 @@
+2026-12-31T18:39:11.8524828Z Lean (version 4.30.0, x86_64-unknown-linux-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+2026-12-31T18:43:09.2400216Z replaying ReviewP8State with --fresh
+2026-12-31T18:43:09.3430854Z A_P8STATE_FRESH_OK
+2026-12-31T18:43:09.3432787Z A_RECEIPT {'gate': 'p8state', 'artifact': 'ecc0f83f8a636af3e0d5413b63b0b8ab22752717417c14a4639a611b712590b5', 'commit': '751686babfd75b71932ac95f7489903b84bc89d3', 'run': '53018488262', 'build_attempt': 1, 'key': 'ca163ecb0684bbc892288714c52b41b8b553844d6b5cffe523d827b383b110b3', 'replay_attempt': 1}
