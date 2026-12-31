@@ -50,3 +50,6 @@ jobs:
       - name: Compile reviewed handoff and replay the entire joined import graph
         shell: bash
         run: bash research/trajectory_verification/joined.sh "$A_BUILD"
+      - name: Verify inverse compositions, query bounds, local certificates and schedules
+        shell: bash
+        run: bash research/trajectory_verification/r34.sh "$A_BUILD"
