@@ -1,0 +1,73 @@
+2026-12-31T17:42:07.7747035Z Checking SlotTable
+2026-12-31T17:42:08.2888810Z Checking SlotOrder
+2026-12-31T17:42:08.7600849Z Checking PairBill
+2026-12-31T17:42:09.4041675Z Checking FirstBill
+2026-12-31T17:42:10.2077249Z Checking SlotMeter
+2026-12-31T17:42:11.0141500Z Checking LiveOnce
+2026-12-31T17:42:11.8012959Z Checking LivePrice
+2026-12-31T17:42:13.4812493Z Checking IndexedGate
+2026-12-31T17:42:13.9571416Z Checking RouteCharge
+2026-12-31T17:42:14.4752981Z Checking CallPlan
+2026-12-31T17:42:15.1044519Z Checking SlotJoint
+2026-12-31T17:42:16.0961433Z 'SlotTable.start' depends on axioms: [propext]
+2026-12-31T17:42:16.0962801Z 'SlotTable.update' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.0963837Z 'SlotTable.extendsLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.0964750Z 'SlotTable.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.0965564Z 'SlotTable.segment' depends on axioms: [propext]
+2026-12-31T17:42:16.0966288Z 'SlotOrder.readout' depends on axioms: [propext, Quot.sound]
+2026-12-31T17:42:16.0967162Z 'SlotOrder.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.0968131Z 'SlotOrder.accepts' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.0969748Z 'SlotOrder.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.0970878Z 'SlotOrder.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.0971809Z 'PairBill.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.0973325Z 'PairBill.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.0974314Z 'PairBill.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.0975255Z 'PairBill.cheaper' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.0976185Z 'PairBill.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.0977135Z 'PairBill.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.0977978Z 'PairBill.rivals' depends on axioms: [propext]
+2026-12-31T17:42:16.0978813Z 'FirstBill.position' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.0979971Z 'FirstBill.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.0980928Z 'FirstBill.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.0981841Z 'FirstBill.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.0983022Z 'FirstBill.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.0983825Z 'FirstBill.checks' depends on axioms: [propext]
+2026-12-31T17:42:16.0984492Z 'SlotMeter.result' depends on axioms: [propext]
+2026-12-31T17:42:16.0985180Z 'SlotMeter.rows' depends on axioms: [propext, Quot.sound]
+2026-12-31T17:42:16.0986018Z 'SlotMeter.holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.0986959Z 'SlotMeter.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.0987898Z 'SlotMeter.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.0988906Z 'SlotMeter.saves' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.0989740Z 'LiveOnce.groups' depends on axioms: [propext, Quot.sound]
+2026-12-31T17:42:16.0990502Z 'LiveOnce.effect' depends on axioms: [propext, Quot.sound]
+2026-12-31T17:42:16.0991266Z 'LiveOnce.tested_eq' depends on axioms: [propext, Quot.sound]
+2026-12-31T17:42:16.0992309Z 'LiveOnce.identical' depends on axioms: [propext, Quot.sound]
+2026-12-31T17:42:16.0993143Z 'LivePrice.sameStop' depends on axioms: [propext, Quot.sound]
+2026-12-31T17:42:16.0994016Z 'LivePrice.decision' depends on axioms: [propext, Quot.sound]
+2026-12-31T17:42:16.0994908Z 'LivePrice.population' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.0995902Z 'LivePrice.groupCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.0996902Z 'LivePrice.saved' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.0997902Z 'LivePrice.success' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.0998793Z 'LivePrice.invalidated' depends on axioms: [propext, Quot.sound]
+2026-12-31T17:42:16.0999691Z 'IndexedGate.allowance' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.1000674Z 'IndexedGate.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.1001678Z 'IndexedGate.sameControls' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.1002832Z 'IndexedGate.refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.1003812Z 'IndexedGate.replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.1004853Z 'RouteCharge.fallback' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.1005734Z 'RouteCharge.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.1006680Z 'RouteCharge.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.1007754Z 'RouteCharge.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.1008570Z 'RouteCharge.prices' depends on axioms: [propext]
+2026-12-31T17:42:16.1009245Z 'CallPlan.stops' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.1010200Z 'CallPlan.onIssue' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.1010991Z 'CallPlan.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.1011818Z 'CallPlan.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.1012898Z 'CallPlan.breakEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.1013843Z 'SlotJoint.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.1014794Z 'SlotJoint.strictRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.1015570Z 'SlotJoint.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:42:16.1016242Z A_SLOT_INDEX_AUDIT 2392 58 b7074a8bcd6eea7424c448d01060e07dcbf32c064d88c1f45ffd3e0b8e71237e
+2026-12-31T17:42:16.1034837Z ReviewSlotIndex.out: OK
+2026-12-31T17:46:09.7823848Z replaying ReviewSlotIndex with --fresh
+2026-12-31T17:46:09.7986039Z A_SLOT_INDEX_FRESH_OK

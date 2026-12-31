@@ -1,0 +1,8 @@
+Lean 4.30.0 and Python, rows 3510, fields 4
+query 4bfad433a0441f7a677ae5e7fa35b16aa20ec7b5f21295dbbe641df349cdd871
+csv 33888 2d9c783197afefe6e3059a54aeec543ddac26b35da8f712f3356b717789281b4
+prefix 0 1 4 6 7 8
+inspect_pass 8 26 15 65 40 40
+scope reject pass
+all keys k 1486 68
+key j present 1830 126

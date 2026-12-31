@@ -1,0 +1,55 @@
+2026-12-31T17:46:09.9057395Z Checking EchoFold
+2026-12-31T17:46:10.6381691Z Checking EchoBill
+2026-12-31T17:46:11.6261795Z Checking GroupReuse
+2026-12-31T17:46:12.1133921Z Checking GroupBill
+2026-12-31T17:46:13.8104341Z Checking RelayGate
+2026-12-31T17:46:14.2641648Z Checking Horizon
+2026-12-31T17:46:14.7309503Z Checking RelayPrice
+2026-12-31T17:46:15.2392697Z Checking RelayJoint
+2026-12-31T17:46:15.9236865Z Checking RelayTrial
+2026-12-31T17:46:16.9656385Z 'EchoFold.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:46:16.9657150Z 'EchoFold.valid' depends on axioms: [propext, Quot.sound]
+2026-12-31T17:46:16.9657719Z 'EchoFold.resume' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:46:16.9658285Z 'EchoFold.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:46:16.9658819Z 'EchoFold.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:46:16.9659298Z 'EchoFold.space' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:46:16.9659760Z 'EchoFold.examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:46:16.9660223Z 'EchoBill.search' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:46:16.9660675Z 'EchoBill.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:46:16.9661143Z 'EchoBill.changed' depends on axioms: [propext, Quot.sound]
+2026-12-31T17:46:16.9661601Z 'EchoBill.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:46:16.9662062Z 'EchoBill.quadratic' depends on axioms: [propext, Quot.sound]
+2026-12-31T17:46:16.9663110Z 'EchoBill.fullReplay' depends on axioms: [propext]
+2026-12-31T17:46:16.9663552Z 'EchoBill.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:46:16.9664058Z 'EchoBill.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:46:16.9664472Z 'EchoBill.prices' depends on axioms: [propext]
+2026-12-31T17:46:16.9664819Z 'EchoBill.family' depends on axioms: [propext, Quot.sound]
+2026-12-31T17:46:16.9665178Z 'GroupReuse.visible' depends on axioms: [propext]
+2026-12-31T17:46:16.9665618Z 'GroupReuse.inherited' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:46:16.9666174Z 'GroupReuse.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:46:16.9666715Z 'GroupBill.preflight' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:46:16.9667238Z 'GroupBill.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:46:16.9667707Z 'GroupBill.counterchecks' depends on axioms: [propext, Quot.sound]
+2026-12-31T17:46:16.9668184Z 'RelayGate.authorized' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:46:16.9668702Z 'RelayGate.finish_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:46:16.9669228Z 'RelayGate.replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:46:16.9669740Z 'RelayGate.fallback' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:46:16.9670232Z 'RelayGate.binding' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:46:16.9670717Z 'Horizon.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:46:16.9671184Z 'Horizon.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:46:16.9671660Z 'Horizon.snapshot' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:46:16.9672141Z 'Horizon.insensitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:46:16.9672935Z 'RelayPrice.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:46:16.9673476Z 'RelayPrice.stopped' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:46:16.9673981Z 'RelayPrice.denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:46:16.9674483Z 'RelayPrice.bypass' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:46:16.9674985Z 'RelayJoint.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:46:16.9675463Z 'RelayJoint.strictRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:46:16.9676060Z 'RelayTrial.issued' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:46:16.9676516Z 'RelayTrial.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:46:16.9676977Z 'RelayTrial.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:46:16.9677450Z 'RelayTrial.contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T17:46:16.9677951Z A_RELAY_AUDIT 2434 42 9ef346a015cde31a01969633876c1bdfb6dd250342f5a2bab9f605c7d7122a5f
+2026-12-31T17:46:16.9714236Z ReviewRelay.out: OK
+2026-12-31T17:50:16.1068128Z replaying ReviewRelay with --fresh
+2026-12-31T17:50:16.1239710Z A_RELAY_FRESH_OK
