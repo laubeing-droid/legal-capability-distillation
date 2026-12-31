@@ -1,0 +1,4 @@
+K3 subsets n<=4 4681 n=10 records 59049 vertices 590490
+Two supports / valid matrices with 0,1,2 visible bits 31 49 81
+Ordered marginal / full union 1728 single, both, duplicate 4 -2 8
+Finite capacity cuts checked 20736
