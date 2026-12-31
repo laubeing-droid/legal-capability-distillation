@@ -1,0 +1,320 @@
+{
+  "scope": "Public metadata and installed dependencies only. No model loaded, no weight, BPE or tokenizer payload requested.",
+  "audit_utc_day": "2026-12-31",
+  "models": [
+    {
+      "name": "Qwen/Qwen3-0.6B",
+      "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "public": true,
+      "gated": false,
+      "license": "apache-2.0",
+      "metadata_url": "https://huggingface.co/api/models/Qwen/Qwen3-0.6B/revision/c1899de289a04d12100db370d81485cdf75e47ca?blobs=true",
+      "files": {
+        "LICENSE": {
+          "bytes": 11343,
+          "hub_git_blob_sha1": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab",
+          "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+          "evidence": "public metadata file read and Git blob checked"
+        },
+        "README.md": {
+          "bytes": 13965,
+          "hub_git_blob_sha1": "a50b19e76f5274f9ec99f5a5d99873dca5bff25e",
+          "sha256": "1ab64a26fcb3b461423b89a433a8c858f1bf8d4086f979cbb3ff878d47cf20e9",
+          "evidence": "public metadata file read and Git blob checked"
+        },
+        "config.json": {
+          "bytes": 726,
+          "hub_git_blob_sha1": "f5c3703b78ae2a478ae15b247e9f855e0ce2107b",
+          "sha256": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd",
+          "evidence": "public metadata file read and Git blob checked"
+        },
+        "generation_config.json": {
+          "bytes": 239,
+          "hub_git_blob_sha1": "20a8a9156fc8c3f25295ca067f61fdf120d517c5",
+          "sha256": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+          "evidence": "public metadata file read and Git blob checked"
+        },
+        "merges.txt": {
+          "bytes": 1671853,
+          "hub_git_blob_sha1": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+          "sha256": null,
+          "evidence": "HF Git blob metadata only"
+        },
+        "model.safetensors": {
+          "bytes": 1503300328,
+          "hub_git_blob_sha1": "a0458bbfda764d86cf930900d5f0f933933da9a3",
+          "sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+          "evidence": "HF LFS metadata only"
+        },
+        "tokenizer.json": {
+          "bytes": 11422654,
+          "hub_git_blob_sha1": "cd71f61a15a522601badb3dc960d800d9cb3766c",
+          "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+          "evidence": "HF LFS metadata only"
+        },
+        "tokenizer_config.json": {
+          "bytes": 9732,
+          "hub_git_blob_sha1": "417d038a63fa3de29cfde265caedae14d1a58d92",
+          "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+          "evidence": "public metadata file read and Git blob checked"
+        },
+        "vocab.json": {
+          "bytes": 2776833,
+          "hub_git_blob_sha1": "4783fe10ac3adce15ac8f358ef5462739852c569",
+          "sha256": null,
+          "evidence": "HF Git blob metadata only"
+        }
+      },
+      "transactions": {
+        "canonical": {
+          "files": [
+            "config.json",
+            "tokenizer_config.json",
+            "model.safetensors",
+            "tokenizer.json"
+          ],
+          "from_zero_bytes": 1514733440,
+          "not_retrieved_bytes": 1514722982
+        },
+        "canonical_with_generation_defaults": {
+          "files": [
+            "config.json",
+            "tokenizer_config.json",
+            "model.safetensors",
+            "tokenizer.json",
+            "generation_config.json"
+          ],
+          "from_zero_bytes": 1514733679,
+          "not_retrieved_bytes": 1514722982
+        },
+        "bpe_split_unchecked_equivalence": {
+          "files": [
+            "config.json",
+            "tokenizer_config.json",
+            "model.safetensors",
+            "vocab.json",
+            "merges.txt"
+          ],
+          "from_zero_bytes": 1507759472,
+          "not_retrieved_bytes": 1507749014
+        }
+      },
+      "selected_config": {
+        "architectures": [
+          "Qwen3ForCausalLM"
+        ],
+        "hidden_size": 1024,
+        "intermediate_size": 3072,
+        "hidden_act": "silu",
+        "num_hidden_layers": 28,
+        "num_attention_heads": 16,
+        "num_key_value_heads": 8,
+        "head_dim": 128,
+        "rms_norm_eps": 1e-06,
+        "rope_theta": 1000000,
+        "use_sliding_window": false,
+        "tie_word_embeddings": true,
+        "torch_dtype": "bfloat16",
+        "vocab_size": 151936,
+        "max_position_embeddings": 40960
+      },
+      "card_context_tokens": 32768,
+      "hub_bf16_elements": 751632384,
+      "tied_elements_derived": 596049920,
+      "kv_bf16_bytes_per_token_batch1": 114688,
+      "template_utf8_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+    },
+    {
+      "name": "Qwen/Qwen3-1.7B",
+      "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "public": true,
+      "gated": false,
+      "license": "apache-2.0",
+      "metadata_url": "https://huggingface.co/api/models/Qwen/Qwen3-1.7B/revision/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e?blobs=true",
+      "files": {
+        "LICENSE": {
+          "bytes": 11343,
+          "hub_git_blob_sha1": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab",
+          "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+          "evidence": "public metadata file read and Git blob checked"
+        },
+        "README.md": {
+          "bytes": 13963,
+          "hub_git_blob_sha1": "88aaef81cfe31bcdfe47203649a69ff12042826a",
+          "sha256": "257e52c419dac2258852643f18af6c974f21f8c6c1b6f371b6cca6201cf29091",
+          "evidence": "public metadata file read and Git blob checked"
+        },
+        "config.json": {
+          "bytes": 726,
+          "hub_git_blob_sha1": "044a86ecf7cb32238f3fae4184e55d354787edec",
+          "sha256": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+          "evidence": "public metadata file read and Git blob checked"
+        },
+        "generation_config.json": {
+          "bytes": 239,
+          "hub_git_blob_sha1": "20a8a9156fc8c3f25295ca067f61fdf120d517c5",
+          "sha256": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+          "evidence": "public metadata file read and Git blob checked"
+        },
+        "merges.txt": {
+          "bytes": 1671853,
+          "hub_git_blob_sha1": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+          "sha256": null,
+          "evidence": "HF Git blob metadata only"
+        },
+        "model-00001-of-00002.safetensors": {
+          "bytes": 3441185608,
+          "hub_git_blob_sha1": "1414f1bda72e17b63551d847c05c68e3396ba717",
+          "sha256": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+          "evidence": "HF LFS metadata only"
+        },
+        "model-00002-of-00002.safetensors": {
+          "bytes": 622329984,
+          "hub_git_blob_sha1": "4aab3b30a4b8c6c1d0437a2576e0bea08507f12c",
+          "sha256": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9",
+          "evidence": "HF LFS metadata only"
+        },
+        "model.safetensors.index.json": {
+          "bytes": 25605,
+          "hub_git_blob_sha1": "986d7db875b47d21f68530f6baac038f1b297b39",
+          "sha256": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+          "evidence": "public metadata file read and Git blob checked"
+        },
+        "tokenizer.json": {
+          "bytes": 11422654,
+          "hub_git_blob_sha1": "cd71f61a15a522601badb3dc960d800d9cb3766c",
+          "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+          "evidence": "HF LFS metadata only"
+        },
+        "tokenizer_config.json": {
+          "bytes": 9732,
+          "hub_git_blob_sha1": "417d038a63fa3de29cfde265caedae14d1a58d92",
+          "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+          "evidence": "public metadata file read and Git blob checked"
+        },
+        "vocab.json": {
+          "bytes": 2776833,
+          "hub_git_blob_sha1": "4783fe10ac3adce15ac8f358ef5462739852c569",
+          "sha256": null,
+          "evidence": "HF Git blob metadata only"
+        }
+      },
+      "transactions": {
+        "canonical": {
+          "files": [
+            "config.json",
+            "tokenizer_config.json",
+            "model.safetensors.index.json",
+            "model-00001-of-00002.safetensors",
+            "model-00002-of-00002.safetensors",
+            "tokenizer.json"
+          ],
+          "from_zero_bytes": 4074974309,
+          "not_retrieved_bytes": 4074938246
+        },
+        "canonical_with_generation_defaults": {
+          "files": [
+            "config.json",
+            "tokenizer_config.json",
+            "model.safetensors.index.json",
+            "model-00001-of-00002.safetensors",
+            "model-00002-of-00002.safetensors",
+            "tokenizer.json",
+            "generation_config.json"
+          ],
+          "from_zero_bytes": 4074974548,
+          "not_retrieved_bytes": 4074938246
+        },
+        "bpe_split_unchecked_equivalence": {
+          "files": [
+            "config.json",
+            "tokenizer_config.json",
+            "model.safetensors.index.json",
+            "model-00001-of-00002.safetensors",
+            "model-00002-of-00002.safetensors",
+            "vocab.json",
+            "merges.txt"
+          ],
+          "from_zero_bytes": 4068000341,
+          "not_retrieved_bytes": 4067964278
+        }
+      },
+      "selected_config": {
+        "architectures": [
+          "Qwen3ForCausalLM"
+        ],
+        "hidden_size": 2048,
+        "intermediate_size": 6144,
+        "hidden_act": "silu",
+        "num_hidden_layers": 28,
+        "num_attention_heads": 16,
+        "num_key_value_heads": 8,
+        "head_dim": 128,
+        "rms_norm_eps": 1e-06,
+        "rope_theta": 1000000,
+        "use_sliding_window": false,
+        "tie_word_embeddings": true,
+        "torch_dtype": "bfloat16",
+        "vocab_size": 151936,
+        "max_position_embeddings": 40960
+      },
+      "card_context_tokens": 32768,
+      "hub_bf16_elements": 2031739904,
+      "tied_elements_derived": 1720574976,
+      "kv_bf16_bytes_per_token_batch1": 114688,
+      "template_utf8_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+    }
+  ],
+  "previous_snapshot_incomplete": {
+    "name": "Qwen/Qwen3.5-0.8B",
+    "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+    "public": true,
+    "gated": false,
+    "license": "apache-2.0",
+    "metadata_url": "https://huggingface.co/api/models/Qwen/Qwen3.5-0.8B/revision/2fc06364715b967f1860aea9cf38778875588b17?blobs=true",
+    "files_of_interest": {
+      "model.safetensors-00001-of-00001.safetensors": {
+        "bytes": 1746942600,
+        "hub_git_blob_sha1": "969da4e6aa85b4e224739020212b7cb0d09cee14",
+        "sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+        "evidence": "HF LFS metadata only"
+      },
+      "tokenizer.json": {
+        "bytes": 12807982,
+        "hub_git_blob_sha1": "a73a846725794819aa6e1c9e97d8dc9671c2006d",
+        "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+        "evidence": "HF LFS metadata only"
+      }
+    },
+    "stat_only_pending_weight_bytes": 756023296,
+    "stat_only_tokenizer_candidate_bytes": 12807982
+  },
+  "installed_cpu_environment": {
+    "python": "3.12.14",
+    "torch": "2.8.0+cpu",
+    "transformers": "5.7.0",
+    "tokenizers": "0.22.2",
+    "safetensors": "0.8.0",
+    "huggingface_hub": "1.33.0",
+    "jinja2": "3.1.6",
+    "numpy": "2.3.5",
+    "missing": [
+      "accelerate",
+      "sentencepiece"
+    ],
+    "offline_import_ok": [
+      "AutoTokenizer",
+      "Qwen3ForCausalLM",
+      "Qwen3Config",
+      "Qwen2Tokenizer"
+    ],
+    "transformers_files_sha256": {
+      "models/qwen3/modeling_qwen3.py": "fbdcfeeb1b54135ca67ba7df924da92f4b264e1252b517eea2de989289ebaeab",
+      "models/qwen3/configuration_qwen3.py": "49d9ccd0f29ccd977b93dba2004f84b867891b3d0509b71fd8ba3ed01054e64d",
+      "models/qwen2/tokenization_qwen2.py": "fac4e6576bfe2369731be147a4e530f262bdf32f2ac50436f96f0d8bdd2fc628",
+      "tokenization_utils_tokenizers.py": "71fe603de67a75393063c2c79019c4b62a631f026b247af037ff760ca6986bca",
+      "models/auto/tokenization_auto.py": "c6dedd0e94d041f57879cd473832df02f37e22b50e5f89a0c74c09ff2f4c8371",
+      "models/auto/modeling_auto.py": "dd611986ea4376cc6d4490c6c4e13caae67424c0f34cc5c29a20d0b7dec82f2f"
+    }
+  }
+}

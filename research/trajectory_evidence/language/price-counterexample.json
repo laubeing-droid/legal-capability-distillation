@@ -1,0 +1,48 @@
+{
+  "all_logits_delta": -19747962880,
+  "dense_delta": -921174016,
+  "original": {
+    "callback_forwards": 0,
+    "callback_logical_mac": 0,
+    "callback_rebuild_rows": 0,
+    "callback_scheduled_mac": 0,
+    "largest_retained_kv_bytes": 14680064,
+    "logical_mac": 57473892352,
+    "logits": 1,
+    "padded_rows": 128,
+    "rectangular_mac": 58406076416,
+    "rows": 128,
+    "same_shape_ffn_delta": 0,
+    "scheduled_mac": 57473892352
+  },
+  "pruned": {
+    "callback_forwards": 0,
+    "callback_logical_mac": 0,
+    "callback_rebuild_rows": 0,
+    "callback_scheduled_mac": 0,
+    "largest_retained_kv_bytes": 14680064,
+    "logical_mac": 57462882304,
+    "logits": 1,
+    "padded_rows": 128,
+    "rectangular_mac": 58395066368,
+    "rows": 128,
+    "same_shape_ffn_delta": 11010048,
+    "scheduled_mac": 57462882304
+  },
+  "synthetic_only": true,
+  "total_reduction_established": false,
+  "with_callback": {
+    "callback_forwards": 1,
+    "callback_logical_mac": 57473892352,
+    "callback_rebuild_rows": 128,
+    "callback_scheduled_mac": 57473892352,
+    "largest_retained_kv_bytes": 14680064,
+    "logical_mac": 114936774656,
+    "logits": 2,
+    "padded_rows": 256,
+    "rectangular_mac": 116801142784,
+    "rows": 256,
+    "same_shape_ffn_delta": 11010048,
+    "scheduled_mac": 114936774656
+  }
+}

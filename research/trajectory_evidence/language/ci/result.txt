@@ -1,0 +1,4 @@
+9 source files, 18 retained gates, 4 added modules, 2 fresh receipts, 2551+31 declarations
+Cumulative bytes and SHA256 191650 39a54f5a4df2401ed2e53dc91e938614dc6bec4521994de1fe47acd0e05f42fb
+Raw log bytes 108593
+Elapsed job span and sum of job seconds 283 484

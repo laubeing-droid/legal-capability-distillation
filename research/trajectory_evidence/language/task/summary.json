@@ -1,0 +1,75 @@
+{
+  "field_checks": 15,
+  "language_model_runs": 0,
+  "level": "public projections only",
+  "negative_checks": 22,
+  "runs": [
+    {
+      "calls": 12,
+      "cpu_ns": 2784305000,
+      "dispatch_ns": 403403074,
+      "empty": 1,
+      "file": "meter.jsonl",
+      "rejected": 1,
+      "result_bytes": 9296,
+      "route": "reason",
+      "wall_ns": 2813938452
+    },
+    {
+      "calls": 10,
+      "cpu_ns": 2446269000,
+      "dispatch_ns": 505936451,
+      "empty": 0,
+      "file": "meter.jsonl",
+      "rejected": 0,
+      "result_bytes": 9270,
+      "route": "cite",
+      "wall_ns": 2487425568
+    },
+    {
+      "calls": 5,
+      "cpu_ns": 2548331000,
+      "dispatch_ns": 357067154,
+      "empty": 0,
+      "file": "meter.jsonl",
+      "rejected": 1,
+      "result_bytes": 1175,
+      "route": "denied",
+      "wall_ns": 2640867569
+    },
+    {
+      "calls": 12,
+      "cpu_ns": 4205199000,
+      "dispatch_ns": 840434250,
+      "empty": 1,
+      "file": "repeat-meter.jsonl",
+      "rejected": 1,
+      "result_bytes": 9296,
+      "route": "reason",
+      "wall_ns": 4311615139
+    },
+    {
+      "calls": 10,
+      "cpu_ns": 4240025000,
+      "dispatch_ns": 774315865,
+      "empty": 0,
+      "file": "repeat-meter.jsonl",
+      "rejected": 0,
+      "result_bytes": 9270,
+      "route": "cite",
+      "wall_ns": 4490011326
+    },
+    {
+      "calls": 5,
+      "cpu_ns": 3672951000,
+      "dispatch_ns": 561784267,
+      "empty": 0,
+      "file": "repeat-meter.jsonl",
+      "rejected": 1,
+      "result_bytes": 1175,
+      "route": "denied",
+      "wall_ns": 3719126387
+    }
+  ],
+  "total_reduction_established": false
+}

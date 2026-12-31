@@ -1,0 +1,8 @@
+final_digest wrong session
+missing zip() argument 2 is shorter than argument 1
+extra zip() argument 2 is longer than argument 1
+empty empty or missing attempt
+backwards empty or missing attempt
+body no decision readout
+tail unassigned work
+crossed wrong session

@@ -1,0 +1,4 @@
+2026-12-31T19:00:20.8348650Z Lean (version 4.30.0, x86_64-unknown-linux-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+2026-12-31T19:03:54.7034121Z replaying ReviewLanguage with --fresh
+2026-12-31T19:03:54.8143106Z A_LANGUAGE_FRESH_OK
+2026-12-31T19:03:54.8144239Z A_RECEIPT {'gate': 'language', 'artifact': '8f9efcae45683e5ed2a6a01949fd4053b4174d4e282303a640804b503c0b4884', 'commit': '1246459fb66f89721f594ce80b4460276156cd97', 'run': '53021389191', 'build_attempt': 1, 'key': '3ccee2b989c230b0356ee6eedac9d8df8ba52130743c1b86a29db4b8ae47854c', 'replay_attempt': 1}
