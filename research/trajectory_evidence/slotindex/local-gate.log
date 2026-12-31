@@ -1,0 +1,4 @@
+A_SLOT_INDEX_AUDIT 2392 58 b7074a8bcd6eea7424c448d01060e07dcbf32c064d88c1f45ffd3e0b8e71237e
+ReviewSlotIndex.out: OK
+replaying ReviewSlotIndex with --fresh
+A_SLOT_INDEX_FRESH_OK

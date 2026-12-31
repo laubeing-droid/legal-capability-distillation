@@ -1,0 +1,10 @@
+Lean 4.30.0 and Python, rows 11285, fields 5
+query dad502e342553398169df30d51cc3edf63237c2db2a3b3c03e2b1f739fde0c09
+csv 132786 7788fea17b456b656e532bb849c0c7bbe55eb91596b11fe2e3a5d3ec167ed4d3
+length reject pass
+0 4 1
+1 68 12
+2 906 54
+3 9928 312
+total 10906 379
+success with inversion, repeat, cross-replica repeat 234 186 66
