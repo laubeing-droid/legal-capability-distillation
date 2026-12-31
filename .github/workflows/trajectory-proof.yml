@@ -53,3 +53,6 @@ jobs:
       - name: Verify inverse compositions, query bounds, local certificates and schedules
         shell: bash
         run: bash research/trajectory_verification/r34.sh "$A_BUILD"
+      - name: Check R7 and R8 conditions, counterexamples and joined kernel replay
+        shell: bash
+        run: bash research/trajectory_verification/r78.sh "$A_BUILD"
