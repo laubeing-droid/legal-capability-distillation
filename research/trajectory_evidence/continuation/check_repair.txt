@@ -1,0 +1,20 @@
+Synthetic only. 3 ordered keys, 0..3 ordered rows, all Boolean matrices.
+8 lock masks, all fees in {0,1,2} per key. Minimize fee then cardinality.
+Core counts per table. Other counters per priced instance, including repeated schedules.
+Categories overlap. Cells are logical row/key tests, excluding reference enumeration.
+No runtime, solver cost, external correctness or legal conclusion inferred.
+cores_by_table 571
+different_optimal_exclusions 2412
+empty_exclusion 39960
+empty_obstruction 216
+impossible 38691
+instances 126360
+matrix_cells_initial 1083456
+matrix_cells_obstruction 229500
+multiple_rows_for_same_optimum 13041
+obstruction_trials 81243
+tables 585
+trial_key_occurrences 80811
+with_lock 110565
+with_zero_fee 88920
+Exact agreement on all optimal exclusions, witness rows and failure checks.

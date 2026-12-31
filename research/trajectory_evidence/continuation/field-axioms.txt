@@ -1,0 +1,7 @@
+'FieldGate.exactFrame' depends on axioms: [propext, Quot.sound]
+'FieldGate.completeLog' depends on axioms: [propext, Quot.sound]
+'FieldGate.preserves' depends on axioms: [propext, Quot.sound]
+'FieldGate.applied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldGate.sealedRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldGate.everyPrefix' depends on axioms: [propext, Quot.sound]
+'FieldGate.extraWrite' depends on axioms: [propext, Classical.choice, Quot.sound]
