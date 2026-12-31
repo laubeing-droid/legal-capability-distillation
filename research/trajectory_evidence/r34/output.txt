@@ -1,0 +1,8 @@
+m,d,p,q: 100 25 3 3 ticks extra,L,P: 25 195 195
+m,d,p,q: 100 25 3 7 ticks extra,L,P: 25 185 175
+m,d,p,q: 101 25 3 7 ticks extra,L,P: 24 187 176
+preimages at 28: 28 29 30 31
+three leaves, best given first a/b/c: 37/5 8 91/4
+four leaves, fixed whole orders: 27/4 53/8 63/8 71/8 61/8 67/8 77/8 99/8
+four leaves, best given first a/b/c/d: 27/4 25/4 13/2 99/8
+cross-dependent price, x/y first: 9/2 4

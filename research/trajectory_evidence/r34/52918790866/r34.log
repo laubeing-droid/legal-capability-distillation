@@ -1,0 +1,83 @@
+2026-12-31T07:04:29.0623575Z Checking Inverse34
+2026-12-31T07:04:31.9095925Z Checking Probe34
+2026-12-31T07:04:33.5827998Z Checking Envelope34
+2026-12-31T07:04:34.6976559Z Checking Schedule34
+2026-12-31T07:04:35.5612079Z Checking Identify34
+2026-12-31T07:04:36.1156521Z Checking Scale34
+2026-12-31T07:04:37.4319565Z Checking Forms34
+2026-12-31T07:04:38.0529063Z Checking Boundary34
+2026-12-31T07:04:39.1702907Z 'Inverse34.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1704193Z 'Inverse34.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1705154Z 'Inverse34.rowExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1706147Z 'Inverse34.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1707148Z 'Inverse34.scanExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1707963Z 'Inverse34.pairWork' depends on axioms: [propext]
+2026-12-31T07:04:39.1708754Z 'Inverse34.joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1709752Z 'Inverse34.calendarPreimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1710546Z 'Inverse34.calendarCollision' does not depend on any axioms
+2026-12-31T07:04:39.1711427Z 'Inverse34.forwardLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1712439Z 'Inverse34.backwardLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1713486Z 'Inverse34.signedFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1714559Z 'Probe34.strictProgress' depends on axioms: [propext, Quot.sound]
+2026-12-31T07:04:39.1715359Z 'Probe34.activeCalls' depends on axioms: [propext, Quot.sound]
+2026-12-31T07:04:39.1716122Z 'Probe34.identify' depends on axioms: [propext, Quot.sound]
+2026-12-31T07:04:39.1716805Z 'Probe34.badContracts' does not depend on any axioms
+2026-12-31T07:04:39.1717579Z 'Probe34.bitsIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1718898Z 'Probe34.binaryBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1719873Z 'Probe34.narrowBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1720890Z 'Probe34.optimalThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1721749Z 'Probe34.fixedIff' depends on axioms: [propext, Quot.sound]
+2026-12-31T07:04:39.1722594Z 'Probe34.optimalFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1723570Z 'Probe34.unbalanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1725327Z 'Probe34.synthetic32' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1726337Z 'Probe34.reachableLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1727151Z 'Probe34.intervalCalls' depends on axioms: [propext]
+2026-12-31T07:04:39.1727973Z 'Probe34.worstThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1728917Z 'Probe34.finiteBudget' depends on axioms: [propext, Quot.sound]
+2026-12-31T07:04:39.1729697Z 'Probe34.fixedReadout' depends on axioms: [propext, Quot.sound]
+2026-12-31T07:04:39.1730414Z 'Envelope34.constantIff' depends on axioms: [propext]
+2026-12-31T07:04:39.1731201Z 'Envelope34.twoWitnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1732224Z 'Envelope34.localSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1733190Z 'Envelope34.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1734307Z 'Envelope34.constantAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1735229Z 'Envelope34.deadParent' depends on axioms: [propext, Quot.sound]
+2026-12-31T07:04:39.1736090Z 'Envelope34.readBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1736886Z 'Envelope34.aliasGap' depends on axioms: [propext]
+2026-12-31T07:04:39.1737654Z 'Envelope34.extrema' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1738602Z 'Envelope34.cornersIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1739432Z 'Envelope34.linkedSlots' depends on axioms: [propext, Quot.sound]
+2026-12-31T07:04:39.1740239Z 'Envelope34.inputTight' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1741139Z 'Envelope34.joinTight' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1742070Z 'Schedule34.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1742950Z 'Schedule34.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1744125Z 'Schedule34.productOptimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1745130Z 'Schedule34.subtreeReplacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1745995Z 'Schedule34.threeLeafOrders' does not depend on any axioms
+2026-12-31T07:04:39.1746649Z 'Schedule34.interleavingBeatsWhole' does not depend on any axioms
+2026-12-31T07:04:39.1747452Z 'Identify34.recovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1748259Z 'Identify34.distinctCaps' depends on axioms: [propext, Quot.sound]
+2026-12-31T07:04:39.1749053Z 'Identify34.fullBucket' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1749800Z 'Identify34.calendarTrace' depends on axioms: [propext]
+2026-12-31T07:04:39.1750596Z 'Identify34.calendarReply' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1751430Z 'Scale34.agree' depends on axioms: [propext, Quot.sound]
+2026-12-31T07:04:39.1752158Z 'Scale34.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1753010Z 'Scale34.unitLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1754137Z 'Scale34.illustration' does not depend on any axioms
+2026-12-31T07:04:39.1754729Z 'Scale34.normalize' depends on axioms: [propext, Quot.sound]
+2026-12-31T07:04:39.1755423Z 'Scale34.sameOutput' depends on axioms: [propext, Quot.sound]
+2026-12-31T07:04:39.1756075Z 'Scale34.localEvidence' depends on axioms: [propext]
+2026-12-31T07:04:39.1756817Z 'Scale34.delivered' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1757729Z 'Forms34.denotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1758614Z 'Forms34.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1759323Z 'Forms34.responseTest' depends on axioms: [propext]
+2026-12-31T07:04:39.1759946Z 'Boundary34.insideIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1760501Z 'Boundary34.notVacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1760977Z 'Boundary34.emptyBox' depends on axioms: [propext, Quot.sound]
+2026-12-31T07:04:39.1761518Z 'Boundary34.scaledWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1762258Z 'Boundary34.dependentPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T07:04:39.1762812Z 'Boundary34.equalRate' does not depend on any axioms
+2026-12-31T07:04:39.1763143Z 'Boundary34.absent' depends on axioms: [propext]
+2026-12-31T07:04:39.1763561Z A_R34_AUDIT 1383 71 73d25693800fa10796c924017d267f269dc37094ff2c3cba69104df06c287045
+2026-12-31T07:04:39.1781407Z Review34.out: OK
+2026-12-31T07:07:31.6698185Z replaying Review34 with --fresh
+2026-12-31T07:07:31.6759641Z A_R34_FRESH_OK
