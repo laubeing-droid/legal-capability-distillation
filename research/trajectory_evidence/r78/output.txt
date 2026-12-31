@@ -1,0 +1,13 @@
+cost grid, false passes, false rejections: 32400 690 486
+cost ratios, printed vs realised: 7/10 11/10
+cost ratios, printed vs realised: 11/10 7/10
+ordered calibration checks: 43680
+split first/last: 100 199
+mixed queries, k=2..10, last H, worst calls, retained: 1024 11 9
+synthetic teacher, literal coefficient, operations/bytes: 816391333888000 8689670000000
+synthetic teacher, rounded coefficient, operations/bytes: 818813450000000 8689670000000
+synthetic main plus 1/5 window, operations/bytes: 295884957960000 474654056000
+KV terms, one window: 1463
+hypothetical seconds sum 6.7518686250 1.4921141679
+hypothetical seconds max 4.7048350000 1.1806091343
+hypothetical seconds, pooled max: 1.1729057949
