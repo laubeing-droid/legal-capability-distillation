@@ -1,0 +1,4 @@
+2026-12-31T18:12:50.8145750Z Lean (version 4.30.0, x86_64-unknown-linux-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+2026-12-31T18:15:22.3018151Z replaying Review917 with --fresh
+2026-12-31T18:15:22.3976603Z A_R917_FRESH_OK
+2026-12-31T18:15:22.3977986Z A_RECEIPT {'gate': 'r917', 'artifact': '8c632ff9f2d351ff2bd92dc2259778c3cf314a820825f2d9d9f1bd105684e52d', 'commit': 'ea9493c7bf472319d5eadf4bb098e22b9fb3d8d1', 'run': '53013045564', 'build_attempt': 1, 'key': '48f6fe23500ac5dc534826cb39eb2c869d175dd336febc0934cbd4b857660a96', 'replay_attempt': 1}

@@ -1,0 +1,4 @@
+2026-12-31T18:12:52.7014664Z Lean (version 4.30.0, x86_64-unknown-linux-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+2026-12-31T18:16:11.0795039Z replaying ReviewSlotIndex with --fresh
+2026-12-31T18:16:11.1785315Z A_SLOT_INDEX_FRESH_OK
+2026-12-31T18:16:11.1786723Z A_RECEIPT {'gate': 'slotindex', 'artifact': '8c632ff9f2d351ff2bd92dc2259778c3cf314a820825f2d9d9f1bd105684e52d', 'commit': 'ea9493c7bf472319d5eadf4bb098e22b9fb3d8d1', 'run': '53013045564', 'build_attempt': 1, 'key': 'bb3f9355bf9a1375a00d939b1cc085c0868116f692badec49a8769edce91af76', 'replay_attempt': 1}

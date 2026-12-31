@@ -1,0 +1,4 @@
+2026-12-31T18:12:49.8499775Z Lean (version 4.30.0, x86_64-unknown-linux-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+2026-12-31T18:16:53.9713370Z replaying ReviewRelay with --fresh
+2026-12-31T18:16:54.0672393Z A_RELAY_FRESH_OK
+2026-12-31T18:16:54.0675564Z A_RECEIPT {'gate': 'relay', 'artifact': '8c632ff9f2d351ff2bd92dc2259778c3cf314a820825f2d9d9f1bd105684e52d', 'commit': 'ea9493c7bf472319d5eadf4bb098e22b9fb3d8d1', 'run': '53013045564', 'build_attempt': 1, 'key': '31bef462492df69a0f04a42ef66cf10d9718d31b078fea250bbd4b822c00b668', 'replay_attempt': 1}

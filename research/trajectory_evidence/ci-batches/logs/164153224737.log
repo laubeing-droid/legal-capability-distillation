@@ -1,0 +1,4 @@
+2026-12-31T18:12:49.7196033Z Lean (version 4.30.0, x86_64-unknown-linux-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+2026-12-31T18:15:26.8249255Z replaying ReviewChronicle with --fresh
+2026-12-31T18:15:26.9121487Z A_CHRONICLE_FRESH_OK
+2026-12-31T18:15:26.9122930Z A_RECEIPT {'gate': 'chronicle', 'artifact': '8c632ff9f2d351ff2bd92dc2259778c3cf314a820825f2d9d9f1bd105684e52d', 'commit': 'ea9493c7bf472319d5eadf4bb098e22b9fb3d8d1', 'run': '53013045564', 'build_attempt': 1, 'key': 'e9d7c6cd42ffef34fddb76337cb4120dd64b87a0b8f3fa0e4af7a7b3e21ecd80', 'replay_attempt': 1}

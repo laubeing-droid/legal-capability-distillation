@@ -1,0 +1,4 @@
+2026-12-31T18:12:52.8742444Z Lean (version 4.30.0, x86_64-unknown-linux-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+2026-12-31T18:15:44.0784494Z replaying ReviewSharedRun with --fresh
+2026-12-31T18:15:44.1076266Z A_SHARED_RUN_FRESH_OK
+2026-12-31T18:15:44.1077464Z A_RECEIPT {'gate': 'sharedrun', 'artifact': '8c632ff9f2d351ff2bd92dc2259778c3cf314a820825f2d9d9f1bd105684e52d', 'commit': 'ea9493c7bf472319d5eadf4bb098e22b9fb3d8d1', 'run': '53013045564', 'build_attempt': 1, 'key': '50449a0a00a5843991b0904d4642e3816beb535a75511e9fc746ee0406b1314c', 'replay_attempt': 1}

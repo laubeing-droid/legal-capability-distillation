@@ -1,0 +1,4 @@
+2026-12-31T18:17:16.6855797Z Lean (version 4.30.0, x86_64-unknown-linux-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+2026-12-31T18:20:08.8284685Z replaying Review34 with --fresh
+2026-12-31T18:20:08.9064491Z A_R34_FRESH_OK
+2026-12-31T18:20:08.9066474Z A_RECEIPT {'gate': 'r34', 'artifact': '8c632ff9f2d351ff2bd92dc2259778c3cf314a820825f2d9d9f1bd105684e52d', 'commit': 'ea9493c7bf472319d5eadf4bb098e22b9fb3d8d1', 'run': '53013045564', 'build_attempt': 1, 'key': '1c99deb3ce4d7ea9de0f1e334d97c6130583535e4e735237d587304d649e7b52', 'replay_attempt': 1}

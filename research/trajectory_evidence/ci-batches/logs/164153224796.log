@@ -1,0 +1,4 @@
+2026-12-31T18:15:41.6415825Z Lean (version 4.30.0, x86_64-unknown-linux-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+2026-12-31T18:18:50.9753505Z replaying Review1921 with --fresh
+2026-12-31T18:18:51.0625685Z A_R1921_FRESH_OK
+2026-12-31T18:18:51.0627683Z A_RECEIPT {'gate': 'r1921', 'artifact': '8c632ff9f2d351ff2bd92dc2259778c3cf314a820825f2d9d9f1bd105684e52d', 'commit': 'ea9493c7bf472319d5eadf4bb098e22b9fb3d8d1', 'run': '53013045564', 'build_attempt': 1, 'key': '904da085d28dfe9f4af3c595f0229e1efe666042bf321d5bfe8dfafa3ed9afb9', 'replay_attempt': 1}

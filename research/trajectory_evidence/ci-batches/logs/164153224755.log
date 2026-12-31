@@ -1,0 +1,4 @@
+2026-12-31T18:16:32.4603134Z Lean (version 4.30.0, x86_64-unknown-linux-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+2026-12-31T18:19:01.6033621Z replaying Review78 with --fresh
+2026-12-31T18:19:01.6904609Z A_R78_FRESH_OK
+2026-12-31T18:19:01.6905902Z A_RECEIPT {'gate': 'r78', 'artifact': '8c632ff9f2d351ff2bd92dc2259778c3cf314a820825f2d9d9f1bd105684e52d', 'commit': 'ea9493c7bf472319d5eadf4bb098e22b9fb3d8d1', 'run': '53013045564', 'build_attempt': 1, 'key': 'd0d4f563650fec86da88898d2bd7d75bb6af887da4cc43fcbad46f819abf0301', 'replay_attempt': 1}

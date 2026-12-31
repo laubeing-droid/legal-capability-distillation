@@ -1,0 +1,4 @@
+2026-12-31T18:16:03.4544332Z Lean (version 4.30.0, x86_64-unknown-linux-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+2026-12-31T18:17:59.9321023Z replaying ReviewFields with --fresh
+2026-12-31T18:18:00.0286664Z A_FIELDS_FRESH_OK
+2026-12-31T18:18:00.0287697Z A_RECEIPT {'gate': 'fields', 'artifact': '8c632ff9f2d351ff2bd92dc2259778c3cf314a820825f2d9d9f1bd105684e52d', 'commit': 'ea9493c7bf472319d5eadf4bb098e22b9fb3d8d1', 'run': '53013045564', 'build_attempt': 1, 'key': '8b156a96e71bdc224ca75ead336314f32adc4a594eb1de0814d8741acddd8458', 'replay_attempt': 1}

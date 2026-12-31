@@ -1,0 +1,8 @@
+Verified published digest, source key and previous public run
+Non-exact hit not used, wrong digest rejected
+15/15 single-key mismatches scheduled the exact cumulative suffix
+retained 15 jobs ['retained']
+retained 14 jobs ['relay']
+retained 13 jobs ['relay', 'slotindex']
+No suffix objects survived the two partial restores
+Original receipts accepted, six mismatches, duplicate and missing batch rejected

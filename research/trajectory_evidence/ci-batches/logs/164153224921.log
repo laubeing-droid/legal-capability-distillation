@@ -1,0 +1,4 @@
+2026-12-31T18:12:50.8743377Z Lean (version 4.30.0, x86_64-unknown-linux-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+2026-12-31T18:15:07.6720895Z replaying Joined with --fresh
+2026-12-31T18:15:07.7575465Z A_G_FRESH_OK
+2026-12-31T18:15:07.7576648Z A_RECEIPT {'gate': 'joined', 'artifact': '8c632ff9f2d351ff2bd92dc2259778c3cf314a820825f2d9d9f1bd105684e52d', 'commit': 'ea9493c7bf472319d5eadf4bb098e22b9fb3d8d1', 'run': '53013045564', 'build_attempt': 1, 'key': '7573d4c5ad4cf1e8f46c4bfaffc64e50fb8931d23690c1069f927a1af9ac6422', 'replay_attempt': 1}
