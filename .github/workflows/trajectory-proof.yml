@@ -11,81 +11,103 @@ on:
       - 'research/transfer_*/**'
 permissions:
   contents: read
+
+env:
+  CI_A: research/trajectory_verification/ci
+
 jobs:
-  verify-a:
+  build:
     runs-on: ubuntu-24.04
     timeout-minutes: 75
+    outputs:
+      digest: ${{ steps.build.outputs.sha }}
+      batches: ${{ steps.build.outputs.matrix }}
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
+          ref: ${{ github.sha }}
           persist-credentials: false
-      - name: Verify pinned Lean runtime and original eight proofs
-        shell: bash
-        run: |
-          set -euo pipefail
-          archive="$RUNNER_TEMP/lean-4.30.0-linux.tar.zst"
-          curl --fail --location --retry 2 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.30.0/lean-4.30.0-linux.tar.zst
-          echo "4dad74141c2c119ca1aa626656be83b8e14238afba97271fd7bf1eb3f081b319  $archive" | sha256sum -c
-          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
-          lean="$RUNNER_TEMP/lean-4.30.0-linux/bin/lean"
-          "$lean" --version | grep -F 'version 4.30.0,'
-          echo "LEAN_BIN=$lean" >> "$GITHUB_ENV"
-          lca="$RUNNER_TEMP/lca-source"
-          dep="$lca/research/math-verify/lean/AnonMathVerify/DistillationBound.lean"
-          mkdir -p "$(dirname "$dep")"
-          curl --fail --location --retry 2 --output "$dep" https://raw.githubusercontent.com/laubeing-droid/legal-cn-anonymizer/d00f7a3f72add414946a770724993a7ca4ad2f58/research/math-verify/lean/AnonMathVerify/DistillationBound.lean
-          echo "8f07121a7e27a7dc7c9bae610859750225aa374c578fc7e076b5a2deb81f88a1  $dep" | sha256sum -c
-          echo "LCA=$lca" >> "$GITHUB_ENV"
-      - name: Rebuild A from source and replay both closures with a fresh kernel
-        shell: bash
-        run: |
-          set -euo pipefail
-          log="$RUNNER_TEMP/frozen-a.log"
-          bash research/trajectory_verification/frozen-a.sh | tee "$log"
-          grep -Fx 'A_FROZEN_OUTPUTS_OK 1064 1120 1211' "$log"
-          test "$(grep -c '^Build directory ' "$log")" = 1
-          dir=$(sed -n 's/^Build directory //p' "$log")
-          test -d "$dir"
-          echo "A_BUILD=$dir" >> "$GITHUB_ENV"
-      - name: Compile reviewed handoff and replay the entire joined import graph
-        shell: bash
-        run: bash research/trajectory_verification/joined.sh "$A_BUILD"
-      - name: Verify inverse compositions, query bounds, local certificates and schedules
-        shell: bash
-        run: bash research/trajectory_verification/r34.sh "$A_BUILD"
-      - name: Check R7 and R8 conditions, counterexamples and joined kernel replay
-        shell: bash
-        run: bash research/trajectory_verification/r78.sh "$A_BUILD"
-      - name: Check R9 through R17 revisions, scope failures and joined kernel replay
-        shell: bash
-        run: bash research/trajectory_verification/r917.sh "$A_BUILD"
-      - name: Check R18 alternatives, authority, observations and full cost attribution
-        shell: bash
-        run: bash research/trajectory_verification/r18.sh "$A_BUILD"
-      - name: Check R19 through R21 timed updates, conflict cores and guarded alternatives
-        shell: bash
-        run: bash research/trajectory_verification/r1921.sh "$A_BUILD"
-      - name: Check branching watch replay, dependencies, conflict repair and lawful information value
-        shell: bash
-        run: bash research/trajectory_verification/continuation.sh "$A_BUILD"
-      - name: Reject extraneous frame writes and check protection at every prefix
-        shell: bash
-        run: bash research/trajectory_verification/fields.sh "$A_BUILD"
-      - name: Verify clock sensitivity, command isolation, frozen orders and feasible observation policies
-        shell: bash
-        run: bash research/trajectory_verification/scope.sh "$A_BUILD"
-      - name: Verify changing evidence, receipt reuse, elapsed events and full conditional path charges
-        shell: bash
-        run: bash research/trajectory_verification/chronicle.sh "$A_BUILD"
-      - name: Verify replica closure, dispatch, recovery, settlement and retained observation conditions
-        shell: bash
-        run: bash research/trajectory_verification/sharedrun.sh "$A_BUILD"
-      - name: Check bounded incremental scans, independent endpoints and full execution prices
-        shell: bash
-        run: bash research/trajectory_verification/frontier.sh "$A_BUILD"
-      - name: Check direct serial placement, current authority reuse, tariff bounds and joint substitution
-        shell: bash
-        run: bash research/trajectory_verification/slotindex.sh "$A_BUILD"
-      - name: Verify closed group reuse, incremental receipts, snapshot equivalence and joint prices
-        shell: bash
-        run: bash research/trajectory_verification/relay.sh "$A_BUILD"
+      - name: Check Lean 4.30.0 and the original eight proofs
+        run: bash "$CI_A/runtime.sh" build
+      - id: pin
+        run: python3 -IB "$CI_A/batches.py" pin
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        if: steps.pin.outputs.sha != ''
+        id: prior
+        with:
+          path: batch.tar.zst
+          key: approved-a-${{ steps.pin.outputs.sha }}
+      - name: Check source, compile the import DAG once and audit every new prefix
+        id: build
+        env:
+          EXACT_HIT: ${{ steps.prior.outputs.cache-hit }}
+        run: python3 -IB "$CI_A/batches.py" prepare
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: compiled
+          path: batch.tar.zst
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+          overwrite: true
+
+  fresh:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        gate: ${{ fromJSON(needs.build.outputs.batches) }}
+    steps:
+      - *checkout
+      - name: Check the same Lean release
+        if: matrix.gate != 'retained'
+        run: bash "$CI_A/runtime.sh" replay
+      - &download
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: compiled
+          digest-mismatch: error
+      - name: Check the exact closure in a fresh kernel or validate retained coverage
+        env:
+          EXPECTED: ${{ needs.build.outputs.digest }}
+          GATE: ${{ matrix.gate }}
+        run: python3 -IB "$CI_A/batches.py" replay "$GATE"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: fresh-${{ matrix.gate }}
+          path: receipt.json
+          if-no-files-found: error
+          retention-days: 3
+          overwrite: true
+
+  verify-a:
+    if: always()
+    needs: [build, fresh]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Require builder and every kernel
+        env:
+          BUILD_RESULT: ${{ needs.build.result }}
+          FRESH_RESULT: ${{ needs.fresh.result }}
+        run: test "$BUILD_RESULT" = success && test "$FRESH_RESULT" = success
+      - *checkout
+      - *download
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: fresh-*
+          path: receipts
+          digest-mismatch: error
+      - name: Check exact coverage, all receipts and cumulative declaration digest
+        env:
+          EXPECTED: ${{ needs.build.outputs.digest }}
+        run: python3 -IB "$CI_A/batches.py" finish
+      - name: Save only after all kernels and the coverage audit passed
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: batch.tar.zst
+          key: approved-a-${{ needs.build.outputs.digest }}
