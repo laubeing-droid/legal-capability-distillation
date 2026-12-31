@@ -80,3 +80,6 @@ jobs:
       - name: Verify replica closure, dispatch, recovery, settlement and retained observation conditions
         shell: bash
         run: bash research/trajectory_verification/sharedrun.sh "$A_BUILD"
+      - name: Check bounded incremental scans, independent endpoints and full execution prices
+        shell: bash
+        run: bash research/trajectory_verification/frontier.sh "$A_BUILD"
