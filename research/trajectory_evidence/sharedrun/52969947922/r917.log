@@ -1,0 +1,217 @@
+2026-12-31T13:17:34.2345297Z Checking Route9
+2026-12-31T13:17:34.6720306Z Checking Horn9
+2026-12-31T13:17:35.0006596Z Checking Transfer10
+2026-12-31T13:17:36.0633724Z Checking Protocol11
+2026-12-31T13:17:36.9236896Z Checking Balance12
+2026-12-31T13:17:40.8050706Z Checking Tail13
+2026-12-31T13:17:41.3135814Z Checking Trace13
+2026-12-31T13:17:41.7281575Z Checking Calendar14
+2026-12-31T13:17:47.4905885Z Checking Inquiry15
+2026-12-31T13:17:49.5338305Z Checking Privacy16
+2026-12-31T13:17:50.2210442Z Checking Group17
+2026-12-31T13:17:50.8280566Z Checking Frontier17
+2026-12-31T13:17:51.1513421Z Checking Scope17
+2026-12-31T13:17:51.7366647Z 'Route9.selected' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7367047Z 'Route9.source' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7367415Z 'Route9.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7367787Z 'Route9.clocks' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7368159Z 'Route9.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7368509Z 'Route9.flat' does not depend on any axioms
+2026-12-31T13:17:51.7368891Z 'Route9.identified' does not depend on any axioms
+2026-12-31T13:17:51.7369240Z 'Route9.alreadySeparated' does not depend on any axioms
+2026-12-31T13:17:51.7369544Z 'Route9.coarseFailure' does not depend on any axioms
+2026-12-31T13:17:51.7370254Z 'Horn9.contains' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7370572Z 'Horn9.minimal' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7370945Z 'Horn9.saturates' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7371346Z 'Horn9.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7371751Z 'Horn9.rederived' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7372138Z 'Horn9.cached' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7372493Z 'Horn9.challenges' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7372832Z 'Horn9.ancestors' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7373185Z 'Horn9.disconnectedAttack' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7373614Z 'Transfer10.truncated' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7374291Z 'Transfer10.perWorld' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7374748Z 'Transfer10.recognize' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7375212Z 'Transfer10.conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7375693Z 'Transfer10.exactResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7376183Z 'Transfer10.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7387279Z 'Transfer10.twoPaths' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7387737Z 'Transfer10.bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7388198Z 'Transfer10.jointLawMatters' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7388850Z 'Transfer10.finalSupportFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7389356Z 'Transfer10.arrayBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7389820Z 'Transfer10.denomination' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7390236Z 'Transfer10.maximalIff' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7390630Z 'Transfer10.consensus' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7391076Z 'Transfer10.noPromotion' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7391476Z 'Transfer10.separable' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7391855Z 'Transfer10.syntheticBundle' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7392254Z 'Transfer10.attentionTerm' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7392595Z 'Transfer10.syntaxFails' depends on axioms: [propext]
+2026-12-31T13:17:51.7392937Z 'Transfer10.compatibility' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7393334Z 'Transfer10.targetBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7393818Z 'Transfer10.transferBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7394223Z 'Transfer10.oldShift' does not depend on any axioms
+2026-12-31T13:17:51.7394583Z 'Transfer10.anchorBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7394975Z 'Transfer10.coalescingAnchors' does not depend on any axioms
+2026-12-31T13:17:51.7395354Z 'Protocol11.singleEffect' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7395780Z 'Protocol11.guarded' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7396145Z 'Protocol11.noOrdinaryRetry' depends on axioms: [propext]
+2026-12-31T13:17:51.7396513Z 'Protocol11.batchAudit' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7396874Z 'Protocol11.amendment' depends on axioms: [propext]
+2026-12-31T13:17:51.7397151Z 'Protocol11.ambiguous' does not depend on any axioms
+2026-12-31T13:17:51.7397678Z 'Protocol11.concurrent' depends on axioms: [propext]
+2026-12-31T13:17:51.7398076Z 'Protocol11.liveGrant' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7398527Z 'Protocol11.resetNeedsSilence' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7399034Z 'Protocol11.waiting' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7399383Z 'Protocol11.completeNegative' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7399708Z 'Protocol11.cutoff' does not depend on any axioms
+2026-12-31T13:17:51.7400026Z 'Protocol11.localElimination' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7400400Z 'Protocol11.repairsBound' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7400761Z 'Protocol11.coupledCounter' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7401124Z 'Protocol11.parallelRank' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7401651Z 'Protocol11.retriesNotCalls' does not depend on any axioms
+2026-12-31T13:17:51.7402002Z 'Protocol11.excludedForever' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7402404Z 'Protocol11.autonomous' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7402852Z 'Protocol11.samePopulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7403312Z 'Protocol11.strictAdvantage' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7403707Z 'Protocol11.hiddenFallback' depends on axioms: [propext]
+2026-12-31T13:17:51.7403916Z 'Protocol11.otherFailures' depends on axioms: [propext]
+2026-12-31T13:17:51.7404145Z 'Balance12.fifthError' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7404412Z 'Balance12.branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7404685Z 'Balance12.strictBetween' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7404969Z 'Balance12.twoProbes' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7405256Z 'Balance12.singleCollision' does not depend on any axioms
+2026-12-31T13:17:51.7405560Z 'Balance12.unitClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7405841Z 'Balance12.examples' does not depend on any axioms
+2026-12-31T13:17:51.7406102Z 'Balance12.waterfall' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7406344Z 'Balance12.insulated' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7406563Z 'Balance12.concatenation' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7406924Z 'Balance12.pathConservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7407480Z 'Balance12.paymentBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7407911Z 'Balance12.clippedBias' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7408353Z 'Balance12.noOverpayment' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7408893Z 'Balance12.debitOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7409169Z 'Balance12.orderGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7409428Z 'Balance12.overpaymentCounterexample' does not depend on any axioms
+2026-12-31T13:17:51.7409647Z 'Balance12.orderWitness' does not depend on any axioms
+2026-12-31T13:17:51.7409887Z 'Balance12.nonnegativeBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7410175Z 'Balance12.strictDebit' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7410429Z 'Balance12.zeroRateCounterexample' does not depend on any axioms
+2026-12-31T13:17:51.7410653Z 'Balance12.drawBounds' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7410871Z 'Balance12.allLimits' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7411086Z 'Balance12.noShared' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7411408Z 'Balance12.tierLimits' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7411645Z 'Balance12.sharedCounterexamples' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7411918Z 'Balance12.exactMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7412154Z 'Balance12.maximumProbe' does not depend on any axioms
+2026-12-31T13:17:51.7412370Z 'Balance12.selectedCollision' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7412594Z 'Tail13.partition' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7412816Z 'Tail13.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7413061Z 'Tail13.cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7413315Z 'Tail13.covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7413650Z 'Tail13.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7413872Z 'Tail13.looseCap' does not depend on any axioms
+2026-12-31T13:17:51.7414058Z 'Tail13.positiveCovariance' does not depend on any axioms
+2026-12-31T13:17:51.7414277Z 'Tail13.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7414494Z 'Tail13.brent' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7414686Z 'Tail13.resident' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7414883Z 'Tail13.stalls' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7415083Z 'Tail13.serialQueue' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7415293Z 'Trace13.projection' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7415498Z 'Trace13.coverage' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7415701Z 'Trace13.witnesses' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7415932Z 'Trace13.consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7416204Z 'Trace13.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7416455Z 'Trace13.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7416681Z 'Trace13.traceReuse' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7416898Z 'Trace13.currentStable' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7417097Z 'Trace13.missedJoint' does not depend on any axioms
+2026-12-31T13:17:51.7417280Z 'Trace13.disconnected' does not depend on any axioms
+2026-12-31T13:17:51.7417483Z 'Trace13.readNotEssential' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7417696Z 'Trace13.unseenException' does not depend on any axioms
+2026-12-31T13:17:51.7417927Z 'Calendar14.firstWork' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7418195Z 'Calendar14.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7418471Z 'Calendar14.workingFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7418918Z 'Calendar14.rollSeparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7419201Z 'Calendar14.strictGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7419635Z 'Calendar14.dayCounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7419960Z 'Calendar14.rollWitnesses' does not depend on any axioms
+2026-12-31T13:17:51.7420277Z 'Calendar14.countChain' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7420655Z 'Calendar14.countSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7420953Z 'Calendar14.modeGate' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7421185Z 'Calendar14.early' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7421473Z 'Calendar14.active' does not depend on any axioms
+2026-12-31T13:17:51.7421790Z 'Calendar14.lastRemoval' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7422296Z 'Calendar14.late' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7422833Z 'Calendar14.afterRolling' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7423454Z 'Calendar14.lateProbe' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7423739Z 'Calendar14.comparisonWitness' does not depend on any axioms
+2026-12-31T13:17:51.7423955Z 'Calendar14.occursSpec' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7424199Z 'Calendar14.cleanSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7424443Z 'Calendar14.canonSpec' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7424703Z 'Calendar14.acceptedExactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7424989Z 'Calendar14.fourEdits' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7425380Z 'Calendar14.freeTextCollision' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7425683Z 'Inquiry15.withMaterial' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7425969Z 'Inquiry15.reachableOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7426256Z 'Inquiry15.prefixFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7426533Z 'Inquiry15.zeroPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7426807Z 'Inquiry15.deadOptimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7427083Z 'Inquiry15.sameCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7427357Z 'Inquiry15.twoBaselines' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7427652Z 'Inquiry15.perfectInformation' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7427947Z 'Inquiry15.moneySpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7428217Z 'Inquiry15.stopStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7428496Z 'Inquiry15.xorInteraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7428929Z 'Inquiry15.dependentGates' does not depend on any axioms
+2026-12-31T13:17:51.7429155Z 'Inquiry15.indicatorImpossible' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7429413Z 'Privacy16.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7429649Z 'Privacy16.allCuts' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7429884Z 'Privacy16.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7430164Z 'Privacy16.positiveCutsFail' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7430402Z 'Privacy16.nominal' depends on axioms: [propext]
+2026-12-31T13:17:51.7430582Z 'Privacy16.sameControl' depends on axioms: [propext]
+2026-12-31T13:17:51.7430772Z 'Privacy16.nominalControl' depends on axioms: [propext]
+2026-12-31T13:17:51.7430976Z 'Privacy16.localDeref' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7431173Z 'Privacy16.wrongRole' depends on axioms: [propext]
+2026-12-31T13:17:51.7431362Z 'Privacy16.cellIff' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7431572Z 'Privacy16.preserved' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7431785Z 'Privacy16.missingDay' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7432038Z 'Privacy16.alternativesIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7432317Z 'Privacy16.datePin' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7432577Z 'Privacy16.rankPin' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7432818Z 'Privacy16.firstPinned' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7433063Z 'Privacy16.manyTwins' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7433391Z 'Privacy16.terminalLimits' depends on axioms: [propext]
+2026-12-31T13:17:51.7433580Z 'Privacy16.suppliedPair' depends on axioms: [propext]
+2026-12-31T13:17:51.7433761Z 'Privacy16.supportIff' depends on axioms: [propext]
+2026-12-31T13:17:51.7433955Z 'Privacy16.linkage' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7434187Z 'Privacy16.singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7434415Z 'Privacy16.twoReleases' does not depend on any axioms
+2026-12-31T13:17:51.7434634Z 'Group17.frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7434893Z 'Group17.recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7435156Z 'Group17.complexity' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7435374Z 'Group17.absent' depends on axioms: [propext]
+2026-12-31T13:17:51.7435633Z 'Group17.blind' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7435861Z 'Group17.twoOfThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7436118Z 'Group17.scarce' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7436373Z 'Group17.nonmaximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7436615Z 'Frontier17.sandwich' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7436825Z 'Frontier17.refine' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7437038Z 'Frontier17.increasing' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7437257Z 'Frontier17.sufficient' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7437475Z 'Frontier17.pruning' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7437691Z 'Frontier17.complete' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7437900Z 'Frontier17.replay' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7438156Z 'Frontier17.alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7438483Z 'Frontier17.correlated' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7438875Z 'Frontier17.unopposedMistake' does not depend on any axioms
+2026-12-31T13:17:51.7439101Z 'Frontier17.unresolvedCycle' depends on axioms: [propext, Quot.sound]
+2026-12-31T13:17:51.7439348Z 'Scope17.domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7439599Z 'Scope17.notices' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-31T13:17:51.7439809Z 'Scope17.gaps' depends on axioms: [propext]
+2026-12-31T13:17:51.7440036Z A_R917_AUDIT 1677 200 0f64aa5c80b35daaf19a1897a4e52b837ac7cd01038274eea551377e95d4639a
+2026-12-31T13:17:51.7440258Z Review917.out: OK
+2026-12-31T13:19:37.1991584Z replaying Review917 with --fresh
+2026-12-31T13:19:37.2082277Z A_R917_FRESH_OK
