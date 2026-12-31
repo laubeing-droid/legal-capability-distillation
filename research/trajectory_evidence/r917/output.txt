@@ -1,0 +1,7 @@
+R9 snapshot pairs 65536 retaining at least one old true bit 8272
+R10 rational product laws 162
+R12/R17 exact net and clipped balance checks 9600
+R13 weighted tail decompositions 1728
+R14/R17 successful date pairs 2046
+R17 hidden gates 2295 largest probe count 17
+R17 alternative supports, coupled defense, missing defense and self-attack OK
