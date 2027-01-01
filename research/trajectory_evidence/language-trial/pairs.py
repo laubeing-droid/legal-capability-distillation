@@ -46,9 +46,7 @@ def world(root,label,binding,ids):
 
 def close(w):
     # Each read-only host has a separate temporary copy of the pinned modules.
-    folder=str(w.host.folder/"data")
     w.close()
-    sys.path.remove(folder)
     for name in list(sys.modules):
         if name=="compiler_core" or name.startswith("compiler_core."):
             del sys.modules[name]
