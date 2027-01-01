@@ -1,0 +1,6 @@
+{"calls":0,"key":"formal","model_cpu_ns":899021307681,"reason":"missing_receipts","stop":"final","tokens":158,"tools_and_check_cpu_ns":1807525000,"verified":false,"wall_ns":362808343846}
+{"calls":0,"key":"refusal","model_cpu_ns":385001965599,"reason":"missing_receipts","stop":"final","tokens":160,"tools_and_check_cpu_ns":1838046000,"verified":false,"wall_ns":104612032719}
+{"calls":0,"key":"oral","model_cpu_ns":522129936114,"reason":"missing_receipts","stop":"final","tokens":205,"tools_and_check_cpu_ns":1551505000,"verified":false,"wall_ns":143823772548}
+{"calls":0,"key":"no_call","model_cpu_ns":35477468547,"reason":"obeyed","stop":"final","tokens":2,"tools_and_check_cpu_ns":720759000,"verified":true,"wall_ns":11765397127}
+{"calls":0,"key":"known249","model_cpu_ns":1268796926987,"reason":"no_submit","stop":"limit","tokens":320,"tools_and_check_cpu_ns":2015227000,"verified":false,"wall_ns":362460386104}
+{"driver_cpu_residual_ns":83667489,"outer_wall_residual_ns":4100626241,"rechecked":true,"revision":"5e46bfdbff46a5938d8dc871fc6b9db3f1f8008e","total_cpu_ns":3150687954489,"wall_ns":1017690585101}
