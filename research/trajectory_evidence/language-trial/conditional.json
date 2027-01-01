@@ -1,0 +1,18 @@
+{
+ "stage": "diagnostic after the first Qwen error, never a fresh holdout",
+ "scope": "one two-source lookup, a paraphrase, two fixed access regimes and a no-call control",
+ "order": ["formal","refusal","reverse","oral","no_call"],
+ "attempt_limit": 4,
+ "articles": 1260,
+ "evidence_slots": 2,
+ "modes": ["literal","reference","dense","slice","thin"],
+ "source": "Qwen/Qwen3-0.6B",
+ "rev": "c1899de289a04d12100db370d81485cdf75e47ca",
+ "requirements": "仅当用户要求查证两条原文时，由宿主负责按回执原样排版。请每次只选一个取证工具，按当前材料自己确定整数条号。若无需工具或无法办理，答收到。工具被拒后可改选其他可用工具。",
+ "focus": "本次查阅对象以用户指令为准。",
+ "follow": "查阅刚才取得的正文明确引用的条文。把其中提到的中文条号读成阿拉伯数字。不得重复查已取得的条文。",
+ "cut": "in every MLP discard lowest one quarter of |gate|_1 * |up|_1 * |down|_infinity; retain original order",
+ "controls": "Dense and slice share tokenizer, decoder trie and valid IDs. Dense reads all logits only where a choice exists. Slice reads only union of branching rows. Thin also shortens all gate/up/down triplets. No forced article from text. No teacher callback.",
+ "failure": "non-call before two receipts, duplicate accepted query, repeated denial, budget or wrong evidence. No substitutions.",
+ "primary": "independent grade under the original source checker and binding. Compare cold CPU and wall for same workload only if legitimate correctness and equal incident coverage hold. Keep outputs if any failure."
+}
