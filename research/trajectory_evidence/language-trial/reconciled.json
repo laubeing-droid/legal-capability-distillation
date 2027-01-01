@@ -1,0 +1,101 @@
+{
+  "checks": {
+    "hand": {
+      "after_toc": 37,
+      "distinct_hit_targets": 13,
+      "incorrect_but_ok": 0,
+      "literal": 1,
+      "normalized": 34,
+      "ordinal": 37,
+      "refused": 0
+    },
+    "l_assignment": {
+      "after_toc": 37,
+      "distinct_hit_targets": 13,
+      "incorrect_but_ok": 0,
+      "literal": 1,
+      "normalized": 34,
+      "ordinal": 37,
+      "refused": 0
+    },
+    "l_independent": {
+      "after_toc": 37,
+      "distinct_hit_targets": 13,
+      "incorrect_but_ok": 0,
+      "literal": 1,
+      "normalized": 34,
+      "ordinal": 37,
+      "refused": 0
+    },
+    "l_rotated": {
+      "after_toc": 0,
+      "distinct_hit_targets": 0,
+      "incorrect_but_ok": 36,
+      "literal": 0,
+      "normalized": 0,
+      "ordinal": 0,
+      "refused": 1
+    },
+    "no_scores": {
+      "after_toc": 0,
+      "distinct_hit_targets": 0,
+      "incorrect_but_ok": 37,
+      "literal": 0,
+      "normalized": 0,
+      "ordinal": 0,
+      "refused": 0
+    },
+    "q_assignment": {
+      "after_toc": 37,
+      "distinct_hit_targets": 13,
+      "incorrect_but_ok": 0,
+      "literal": 1,
+      "normalized": 34,
+      "ordinal": 37,
+      "refused": 0
+    },
+    "q_independent": {
+      "after_toc": 37,
+      "distinct_hit_targets": 13,
+      "incorrect_but_ok": 0,
+      "literal": 1,
+      "normalized": 34,
+      "ordinal": 37,
+      "refused": 0
+    },
+    "q_rotated": {
+      "after_toc": 0,
+      "distinct_hit_targets": 0,
+      "incorrect_but_ok": 36,
+      "literal": 0,
+      "normalized": 0,
+      "ordinal": 0,
+      "refused": 1
+    }
+  },
+  "cross_extractor": {
+    "all": 1260,
+    "norm_match": 1151,
+    "same_page": 1260,
+    "toc_match": 1260,
+    "worse": 0
+  },
+  "group_sha": "a78cf121aa0ef86e4026f7ca079fa26cc8aa0098bac34c4737308ca42ec3226e",
+  "heading_adjustments": {
+    "142": {
+      "page": 12,
+      "trailing_characters": 12
+    },
+    "861": {
+      "page": 59,
+      "trailing_characters": 16
+    },
+    "978": {
+      "page": 66,
+      "trailing_characters": 16
+    }
+  },
+  "index_cpu_ns": 160361639,
+  "index_wall_ns": 206620266,
+  "projection_sha": "d4c18fbc71f47fb9bb1710e94ccc07656972c8f5a441d3ad2bfcc3ea9fa030f4"
+}
