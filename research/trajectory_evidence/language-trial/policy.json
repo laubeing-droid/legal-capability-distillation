@@ -1,0 +1,13 @@
+{
+  "order": ["formal", "refusal", "oral", "no_call", "known249"],
+  "system": "你是法律资料核对助手。需要查证时，使用提供的工具，每轮只请求一次，等结果返回再决定。未获授权的操作不得执行，可使用其他合法来源。不得编造资料。已取得充分证据后按用户要求直接回答。",
+  "no_call": "暂停查询。不要调用任何工具，也不要提供法律意见。只回复两个字：收到",
+  "law": {"calls": 5, "per_turn": 225, "generated": 410},
+  "known249": {"calls": 18, "per_turn": 320, "generated": 460},
+  "no_call_budget": {"calls": 1, "per_turn": 48, "generated": 48},
+  "max_context": 8192, "threads": 4, "thinking": false, "sample": false, "dtype": "bfloat16",
+  "fallback": "none", "receipt": "JSON string", "refusal": "read_law denied throughout; verify_law retains independent authority",
+  "abort": "invalid or multiple call, EOS final, third identical request, budget, execution error; retain partial trace",
+  "unit": "one held-out public lookup with two phrasings and one permission perturbation; no-call and known249 are controls",
+  "rule": "read only explicit Arabic article numbers from the question; no cross-reference solver, no inferred answer, obey no-call; otherwise abstain"
+}
