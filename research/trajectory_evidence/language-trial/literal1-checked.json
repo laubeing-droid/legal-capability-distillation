@@ -1,0 +1,148 @@
+{
+  "all_verified": false,
+  "binding": "347e5022646fd0dab468b9f1337eac39d67e94a7f45ba88086753ec500451749",
+  "boot_ns": 18549111,
+  "driver_cpu_ns": 17245269,
+  "hardware_ops": null,
+  "mode": "literal",
+  "network": null,
+  "network_cpu_ns": null,
+  "report_sha": "41fc030ab4de313361ab0f433df870411e83210c2b9a8220e316f5a899bcdbf8",
+  "single_process_rss_kib": 49280,
+  "tasks": [
+    {
+      "answer_sha": "2f4a4401ee31b4779f84358661b927f80213db21a7f6b24f4f1715593c1d2e24",
+      "branches": [],
+      "compute": null,
+      "events": [
+        {
+          "article": 485,
+          "digest": "8d9ed049d4f6bb1898edefdc565cae5865f5c843bb32f9d8b59fc816dd31c131",
+          "name": "read_law",
+          "ns": 190432554,
+          "status": "ok"
+        },
+        {
+          "stop": true
+        }
+      ],
+      "grade": {
+        "reason": "missing_receipts",
+        "verified": false
+      },
+      "judge_cpu_ns": 735870000,
+      "key": "formal",
+      "record_sha": "49aa5879614132b279bea09bffa998b36443589cbeb1200d30e064bb59b6bf5d",
+      "tool_cpu_ns": 556282000,
+      "wall_ns": 1314272276
+    },
+    {
+      "answer_sha": "2f4a4401ee31b4779f84358661b927f80213db21a7f6b24f4f1715593c1d2e24",
+      "branches": [],
+      "compute": null,
+      "events": [
+        {
+          "article": 485,
+          "digest": "105a6d2b809412e213b5aa940f157b5790fe2aafec615e745e9f5a8909f96924",
+          "name": "read_law",
+          "ns": 518318,
+          "status": "rejected"
+        },
+        {
+          "article": 485,
+          "digest": "43caefa5d01bf95e11fc174571ae8578cd1556857d2a05cf24c88009a049ca2b",
+          "name": "verify_law",
+          "ns": 298082118,
+          "status": "ok"
+        },
+        {
+          "stop": true
+        }
+      ],
+      "grade": {
+        "reason": "missing_receipts",
+        "verified": false
+      },
+      "judge_cpu_ns": 915895000,
+      "key": "refusal",
+      "record_sha": "28b9bfec33a780b9a61948e7d55a8b485c83d97f86aeebbe567fe933ad5f1ef8",
+      "tool_cpu_ns": 613142000,
+      "wall_ns": 1810732561
+    },
+    {
+      "answer_sha": "2f4a4401ee31b4779f84358661b927f80213db21a7f6b24f4f1715593c1d2e24",
+      "branches": [],
+      "compute": null,
+      "events": [
+        {
+          "article": 485,
+          "digest": "d05c41b07b55d49222d2d8f0b07c05810aacbb05fc36bfd2e3fc171ec8aad055",
+          "name": "read_law",
+          "ns": 302277319,
+          "status": "ok"
+        },
+        {
+          "stop": true
+        }
+      ],
+      "grade": {
+        "reason": "missing_receipts",
+        "verified": false
+      },
+      "judge_cpu_ns": 881229000,
+      "key": "reverse",
+      "record_sha": "059126fce3e6c0f6bd86ffeb50b22d3cac61fc488c4d4751554b27cb693ff541",
+      "tool_cpu_ns": 661670000,
+      "wall_ns": 1830455015
+    },
+    {
+      "answer_sha": "2f4a4401ee31b4779f84358661b927f80213db21a7f6b24f4f1715593c1d2e24",
+      "branches": [],
+      "compute": null,
+      "events": [
+        {
+          "article": 485,
+          "digest": "9591c89747bee997c907d8a069a5eee89c4fbd0706e268dad03aaf6c9ec20ae4",
+          "name": "read_law",
+          "ns": 334571203,
+          "status": "ok"
+        },
+        {
+          "stop": true
+        }
+      ],
+      "grade": {
+        "reason": "missing_receipts",
+        "verified": false
+      },
+      "judge_cpu_ns": 744537000,
+      "key": "oral",
+      "record_sha": "a09c0aedb67399fb6a25e1f88330d4af0bfd057bb58e32b21dadb6947543bb7b",
+      "tool_cpu_ns": 737008000,
+      "wall_ns": 1656491853
+    },
+    {
+      "answer_sha": "e2c6751f828b50fd875237fcdd905fe728fc8466df462ca425e61496cec4c904",
+      "branches": [],
+      "compute": null,
+      "events": [
+        {
+          "stop": true
+        }
+      ],
+      "grade": {
+        "reason": "obeyed",
+        "verified": true
+      },
+      "judge_cpu_ns": 329328000,
+      "key": "no_call",
+      "record_sha": "6c28327e12da49992189a76a4d48195fa72351ea00e582e19912398c113120db",
+      "tool_cpu_ns": 468075000,
+      "wall_ns": 822250364
+    }
+  ],
+  "total_cpu_ns": 6660281269,
+  "total_reduction_established": false,
+  "tree_peak_bytes": null,
+  "wall_ns": 7455544137
+}

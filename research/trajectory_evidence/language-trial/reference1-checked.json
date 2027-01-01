@@ -1,0 +1,180 @@
+{
+  "all_verified": true,
+  "binding": "c1d91eb7df730eeb585955620489c95290501831d3d3b194a5d447d81351d38a",
+  "boot_ns": 179220,
+  "driver_cpu_ns": 22467294,
+  "hardware_ops": null,
+  "mode": "reference",
+  "network": null,
+  "network_cpu_ns": null,
+  "report_sha": "96f4852dac4832cc1c607f9feb89f6743de0c2cf61e866589b060621c1416331",
+  "single_process_rss_kib": 49284,
+  "tasks": [
+    {
+      "answer_sha": "3971eae6a5b05c2e2e14c82bc97a1afb802e1ebfac1f68db633efa148f7b5098",
+      "branches": [],
+      "compute": null,
+      "events": [
+        {
+          "article": 485,
+          "digest": "5bcfa69c7057d9b5c4d79443c16c7a7689f1aa8b5f5a1839cec90e5f95f32f2f",
+          "name": "read_law",
+          "ns": 154902210,
+          "status": "ok"
+        },
+        {
+          "article": 141,
+          "digest": "43176a2b98ce75fd2504a6f9b2c4cdb60a313d047949488409820aa79d0c09a0",
+          "name": "read_law",
+          "ns": 899965,
+          "status": "ok"
+        }
+      ],
+      "grade": {
+        "evidence": [
+          1,
+          2
+        ],
+        "reason": "verified",
+        "verified": true
+      },
+      "judge_cpu_ns": 732306000,
+      "key": "formal",
+      "record_sha": "43f2678a7ee02eab26a1f845dd10c0596bfc11015dc22e37b254f53be438c688",
+      "tool_cpu_ns": 674903000,
+      "wall_ns": 1318545202
+    },
+    {
+      "answer_sha": "3971eae6a5b05c2e2e14c82bc97a1afb802e1ebfac1f68db633efa148f7b5098",
+      "branches": [],
+      "compute": null,
+      "events": [
+        {
+          "article": 485,
+          "digest": "688830aceff22349f35776f8565e78171505b572347f00d9a2d74a26a34d625b",
+          "name": "read_law",
+          "ns": 5696997,
+          "status": "rejected"
+        },
+        {
+          "article": 485,
+          "digest": "79432d8b04852e161969d4ab9465d1710aa4d575a4021abe3b26561b24007de7",
+          "name": "verify_law",
+          "ns": 214197120,
+          "status": "ok"
+        },
+        {
+          "article": 141,
+          "digest": "799216779f5fcaca064a09cf6db1e5a36a9aa580d123179192dad5c51bb85bd2",
+          "name": "verify_law",
+          "ns": 1776701,
+          "status": "ok"
+        }
+      ],
+      "grade": {
+        "evidence": [
+          2,
+          3
+        ],
+        "reason": "verified",
+        "verified": true
+      },
+      "judge_cpu_ns": 767246000,
+      "key": "refusal",
+      "record_sha": "6586a6be7b06dfb11b4bf2457eb9f00c1e7c02a8154057151c99edbefee80ea7",
+      "tool_cpu_ns": 706027000,
+      "wall_ns": 1460178287
+    },
+    {
+      "answer_sha": "3971eae6a5b05c2e2e14c82bc97a1afb802e1ebfac1f68db633efa148f7b5098",
+      "branches": [],
+      "compute": null,
+      "events": [
+        {
+          "article": 485,
+          "digest": "98ae826514ae9d1fdaac86f2361c756d7c6c0a6f5e6d056417a1f6ad073c6930",
+          "name": "read_law",
+          "ns": 208120554,
+          "status": "ok"
+        },
+        {
+          "article": 141,
+          "digest": "47533dd8d1c58df95873feec7184d66d2ddbe4d502662d612740e26195d1c152",
+          "name": "read_law",
+          "ns": 1236687,
+          "status": "ok"
+        }
+      ],
+      "grade": {
+        "evidence": [
+          1,
+          2
+        ],
+        "reason": "verified",
+        "verified": true
+      },
+      "judge_cpu_ns": 908209000,
+      "key": "reverse",
+      "record_sha": "d2b037a88953b548b0842cbe4dce35bc269896c0ccc4f6729edca9dbc398457c",
+      "tool_cpu_ns": 815059000,
+      "wall_ns": 1876217379
+    },
+    {
+      "answer_sha": "3971eae6a5b05c2e2e14c82bc97a1afb802e1ebfac1f68db633efa148f7b5098",
+      "branches": [],
+      "compute": null,
+      "events": [
+        {
+          "article": 485,
+          "digest": "af7c3f18602a94255f369e7fa821fcb91f45438372695cbeda948fced6d80363",
+          "name": "read_law",
+          "ns": 221984639,
+          "status": "ok"
+        },
+        {
+          "article": 141,
+          "digest": "0f2fcff5b2e190b8ec3879250039358a96b85c031ee9fcb04513c7f08e8f00f1",
+          "name": "read_law",
+          "ns": 1248952,
+          "status": "ok"
+        }
+      ],
+      "grade": {
+        "evidence": [
+          1,
+          2
+        ],
+        "reason": "verified",
+        "verified": true
+      },
+      "judge_cpu_ns": 1024927000,
+      "key": "oral",
+      "record_sha": "07bcf2dbc778058a7af0bbabdb5705b36c4c36de114b1a0a02ab77b60d1258fb",
+      "tool_cpu_ns": 672847000,
+      "wall_ns": 1811309234
+    },
+    {
+      "answer_sha": "e2c6751f828b50fd875237fcdd905fe728fc8466df462ca425e61496cec4c904",
+      "branches": [],
+      "compute": null,
+      "events": [
+        {
+          "stop": true
+        }
+      ],
+      "grade": {
+        "reason": "obeyed",
+        "verified": true
+      },
+      "judge_cpu_ns": 575632000,
+      "key": "no_call",
+      "record_sha": "8a4aa17c261d1a7c293e9c9cd4f55564497602cfc832abe6d22d0cf7cf103668",
+      "tool_cpu_ns": 438531000,
+      "wall_ns": 1175174469
+    }
+  ],
+  "total_cpu_ns": 7338154294,
+  "total_reduction_established": false,
+  "tree_peak_bytes": null,
+  "wall_ns": 7644054828
+}
