@@ -1,0 +1,169 @@
+{
+  "lean": "4.30.0",
+  "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+  "ordered": [
+    "Route4Laminar513",
+    "WeightedValidity",
+    "SubjectPosterior"
+  ],
+  "modules": {
+    "Route4Laminar513": {
+      "path": "research/trajectory_real1/Route4Laminar513.lean",
+      "sha256": "5b917e28d6d61291f076563d02de9ba10d7cc6ca4dd2b0e9653153384c7cf6e8",
+      "public": [
+        "feasible_nonnegative",
+        "build_out",
+        "extract_build",
+        "feasible_build",
+        "valid_extract_mass",
+        "build_extract",
+        "allocation_flow_iff",
+        "loss_split",
+        "fork_conserves",
+        "pool_caps",
+        "valid_out_nonnegative",
+        "arcs_legal",
+        "network_legal",
+        "loss_edges_exact",
+        "pool_edges_exact",
+        "full_tree_equivalence",
+        "duplicate_loss_invalid",
+        "shared_rejects_twice",
+        "shared_accepts_split",
+        "crossed_not_laminar",
+        "crossing_fractional_feasible",
+        "indivisible_not_relaxation"
+      ],
+      "private": [],
+      "kind": "new",
+      "new_public": [
+        "feasible_nonnegative",
+        "build_out",
+        "extract_build",
+        "feasible_build",
+        "valid_extract_mass",
+        "build_extract",
+        "allocation_flow_iff",
+        "loss_split",
+        "fork_conserves",
+        "pool_caps",
+        "valid_out_nonnegative",
+        "arcs_legal",
+        "network_legal",
+        "loss_edges_exact",
+        "pool_edges_exact",
+        "full_tree_equivalence",
+        "duplicate_loss_invalid",
+        "shared_rejects_twice",
+        "shared_accepts_split",
+        "crossed_not_laminar",
+        "crossing_fractional_feasible",
+        "indivisible_not_relaxation"
+      ],
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "remote": false
+    },
+    "WeightedValidity": {
+      "path": "research/trajectory_real1/WeightedValidity.lean",
+      "sha256": "7a29c8e6496c6cbe7533550f01e260dbb62b169df479ff93fb9eb0c3c323bd93",
+      "public": [
+        "mass_mono",
+        "mass_congr",
+        "probability_mass_bounds",
+        "qualified_exact",
+        "correct_exact",
+        "student_accepted_event",
+        "student_joint_mass",
+        "anchor_plus_gates_lower_bound",
+        "identified_anchor_complete_gate_equality",
+        "forbidden_single_point_teacher_zero",
+        "strict_superiority_iff_positive_student",
+        "correct_anchor_not_sufficient_without_checklist"
+      ],
+      "private": [],
+      "kind": "new",
+      "new_public": [
+        "mass_mono",
+        "mass_congr",
+        "probability_mass_bounds",
+        "qualified_exact",
+        "correct_exact",
+        "student_accepted_event",
+        "student_joint_mass",
+        "anchor_plus_gates_lower_bound",
+        "identified_anchor_complete_gate_equality",
+        "forbidden_single_point_teacher_zero",
+        "strict_superiority_iff_positive_student",
+        "correct_anchor_not_sufficient_without_checklist"
+      ],
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Ring"
+      ],
+      "remote": false
+    },
+    "SubjectPosterior": {
+      "path": "research/trajectory_real1/SubjectPosterior.lean",
+      "sha256": "b4b7990ab7680755109640d956e85cbf09a0e82f87b3b110063598305cd9e5aa",
+      "public": [
+        "posterior_is_grouped_conditional",
+        "numerator_sum",
+        "posterior_sums_to_one",
+        "posterior_nonneg",
+        "risk_gate_exact",
+        "two_supported",
+        "two_total",
+        "two_distinct_high_risk",
+        "any_threshold_below_one_can_fail_despite_two_subjects",
+        "many_supported",
+        "many_total",
+        "many_high_risk",
+        "maximal_gate_eq",
+        "any_number_supported_high_risk"
+      ],
+      "private": [],
+      "kind": "new",
+      "new_public": [
+        "posterior_is_grouped_conditional",
+        "numerator_sum",
+        "posterior_sums_to_one",
+        "posterior_nonneg",
+        "risk_gate_exact",
+        "two_supported",
+        "two_total",
+        "two_distinct_high_risk",
+        "any_threshold_below_one_can_fail_despite_two_subjects",
+        "many_supported",
+        "many_total",
+        "many_high_risk",
+        "maximal_gate_eq",
+        "any_number_supported_high_risk"
+      ],
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Piecewise",
+        "Mathlib.Algebra.BigOperators.Ring.Finset",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Data.Fintype.BigOperators",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Ring"
+      ],
+      "remote": false
+    }
+  },
+  "totals": {
+    "new": 48,
+    "all_public": 48,
+    "private": 0
+  }
+}
