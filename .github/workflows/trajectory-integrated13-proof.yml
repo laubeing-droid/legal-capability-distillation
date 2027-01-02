@@ -1,0 +1,42 @@
+name: Anonymous mathematical full historical dependency replay XIII
+on:
+  push:
+    branches: ['research/trajectory-controlled-candidate']
+    paths:
+      - '.github/workflows/trajectory-integrated13-proof.yml'
+      - 'research/trajectory_integrated13/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-integrated13:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Confirm exact immutable checkout
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Verify official Lean 4.30.0 runtime
+        run: bash research/trajectory_verification/ci/runtime.sh replay
+      - name: Restore pinned official Mathlib 4.30.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$(dirname "$LEAN_BIN"):$PATH"
+          git clone --depth 1 --branch v4.30.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
+          test "$(git -C "$RUNNER_TEMP/mathlib4" rev-parse HEAD)" = c5ea00351c28e24afc9f0f84379aa41082b1188f
+          echo "MATHLIB_ROOT=$RUNNER_TEMP/mathlib4" >> "$GITHUB_ENV"
+          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/mathlib-cache"
+          cd "$RUNNER_TEMP/mathlib4"
+          lake exe cache get Mathlib/Tactic/GCongr.lean Mathlib/Tactic/Linarith.lean Mathlib/Tactic/Ring.lean
+      - name: Compile actual proofs, audit every named theorem and kernel verify
+        run: python3 -IB research/trajectory_integrated13/check.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: integrated-receipt
+          path: integrated-receipt.json
+          if-no-files-found: error
+          retention-days: 7
