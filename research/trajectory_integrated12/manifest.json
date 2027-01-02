@@ -1,0 +1,1561 @@
+{
+  "lean": "4.30.0",
+  "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+  "ordered": [
+    "PolytopeVertices73",
+    "JetBound28",
+    "WireCanonical",
+    "PortMeet26",
+    "TypedSharedGraph",
+    "StratifiedGaps",
+    "RealDyadicAnalytic",
+    "OctaveHats",
+    "AnonMathVerify.DistillationBound",
+    "Controlled",
+    "Trajectory",
+    "RationalVertices73",
+    "DirectionalDAG",
+    "WireGraph28",
+    "DepthWires29",
+    "StratifiedWitness",
+    "DyadicSector67",
+    "Inverse",
+    "Contracts",
+    "Capacity",
+    "Dynamics",
+    "BoxVertices73",
+    "DirectionalCone",
+    "SharedDefect73",
+    "WireDepthRank",
+    "BridgeClamps138",
+    "Route4Skeleton116",
+    "IntegerDyadic67",
+    "Rate",
+    "Program",
+    "QCone73",
+    "TaggedWireInventory",
+    "Route4Scc116",
+    "RationalApprox67",
+    "Compiler",
+    "Recover",
+    "SystemProof",
+    "DAGWitness73",
+    "WireGraphExecution",
+    "Route4LinearSccCert116",
+    "Teacher",
+    "Flow",
+    "AxisCandidate73",
+    "WireTraceEncoding",
+    "Route4Kosaraju116",
+    "Delta",
+    "Wiring",
+    "EndToEnd",
+    "Gain",
+    "AllowedCone73",
+    "WireExecutionAddresses",
+    "Route4DfsFuel116",
+    "Lattice",
+    "Interfaces",
+    "RationalConsistency73",
+    "WireNormalizedSearch",
+    "Route4DfsCoverage116",
+    "Assets",
+    "Evolution",
+    "VertexTable73",
+    "BridgeTraceReplay138",
+    "Route4DfsAncestors116",
+    "Interpreter",
+    "CombinationVertices73",
+    "RationalGauss73",
+    "Route4DfsOrder116",
+    "ThirdForest116",
+    "Finite",
+    "FlagCount73",
+    "GaussTable73",
+    "Route4ReverseRoots116",
+    "ThirdClosure116",
+    "ThirdRootChain116",
+    "Total",
+    "CramerWidth73",
+    "ThirdCert116",
+    "Route4ReverseLabels116",
+    "Meter",
+    "SccTotal116",
+    "Release",
+    "Fast",
+    "Cover",
+    "Mixed",
+    "Frozen",
+    "Stair",
+    "Kernel",
+    "Heads",
+    "Binary",
+    "BinaryRounded67",
+    "SeriesBitKernel67",
+    "SeriesRecurrence67",
+    "SeriesTotal67",
+    "RawCompose67",
+    "RawRounding67",
+    "LocalSectors67",
+    "HatStages67",
+    "HatPipeline67",
+    "UniformHatBudget67",
+    "UniformOrders67"
+  ],
+  "modules": {
+    "VertexTable73": {
+      "path": "research/trajectory_integrated11/VertexTable73.lean",
+      "sha256": "c25848b81e6a14ff432b533486b1c99b9fdef45066b3b8b43f85edc6d549be5d",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "RationalConsistency73"
+      ]
+    },
+    "RationalConsistency73": {
+      "path": "research/trajectory_integrated11/RationalConsistency73.lean",
+      "sha256": "b0fd94bd5698fc894f07febd6ddc820e75769f6a91177be928502c6e540e1988",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "AllowedCone73"
+      ]
+    },
+    "AllowedCone73": {
+      "path": "research/trajectory_integrated11/AllowedCone73.lean",
+      "sha256": "9f1bb583bc88fafaf7b08362022876eb24974124e7d38a57d4a7522fd9841ced",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "AxisCandidate73"
+      ]
+    },
+    "AxisCandidate73": {
+      "path": "research/trajectory_integrated11/AxisCandidate73.lean",
+      "sha256": "7e51a43b7f88762d0ba9bce4a2d09942e29786cee4f0548a4dfe930964421fd0",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "DAGWitness73"
+      ]
+    },
+    "DAGWitness73": {
+      "path": "research/trajectory_integrated9/DAGWitness73.lean",
+      "sha256": "9dec6f13038ba29a294d3cfbb3788c30c1201bcb0908817d208001832bd88cf9",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "QCone73"
+      ]
+    },
+    "QCone73": {
+      "path": "research/trajectory_integrated9/QCone73.lean",
+      "sha256": "bc2062277490bee4a8379baaf2b3c2a307a293d5a1f262faea6dbad3f1effc6a",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "BoxVertices73",
+        "DirectionalCone"
+      ]
+    },
+    "BoxVertices73": {
+      "path": "research/trajectory_integrated9/BoxVertices73.lean",
+      "sha256": "e6481309e17b8bf133d8d1efb9595d8be0410dadd22a66150da955a93699e891",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "RationalVertices73",
+        "Mathlib.Data.Fintype.BigOperators"
+      ]
+    },
+    "RationalVertices73": {
+      "path": "research/trajectory_integrated9/RationalVertices73.lean",
+      "sha256": "9756ec62e5d3f4a1abf7050b4fa602ca9eb13eb261b5763969ff0d9edc8e939a",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "PolytopeVertices73",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.LinearAlgebra.Dimension.StrongRankCondition",
+        "Mathlib.Data.Rat.Cast.Order",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    "PolytopeVertices73": {
+      "path": "research/trajectory_integrated9/PolytopeVertices73.lean",
+      "sha256": "b722c6c515a53000d5b9cf45ed8fc71a02e49fa485e9464602f58020ccf36f9e",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Mathlib.Analysis.Convex.KreinMilman",
+        "Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.LinearAlgebra.Dimension.Constructions",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity"
+      ]
+    },
+    "DirectionalCone": {
+      "path": "research/trajectory_real5/DirectionalCone.lean",
+      "sha256": "ad99fa8cbedc05cf8ca4a8967837736dd4a5f4d374912460df0cf1347548b505",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "DirectionalDAG"
+      ]
+    },
+    "DirectionalDAG": {
+      "path": "research/trajectory_real2/DirectionalDAG.lean",
+      "sha256": "31424290d01092043b6e41705e9659df7011af5cfca5b2ed6de5d3ebac54a301",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "JetBound28",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Algebra.Order.Group.MinMax",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.FieldSimp"
+      ]
+    },
+    "JetBound28": {
+      "path": "research/trajectory_night1/JetBound28.lean",
+      "sha256": "0269e0ed9e4ca81cf015c409b73833abe4980c1f81998f3f48133ed4daa49261",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Std"
+      ]
+    },
+    "CombinationVertices73": {
+      "path": "research/trajectory_integrated12/CombinationVertices73.lean",
+      "sha256": "3d23efbf036d4778468f8896b6ae36551459f61a3d339f58116cacff91c25355",
+      "public": [
+        "exact_attempts",
+        "full_sorted_rows",
+        "combination_max"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "VertexTable73",
+        "Mathlib.Data.Finset.Sort",
+        "Mathlib.Data.Finset.Powerset"
+      ]
+    },
+    "FlagCount73": {
+      "path": "research/trajectory_integrated12/FlagCount73.lean",
+      "sha256": "19649ae168787eeb68287f1942623d05cd373553eb50db16caf4f4a33f359591",
+      "public": [
+        "choices_count",
+        "choice_sign_count",
+        "iteration_count",
+        "iteration_signs",
+        "actual_flags",
+        "actual_sign_rows",
+        "cardinal_rows",
+        "per_flag_solve_count",
+        "actual_total_solve_count"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "CombinationVertices73"
+      ]
+    },
+    "CramerWidth73": {
+      "path": "research/trajectory_integrated12/CramerWidth73.lean",
+      "sha256": "e85713f7d81254c5620e556ac5187d5126378ce436924f58146e0565e090500d",
+      "public": [
+        "rowDen_positive",
+        "clear_exact",
+        "clear_width",
+        "determinant_width",
+        "cramer_width",
+        "augmented_width",
+        "clear_system_exact"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "FlagCount73",
+        "Mathlib.LinearAlgebra.Matrix.AbsoluteValue",
+        "Mathlib.Data.Nat.Log"
+      ]
+    },
+    "SharedDefect73": {
+      "path": "research/trajectory_integrated12/SharedDefect73.lean",
+      "sha256": "e972726f1cf7069b21727bb6a1abbe9415a25b986313c3bb5eb55e1f7f4df4d8",
+      "public": [
+        "inject_good",
+        "fresh_row_once",
+        "shared_cancel",
+        "shared_affine_reuse"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "DirectionalDAG"
+      ]
+    },
+    "RationalGauss73": {
+      "path": "research/trajectory_integrated12/RationalGauss73.lean",
+      "sha256": "f09841270cb1cc4806856617c6198f68199a43233544853a1012b62b3def487a",
+      "public": [
+        "pivot_positive_index",
+        "no_pivot_zero",
+        "dot_cons",
+        "dot_reduce",
+        "ratio_exact",
+        "head_exact",
+        "lift_fit",
+        "expand_sum",
+        "lift_conflict",
+        "solve_good",
+        "conflict_excludes_fit",
+        "solve_exact"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "VertexTable73"
+      ]
+    },
+    "GaussTable73": {
+      "path": "research/trajectory_integrated12/GaussTable73.lean",
+      "sha256": "1a6e83f6b73ea8943b90e8d9c6e4b54439e7f8eab03d70986b7f8e621e955393",
+      "public": [
+        "rational_map_row",
+        "solveTable_fit",
+        "solveTable_conflict",
+        "solveTable_exact",
+        "conflict_real_lower"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "RationalGauss73"
+      ]
+    },
+    "WireNormalizedSearch": {
+      "path": "research/trajectory_integrated10/WireNormalizedSearch.lean",
+      "sha256": "4e4391af635ecbc9942575955e679bdffc448e84b1158f73ebba5e582c5bbbe5",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "WireExecutionAddresses"
+      ]
+    },
+    "WireGraphExecution": {
+      "path": "research/trajectory_integrated10/WireGraphExecution.lean",
+      "sha256": "89fb2aca673dd8a7e703793f8c4722ca98aadc1f062c5dde92feca93440dd7e7",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "TaggedWireInventory"
+      ]
+    },
+    "WireTraceEncoding": {
+      "path": "research/trajectory_integrated10/WireTraceEncoding.lean",
+      "sha256": "e289de644d9036f27b8ddfc14c23679b50f516bdf6450d6b3f6bea89f61e0071",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "WireGraphExecution",
+        "WireCanonical"
+      ]
+    },
+    "WireCanonical": {
+      "path": "research/trajectory_integrated10/WireCanonical.lean",
+      "sha256": "0cf282dd055d55b77d8c7e6385f711807975f3c55b3d0ce89c4377bd57910d89",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Mathlib.Data.Fintype.Perm",
+        "Mathlib.Data.List.Lex",
+        "Mathlib.Data.List.OfFn",
+        "Mathlib.Data.Finset.Max"
+      ]
+    },
+    "WireExecutionAddresses": {
+      "path": "research/trajectory_integrated10/WireExecutionAddresses.lean",
+      "sha256": "a7641a1483a9d0cef86eca07724f11a6ce833babf57248da8e79e17c32000084",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "WireTraceEncoding"
+      ]
+    },
+    "TaggedWireInventory": {
+      "path": "research/trajectory_integrated10/TaggedWireInventory.lean",
+      "sha256": "4524496d99ea7882a19259d2a004541a36be2e4465801eb77516089dafa44227",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "DepthWires29",
+        "WireDepthRank"
+      ]
+    },
+    "WireDepthRank": {
+      "path": "research/trajectory_integrated10/WireDepthRank.lean",
+      "sha256": "a0dff3722c391ac4872b3212df18c2b804996b9b504034a4a9fe90f1cb44dbbc",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "WireGraph28"
+      ]
+    },
+    "BridgeClamps138": {
+      "path": "research/trajectory_integrated11/BridgeClamps138.lean",
+      "sha256": "f3ee2b8f94a82599f52d73d41f530d852c44956c3eb8215cb11129ead68249b6",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "WireGraph28",
+        "DepthWires29",
+        "TypedSharedGraph",
+        "Std"
+      ]
+    },
+    "WireGraph28": {
+      "path": "research/trajectory_integrated8/WireGraph28.lean",
+      "sha256": "d261cc4df6f9b20f921ab885eff6915c0e7c94e6b2541035a4dbe004fc6216fb",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "PortMeet26"
+      ]
+    },
+    "DepthWires29": {
+      "path": "research/trajectory_integrated8/DepthWires29.lean",
+      "sha256": "b636793d7a4ad073bd535bdbe77f91680fc83b31ac19264f07ecd2ce542de37e",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "PortMeet26"
+      ]
+    },
+    "PortMeet26": {
+      "path": "research/trajectory_integrated8/PortMeet26.lean",
+      "sha256": "6156c30ff45856a4352fd6c36c9c8372b0d3a0b098b7a6dd841e84399068396c",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Std"
+      ]
+    },
+    "TypedSharedGraph": {
+      "path": "research/trajectory_night2/TypedSharedGraph.lean",
+      "sha256": "d4c7d40366fa6bfa979005dd13f12a521d7278601d12317e9e9470c8939303c0",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Std"
+      ]
+    },
+    "BridgeTraceReplay138": {
+      "path": "research/trajectory_integrated12/BridgeTraceReplay138.lean",
+      "sha256": "cbc2be8cb7a54a67eaacc457bf9579e58fad6939bab1552d6d5e57b25d27c2a8",
+      "public": [
+        "execution_partition",
+        "generated_partition",
+        "all_consumption_unique",
+        "every_issued_spent_or_retained",
+        "lookup_exact",
+        "read_wire_exact",
+        "read_wire_no_wrong_address",
+        "actual_pins_readback",
+        "actual_terminal_readback",
+        "read_many_exact",
+        "normalized_pins_readback",
+        "label_readback_exact",
+        "normalized_terminal_readback",
+        "idsFor_exact",
+        "eventNode_exact",
+        "decoded_graph_from_exact",
+        "decoded_graph_exact",
+        "actual_event_op_readback",
+        "execution_all_ops_readback",
+        "generated_decoded_exact",
+        "checked_search_exact",
+        "checked_trace_actual_link"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "WireNormalizedSearch",
+        "BridgeClamps138",
+        "Mathlib.Data.List.Nodup"
+      ]
+    },
+    "Route4DfsFuel116": {
+      "path": "research/trajectory_integrated11/Route4DfsFuel116.lean",
+      "sha256": "f0dbbdf89c39335a1f135de001a6a99e475dc237b0a43117a56d49f94616ff26",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Std",
+        "Route4Kosaraju116"
+      ]
+    },
+    "Route4DfsCoverage116": {
+      "path": "research/trajectory_integrated11/Route4DfsCoverage116.lean",
+      "sha256": "075d63c217b8f6f9fc9e86750f24460961786c47198c2139f4a539978ac1bb73",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Std",
+        "Route4DfsFuel116"
+      ]
+    },
+    "Route4Scc116": {
+      "path": "research/trajectory_integrated9/Route4Scc116.lean",
+      "sha256": "ca6f4b319aa4e547a63efda5f46e9378214a41fef05734cc3480dcab8493f38b",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Std",
+        "StratifiedGaps",
+        "Route4Skeleton116"
+      ]
+    },
+    "Route4LinearSccCert116": {
+      "path": "research/trajectory_integrated10/Route4LinearSccCert116.lean",
+      "sha256": "cc22d29b0172cd57f1c390a2d4adf2ecbf795b7e103d295908f0d634d66e6224",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Std",
+        "Route4Scc116"
+      ]
+    },
+    "Route4Kosaraju116": {
+      "path": "research/trajectory_integrated10/Route4Kosaraju116.lean",
+      "sha256": "26005dfaf828f3c2c334d64a9590ba8c36e033c44b6f9336120ab3d83ce2da82",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Std",
+        "Route4LinearSccCert116"
+      ]
+    },
+    "Route4Skeleton116": {
+      "path": "research/trajectory_integrated9/Route4Skeleton116.lean",
+      "sha256": "b41e725c88fb74e6dc78bd18b559f7dfa80be1a308f450067135f3e27af9937e",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Std",
+        "StratifiedGaps",
+        "StratifiedWitness"
+      ]
+    },
+    "StratifiedGaps": {
+      "path": "research/trajectory_integrated9/StratifiedGaps.lean",
+      "sha256": "b3d13deae4fc76e54dd9b951189d922628d6e890dba3b9f31b6f5e40ba3c3728",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Std"
+      ]
+    },
+    "StratifiedWitness": {
+      "path": "research/trajectory_takeover/StratifiedWitness.lean",
+      "sha256": "62174971cbd134ce45f4dce38ec24c9c0b4448e5ac6d2760acbe390e1974e241",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "StratifiedGaps"
+      ]
+    },
+    "Route4DfsAncestors116": {
+      "path": "research/trajectory_integrated12/Route4DfsAncestors116.lean",
+      "sha256": "8ab769f7d4824d40fa5e27f3861f78d2c00b56ee62589d8bdd64e2ca462bb02c",
+      "public": [
+        "fold_membership",
+        "scatter_exact",
+        "oriented_self",
+        "oriented_trans",
+        "oriented_edge",
+        "initial_well",
+        "initial_frames",
+        "step_frames",
+        "step_well",
+        "step_top_seen",
+        "initial_edgeInv",
+        "step_edgeInv"
+      ],
+      "private": [
+        "scatterOne"
+      ],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "Std",
+        "Route4DfsCoverage116"
+      ]
+    },
+    "Route4DfsOrder116": {
+      "path": "research/trajectory_integrated12/Route4DfsOrder116.lean",
+      "sha256": "625f2127a32c60eefb49b9f50c45f6d40dcad3cf61192d3d99718fbb6ce0f499",
+      "public": [
+        "scans_member",
+        "componentFinished_transport",
+        "finished_reach_closed",
+        "finish_event_order",
+        "initial_order",
+        "init_inv",
+        "step_order",
+        "step_inv",
+        "run_inv",
+        "first_finish_order"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "Std",
+        "Route4DfsAncestors116"
+      ]
+    },
+    "Route4ReverseRoots116": {
+      "path": "research/trajectory_integrated12/Route4ReverseRoots116.lean",
+      "sha256": "9e211a14943809495b4ef8d5ddce5360d97ec70d58c142df861d6ad796dd03b9",
+      "public": [
+        "firstOrder_nodup",
+        "earlier_right",
+        "earlier_prefix",
+        "initial_pending_roots",
+        "initial_fence",
+        "initial_suffix",
+        "no_scans_idle",
+        "step_fence",
+        "step_suffix",
+        "idle_seen_closed",
+        "new_root_predecessor_seen",
+        "new_root_same_unseen"
+      ],
+      "private": [
+        "unique_range",
+        "subset_length",
+        "subset_perm"
+      ],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "Std",
+        "Route4DfsOrder116"
+      ]
+    },
+    "ThirdForest116": {
+      "path": "research/trajectory_integrated12/ThirdForest116.lean",
+      "sha256": "866903374ab257bafa1d7bfe314675b0593b9b4706ce01099324acbf46f262e0",
+      "public": [
+        "edge_parent_keep",
+        "entry_keep",
+        "label_keep",
+        "update_keep",
+        "seen_update_split",
+        "born_label",
+        "root_fit_step",
+        "initial_forest",
+        "step_forest",
+        "run_forest",
+        "pass_forest"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "Route4DfsAncestors116"
+      ]
+    },
+    "ThirdClosure116": {
+      "path": "research/trajectory_integrated12/ThirdClosure116.lean",
+      "sha256": "4d0e3fac0d16caa4083244cd1c64340e825182c2cdbaf958d6bb224ef58dafbf",
+      "public": [
+        "initial_restricted",
+        "top_seen_restricted",
+        "step_restricted",
+        "run_restricted",
+        "restricted_seen_edge",
+        "forward_path_inside",
+        "root_list_mem",
+        "root_list_len",
+        "all_third_seen"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "ThirdForest116"
+      ]
+    },
+    "ThirdCert116": {
+      "path": "research/trajectory_integrated12/ThirdCert116.lean",
+      "sha256": "41a948af9c609a8fcf9d18e2597ab9a293992a94ae3689a50c211eed3dc15f46",
+      "public": [
+        "classes_get",
+        "second_all_seen",
+        "second_forest",
+        "third_forest",
+        "third_seen",
+        "reverse_parent",
+        "forward_parent",
+        "produced_row",
+        "produced_root",
+        "produced_rank",
+        "produced_out_ok",
+        "produced_in_ok",
+        "check_produce",
+        "solve_total"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "ThirdClosure116"
+      ]
+    },
+    "ThirdRootChain116": {
+      "path": "research/trajectory_integrated12/ThirdRootChain116.lean",
+      "sha256": "b4291843bf254425503c2e30b4b053d775aaf3749c544def173968a8f037c9c9",
+      "public": [
+        "direct_oriented",
+        "root_chain",
+        "pending_root"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "ThirdForest116"
+      ]
+    },
+    "Binary": {
+      "path": "research/transfer_compact/Binary.lean",
+      "sha256": "b28a90fdc25ae90189e4689af7fe01bb0c33954c7284f9e1f3f78f057492b9da",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Delta",
+        "Heads"
+      ]
+    },
+    "Delta": {
+      "path": "research/transfer_refinement/Delta.lean",
+      "sha256": "ea6c9f3bbee9055478fe9dbe75f3ee0bd279cee6b5466fb03483de29e77bd840",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Teacher"
+      ]
+    },
+    "Heads": {
+      "path": "research/transfer_refinement/Heads.lean",
+      "sha256": "e959ad0cd62848768c326311e1077a26beb084b1cf0a71a82b404c5884ee05b5",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Kernel",
+        "Stair"
+      ]
+    },
+    "BinaryRounded67": {
+      "path": "research/trajectory_integrated10/BinaryRounded67.lean",
+      "sha256": "32f75fb61c73dc8db47a8161a9a6313cf98e0f8352ceb2fae2355851fca7e0d0",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "RationalApprox67",
+        "Binary"
+      ]
+    },
+    "IntegerDyadic67": {
+      "path": "research/trajectory_integrated10/IntegerDyadic67.lean",
+      "sha256": "aba71be3a4806692bd797ab977f71ecc61b12c167228b45fbede5608c944b263",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "DyadicSector67",
+        "Mathlib.Data.Nat.Log"
+      ]
+    },
+    "RationalApprox67": {
+      "path": "research/trajectory_integrated10/RationalApprox67.lean",
+      "sha256": "f73da360d2ed1745786dcaf1f1e9e3c0b109de45a6dd7438276d595e8e2cfceb",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "IntegerDyadic67"
+      ]
+    },
+    "DyadicSector67": {
+      "path": "research/trajectory_real7/DyadicSector67.lean",
+      "sha256": "5b89c73b1b2649827dbfcac895e9e4361193885ce4f2b3274ecc9a6aeb58e65b",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "RealDyadicAnalytic",
+        "Mathlib.Analysis.SpecialFunctions.Log.Base",
+        "Mathlib.Algebra.Order.Floor.Ring"
+      ]
+    },
+    "RealDyadicAnalytic": {
+      "path": "research/trajectory_real2/RealDyadicAnalytic.lean",
+      "sha256": "9b5cfedaa1c8afdc2f93a4ae4959d098c6d8f1666de0e19d908a21f6c84e336e",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Mathlib.Analysis.Analytic.Binomial",
+        "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Deriv",
+        "Mathlib.Data.Nat.Choose.Central",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.NormNum"
+      ]
+    },
+    "SeriesBitKernel67": {
+      "path": "research/trajectory_integrated12/SeriesBitKernel67.lean",
+      "sha256": "9835f58fdb874ea96083115847c42c8753ad3e6babad76508fd0228b46da4e03",
+      "public": [
+        "width_fits",
+        "fits_width",
+        "fits_mono",
+        "fits_mul",
+        "fits_add",
+        "span_of_fits",
+        "product_exact",
+        "product_space",
+        "product_width",
+        "scanFee_mono",
+        "product_fee_bound",
+        "add_fee_bound",
+        "step_fields",
+        "step_positive",
+        "step_semantics",
+        "step_width",
+        "step_fee"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "RationalApprox67",
+        "Binary"
+      ]
+    },
+    "SeriesRecurrence67": {
+      "path": "research/trajectory_integrated12/SeriesRecurrence67.lean",
+      "sha256": "8352a6fd6290a8f9c0271923b581a4dea6e94e6764ec70276ffd7a02ef3c5f6a",
+      "public": [
+        "rootCoeff_step",
+        "coefficient_positive",
+        "term_step",
+        "series_step",
+        "run_exact",
+        "coefficient_fits",
+        "initial_fits",
+        "run_width",
+        "stepFee_mono",
+        "coefficient_fee_bound",
+        "run_fee",
+        "inv_eq",
+        "root_eq",
+        "log_eq"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "SeriesBitKernel67"
+      ]
+    },
+    "SeriesTotal67": {
+      "path": "research/trajectory_integrated12/SeriesTotal67.lean",
+      "sha256": "6e1b11b75ea2f3d97fef928b6cee27978ba5ce42204e0ceee969b2e74f49b786",
+      "public": [
+        "actual_calls",
+        "operands_fit",
+        "operand_actual_width",
+        "step_calls_bound",
+        "run_calls_bound",
+        "commonFee_quadratic",
+        "actual_total",
+        "full_intermediate"
+      ],
+      "private": [
+        "sumBound"
+      ],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "SeriesRecurrence67"
+      ]
+    },
+    "RawCompose67": {
+      "path": "research/trajectory_integrated12/RawCompose67.lean",
+      "sha256": "d2853062ed91978bb7b365046bece895858fee7229db7628870f372384e8a015",
+      "public": [
+        "ofRat_Q",
+        "ofRat_positive",
+        "fromRun_Q",
+        "times_exact",
+        "plus_exact",
+        "negate_exact",
+        "minus_exact",
+        "inverse_exact",
+        "normalize_exact",
+        "rawSeries_exact",
+        "rawLogSeries_exact",
+        "times_bound",
+        "plus_bound",
+        "series_bound",
+        "rawInverse_exact",
+        "rawRoot_exact",
+        "rawLog_exact"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "SeriesTotal67",
+        "BinaryRounded67"
+      ]
+    },
+    "RawRounding67": {
+      "path": "research/trajectory_integrated12/RawRounding67.lean",
+      "sha256": "8ba2459bd2651a93ac2b05e4293b2f13261e1ee46006e7f6746bfe0406af708b",
+      "public": [
+        "raw_width",
+        "raw_same_integer",
+        "rounded_raw_exact",
+        "rounded_raw_error",
+        "raw_round_fee"
+      ],
+      "private": [
+        "centeredFrac"
+      ],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "RawCompose67"
+      ]
+    },
+    "LocalSectors67": {
+      "path": "research/trajectory_integrated12/LocalSectors67.lean",
+      "sha256": "e7b83fde6a2885cb7f2470306f305f8c346ccd6b3cd982dde43bcb8bf6827ae4",
+      "public": [
+        "localInverse_error",
+        "root_series_cap",
+        "localRoot_error",
+        "localLog_error"
+      ],
+      "private": [
+        "sqrt_inverse_bound"
+      ],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "RawRounding67"
+      ]
+    },
+    "HatStages67": {
+      "path": "research/trajectory_integrated12/HatStages67.lean",
+      "sha256": "4400b5590947853b86ccd0b750ee88945c06d4f20f097406eff8dea7761f8d7e",
+      "public": [
+        "hat_left_actual",
+        "weights_exact",
+        "weights_partition",
+        "roundR",
+        "stages_error"
+      ],
+      "private": [
+        "timesR",
+        "plusR",
+        "mulError"
+      ],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "LocalSectors67",
+        "OctaveHats"
+      ]
+    },
+    "HatPipeline67": {
+      "path": "research/trajectory_integrated12/HatPipeline67.lean",
+      "sha256": "f5f6c74434ff4ae20298b5165cdd2bf60ab60253603dc8ed47a5432020788d07",
+      "public": [
+        "hatInverse_actual",
+        "hatRoot_actual",
+        "hatLog_actual",
+        "selected_window",
+        "selectedInverse_actual",
+        "selectedRoot_actual",
+        "selectedLog_actual"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "HatStages67"
+      ]
+    },
+    "OctaveHats": {
+      "path": "research/trajectory_integrated12/OctaveHats.lean",
+      "sha256": "354b11fc523007db37c1f2c10c5e206dcd8ae261a6462bed2812ddf0a95acf66",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": false,
+      "imports": [
+        "Init"
+      ]
+    },
+    "Route4ReverseLabels116": {
+      "path": "research/trajectory_integrated12/Route4ReverseLabels116.lean",
+      "sha256": "9f11c6e8717a4edc73cf9442924f2f0ca20470f38cb1ebe508825ae36bc8813f",
+      "public": [
+        "sem_initial",
+        "sem_same_rows",
+        "sem_mark",
+        "init_rev",
+        "root_mark_sem",
+        "child_mark_sem",
+        "step_rev_sem",
+        "step_rev",
+        "run_rev",
+        "second_all_seen",
+        "second_sem",
+        "class_row",
+        "class_fixed",
+        "class_accurate",
+        "class_ranked"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "Std",
+        "Route4ReverseRoots116",
+        "ThirdForest116"
+      ]
+    },
+    "SccTotal116": {
+      "path": "research/trajectory_integrated12/SccTotal116.lean",
+      "sha256": "f69b2cfc35cb04a1f78e08152d0e2f9d7ee5fe9387da58c2ab39233bce52eb1d",
+      "public": [
+        "unconditional_check",
+        "unconditional_total",
+        "total_exact_linear"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "ThirdCert116",
+        "Route4ReverseLabels116"
+      ]
+    },
+    "UniformHatBudget67": {
+      "path": "research/trajectory_integrated12/UniformHatBudget67.lean",
+      "sha256": "e7613c036884ee9795ab7de2c79a0229db3db5f0a57b03d9a6f970e93ed1a108",
+      "public": [
+        "precision_sufficient",
+        "inverse_uniform_bound",
+        "root_uniform_bound",
+        "log_uniform_bound",
+        "uniformInverse_actual",
+        "uniformRoot_actual",
+        "uniformLog_actual"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "HatPipeline67"
+      ]
+    },
+    "UniformOrders67": {
+      "path": "research/trajectory_integrated12/UniformOrders67.lean",
+      "sha256": "04f8e03cb164ba31412d5c220b81ccc6f343cf5b19823a750489a88b69ede969",
+      "public": [
+        "exponent_mono",
+        "power_exponent",
+        "order_mono",
+        "centers_log_bound",
+        "address_range",
+        "local_exponent_bound",
+        "local_orders",
+        "atlas_steps"
+      ],
+      "private": [
+        "min_budget_pos",
+        "min_budget_le"
+      ],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "UniformHatBudget67"
+      ]
+    },
+    "Stair": {
+      "path": "research/transfer_refinement/Stair.lean",
+      "sha256": "95a02aa3e00f24e71d973feb35226dc6dc488267bda2ff939f2bd5a4f8030218",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Frozen"
+      ]
+    },
+    "Kernel": {
+      "path": "research/transfer_refinement/Kernel.lean",
+      "sha256": "9e52c8d19e75f242a8f6013e73d2b536de557c9850085ebbff655387d1fcd256",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Frozen"
+      ]
+    },
+    "Teacher": {
+      "path": "research/transfer_math/Teacher.lean",
+      "sha256": "dbaf8525415fa1144ba56d75b6a872740e0af2b8f759615d6b7f5bac401016f5",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Compiler"
+      ]
+    },
+    "Frozen": {
+      "path": "research/transfer_refinement/Frozen.lean",
+      "sha256": "fc4dd36a88fd4b0e862ef9147ea666abff47e25721edc0376091aa2f1c74deb0",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Mixed"
+      ]
+    },
+    "Compiler": {
+      "path": "research/transfer_math/Compiler.lean",
+      "sha256": "274a76360493b87d577530bed759c0607dcec4c7ee63f340ff20a285cdf2f307",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Inverse",
+        "Rate",
+        "Program"
+      ]
+    },
+    "Inverse": {
+      "path": "research/transfer_math/Inverse.lean",
+      "sha256": "b0ffd567e3245ac4d5f3c08c5c209892aaec937145ab791241a7e1d624f7257b",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Controlled",
+        "AnonMathVerify.DistillationBound"
+      ]
+    },
+    "Rate": {
+      "path": "research/transfer_math/Rate.lean",
+      "sha256": "1c5383becec66ecad614e2ae643baa5118f03e424754855747d2e8a6512abe94",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Capacity"
+      ]
+    },
+    "Mixed": {
+      "path": "research/transfer_refinement/Mixed.lean",
+      "sha256": "0a1c90ad16f5637ce3bb6103d4446c5025967c43f66cb8ddd62701e0a417549f",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Cover"
+      ]
+    },
+    "Program": {
+      "path": "research/transfer_math/Program.lean",
+      "sha256": "559b634989280e57ad288017a83e256b317315473dd31491a63637f37428f780",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Contracts",
+        "Capacity"
+      ]
+    },
+    "AnonMathVerify.DistillationBound": {
+      "path": "research/trajectory_integrated3/AnonMathVerify/DistillationBound.lean",
+      "sha256": "471f2f6f69f351246812437c9ac685b4b0bd13dac258200f99ae62e3d0d7adb1",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": []
+    },
+    "Contracts": {
+      "path": "research/controlled/Contracts.lean",
+      "sha256": "442d35001e73bcd8d4bc6075c51c5c526407a242d596b72ad50d4b4044eb9711",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Controlled"
+      ]
+    },
+    "Controlled": {
+      "path": "research/controlled/Controlled.lean",
+      "sha256": "8c3c82986318964525f1bb2cc6cbbe35de2db93d6b4253acef526ab410686e3e",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Std"
+      ]
+    },
+    "Cover": {
+      "path": "research/transfer_refinement/Cover.lean",
+      "sha256": "85e7b6685b7b312ead1515a6e8ea83e77773cc8e46281ff3101b1f3cc62a5b19",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Fast"
+      ]
+    },
+    "Capacity": {
+      "path": "research/capacity/Capacity.lean",
+      "sha256": "02700bb821101cac5e5790de04f835ee759da1652f26ca48a6537168349dc900",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "AnonMathVerify.DistillationBound"
+      ]
+    },
+    "Fast": {
+      "path": "research/transfer_refinement/Fast.lean",
+      "sha256": "273fad8fa28c4b822fc985ae522db340dc198944e77e47f2b7dadd41354be66e",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Release",
+        "Wiring",
+        "Lattice"
+      ]
+    },
+    "Wiring": {
+      "path": "research/transfer_refinement/Wiring.lean",
+      "sha256": "9d8f0e745e4025cd4ca6ba2fa2f4ea627e5272c1596f5dd75e38717eb01016e4",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Teacher",
+        "Recover"
+      ]
+    },
+    "Lattice": {
+      "path": "research/transfer_refinement/Lattice.lean",
+      "sha256": "72d2c253504ccae48532b01f0dce1553b05030534f93a0a7fa4a2ea5ee6aebe1",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Delta"
+      ]
+    },
+    "Release": {
+      "path": "research/transfer_math/Release.lean",
+      "sha256": "d645b6cf284cd15593848a223dd9d8ec45bdbe7daa92ef8f87a84614e8276a85",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Meter"
+      ]
+    },
+    "Meter": {
+      "path": "research/transfer_math/Meter.lean",
+      "sha256": "cd9d42d26e76a6dfd0f7621cf2a471427c9f42f9446cf517fbbf3dafe8b8a2a9",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Total"
+      ]
+    },
+    "Recover": {
+      "path": "research/transfer_refinement/Recover.lean",
+      "sha256": "c9d048ccd0ae33a8f75d4d498b4c02219a94a95fcd6bbadfb92a223b25ae8664",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Program"
+      ]
+    },
+    "Total": {
+      "path": "research/transfer_math/Total.lean",
+      "sha256": "6272b53d0a57c833c8f6db68900cc0ca74dc273a44528d6aac0a425f02fb97f5",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Finite",
+        "Teacher",
+        "Assets"
+      ]
+    },
+    "Finite": {
+      "path": "research/transfer_math/Finite.lean",
+      "sha256": "fc78e938fd43722c681250979b7f90d61f8bc38ab78ee995b72d3b1d67d43f5d",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Interpreter"
+      ]
+    },
+    "Assets": {
+      "path": "research/transfer_math/Assets.lean",
+      "sha256": "41a0fdd23d39f0a5869af97866373df7fc9010bc42b3cb70833e89d55be61c58",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Interfaces"
+      ]
+    },
+    "Interpreter": {
+      "path": "research/transfer_math/Interpreter.lean",
+      "sha256": "8ee82240ddd685efeaef68a6b1e86dcdcbf1955aade42da2a703f97c34434e14",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Evolution"
+      ]
+    },
+    "Interfaces": {
+      "path": "research/transfer_math/Interfaces.lean",
+      "sha256": "6d37f42b9311c26666e87df1a6ebae94fbf4342e8505cd6b48510951bfd7e14d",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "EndToEnd",
+        "Gain"
+      ]
+    },
+    "EndToEnd": {
+      "path": "research/transfer_math/EndToEnd.lean",
+      "sha256": "a1d38c78bc770ed70925ed7ab1d8ed15449284291e13de7207d21e0940f09864",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Flow"
+      ]
+    },
+    "Gain": {
+      "path": "research/transfer_math/Gain.lean",
+      "sha256": "a9342347909cc33faf03864b34b69f704a5da0c931c8d9f66397f0fa32b349db",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Flow"
+      ]
+    },
+    "Evolution": {
+      "path": "research/transfer_math/Evolution.lean",
+      "sha256": "46e84a2f28111bdecaf6353110045467862f2cdb0afc685f0b52840a27352893",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Interfaces"
+      ]
+    },
+    "Flow": {
+      "path": "research/transfer_math/Flow.lean",
+      "sha256": "e3da5eeb5872030ade42aac0a736e4a46ea637535262a1e44fb542d7f59853c3",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Compiler",
+        "SystemProof",
+        "Dynamics"
+      ]
+    },
+    "SystemProof": {
+      "path": "research/transfer_math/SystemProof.lean",
+      "sha256": "4a88c9cb0ff7c1d99250340b45dc4688d86ebe776c1fe2bccbb166f4d3da23a9",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Program"
+      ]
+    },
+    "Dynamics": {
+      "path": "research/transfer_math/Dynamics.lean",
+      "sha256": "a85575bfc45c65f410b5bf8d582440a395c9a8f1dab076e5659beca3a4fc2007",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Trajectory"
+      ]
+    },
+    "Trajectory": {
+      "path": "research/controlled/Trajectory.lean",
+      "sha256": "a1bcb46d85cce41a8f040cc9b42f34985dd2878544111a17d170991ad212814c",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Std"
+      ]
+    }
+  },
+  "totals": {
+    "new": 243,
+    "private": 12
+  }
+}
