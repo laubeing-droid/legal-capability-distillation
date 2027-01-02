@@ -1,0 +1,32 @@
+name: Anonymous trajectory supplement proof replay
+on:
+  push:
+    branches: ['research/trajectory-controlled-candidate']
+    paths:
+      - '.github/workflows/trajectory-supplement-proof.yml'
+      - 'research/trajectory_supplement/**'
+      - 'research/trajectory_verification/ci/runtime.sh'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-supplement:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Confirm exact immutable checkout
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Verify official Lean 4.30.0 runtime
+        run: bash research/trajectory_verification/ci/runtime.sh replay
+      - name: Compile sources, audit named declarations and fresh-kernel replay
+        run: python3 -IB research/trajectory_supplement/check.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: supplement-receipt
+          path: supplement-receipt.json
+          if-no-files-found: error
+          retention-days: 7
