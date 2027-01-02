@@ -1,0 +1,821 @@
+{
+  "lean": "4.30.0",
+  "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+  "ordered": [
+    "StratifiedGaps",
+    "SignedQueue26",
+    "NormDiff28",
+    "ProperFibres",
+    "GainCheck29",
+    "PolytopeVertices73",
+    "JetBound28",
+    "TripleFront",
+    "StratifiedWitness",
+    "LocalQueue27",
+    "RuleEdges29",
+    "RuleGate28",
+    "SecantJet",
+    "ActualGain65",
+    "RationalVertices73",
+    "DirectionalDAG",
+    "NestedLayer114",
+    "Route4Skeleton116",
+    "RuleQueueJoin",
+    "Frechet65",
+    "BoxVertices73",
+    "DirectionalCone",
+    "NestedIndex114",
+    "Route4Scc116",
+    "Curvature65",
+    "QCone73",
+    "NestedSweep114",
+    "Route4SignedScc127",
+    "DAGWitness73",
+    "NestedOutput114",
+    "NestedCost114",
+    "NestedTotal114",
+    "DimensionCharge114",
+    "PreferenceCompose114",
+    "PreferenceBill114"
+  ],
+  "modules": {
+    "Route4Skeleton116": {
+      "path": "research/trajectory_integrated9/Route4Skeleton116.lean",
+      "sha256": "b41e725c88fb74e6dc78bd18b559f7dfa80be1a308f450067135f3e27af9937e",
+      "public": [
+        "unique_mem",
+        "unique_nodup",
+        "checked_node_in_pool",
+        "enum_traces_exact",
+        "trace_check",
+        "trace_in_pool",
+        "trace_atom_unique",
+        "trace_node_unique",
+        "nodup_le",
+        "trace_bounded",
+        "canonical_mem",
+        "canonical_nodup",
+        "canonical_same_members",
+        "menu_exact",
+        "minimal_menu_exact",
+        "minimal_menu_no_duplicate",
+        "strict_length",
+        "smallest_is_minimal",
+        "minimum_exists",
+        "check_mono_seen",
+        "first_proofs_exact",
+        "every_derived_has_minimal_skeleton",
+        "output_exact",
+        "output_no_duplicate",
+        "output_replays_and_group_constraints",
+        "every_minimal_group_target",
+        "ranked_same",
+        "ranked_nondecreasing",
+        "arbitrary_unrolling_checked",
+        "unbounded_cycle_syntax"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "Std",
+        "StratifiedGaps",
+        "StratifiedWitness"
+      ]
+    },
+    "StratifiedGaps": {
+      "path": "research/trajectory_integrated9/StratifiedGaps.lean",
+      "sha256": "b3d13deae4fc76e54dd9b951189d922628d6e890dba3b9f31b6f5e40ba3c3728",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": false,
+      "imports": [
+        "Std"
+      ]
+    },
+    "StratifiedWitness": {
+      "path": "research/trajectory_takeover/StratifiedWitness.lean",
+      "sha256": "62174971cbd134ce45f4dce38ec24c9c0b4448e5ac6d2760acbe390e1974e241",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "StratifiedGaps"
+      ]
+    },
+    "Route4Scc116": {
+      "path": "research/trajectory_integrated9/Route4Scc116.lean",
+      "sha256": "ca6f4b319aa4e547a63efda5f46e9378214a41fef05734cc3480dcab8493f38b",
+      "public": [
+        "vertex_iff",
+        "graph_arc_iff",
+        "graph_arc_endpoints",
+        "reach_vertices",
+        "reach_trans",
+        "reach_step_inflationary",
+        "reach_step_support",
+        "reach_fn_fixed",
+        "reach_iteration_sound",
+        "reach_fn_exact",
+        "reach_list_supported",
+        "reach_list_step_equal",
+        "reach_iter_equal",
+        "reach_row_exact",
+        "relation_exact",
+        "same_exact",
+        "component_exact",
+        "component_self",
+        "component_eq_of_mutual",
+        "components_cover",
+        "components_partition",
+        "rank_same",
+        "rank_strict",
+        "representative_rank",
+        "condensation_increasing",
+        "schedule_perm",
+        "schedule_covers",
+        "schedule_nondecreasing",
+        "block_infl",
+        "block_mono",
+        "below_trans",
+        "sweep_infl",
+        "sweep_mono",
+        "sweep_support",
+        "sweep_fixed_model",
+        "sweep_dominates_at",
+        "fixed_sweep_closed",
+        "sub_group_mem",
+        "outside_layer_step",
+        "planned_layer_equal",
+        "block_rows_equal",
+        "sweep_rows_supported",
+        "sweep_rows_equal",
+        "iter_rows_equal",
+        "actual_component_layer_equal",
+        "precompute_index",
+        "state_rows_eq",
+        "level_limit",
+        "planned_known_final",
+        "planned_satisfies",
+        "sub_trans",
+        "lookup_map_group",
+        "table_sat_exact",
+        "planned_min_eq",
+        "scc_run_identical",
+        "counted_reach_exact",
+        "counted_sweep_exact",
+        "counted_iter_exact",
+        "layer_component_bill",
+        "precompute_round_bill"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "Std",
+        "StratifiedGaps",
+        "Route4Skeleton116"
+      ]
+    },
+    "Route4SignedScc127": {
+      "path": "research/trajectory_integrated9/Route4SignedScc127.lean",
+      "sha256": "0583a4ae563b00e1d65b3af16927038a2dc074a615989377fec26208b5e150c3",
+      "public": [
+        "net_arc_vertices",
+        "net_plan_partition",
+        "net_plan_covers",
+        "net_condensation_strict",
+        "counter_zero",
+        "votes_tags_only",
+        "gate_infl",
+        "gate_mono",
+        "old_counter",
+        "old_gate_fixed",
+        "closed_implies_old_below",
+        "signed_scc_same",
+        "least_labels_unique",
+        "book_scc_exact",
+        "labels_exact",
+        "unsupported_loop_stays_undecided",
+        "supported_cycle_resolved",
+        "assignments_exact",
+        "fixedCheck_exact",
+        "fixed_models_exact",
+        "forced_exact",
+        "disagreement_refuses_unique",
+        "candidate_counter_zero",
+        "encode_value",
+        "encode_exact_model",
+        "old_two_fixed_models_refuse_unique",
+        "old_model_exists",
+        "no_unique_fixed_tag_iff"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "Std",
+        "Route4Scc116",
+        "SignedQueue26",
+        "RuleQueueJoin"
+      ]
+    },
+    "RuleQueueJoin": {
+      "path": "research/trajectory_night1/RuleQueueJoin.lean",
+      "sha256": "1cca3e411f9ca760b9859859adfc3cb53df5b3e982b5888217c48e11f90df1af",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "RuleGate28",
+        "RuleEdges29",
+        "LocalQueue27"
+      ]
+    },
+    "LocalQueue27": {
+      "path": "research/trajectory_night1/LocalQueue27.lean",
+      "sha256": "d885227d3968b3b42363093c83725c247fafeb48788b8e87202feca170feef05",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "SignedQueue26"
+      ]
+    },
+    "RuleEdges29": {
+      "path": "research/trajectory_night1/RuleEdges29.lean",
+      "sha256": "a3505475be7c55465129075b2d4b0aea6a2ef48cc4e3ed69341f0439eb3b28a7",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "SignedQueue26"
+      ]
+    },
+    "RuleGate28": {
+      "path": "research/trajectory_night1/RuleGate28.lean",
+      "sha256": "305732e0a71e7d343f5db08583466b9cfd74c8fd9915a1c1d594b4936d925ceb",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "SignedQueue26"
+      ]
+    },
+    "SignedQueue26": {
+      "path": "research/trajectory_night1/SignedQueue26.lean",
+      "sha256": "afe5aa13c016606a6721b64fc41be49eab0ff2f2dbcc5f506d1a7eec8e586615",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Std"
+      ]
+    },
+    "Frechet65": {
+      "path": "research/trajectory_integrated9/Frechet65.lean",
+      "sha256": "aaf170bbbe9fc1626429ad4adf61d73b8eb2dfcdcc3b33a3b260c25d7737184b",
+      "public": [
+        "clm_value",
+        "pi_box_of_norm",
+        "old_D_gives_actual_frechet",
+        "real_dot_old_equal",
+        "real_dot_full",
+        "real_dot_self_nonneg",
+        "first_actual_frechet",
+        "second_direction_actual_frechet",
+        "radius_positive_neighborhood",
+        "full_jacobian_differentiable"
+      ],
+      "private": [
+        "linear_zero"
+      ],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "NormDiff28",
+        "ActualGain65",
+        "Mathlib.Analysis.Calculus.FDeriv.Prod",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension",
+        "Mathlib.Analysis.SpecialFunctions.Sqrt",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity"
+      ]
+    },
+    "Curvature65": {
+      "path": "research/trajectory_integrated9/Curvature65.lean",
+      "sha256": "057b40fcfe358d5341ed1613f201b3d76f561fe49507da546d6d6f960c51b0e0",
+      "public": [
+        "l2_nonneg",
+        "l2_smul",
+        "l2_zero",
+        "old_secant_dot",
+        "old_secant_norm",
+        "dimensionless_bound",
+        "dot_smul_both",
+        "actual_diagonal_scale",
+        "gain_diagonal_norm",
+        "real_diagonal_curvature",
+        "orthogonal_projection_l2_contract",
+        "l2_parallelogram",
+        "mixed_polarization",
+        "bilinear_bound_unit",
+        "normalized_real_hessian_unit_bound",
+        "sharp_actual_diagonal",
+        "sharp_coefficient_equals_actual"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "Frechet65",
+        "SecantJet",
+        "Mathlib.Tactic.FinCases"
+      ]
+    },
+    "NormDiff28": {
+      "path": "research/trajectory_integrated9/NormDiff28.lean",
+      "sha256": "3163844aa59e7177b5db50098f5655f2294ef64ab7f67cdb8b3370b118c07c72",
+      "public": [
+        "B.change",
+        "B.plus",
+        "B.prod",
+        "B.scale",
+        "B.lower",
+        "B.cancel",
+        "D.frechet",
+        "D.incBound",
+        "constant",
+        "variableAt",
+        "D.plus",
+        "D.prod",
+        "D.scale",
+        "stays",
+        "D.inv",
+        "squareRoot",
+        "dotSwap",
+        "dotD",
+        "energyD",
+        "radiusD",
+        "gainD",
+        "first",
+        "second",
+        "pullB",
+        "pullD",
+        "normalized"
+      ],
+      "private": [
+        "join",
+        "liftNear",
+        "times",
+        "radius",
+        "positivePow",
+        "zeroBound"
+      ],
+      "kind": "integrated_old",
+      "remote": false,
+      "imports": [
+        "Std"
+      ]
+    },
+    "SecantJet": {
+      "path": "research/trajectory_integrated9/SecantJet.lean",
+      "sha256": "aa81189bf29571c200f7c672a2c7be4ec3e6ddbd58b349f32b4e819edfd19034",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": false,
+      "imports": [
+        "ProperFibres"
+      ]
+    },
+    "ProperFibres": {
+      "path": "research/trajectory_night2/ProperFibres.lean",
+      "sha256": "1c9eb883e967151c4e5c6aae44b1fec1b587d5efa57c16aafd9341e1eab0b30e",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Init"
+      ]
+    },
+    "GainCheck29": {
+      "path": "research/trajectory_integrated8/GainCheck29.lean",
+      "sha256": "c140db1cc943a4879144110b8a9e289900871d74706c47e92f44c9922a7b0bb8",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Std"
+      ]
+    },
+    "ActualGain65": {
+      "path": "research/trajectory_integrated8/ActualGain65.lean",
+      "sha256": "3a4f94f58654921aec601a63cd2d745325a9043898a15fef308d0bf9a7a23e28",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "GainCheck29",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+        "Mathlib.Topology.Algebra.InfiniteSum.Basic",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum"
+      ]
+    },
+    "PolytopeVertices73": {
+      "path": "research/trajectory_integrated9/PolytopeVertices73.lean",
+      "sha256": "b722c6c515a53000d5b9cf45ed8fc71a02e49fa485e9464602f58020ccf36f9e",
+      "public": [
+        "feasible_closed",
+        "inactive_slack",
+        "extreme_active_full",
+        "maximum_full_active",
+        "unique_active_solution",
+        "all_vertices_control"
+      ],
+      "private": [
+        "positive_common"
+      ],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "Mathlib.Analysis.Convex.KreinMilman",
+        "Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.LinearAlgebra.Dimension.Constructions",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity"
+      ]
+    },
+    "RationalVertices73": {
+      "path": "research/trajectory_integrated9/RationalVertices73.lean",
+      "sha256": "9756ec62e5d3f4a1abf7050b4fa602ca9eb13eb261b5763969ff0d9edc8e939a",
+      "public": [
+        "full_rows",
+        "selected_equal",
+        "cramer_solution",
+        "det_nonzero_of_real_rows",
+        "real_inner_rat",
+        "rational_feasible_iff",
+        "validRatB_exact",
+        "actual_finite_vertices"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "PolytopeVertices73",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.LinearAlgebra.Dimension.StrongRankCondition",
+        "Mathlib.Data.Rat.Cast.Order",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    "BoxVertices73": {
+      "path": "research/trajectory_integrated9/BoxVertices73.lean",
+      "sha256": "e6481309e17b8bf133d8d1efb9595d8be0410dadd22a66150da955a93699e891",
+      "public": [
+        "box_inner",
+        "box_iff",
+        "box_compact",
+        "cone_box_nonempty",
+        "box_max_reached",
+        "rational_failure_iff",
+        "all_rational_vertices_control"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "RationalVertices73",
+        "Mathlib.Data.Fintype.BigOperators"
+      ]
+    },
+    "QCone73": {
+      "path": "research/trajectory_integrated9/QCone73.lean",
+      "sha256": "bc2062277490bee4a8379baaf2b3c2a307a293d5a1f262faea6dbad3f1effc6a",
+      "public": [
+        "row_eval",
+        "add_cast",
+        "sign_cast",
+        "qstep_cast",
+        "choices_cast",
+        "enumerate_cast",
+        "cover_cast",
+        "sign_row",
+        "piece_box",
+        "branch_failure"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "BoxVertices73",
+        "DirectionalCone"
+      ]
+    },
+    "DAGWitness73": {
+      "path": "research/trajectory_integrated9/DAGWitness73.lean",
+      "sha256": "9dec6f13038ba29a294d3cfbb3788c30c1201bcb0908817d208001832bd88cf9",
+      "public": [
+        "actual_piece_member",
+        "actual_piece_tangent",
+        "actual_piece_cover",
+        "real_direction_finite_witness",
+        "real_direction_global_valid"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "QCone73"
+      ]
+    },
+    "DirectionalCone": {
+      "path": "research/trajectory_real5/DirectionalCone.lean",
+      "sha256": "ad99fa8cbedc05cf8ca4a8967837736dd4a5f4d374912460df0cf1347548b505",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "DirectionalDAG"
+      ]
+    },
+    "DirectionalDAG": {
+      "path": "research/trajectory_real2/DirectionalDAG.lean",
+      "sha256": "31424290d01092043b6e41705e9659df7011af5cfca5b2ed6de5d3ebac54a301",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "JetBound28",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Algebra.Order.Group.MinMax",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.FieldSimp"
+      ]
+    },
+    "JetBound28": {
+      "path": "research/trajectory_night1/JetBound28.lean",
+      "sha256": "0269e0ed9e4ca81cf015c409b73833abe4980c1f81998f3f48133ed4daa49261",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Std"
+      ]
+    },
+    "DimensionCharge114": {
+      "path": "research/trajectory_integrated9/DimensionCharge114.lean",
+      "sha256": "969963c2c358e828cb830453fa4eb439022e3c981442ec24db3650f879b6953f",
+      "public": [
+        "lex_cells_bound",
+        "eq_cells_bound",
+        "comparator_dimension_bound",
+        "dimension_weighted_bound"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "NestedTotal114"
+      ]
+    },
+    "PreferenceBill114": {
+      "path": "research/trajectory_integrated9/PreferenceBill114.lean",
+      "sha256": "69cd9bc8066c8a60921a83259692a34d0457f27cc76218695fae35d3c92fdb28",
+      "public": [
+        "cell_actual",
+        "cell_bound",
+        "sum_map_bound",
+        "step_meter_bound",
+        "actual_closure_meter_bound",
+        "dense_closure_cubic",
+        "maximal_reads_bound",
+        "all_maximal_reads_bound"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "PreferenceCompose114"
+      ]
+    },
+    "NestedTotal114": {
+      "path": "research/trajectory_integrated9/NestedTotal114.lean",
+      "sha256": "a78ed9a7ad086d6df77fc5e09fa6901cd81d83fefd9fded0babcc1ced842b741",
+      "public": [
+        "sortCells_bound",
+        "sort_charge_bound",
+        "axes_meter_bound",
+        "build_cells_bound",
+        "attach_cells_bound",
+        "init_meter_bound",
+        "full_meter_bound",
+        "fixed_dimension_bound"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "NestedCost114"
+      ]
+    },
+    "NestedIndex114": {
+      "path": "research/trajectory_integrated9/NestedIndex114.lean",
+      "sha256": "ca332e38bf648d214b63458bceb57b15cbd5c96a06221c4fbb1df79950bf5e07",
+      "public": [
+        "empty_good",
+        "query_exactN",
+        "update_goodN",
+        "compress_exact",
+        "compress_axes_correct",
+        "compress_axes_length",
+        "nested_five_dimensional_example"
+      ],
+      "private": [
+        "join_hit"
+      ],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "NestedLayer114"
+      ]
+    },
+    "NestedSweep114": {
+      "path": "research/trajectory_integrated9/NestedSweep114.lean",
+      "sha256": "b00a03058a68016a9b5d4896da47aa7c10ee432a5fca2936f2ca1782314ee418",
+      "public": [
+        "lex_asymm",
+        "lex_trans",
+        "lex_trichotomy",
+        "cmp_trans",
+        "cmp_total",
+        "dom_lex",
+        "sat_all_coordinates",
+        "lex_dom_suffix",
+        "sorted_keys_strict",
+        "sorted_keys_exact",
+        "sorted_keys_length",
+        "sweep_correct",
+        "sweep_sublist",
+        "frontier_keys_exact"
+      ],
+      "private": [
+        "uniqSub",
+        "uniq_nodup",
+        "strict_sorted",
+        "dom_move",
+        "hit_iff"
+      ],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "NestedIndex114"
+      ]
+    },
+    "NestedLayer114": {
+      "path": "research/trajectory_integrated9/NestedLayer114.lean",
+      "sha256": "628e34dc4d62a00b66e6a08e61e8a0e70dfd3a33a3b0df51a1eb7deda48f5feb",
+      "public": [
+        "attach_coords",
+        "attach_height",
+        "attach_good",
+        "update_coords",
+        "update_height",
+        "root_query_exact",
+        "layer_query_exact",
+        "layer_update_good"
+      ],
+      "private": [
+        "join_hit"
+      ],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "TripleFront"
+      ]
+    },
+    "NestedOutput114": {
+      "path": "research/trajectory_integrated9/NestedOutput114.lean",
+      "sha256": "053cb1156ca74d3c28350e1868496baa2e3248cedb1027cb6fe7bab7741ba79c",
+      "public": [
+        "sortedPoints_spec",
+        "emit_exact",
+        "emit_sublist",
+        "frontier_iff",
+        "frontier_unique_ids",
+        "frontier_ties",
+        "emit_cost_bound",
+        "five_dimensional_ties_example"
+      ],
+      "private": [
+        "cmp_strict",
+        "cmp_false"
+      ],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "NestedSweep114"
+      ]
+    },
+    "NestedCost114": {
+      "path": "research/trajectory_integrated9/NestedCost114.lean",
+      "sha256": "debd6a23a40a72440fa4a23b9a55693ebd8b9fb1cc3e6169afd5e2cf8a3d78c0",
+      "public": [
+        "attach_all",
+        "update_all",
+        "log_mono",
+        "empty_bound",
+        "update_bound",
+        "root_meter_bound",
+        "query_layer_meter_bound",
+        "update_layer_meter_bound",
+        "all_imp",
+        "query_meter_bound",
+        "update_meter_bound",
+        "power_budget",
+        "sweep_cost_bound"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "NestedOutput114"
+      ]
+    },
+    "TripleFront": {
+      "path": "research/trajectory_supplement/TripleFront.lean",
+      "sha256": "77e0d11193c8efd7cd68fc00915adf10c70f37d1fd7ce061532d75eec1f6351d",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Std"
+      ]
+    },
+    "PreferenceCompose114": {
+      "path": "research/trajectory_integrated9/PreferenceCompose114.lean",
+      "sha256": "bada4a3a99985b85a9e07d9356ef121d79e0c312f2245aceaed1557cb7a000b5",
+      "public": [
+        "edge_matrixOf",
+        "edge_step",
+        "step_subRel",
+        "pivot_closed",
+        "prior_pivot_preserved",
+        "step_least",
+        "closure_subRel",
+        "closure_preserves_closed",
+        "all_pivots_closed",
+        "closure_transitive",
+        "closure_least",
+        "closure_exact",
+        "strict_iff",
+        "restrict_outside",
+        "isolated_step",
+        "isolated_closure",
+        "maximal_exact",
+        "combined_exact",
+        "ties_preserved",
+        "cycles_not_declared_ties",
+        "actual_closure_cells",
+        "preference_includes_input",
+        "independent_preference_after_geometry_example",
+        "hard_rejected_vertex_not_bridge"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "NestedTotal114"
+      ]
+    }
+  },
+  "totals": {
+    "new": 275,
+    "private": 17,
+    "integrated_old": 26
+  }
+}
