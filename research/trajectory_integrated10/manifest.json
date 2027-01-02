@@ -1,0 +1,2379 @@
+{
+  "lean": "4.30.0",
+  "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+  "ordered": [
+    "Controlled",
+    "AnonMathVerify.DistillationBound",
+    "Trajectory",
+    "LiveGapTransitions",
+    "LivePermit",
+    "RealDyadicAnalytic",
+    "BudgetedBatchPreference",
+    "StratifiedGaps",
+    "SignedQueue26",
+    "PortMeet26",
+    "WireCanonical",
+    "Inverse",
+    "Capacity",
+    "Contracts",
+    "Dynamics",
+    "Hinges",
+    "SharedPermitDelta",
+    "DyadicSector67",
+    "FrozenBatchReplay",
+    "StratifiedWitness",
+    "LocalQueue27",
+    "RuleEdges29",
+    "RuleGate28",
+    "DepthWires29",
+    "WireGraph28",
+    "Rate",
+    "Program",
+    "TraceResources",
+    "Route4Skeleton116",
+    "IntegerDyadic67",
+    "FrozenFailure142",
+    "RuleQueueJoin",
+    "WireDepthRank",
+    "ChangeWalk127",
+    "Compiler",
+    "SystemProof",
+    "Recover",
+    "Route4Scc116",
+    "RationalApprox67",
+    "DirectAddresses",
+    "TaggedWireInventory",
+    "ReplayRows127",
+    "Teacher",
+    "Flow",
+    "Route4LinearSccCert116",
+    "IndexedRows",
+    "WireGraphExecution",
+    "LocalReplay127",
+    "Delta",
+    "EndToEnd",
+    "Gain",
+    "Wiring",
+    "Route4Kosaraju116",
+    "CompiledCost",
+    "WireTraceEncoding",
+    "LocalBill127",
+    "Interfaces",
+    "Lattice",
+    "WireExecutionAddresses",
+    "ReplayMeter127",
+    "Evolution",
+    "Assets",
+    "WireNormalizedSearch",
+    "Interpreter",
+    "Finite",
+    "Total",
+    "Meter",
+    "Release",
+    "Fast",
+    "Cover",
+    "Mixed",
+    "Frozen",
+    "Interval",
+    "Kernel",
+    "Stair",
+    "Trials",
+    "Heads",
+    "Binary",
+    "Unroll",
+    "Gate",
+    "Seal",
+    "Surface",
+    "BinaryRounded67",
+    "Origin",
+    "Bounded",
+    "Batch",
+    "Clocked",
+    "Shared",
+    "Shadow",
+    "Engine",
+    "Cursor",
+    "Veto",
+    "Bind",
+    "Tariff",
+    "Bridge",
+    "Requests",
+    "Validate",
+    "Window",
+    "Price",
+    "Posterior",
+    "Dispatch",
+    "Capacity16",
+    "Prune",
+    "Pairwise",
+    "Walk",
+    "Blind",
+    "Tickets",
+    "Couple",
+    "Panel",
+    "Closure15",
+    "Cut",
+    "Align",
+    "Kernel17",
+    "Meaning",
+    "Invoice",
+    "Scope",
+    "Bandwidth",
+    "Fitting",
+    "Schema17",
+    "Issue17",
+    "Saving",
+    "Attach",
+    "Balance",
+    "Replay",
+    "Closure16",
+    "Journeys",
+    "Repair",
+    "Regression",
+    "Guard17",
+    "Costs17",
+    "Agreement",
+    "Swap17",
+    "Signed",
+    "Charge17",
+    "Recheck17",
+    "Closure17",
+    "Rescue18",
+    "Cell18",
+    "Compare18",
+    "Synth18",
+    "Graph18",
+    "Extract18",
+    "Slice18",
+    "Cover18",
+    "Meter18",
+    "Zero18",
+    "Heads18",
+    "Choice18",
+    "Routes18",
+    "Pack18",
+    "Prune18",
+    "Protected18",
+    "Delivery18",
+    "Closure18",
+    "Spine19",
+    "GroupA19",
+    "GroupB19",
+    "GroupC19",
+    "GroupD19",
+    "GroupE19",
+    "GroupF19",
+    "Closure19",
+    "Stage3Registered487",
+    "RescueRefinement501",
+    "ComposedCertificate503"
+  ],
+  "modules": {
+    "Controlled": {
+      "path": "research/controlled/Controlled.lean",
+      "sha256": "8c3c82986318964525f1bb2cc6cbbe35de2db93d6b4253acef526ab410686e3e",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Std"
+      ]
+    },
+    "AnonMathVerify.DistillationBound": {
+      "path": "research/trajectory_integrated3/AnonMathVerify/DistillationBound.lean",
+      "sha256": "471f2f6f69f351246812437c9ac685b4b0bd13dac258200f99ae62e3d0d7adb1",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": []
+    },
+    "Inverse": {
+      "path": "research/transfer_math/Inverse.lean",
+      "sha256": "b0ffd567e3245ac4d5f3c08c5c209892aaec937145ab791241a7e1d624f7257b",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Controlled",
+        "AnonMathVerify.DistillationBound"
+      ]
+    },
+    "Capacity": {
+      "path": "research/capacity/Capacity.lean",
+      "sha256": "02700bb821101cac5e5790de04f835ee759da1652f26ca48a6537168349dc900",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "AnonMathVerify.DistillationBound"
+      ]
+    },
+    "Rate": {
+      "path": "research/transfer_math/Rate.lean",
+      "sha256": "1c5383becec66ecad614e2ae643baa5118f03e424754855747d2e8a6512abe94",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Capacity"
+      ]
+    },
+    "Contracts": {
+      "path": "research/controlled/Contracts.lean",
+      "sha256": "442d35001e73bcd8d4bc6075c51c5c526407a242d596b72ad50d4b4044eb9711",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Controlled"
+      ]
+    },
+    "Program": {
+      "path": "research/transfer_math/Program.lean",
+      "sha256": "559b634989280e57ad288017a83e256b317315473dd31491a63637f37428f780",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Contracts",
+        "Capacity"
+      ]
+    },
+    "Compiler": {
+      "path": "research/transfer_math/Compiler.lean",
+      "sha256": "274a76360493b87d577530bed759c0607dcec4c7ee63f340ff20a285cdf2f307",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Inverse",
+        "Rate",
+        "Program"
+      ]
+    },
+    "Teacher": {
+      "path": "research/transfer_math/Teacher.lean",
+      "sha256": "dbaf8525415fa1144ba56d75b6a872740e0af2b8f759615d6b7f5bac401016f5",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Compiler"
+      ]
+    },
+    "Delta": {
+      "path": "research/transfer_refinement/Delta.lean",
+      "sha256": "ea6c9f3bbee9055478fe9dbe75f3ee0bd279cee6b5466fb03483de29e77bd840",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Teacher"
+      ]
+    },
+    "SystemProof": {
+      "path": "research/transfer_math/SystemProof.lean",
+      "sha256": "4a88c9cb0ff7c1d99250340b45dc4688d86ebe776c1fe2bccbb166f4d3da23a9",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Program"
+      ]
+    },
+    "Trajectory": {
+      "path": "research/controlled/Trajectory.lean",
+      "sha256": "a1bcb46d85cce41a8f040cc9b42f34985dd2878544111a17d170991ad212814c",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Std"
+      ]
+    },
+    "Dynamics": {
+      "path": "research/transfer_math/Dynamics.lean",
+      "sha256": "a85575bfc45c65f410b5bf8d582440a395c9a8f1dab076e5659beca3a4fc2007",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Trajectory"
+      ]
+    },
+    "Flow": {
+      "path": "research/transfer_math/Flow.lean",
+      "sha256": "e3da5eeb5872030ade42aac0a736e4a46ea637535262a1e44fb542d7f59853c3",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Compiler",
+        "SystemProof",
+        "Dynamics"
+      ]
+    },
+    "EndToEnd": {
+      "path": "research/transfer_math/EndToEnd.lean",
+      "sha256": "a1d38c78bc770ed70925ed7ab1d8ed15449284291e13de7207d21e0940f09864",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Flow"
+      ]
+    },
+    "Gain": {
+      "path": "research/transfer_math/Gain.lean",
+      "sha256": "a9342347909cc33faf03864b34b69f704a5da0c931c8d9f66397f0fa32b349db",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Flow"
+      ]
+    },
+    "Interfaces": {
+      "path": "research/transfer_math/Interfaces.lean",
+      "sha256": "6d37f42b9311c26666e87df1a6ebae94fbf4342e8505cd6b48510951bfd7e14d",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "EndToEnd",
+        "Gain"
+      ]
+    },
+    "Evolution": {
+      "path": "research/transfer_math/Evolution.lean",
+      "sha256": "46e84a2f28111bdecaf6353110045467862f2cdb0afc685f0b52840a27352893",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Interfaces"
+      ]
+    },
+    "Interpreter": {
+      "path": "research/transfer_math/Interpreter.lean",
+      "sha256": "8ee82240ddd685efeaef68a6b1e86dcdcbf1955aade42da2a703f97c34434e14",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Evolution"
+      ]
+    },
+    "Finite": {
+      "path": "research/transfer_math/Finite.lean",
+      "sha256": "fc78e938fd43722c681250979b7f90d61f8bc38ab78ee995b72d3b1d67d43f5d",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Interpreter"
+      ]
+    },
+    "Assets": {
+      "path": "research/transfer_math/Assets.lean",
+      "sha256": "41a0fdd23d39f0a5869af97866373df7fc9010bc42b3cb70833e89d55be61c58",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Interfaces"
+      ]
+    },
+    "Total": {
+      "path": "research/transfer_math/Total.lean",
+      "sha256": "6272b53d0a57c833c8f6db68900cc0ca74dc273a44528d6aac0a425f02fb97f5",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Finite",
+        "Teacher",
+        "Assets"
+      ]
+    },
+    "Meter": {
+      "path": "research/transfer_math/Meter.lean",
+      "sha256": "cd9d42d26e76a6dfd0f7621cf2a471427c9f42f9446cf517fbbf3dafe8b8a2a9",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Total"
+      ]
+    },
+    "Release": {
+      "path": "research/transfer_math/Release.lean",
+      "sha256": "d645b6cf284cd15593848a223dd9d8ec45bdbe7daa92ef8f87a84614e8276a85",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Meter"
+      ]
+    },
+    "Recover": {
+      "path": "research/transfer_refinement/Recover.lean",
+      "sha256": "c9d048ccd0ae33a8f75d4d498b4c02219a94a95fcd6bbadfb92a223b25ae8664",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Program"
+      ]
+    },
+    "Wiring": {
+      "path": "research/transfer_refinement/Wiring.lean",
+      "sha256": "9d8f0e745e4025cd4ca6ba2fa2f4ea627e5272c1596f5dd75e38717eb01016e4",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Teacher",
+        "Recover"
+      ]
+    },
+    "Lattice": {
+      "path": "research/transfer_refinement/Lattice.lean",
+      "sha256": "72d2c253504ccae48532b01f0dce1553b05030534f93a0a7fa4a2ea5ee6aebe1",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Delta"
+      ]
+    },
+    "Fast": {
+      "path": "research/transfer_refinement/Fast.lean",
+      "sha256": "273fad8fa28c4b822fc985ae522db340dc198944e77e47f2b7dadd41354be66e",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Release",
+        "Wiring",
+        "Lattice"
+      ]
+    },
+    "Cover": {
+      "path": "research/transfer_refinement/Cover.lean",
+      "sha256": "85e7b6685b7b312ead1515a6e8ea83e77773cc8e46281ff3101b1f3cc62a5b19",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Fast"
+      ]
+    },
+    "Mixed": {
+      "path": "research/transfer_refinement/Mixed.lean",
+      "sha256": "0a1c90ad16f5637ce3bb6103d4446c5025967c43f66cb8ddd62701e0a417549f",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Cover"
+      ]
+    },
+    "Frozen": {
+      "path": "research/transfer_refinement/Frozen.lean",
+      "sha256": "fc4dd36a88fd4b0e862ef9147ea666abff47e25721edc0376091aa2f1c74deb0",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Mixed"
+      ]
+    },
+    "Kernel": {
+      "path": "research/transfer_refinement/Kernel.lean",
+      "sha256": "9e52c8d19e75f242a8f6013e73d2b536de557c9850085ebbff655387d1fcd256",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Frozen"
+      ]
+    },
+    "Stair": {
+      "path": "research/transfer_refinement/Stair.lean",
+      "sha256": "95a02aa3e00f24e71d973feb35226dc6dc488267bda2ff939f2bd5a4f8030218",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Frozen"
+      ]
+    },
+    "Heads": {
+      "path": "research/transfer_refinement/Heads.lean",
+      "sha256": "e959ad0cd62848768c326311e1077a26beb084b1cf0a71a82b404c5884ee05b5",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Kernel",
+        "Stair"
+      ]
+    },
+    "Binary": {
+      "path": "research/transfer_compact/Binary.lean",
+      "sha256": "b28a90fdc25ae90189e4689af7fe01bb0c33954c7284f9e1f3f78f057492b9da",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Delta",
+        "Heads"
+      ]
+    },
+    "Gate": {
+      "path": "research/transfer_compact/Gate.lean",
+      "sha256": "20f61987621ae38b2ac32905f3006f6431eba1b03645a8ef9595843f9d4877b3",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Binary"
+      ]
+    },
+    "Origin": {
+      "path": "research/transfer_compact/Origin.lean",
+      "sha256": "5918678caca14241e4e451eaeecb245a7e00b66e90a4bba317a0b78d25cf2073",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Gate"
+      ]
+    },
+    "Trials": {
+      "path": "research/transfer_refinement/Trials.lean",
+      "sha256": "3bd2d872cfe95989a44dc8bc50c871b45a4c69a791808dd8687cd723ed830c2d",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Frozen"
+      ]
+    },
+    "Unroll": {
+      "path": "research/transfer_refinement/Unroll.lean",
+      "sha256": "1308e1ebeb7798a8f0520b00b6a1d9166bd9bced79d0f59c54a2586ea0814350",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Heads"
+      ]
+    },
+    "Seal": {
+      "path": "research/transfer_refinement/Seal.lean",
+      "sha256": "723879aaeb4e6057425ea85ad3881d84454e4f05d2b2cb7c04f7c8cbe9e85b60",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Unroll"
+      ]
+    },
+    "Bounded": {
+      "path": "research/transfer_refinement/Bounded.lean",
+      "sha256": "d461cd69907ff33de1e989a89785c303a0778451743b5bfbc9b074bae1a1fbf4",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Trials",
+        "Seal"
+      ]
+    },
+    "Clocked": {
+      "path": "research/transfer_compact/Clocked.lean",
+      "sha256": "d2a3c5e77535117ef9f6559e8893b43669dd47423a3e953e22b3c7bea68d5614",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Origin",
+        "Bounded"
+      ]
+    },
+    "Batch": {
+      "path": "research/transfer_compact/Batch.lean",
+      "sha256": "dfb80b811be59bc7b4d64383e640caab904b7c995a0bedfa5015db05a952c09d",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Gate",
+        "Heads"
+      ]
+    },
+    "Shared": {
+      "path": "research/transfer_compact/Shared.lean",
+      "sha256": "20ec142412c449a97ac2d89d1b27a894173389db350d31b6619a8ed4bad56f8f",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Batch"
+      ]
+    },
+    "Engine": {
+      "path": "research/transfer_compact/Engine.lean",
+      "sha256": "71a582c6205491d05186c3f035b5c5883833e367afe099b1ce3fcb12e74d4c85",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Shared"
+      ]
+    },
+    "Bind": {
+      "path": "research/transfer_compact/Bind.lean",
+      "sha256": "b1995e37a787518e1ff6b6e865bddff0a8c008136ccf90a1203fa406a583c438",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Clocked",
+        "Engine"
+      ]
+    },
+    "Tariff": {
+      "path": "research/transfer_compact/Tariff.lean",
+      "sha256": "a451c1552ba1cd335c978fc81abc7d7c1a42412818bba73d02517b177a542312",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Engine",
+        "Origin"
+      ]
+    },
+    "Surface": {
+      "path": "research/transfer_compact/Surface.lean",
+      "sha256": "42191dd65bf231bef382ef57bfff9039b79337a5bb4425e10d521fafd133e340",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Binary"
+      ]
+    },
+    "Interval": {
+      "path": "research/transfer_compact/Interval.lean",
+      "sha256": "5247b5f9731065cf000a96313deebbe369432f92ddc06f4f87d49eb9e9ba7b35",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Mixed"
+      ]
+    },
+    "Bridge": {
+      "path": "research/transfer_compact/Bridge.lean",
+      "sha256": "e262063b38b6165ab69091a295fcad7aac0a890583c06418bfdcb16de2ce11ff",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Bind",
+        "Tariff",
+        "Surface",
+        "Interval"
+      ]
+    },
+    "Requests": {
+      "path": "research/transfer_compact/Requests.lean",
+      "sha256": "6d0aad667c84a11d95d3d929b4dfe0a6e37d44b9d0fe533fce068ce5e08f9e33",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Bridge"
+      ]
+    },
+    "Price": {
+      "path": "research/transfer_sparse/Price.lean",
+      "sha256": "be6bfba49d3d403fd0bd3bc765d7324825c8118abc3fc05eb3888307de104efb",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Requests"
+      ]
+    },
+    "Posterior": {
+      "path": "research/transfer_sparse/Posterior.lean",
+      "sha256": "24e2d5d4c9b0a412dc6b848d021ebffda2e609528fe7963bd477c86f048e66af",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Requests"
+      ]
+    },
+    "Validate": {
+      "path": "research/transfer_sparse/Validate.lean",
+      "sha256": "7b70e99cd5f5f2cb5d4187192f7453ea282b23674fa866af8280d9acdb5a1cf3",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Bridge"
+      ]
+    },
+    "Shadow": {
+      "path": "research/transfer_compact/Shadow.lean",
+      "sha256": "5a0812d44978c9ed38a6d18d87713b17278fbbb6e21323144a07861f300fae74",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Surface",
+        "Bounded"
+      ]
+    },
+    "Dispatch": {
+      "path": "research/transfer_compact/Dispatch.lean",
+      "sha256": "d457a46b6b2ce63b867eae0c2bc64b6d5601e4f657b0dc82f7c2eb6f64903afc",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Shadow",
+        "Requests"
+      ]
+    },
+    "Tickets": {
+      "path": "research/transfer_sparse/Tickets.lean",
+      "sha256": "d412c0e406d79b65ac60945aad1d581cc9577d609f11c1897d4dc6560d1cae8e",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Validate",
+        "Requests",
+        "Dispatch"
+      ]
+    },
+    "Window": {
+      "path": "research/transfer_sparse/Window.lean",
+      "sha256": "25483b03bab4ac1394f9ea6e4f76b6995bc0a10d552fa127d5f511e6325ac5b4",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Bridge"
+      ]
+    },
+    "Panel": {
+      "path": "research/transfer_sparse/Panel.lean",
+      "sha256": "cc2a71fc6f0a40124d89016627db784e0bf3287a47c28dc79d9bd6d7c31c0fcf",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Tickets",
+        "Window"
+      ]
+    },
+    "Hinges": {
+      "path": "research/controlled/Hinges.lean",
+      "sha256": "28fb3a10590c0ef03b29d64e7cdd46009e62c4ab2575a8748e817a62f6af9bd5",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Controlled"
+      ]
+    },
+    "Capacity16": {
+      "path": "research/transfer_sparse/Capacity16.lean",
+      "sha256": "a8a53854c91ecd0aa8d93b886a78453cd61ef28a5b50bfbcf65d72386e279984",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Requests",
+        "Hinges"
+      ]
+    },
+    "Prune": {
+      "path": "research/transfer_sparse/Prune.lean",
+      "sha256": "b18ac735cc345aaae852994bae83e415525628a13e85ef2bfaa17b43f801b8ad",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Requests"
+      ]
+    },
+    "Cut": {
+      "path": "research/transfer_sparse/Cut.lean",
+      "sha256": "30071f9a2e99c58d6936af2ccacf7f9ab43b691578c4822d5783602ad9475e5c",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Panel",
+        "Capacity16",
+        "Prune"
+      ]
+    },
+    "Pairwise": {
+      "path": "research/transfer_sparse/Pairwise.lean",
+      "sha256": "a56b8125795d7b44d746c44e5808184958f9e4e3a3ac0a99e45a79a3e5c05cbc",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Requests"
+      ]
+    },
+    "Walk": {
+      "path": "research/transfer_compact/Walk.lean",
+      "sha256": "e725ea37a7aac87557f33d968560b7e7df002c69824c93aaa0447fe45c7bd06c",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Requests",
+        "Shadow"
+      ]
+    },
+    "Couple": {
+      "path": "research/transfer_compact/Couple.lean",
+      "sha256": "351bb443cdfe8acf30c918a60a627c8c288ea1114be083c8207708a4b52f58af",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Walk"
+      ]
+    },
+    "Cursor": {
+      "path": "research/transfer_compact/Cursor.lean",
+      "sha256": "eedab43bf015abab9f63e839d02144e515a2c5f75374d3a1467c1293873b6ba0",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Clocked"
+      ]
+    },
+    "Veto": {
+      "path": "research/transfer_compact/Veto.lean",
+      "sha256": "432a41314e01996fd22d2da5b7b8a395f9ab6dbbc0e67e9d5446c339ae8d5c60",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Clocked"
+      ]
+    },
+    "Closure15": {
+      "path": "research/transfer_compact/Closure15.lean",
+      "sha256": "03a14aedf42254caf636a51e43383e86a5c4574613998aba2af85646d872e5e0",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Couple",
+        "Cursor",
+        "Veto",
+        "Dispatch"
+      ]
+    },
+    "Align": {
+      "path": "research/transfer_sparse/Align.lean",
+      "sha256": "dcb4dca633e2b458e126c07075e4ee04b92d2f75cc6866b5df5e64d8b214c1bb",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Panel",
+        "Pairwise",
+        "Closure15"
+      ]
+    },
+    "Invoice": {
+      "path": "research/transfer_sparse/Invoice.lean",
+      "sha256": "d2faf5e71899e20b51157c3b12f12f5828d7ee6dd8f3c8033daf12427ad119d2",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Price",
+        "Posterior",
+        "Cut",
+        "Align"
+      ]
+    },
+    "Blind": {
+      "path": "research/transfer_sparse/Blind.lean",
+      "sha256": "63b5c77cb8315bc81dee15d2debcb65fed4a10a6ada11828eec04bb81dc00e18",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Requests"
+      ]
+    },
+    "Saving": {
+      "path": "research/transfer_sparse/Saving.lean",
+      "sha256": "72e7e7a7d5f08a974aacf1081f7ffbc1932638db437d8264601aef676deea36f",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Invoice",
+        "Blind"
+      ]
+    },
+    "Scope": {
+      "path": "research/transfer_sparse/Scope.lean",
+      "sha256": "3437ccd41c2d4a45b68d6087cf28b8f426ad44655d08f965667f8fffaab8250f",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Cut"
+      ]
+    },
+    "Attach": {
+      "path": "research/transfer_sparse/Attach.lean",
+      "sha256": "7b1adbea423273b40f859f95f7570ab1b9044aa464f88251a8d72fa9f7b0f7ee",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Scope",
+        "Invoice"
+      ]
+    },
+    "Balance": {
+      "path": "research/transfer_sparse/Balance.lean",
+      "sha256": "75af26e662f3f77b3b1c5ac303c60bc38c28773a81114e75782c762900c63d7f",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Saving",
+        "Attach"
+      ]
+    },
+    "Replay": {
+      "path": "research/transfer_sparse/Replay.lean",
+      "sha256": "e3c146ec76f36387dc1b4d9acf70d6f36178f8c9482e6dce3eb88ea63e2ebd20",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Attach"
+      ]
+    },
+    "Closure16": {
+      "path": "research/transfer_sparse/Closure16.lean",
+      "sha256": "42a8d08bb0912ecb5c10fc14c2cfd7ea6d6e814e01e0aaac6381e77354ef8e13",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Saving",
+        "Balance",
+        "Replay",
+        "Closure15",
+        "Blind"
+      ]
+    },
+    "Journeys": {
+      "path": "research/transfer_contract/Journeys.lean",
+      "sha256": "6f590da7f6de3b36b8bbd19478dd6a7c56b1bae2fd2de0339cb7c45bf87d72a7",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Closure16"
+      ]
+    },
+    "Repair": {
+      "path": "research/transfer_contract/Repair.lean",
+      "sha256": "205d186bff477df67ed0e387835e1329af74f385d7308107a0819c3122ab8372",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Journeys"
+      ]
+    },
+    "Regression": {
+      "path": "research/transfer_contract/Regression.lean",
+      "sha256": "ecc66e1fbca7b2d83f33de9dd098a3aec2a3a3fef1ad64989cbe363f332ba80c",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Repair"
+      ]
+    },
+    "Guard17": {
+      "path": "research/transfer_contract/Guard17.lean",
+      "sha256": "43bceef18940412cb51db6714b8f748b81ed99f0a2d8ed65342d943ce36cbbcd",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Regression"
+      ]
+    },
+    "Kernel17": {
+      "path": "research/transfer_contract/Kernel17.lean",
+      "sha256": "a0ada2cc248573b60fbbc5cf2ef2714da8b56ec98a653facb440413d16ef3888",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Panel"
+      ]
+    },
+    "Costs17": {
+      "path": "research/transfer_contract/Costs17.lean",
+      "sha256": "35a8372e8c2bd149fa09e8471c1885c529063f1fbc8c87e2a02927bf9abdbdee",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Regression",
+        "Kernel17"
+      ]
+    },
+    "Meaning": {
+      "path": "research/transfer_contract/Meaning.lean",
+      "sha256": "95fc63b8abf61b78ed6f43ab10ae53951360215af286ff61b1b6b6b9cc8effe3",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Panel"
+      ]
+    },
+    "Bandwidth": {
+      "path": "research/transfer_contract/Bandwidth.lean",
+      "sha256": "c468176012c979d8a61f71711fec604b5ffa49067ddfa594e1376648f0d02249",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Meaning"
+      ]
+    },
+    "Fitting": {
+      "path": "research/transfer_contract/Fitting.lean",
+      "sha256": "8387dd88f362a861e9cd1258ca00c31410446be4aa1bc55972e7bba093dbc314",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Cut",
+        "Rate"
+      ]
+    },
+    "Agreement": {
+      "path": "research/transfer_contract/Agreement.lean",
+      "sha256": "ce4a1cc3e56c31c966ebb4e9e83090471d6c6b0f98ab6be98060b2eeb7e0660f",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Bandwidth",
+        "Fitting",
+        "Kernel17",
+        "Regression"
+      ]
+    },
+    "Swap17": {
+      "path": "research/transfer_contract/Swap17.lean",
+      "sha256": "0418f5b57013b0e84dbae3477d8f6a40e22bdfe90a84f3e371a8eafdc18c0e03",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Agreement"
+      ]
+    },
+    "Schema17": {
+      "path": "research/transfer_contract/Schema17.lean",
+      "sha256": "ae1209eeba2c04d5ea569c5b291957c714ceff12efcd7f74c734b8ef37a0eeb0",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Meaning"
+      ]
+    },
+    "Signed": {
+      "path": "research/transfer_contract/Signed.lean",
+      "sha256": "6ea2c7fdaa50362df871e00506784352fed0f40e7e2529c880b699aa874db0f2",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Guard17",
+        "Costs17",
+        "Swap17",
+        "Schema17"
+      ]
+    },
+    "Issue17": {
+      "path": "research/transfer_contract/Issue17.lean",
+      "sha256": "58f1fe70b332b0597a9df74869a289fa7c94d57327a7c6210389e1a8c8e0cda2",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Kernel17"
+      ]
+    },
+    "Charge17": {
+      "path": "research/transfer_contract/Charge17.lean",
+      "sha256": "42f2da7379eefae8a64ca25bcbd95daa69ec8cc607556e706f0b270ad033ffe2",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Signed",
+        "Issue17"
+      ]
+    },
+    "Recheck17": {
+      "path": "research/transfer_contract/Recheck17.lean",
+      "sha256": "00311bbc0d8d5eaf197cbeef6c8d9c7c36a05a831a03a206f251140f8f81bff6",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Charge17"
+      ]
+    },
+    "Closure17": {
+      "path": "research/transfer_contract/Closure17.lean",
+      "sha256": "510c3d5f7c67df7339d06a081e575ed370dae38052be8988eb8048e1ee485f53",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Recheck17"
+      ]
+    },
+    "Cell18": {
+      "path": "research/transfer_equivalence/Cell18.lean",
+      "sha256": "21efcc17fe63d897c897c5f96acc3b9abe19462121669235b40a6483448a11ce",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Closure17"
+      ]
+    },
+    "Synth18": {
+      "path": "research/transfer_equivalence/Synth18.lean",
+      "sha256": "1cffe5b41aa1318784517e51530022a80762e342b1fb4b31efc5419ee43b3e9d",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Cell18"
+      ]
+    },
+    "Graph18": {
+      "path": "research/transfer_equivalence/Graph18.lean",
+      "sha256": "0aadc40576cd3f27c2bbd30756cf19922e6d072492cd8450a486e09e51d96462",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Cell18"
+      ]
+    },
+    "Extract18": {
+      "path": "research/transfer_equivalence/Extract18.lean",
+      "sha256": "ed24bc0507bb81b4d6a90ae37e89908f1e74b286ab83dd0e67908eae657a27fa",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Synth18",
+        "Graph18"
+      ]
+    },
+    "Slice18": {
+      "path": "research/transfer_equivalence/Slice18.lean",
+      "sha256": "34132a52a46c8b7926e5b40399d8c145a200295a2d4573135885d3dd1da900be",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Graph18"
+      ]
+    },
+    "Zero18": {
+      "path": "research/transfer_equivalence/Zero18.lean",
+      "sha256": "2d4aeeae7429fad404bdaa6c9394653ff594ae6c95b5981fcafd9daa863e0a70",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Slice18"
+      ]
+    },
+    "Cover18": {
+      "path": "research/transfer_equivalence/Cover18.lean",
+      "sha256": "01a17eeefd46d04097d579985fbbcadae68d6ff20bbbd6772508a821a630fcd8",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Graph18"
+      ]
+    },
+    "Heads18": {
+      "path": "research/transfer_equivalence/Heads18.lean",
+      "sha256": "397d8b8cf52068f8a04c11623d539680eab695bf9dc3d51e7f8915e51272e385",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Cover18"
+      ]
+    },
+    "Choice18": {
+      "path": "research/transfer_equivalence/Choice18.lean",
+      "sha256": "14e78863b490b57e6758fafc946d50eca427ee88ce0e029356afa99376400977",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Heads18"
+      ]
+    },
+    "Routes18": {
+      "path": "research/transfer_equivalence/Routes18.lean",
+      "sha256": "b0638a8f8eb4a5d4203788d63e00898a63e558f98cacf4a542d865df12873599",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Choice18"
+      ]
+    },
+    "Compare18": {
+      "path": "research/transfer_equivalence/Compare18.lean",
+      "sha256": "7ef1fd18189b1f86b60a3dae54e66422ff7feac346f212990bd587ada484c166",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Closure17"
+      ]
+    },
+    "Meter18": {
+      "path": "research/transfer_equivalence/Meter18.lean",
+      "sha256": "88018508033e0ae17e01b5a4171e3a54949a3ca4b7aabcf63e492d2dae60ae47",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Graph18",
+        "Compare18"
+      ]
+    },
+    "Pack18": {
+      "path": "research/transfer_equivalence/Pack18.lean",
+      "sha256": "3578f7a267103ddce557f4bf12f575ea9db24238e202af4a84b772c2493b96b2",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Extract18",
+        "Zero18",
+        "Routes18",
+        "Meter18"
+      ]
+    },
+    "Prune18": {
+      "path": "research/transfer_equivalence/Prune18.lean",
+      "sha256": "e77a6d36673321ef67a587463a0c61fd3a3d8d730e06a6bb2ad455dc7b794eca",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Pack18"
+      ]
+    },
+    "Protected18": {
+      "path": "research/transfer_equivalence/Protected18.lean",
+      "sha256": "a5ae968db6b1847fd59e4c3a1f0f034ccf4a7ddbe24d35d64675430cf343151e",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Prune18"
+      ]
+    },
+    "Rescue18": {
+      "path": "research/transfer_equivalence/Rescue18.lean",
+      "sha256": "0ff612e6f0a2ef2e0f73d152ce7d7ed740fa1e08ad7f04c54768519aa4f72a18",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Recheck17"
+      ]
+    },
+    "Delivery18": {
+      "path": "research/transfer_equivalence/Delivery18.lean",
+      "sha256": "bd971a6adf3ec214c716e771e9f0db577e105cacc7209f7d318875cd36b686d2",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Protected18",
+        "Pack18",
+        "Rescue18"
+      ]
+    },
+    "Closure18": {
+      "path": "research/transfer_equivalence/Closure18.lean",
+      "sha256": "10e31e343bc708e6dc57e768282ae49d8747f0df1a82807c8c2b65dc6a8ff304",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Delivery18",
+        "Prune18"
+      ]
+    },
+    "Spine19": {
+      "path": "research/transfer_unified/Spine19.lean",
+      "sha256": "8149e133477f25a16b3f9a4a47c67f8ae55bac4d648dd63ac1e78fd09b58ecd4",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Closure18"
+      ]
+    },
+    "GroupA19": {
+      "path": "research/transfer_unified/GroupA19.lean",
+      "sha256": "29bc0d320f9732a420bf083aa0f057cba10462636a653f2e2ca68d9bae6bda4e",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Spine19"
+      ]
+    },
+    "GroupB19": {
+      "path": "research/transfer_unified/GroupB19.lean",
+      "sha256": "afe9d4d7e871230e71db3c5f099b2fd980a622c99b4780b2d06bb556333d7281",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Spine19"
+      ]
+    },
+    "GroupC19": {
+      "path": "research/transfer_unified/GroupC19.lean",
+      "sha256": "a281e566a4f5e9b7d46e56ca01278c0284141e7cf62de811ac17b9436cc6bdd9",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Spine19"
+      ]
+    },
+    "GroupD19": {
+      "path": "research/transfer_unified/GroupD19.lean",
+      "sha256": "834f1f59f49d5cf8910849719e13d63fe2bb3da3b5c1b6b98e10e772daf67820",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Spine19"
+      ]
+    },
+    "GroupE19": {
+      "path": "research/transfer_unified/GroupE19.lean",
+      "sha256": "65b83774775880c4ce8f3b770266bb8ed4c04a2c36810fbffece95f0eca24f50",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Spine19"
+      ]
+    },
+    "GroupF19": {
+      "path": "research/transfer_unified/GroupF19.lean",
+      "sha256": "748f5b597a5017891e2c94d01aa0b8e77e7ce5a8e87d581daa767642bbd4c180",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Spine19"
+      ]
+    },
+    "Closure19": {
+      "path": "research/transfer_unified/Closure19.lean",
+      "sha256": "87aaedfe76b31ebf1477788bb03da9d0829263bdb4f2e55060a20d4a63d32b58",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Closure18",
+        "Spine19",
+        "GroupA19",
+        "GroupB19",
+        "GroupC19",
+        "GroupD19",
+        "GroupE19",
+        "GroupF19"
+      ]
+    },
+    "Stage3Registered487": {
+      "path": "research/trajectory_integrated3/Stage3Registered487.lean",
+      "sha256": "26cc0dc4268d4cfab19b24bcfb87d022ac4655365b2cfaac7f3bbe6128558817",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "GroupF19",
+        "LiveGapTransitions"
+      ]
+    },
+    "LiveGapTransitions": {
+      "path": "research/trajectory_old_batch/LiveGapTransitions.lean",
+      "sha256": "604c4174148690b25993bbbdda1015c00e11482106082b58aab2fa412f1a5808",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Std"
+      ]
+    },
+    "LivePermit": {
+      "path": "research/trajectory_mixed6/LivePermit.lean",
+      "sha256": "4e05e2fd9d8b9a91ec6fb56279c4b105d3cd831ed5c510393a9292517f91d967",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Init"
+      ]
+    },
+    "SharedPermitDelta": {
+      "path": "research/trajectory_mixed6/SharedPermitDelta.lean",
+      "sha256": "f7725ed594ace59b39db3bc31dad4f76a9c17a6f7015b3825fcda190ecfd15ab",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "LivePermit",
+        "Std"
+      ]
+    },
+    "TraceResources": {
+      "path": "research/trajectory_mixed6/TraceResources.lean",
+      "sha256": "ca87f61c7a1bd9705f23b2ddfb4d3dfae2db641699bae89044cd52e9c83e8b08",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "SharedPermitDelta",
+        "Std"
+      ]
+    },
+    "DyadicSector67": {
+      "path": "research/trajectory_real7/DyadicSector67.lean",
+      "sha256": "5b89c73b1b2649827dbfcac895e9e4361193885ce4f2b3274ecc9a6aeb58e65b",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "RealDyadicAnalytic",
+        "Mathlib.Analysis.SpecialFunctions.Log.Base",
+        "Mathlib.Algebra.Order.Floor.Ring"
+      ]
+    },
+    "RealDyadicAnalytic": {
+      "path": "research/trajectory_real2/RealDyadicAnalytic.lean",
+      "sha256": "9b5cfedaa1c8afdc2f93a4ae4959d098c6d8f1666de0e19d908a21f6c84e336e",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Mathlib.Analysis.Analytic.Binomial",
+        "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Deriv",
+        "Mathlib.Data.Nat.Choose.Central",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.NormNum"
+      ]
+    },
+    "FrozenBatchReplay": {
+      "path": "research/trajectory_night1/FrozenBatchReplay.lean",
+      "sha256": "1b3d37525373cb7c25923a5c543cafff54193c02b466a716af7c58eaa3d490cb",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "BudgetedBatchPreference"
+      ]
+    },
+    "BudgetedBatchPreference": {
+      "path": "research/trajectory_takeover/BudgetedBatchPreference.lean",
+      "sha256": "f6176e20ef67fd0f1f693f1379b2bc0bce78147de1273b3ab1edc4e373cc1e23",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Std"
+      ]
+    },
+    "Route4Scc116": {
+      "path": "research/trajectory_integrated9/Route4Scc116.lean",
+      "sha256": "ca6f4b319aa4e547a63efda5f46e9378214a41fef05734cc3480dcab8493f38b",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Std",
+        "StratifiedGaps",
+        "Route4Skeleton116"
+      ]
+    },
+    "Route4Skeleton116": {
+      "path": "research/trajectory_integrated9/Route4Skeleton116.lean",
+      "sha256": "b41e725c88fb74e6dc78bd18b559f7dfa80be1a308f450067135f3e27af9937e",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Std",
+        "StratifiedGaps",
+        "StratifiedWitness"
+      ]
+    },
+    "StratifiedGaps": {
+      "path": "research/trajectory_integrated9/StratifiedGaps.lean",
+      "sha256": "b3d13deae4fc76e54dd9b951189d922628d6e890dba3b9f31b6f5e40ba3c3728",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Std"
+      ]
+    },
+    "StratifiedWitness": {
+      "path": "research/trajectory_takeover/StratifiedWitness.lean",
+      "sha256": "62174971cbd134ce45f4dce38ec24c9c0b4448e5ac6d2760acbe390e1974e241",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "StratifiedGaps"
+      ]
+    },
+    "RescueRefinement501": {
+      "path": "research/trajectory_integrated10/RescueRefinement501.lean",
+      "sha256": "8cff5c39a8080464f7fef0b2b6376a9231a95fb1cee6a58eb328db3ee3c0b6f4",
+      "public": [
+        "terminal_sound",
+        "bad_checked_head_no_terminal",
+        "advance_exact",
+        "advance_frame",
+        "advance_receipt_charge",
+        "viable_action_exact",
+        "can_rescue_iff_certificate",
+        "policy_step_guaranteed",
+        "margin_selected_real_viable",
+        "checked_rows_exact",
+        "actual_menu_score_exists",
+        "actual_max_score",
+        "actual_checked_head_margin",
+        "no_viable_only_explicit_hold_or_abort"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "Stage3Registered487"
+      ]
+    },
+    "ComposedCertificate503": {
+      "path": "research/trajectory_integrated10/ComposedCertificate503.lean",
+      "sha256": "91a52989227c36f0bd97bed97e28b993a86f12747626103c535911114ba11b13",
+      "public": [
+        "step_check_sound",
+        "fallback_check_sound",
+        "primary_check_sound",
+        "recovery_check_sound",
+        "case_check_sound",
+        "resource_check_sound",
+        "actual_composed_certificate",
+        "checked_parallel_trace_complete",
+        "linked_trace_sound",
+        "checked_joint_with_parallel_frame"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "Closure19",
+        "SharedPermitDelta",
+        "TraceResources"
+      ]
+    },
+    "IntegerDyadic67": {
+      "path": "research/trajectory_integrated10/IntegerDyadic67.lean",
+      "sha256": "aba71be3a4806692bd797ab977f71ecc61b12c167228b45fbede5608c944b263",
+      "public": [
+        "bit_bracket",
+        "integer_sector",
+        "rational_sector",
+        "even_sector",
+        "order_bound"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "DyadicSector67",
+        "Mathlib.Data.Nat.Log"
+      ]
+    },
+    "RationalApprox67": {
+      "path": "research/trajectory_integrated10/RationalApprox67.lean",
+      "sha256": "f73da360d2ed1745786dcaf1f1e9e3c0b109de45a6dd7438276d595e8e2cfceb",
+      "public": [
+        "cast_qnorm",
+        "cast_qInv",
+        "cast_qRoot",
+        "cast_qLog",
+        "qInverse_actual",
+        "qRoot_actual",
+        "logConst_actual",
+        "qLog_actual"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "IntegerDyadic67"
+      ]
+    },
+    "BinaryRounded67": {
+      "path": "research/trajectory_integrated10/BinaryRounded67.lean",
+      "sha256": "32f75fb61c73dc8db47a8161a9a6313cf98e0f8352ceb2fae2355851fca7e0d0",
+      "public": [
+        "actual_width",
+        "actual_nearest",
+        "rounded_error",
+        "actual_division_cost",
+        "chosen_round_precision",
+        "roundedInverse_actual",
+        "roundedRoot_actual",
+        "roundedLog_actual"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "RationalApprox67",
+        "Binary"
+      ]
+    },
+    "FrozenFailure142": {
+      "path": "research/trajectory_integrated10/FrozenFailure142.lean",
+      "sha256": "526b8889aa8d9fe2ad87e0a636ded6489e83b83fbfaaf51ae9a8a05c669243fe",
+      "public": [
+        "serial_bandwidth",
+        "raw_bandwidth_necessary",
+        "raw_bandwidth_counterexample",
+        "initial_choices",
+        "each_world_has_hindsight",
+        "actual_bad_world",
+        "no_preobserved_batch_succeeds_both",
+        "valid_step_exhausts_budget",
+        "no_retry_zero_budget"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "FrozenBatchReplay",
+        "Mathlib.Data.Rat.Cast.Order",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum"
+      ]
+    },
+    "Route4LinearSccCert116": {
+      "path": "research/trajectory_integrated10/Route4LinearSccCert116.lean",
+      "sha256": "cc22d29b0172cd57f1c390a2d4adf2ecbf795b7e103d295908f0d634d66e6224",
+      "public": [
+        "reach_trans",
+        "arc_old",
+        "reach_old_forward",
+        "reach_old_backward",
+        "reach_old_exact",
+        "checkList_exact",
+        "checkList_count",
+        "check_exact",
+        "check_count",
+        "accepted_root_fixed",
+        "accepted_out_parent",
+        "accepted_in_parent",
+        "root_to_vertex_bound",
+        "vertex_to_root_bound",
+        "root_to_vertex",
+        "vertex_to_root",
+        "accepted_compare_edge",
+        "accepted_compare_reach",
+        "accepted_scc_exact",
+        "accepted_old_scc_exact"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "Std",
+        "Route4Scc116"
+      ]
+    },
+    "Route4Kosaraju116": {
+      "path": "research/trajectory_integrated10/Route4Kosaraju116.lean",
+      "sha256": "26005dfaf828f3c2c334d64a9590ba8c36e033c44b6f9336120ab3d83ce2da82",
+      "public": [
+        "step_bound",
+        "run_bound",
+        "step_finish_bound",
+        "run_finish_bound",
+        "pass_bound",
+        "pass_finish_bound",
+        "produce_bound",
+        "solve_bound",
+        "solve_verified",
+        "solve_exact",
+        "example_accepts",
+        "acyclic_accepts",
+        "empty_accepts",
+        "example_group_shape"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "Std",
+        "Route4LinearSccCert116"
+      ]
+    },
+    "DirectAddresses": {
+      "path": "research/trajectory_integrated10/DirectAddresses.lean",
+      "sha256": "0ab0abaed1cb7eaed6a02eef3d2af2484939987999c378eb15f9e857aad627a2",
+      "public": [
+        "offset_bound",
+        "finRange_at",
+        "node_at_offset",
+        "nodes_length",
+        "direct_read",
+        "nodup_map_inj",
+        "nodes_nodup",
+        "pins_nodup",
+        "direct_reference"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "RuleQueueJoin"
+      ]
+    },
+    "RuleQueueJoin": {
+      "path": "research/trajectory_night1/RuleQueueJoin.lean",
+      "sha256": "1cca3e411f9ca760b9859859adfc3cb53df5b3e982b5888217c48e11f90df1af",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "RuleGate28",
+        "RuleEdges29",
+        "LocalQueue27"
+      ]
+    },
+    "CompiledCost": {
+      "path": "research/trajectory_integrated10/CompiledCost.lean",
+      "sha256": "47e1f31a00434d1467b37eb4cddc2e8867b14b269a6e86c93db972fd2248cadf",
+      "public": [
+        "put_stored",
+        "group_stored_exact",
+        "index_storage_exact",
+        "count_bounds",
+        "all_opp_sum",
+        "positive_row_volume",
+        "pins_enumeration",
+        "actual_edge_volume",
+        "table_row_exact",
+        "materialized_threshold_and_inputs",
+        "counted_compiler_tags",
+        "stored_sizes_exact",
+        "compiler_bill_exact",
+        "compiler_linear_word_visits"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "IndexedRows",
+        "Mathlib.Algebra.BigOperators.Fin"
+      ]
+    },
+    "LocalQueue27": {
+      "path": "research/trajectory_night1/LocalQueue27.lean",
+      "sha256": "d885227d3968b3b42363093c83725c247fafeb48788b8e87202feca170feef05",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "SignedQueue26"
+      ]
+    },
+    "IndexedRows": {
+      "path": "research/trajectory_integrated10/IndexedRows.lean",
+      "sha256": "70ad31ede74f0d15a353ce230703f1184f4b36fb7c0bf9e9c4cc0ceb5903214f",
+      "public": [
+        "put_exact",
+        "bucket_exact",
+        "group_bill_exact",
+        "group_bill_upper",
+        "complete_relation_exact",
+        "index_all_exact",
+        "index_strict_exact",
+        "index_support_exact",
+        "priority_projection",
+        "index_priority_exact",
+        "index_bill_upper",
+        "indexed_base_exact",
+        "indexed_row_exact",
+        "pinAt_exact",
+        "materialized_exact",
+        "rows_reference_exact",
+        "direct_book_tags"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "DirectAddresses"
+      ]
+    },
+    "RuleEdges29": {
+      "path": "research/trajectory_night1/RuleEdges29.lean",
+      "sha256": "a3505475be7c55465129075b2d4b0aea6a2ef48cc4e3ed69341f0439eb3b28a7",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "SignedQueue26"
+      ]
+    },
+    "RuleGate28": {
+      "path": "research/trajectory_night1/RuleGate28.lean",
+      "sha256": "305732e0a71e7d343f5db08583466b9cfd74c8fd9915a1c1d594b4936d925ceb",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "SignedQueue26"
+      ]
+    },
+    "SignedQueue26": {
+      "path": "research/trajectory_night1/SignedQueue26.lean",
+      "sha256": "afe5aa13c016606a6721b64fc41be49eab0ff2f2dbcc5f506d1a7eec8e586615",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Std"
+      ]
+    },
+    "TaggedWireInventory": {
+      "path": "research/trajectory_integrated10/TaggedWireInventory.lean",
+      "sha256": "4524496d99ea7882a19259d2a004541a36be2e4465801eb77516089dafa44227",
+      "public": [
+        "minted_ids",
+        "minted_wires",
+        "minted_info",
+        "minted_addresses_unique",
+        "tagged_draw",
+        "selected_member",
+        "remaining_member",
+        "untouched_id",
+        "initial_valid",
+        "publish_valid",
+        "published_address_injective",
+        "tokens_exact"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "DepthWires29",
+        "WireDepthRank"
+      ]
+    },
+    "PortMeet26": {
+      "path": "research/trajectory_integrated8/PortMeet26.lean",
+      "sha256": "6156c30ff45856a4352fd6c36c9c8372b0d3a0b098b7a6dd841e84399068396c",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Std"
+      ]
+    },
+    "WireDepthRank": {
+      "path": "research/trajectory_integrated10/WireDepthRank.lean",
+      "sha256": "a0dff3722c391ac4872b3212df18c2b804996b9b504034a4a9fe90f1cb44dbbc",
+      "public": [
+        "mem_le_max",
+        "input_lower_level",
+        "fresh_tail",
+        "published_not_new",
+        "gives_fresh",
+        "preserve_rank",
+        "level_agree",
+        "computed_rank_valid",
+        "initial_rank_zero"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "WireGraph28"
+      ]
+    },
+    "WireNormalizedSearch": {
+      "path": "research/trajectory_integrated10/WireNormalizedSearch.lean",
+      "sha256": "4e4391af635ecbc9942575955e679bdffc448e84b1158f73ebba5e582c5bbbe5",
+      "public": [
+        "final_birth_bound",
+        "normalize_inputs_exact",
+        "normalize_terminal_exact",
+        "any_canonical_exact",
+        "canonicalSearch_exact",
+        "canonical_search_unique",
+        "every_legal_graph_canonicalized"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "WireExecutionAddresses"
+      ]
+    },
+    "WireCanonical": {
+      "path": "research/trajectory_integrated10/WireCanonical.lean",
+      "sha256": "0cf282dd055d55b77d8c7e6385f711807975f3c55b3d0ce89c4377bd57910d89",
+      "public": [
+        "ref_rename_comp",
+        "ref_rename_id",
+        "row_rename_comp",
+        "row_rename_id",
+        "rename_comp",
+        "rename_id",
+        "refCode_injective",
+        "rowCode_injective",
+        "terminalCode_injective",
+        "encode_injective",
+        "orbit_mem",
+        "orbit_nonempty",
+        "orbit_invariant",
+        "canonical_iff_iso",
+        "canonical_member",
+        "canonical_le_all",
+        "factorial_trial_bound",
+        "permutation_trials_exact",
+        "dedup_exact",
+        "dedup_unique"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "Mathlib.Data.Fintype.Perm",
+        "Mathlib.Data.List.Lex",
+        "Mathlib.Data.List.OfFn",
+        "Mathlib.Data.Finset.Max"
+      ]
+    },
+    "WireGraphExecution": {
+      "path": "research/trajectory_integrated10/WireGraphExecution.lean",
+      "sha256": "89fb2aca673dd8a7e703793f8c4722ca98aadc1f062c5dde92feca93440dd7e7",
+      "public": [
+        "zip_ports",
+        "ids_append",
+        "wires_append",
+        "local_accepted",
+        "corresponding_length",
+        "realizeGraph",
+        "arbitrary_graph_generated"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "TaggedWireInventory"
+      ]
+    },
+    "WireTraceEncoding": {
+      "path": "research/trajectory_integrated10/WireTraceEncoding.lean",
+      "sha256": "e289de644d9036f27b8ddfc14c23679b50f516bdf6450d6b3f6bea89f61e0071",
+      "public": [
+        "tokenCode_injective",
+        "ref_address_exact",
+        "normalized_ref_injective",
+        "trace_pin_addresses",
+        "trace_outputs_exact",
+        "trace_terminal_exact",
+        "mint_index",
+        "execution_birth_index",
+        "canonical_trace_exact",
+        "normalized_ref_same_identity",
+        "canonical_code_length",
+        "different_graph_sizes_ne"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "WireGraphExecution",
+        "WireCanonical"
+      ]
+    },
+    "WireExecutionAddresses": {
+      "path": "research/trajectory_integrated10/WireExecutionAddresses.lean",
+      "sha256": "a7641a1483a9d0cef86eca07724f11a6ce833babf57248da8e79e17c32000084",
+      "public": [
+        "draw_partition",
+        "mint_address_list",
+        "mint_addresses_nodup",
+        "mint_all_birth",
+        "one_addresses",
+        "execution_edges_earlier",
+        "execution_issued_lower",
+        "global_issued_unique",
+        "generated_addresses_acyclic"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "WireTraceEncoding"
+      ]
+    },
+    "DepthWires29": {
+      "path": "research/trajectory_integrated8/DepthWires29.lean",
+      "sha256": "b636793d7a4ad073bd535bdbe77f91680fc83b31ac19264f07ecd2ce542de37e",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "PortMeet26"
+      ]
+    },
+    "WireGraph28": {
+      "path": "research/trajectory_integrated8/WireGraph28.lean",
+      "sha256": "d261cc4df6f9b20f921ab885eff6915c0e7c94e6b2541035a4dbe004fc6216fb",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "PortMeet26"
+      ]
+    },
+    "LocalReplay127": {
+      "path": "research/trajectory_integrated10/LocalReplay127.lean",
+      "sha256": "adfec5c19d7477a40854bbe009ce6a060d4cfe7be2368bf176cfa50e738953c2",
+      "public": [
+        "initialize_get",
+        "lower_view",
+        "run_equiv",
+        "initial_good",
+        "local_edges",
+        "replay_correct"
+      ],
+      "private": [
+        "set_at",
+        "sumPerm",
+        "finND",
+        "workPerm",
+        "splitSum"
+      ],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "ReplayRows127"
+      ]
+    },
+    "ChangeWalk127": {
+      "path": "research/trajectory_integrated10/ChangeWalk127.lean",
+      "sha256": "b084534d1076fd10730bf5ddeea931abb414cf2d1aa37c68de9db99b3ad31700",
+      "public": [
+        "deleted_target",
+        "seed_not_saved",
+        "successor_not_saved",
+        "initial_inv",
+        "add_inv",
+        "walk_inv",
+        "done_exact",
+        "volume_bound",
+        "walk_finish",
+        "saved_safe",
+        "saved_exact",
+        "discovery_correct"
+      ],
+      "private": [
+        "mark_set",
+        "finND",
+        "sumPerm",
+        "filterLe"
+      ],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "RuleEdges29"
+      ]
+    },
+    "ReplayMeter127": {
+      "path": "research/trajectory_integrated10/ReplayMeter127.lean",
+      "sha256": "272cdf5aaf3024b3d90c880f5c15d7c5d41b6e9f57de19f553250a4d44ca4c41",
+      "public": [
+        "erases",
+        "exact_sent",
+        "paid_cap",
+        "sent_cap",
+        "full_local_meter"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "LocalBill127"
+      ]
+    },
+    "LocalBill127": {
+      "path": "research/trajectory_integrated10/LocalBill127.lean",
+      "sha256": "2597c8674170b30c5a4faf7ec5342ff30ac21b540519527d57d1cd115c3f48f6",
+      "public": [
+        "inbound_exact",
+        "indexed_exact",
+        "replay_indexed_exact",
+        "whole_pipeline"
+      ],
+      "private": [
+        "sumAdd",
+        "indicator",
+        "doubleCount",
+        "sumConstantOne",
+        "tallyOn",
+        "swapSums",
+        "lengthsSplit"
+      ],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "LocalReplay127"
+      ]
+    },
+    "ReplayRows127": {
+      "path": "research/trajectory_integrated10/ReplayRows127.lean",
+      "sha256": "ae62161efe62b87c86d7b72a84c49d4ad122cca4cb974dc7f5b9a7c61a174a93",
+      "public": [
+        "boundary_row_exact",
+        "credit_exact",
+        "vote_decompose",
+        "no_work_edge_to_saved",
+        "no_saved_votes",
+        "retained_exact",
+        "merge_correct"
+      ],
+      "private": [
+        "sumAdd",
+        "sumFilter"
+      ],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "ChangeWalk127",
+        "LocalQueue27"
+      ]
+    }
+  },
+  "totals": {
+    "new": 238,
+    "private": 18
+  }
+}
