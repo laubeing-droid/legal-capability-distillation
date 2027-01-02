@@ -1,0 +1,973 @@
+{
+  "lean": "4.30.0",
+  "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+  "ordered": [
+    "ChainPages",
+    "DecisionImage",
+    "SignedPremiseQuestions",
+    "AnonMathVerify.DistillationBound",
+    "Controlled",
+    "PolytopeVertices73",
+    "JetBound28",
+    "Trajectory",
+    "BranchRules",
+    "Checklist42",
+    "Inverse",
+    "Capacity",
+    "Contracts",
+    "DirectionalDAG",
+    "RationalVertices73",
+    "Dynamics",
+    "EvidenceMinimumChecklist",
+    "ToolChoice",
+    "Rate",
+    "Program",
+    "BoxVertices73",
+    "DirectionalCone",
+    "LegalWorld421",
+    "Compiler",
+    "QCone73",
+    "Recover",
+    "SystemProof",
+    "ControlledClarify421",
+    "Teacher",
+    "DAGWitness73",
+    "Flow",
+    "Delta",
+    "AxisCandidate73",
+    "Wiring",
+    "EndToEnd",
+    "Gain",
+    "AllowedCone73",
+    "Lattice",
+    "Interfaces",
+    "RationalConsistency73",
+    "Assets",
+    "Evolution",
+    "VertexTable73",
+    "Interpreter",
+    "CombinationVertices73",
+    "Finite",
+    "FlagCount73",
+    "Total",
+    "CramerWidth73",
+    "Meter",
+    "IntegerCramer73",
+    "Release",
+    "Fast",
+    "Cover",
+    "Mixed",
+    "Frozen",
+    "Stair",
+    "Kernel",
+    "Heads",
+    "Binary",
+    "BitPrimitives500",
+    "CramerMeter73",
+    "CandidateLoop73",
+    "CandidateCost73",
+    "CandidateSpace73"
+  ],
+  "modules": {
+    "BranchRules": {
+      "path": "research/trajectory_verification/p8rules/BranchRules.lean",
+      "sha256": "1c6fb7bcc2bf09a03f0c79ebd3cee9a9094c5fee6e3ef9e94ea4629ef65c3fd7",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "ChainPages"
+      ]
+    },
+    "ChainPages": {
+      "path": "research/trajectory_verification/p8rules/ChainPages.lean",
+      "sha256": "61e275ceaac4519e1fd703d7fde7f45fcfa2d53b532804d19f30d5b436fa5845",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Init"
+      ]
+    },
+    "Checklist42": {
+      "path": "research/trajectory_supplement/Checklist42.lean",
+      "sha256": "83aeaf6588b2e405b130596a81bcc470a937475f48cd7b8c37c2f14e6a4ee04b",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "SignedPremiseQuestions"
+      ]
+    },
+    "DecisionImage": {
+      "path": "research/trajectory_verification/p8rules/DecisionImage.lean",
+      "sha256": "2d10e703ceb9e200fb032abfebb8a9562ad721929ae1bdd31ff00b19beedf244",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Init"
+      ]
+    },
+    "EvidenceMinimumChecklist": {
+      "path": "research/trajectory_takeover/EvidenceMinimumChecklist.lean",
+      "sha256": "ad1147d451bd4fdff95b33f88e19bbe4f5851b5a96414500f804a2d5a35c62d5",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Checklist42"
+      ]
+    },
+    "SignedPremiseQuestions": {
+      "path": "research/trajectory_supplement/SignedPremiseQuestions.lean",
+      "sha256": "97ea7e11fd65e823bf1a5312fc6437a29cd5ef178a663a4c12a5bb40703ce044",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Std"
+      ]
+    },
+    "ToolChoice": {
+      "path": "research/trajectory_verification/p8rules/ToolChoice.lean",
+      "sha256": "5ea8eba65ed21a45de3d13c22940f40e6085b2d0d321d9964b9bab8d9f4b6138",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "BranchRules",
+        "DecisionImage"
+      ]
+    },
+    "LegalWorld421": {
+      "path": "research/trajectory_integrated14/LegalWorld421.lean",
+      "sha256": "8d291de7828d76b11bd2315478df26ea01bb6a4d0a44c24c54d7d99141e6d267",
+      "public": [
+        "compatible_id_exact",
+        "compatible_old_worlds",
+        "ranked_exact",
+        "low_rank_preserved",
+        "ranked_nonempty",
+        "rank_image_complete",
+        "image_point_exact",
+        "no_point_disagreement",
+        "all_decided_exact",
+        "branch_pair_exact",
+        "resolve_conflict_exact",
+        "resolve_single_exact",
+        "resolve_branches_exact",
+        "unresolved_world_refuses"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "EvidenceMinimumChecklist",
+        "DecisionImage"
+      ]
+    },
+    "ControlledClarify421": {
+      "path": "research/trajectory_integrated14/ControlledClarify421.lean",
+      "sha256": "ca8c5a6f9e7ff29ac28c4a11bc6af9b7991491e6eef33b6d4e9ce5194a7c934b",
+      "public": [
+        "parse_exact",
+        "no_parse_unlisted",
+        "no_parse_ambiguous",
+        "authorize_exact",
+        "authorized_old_permissions",
+        "authorize_no_permission",
+        "queryable_exact",
+        "checklist_permitted_minimum",
+        "no_permitted_clause",
+        "no_permission_cannot_guess"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "LegalWorld421",
+        "ToolChoice"
+      ]
+    },
+    "IntegerCramer73": {
+      "path": "research/trajectory_integrated14/IntegerCramer73.lean",
+      "sha256": "6e5d8ce48711b00a79536dd2cf758fe457e62f5f39254cb5c95670e45c8a06a2",
+      "public": [
+        "row_scale_pos",
+        "clearA_cast",
+        "clearB_cast",
+        "determinant_cast",
+        "cramer_cast",
+        "clear_nonsingular_iff",
+        "fromDet_positive",
+        "solveInt_same",
+        "row_cross_exact",
+        "all_rows_exact",
+        "candidateInt_same",
+        "goal_den_pos",
+        "goal_ratio_exact",
+        "goals_compare_exact"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "CramerWidth73",
+        "CombinationVertices73",
+        "Mathlib.LinearAlgebra.Matrix.Determinant.Basic"
+      ]
+    },
+    "CramerMeter73": {
+      "path": "research/trajectory_integrated14/CramerMeter73.lean",
+      "sha256": "4f6d4b537492d1fef6aed6c24a07fd0355ba8742de870a6c2602e41c4478a80f",
+      "public": [
+        "one_bound",
+        "seq_bound",
+        "hold_bound",
+        "width_span",
+        "span_mono",
+        "mulM_exact",
+        "addM_exact",
+        "mulM_bound",
+        "addM_bound",
+        "mergeAdd_exact",
+        "mergeMul_exact",
+        "mergeAdd_bound",
+        "mergeMul_bound",
+        "sumRun_exact",
+        "prodRun_exact",
+        "sumRun_bound",
+        "prodRun_bound",
+        "address_capacity",
+        "indexRead_exact",
+        "indexRead_bound",
+        "parity_exact",
+        "detRun_exact",
+        "detRun_visits",
+        "detRun_bound",
+        "detVisits_factorial_bound",
+        "determinant_bit_bill",
+        "clearRun_exact",
+        "dotRun_exact",
+        "checkRowRun_exact",
+        "checkRowRun_visits",
+        "goalRun_exact",
+        "cramerRuns_exact",
+        "combineWork_visits",
+        "cramerWork_visits"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "IntegerCramer73",
+        "BitPrimitives500",
+        "Mathlib.Data.List.Sublists",
+        "Mathlib.Algebra.BigOperators.Fin"
+      ]
+    },
+    "CandidateLoop73": {
+      "path": "research/trajectory_integrated14/CandidateLoop73.lean",
+      "sha256": "59e0621127a607799bff827b63d998198603b8151bc47e77980d4ca4949cdd22",
+      "public": [
+        "prepare_coef",
+        "prepare_rhs",
+        "prepare_visits",
+        "selected_clearA",
+        "selected_clearB",
+        "solveRun_same",
+        "checkPrepared_exact",
+        "checks_exact",
+        "checks_visits",
+        "candidateRun_same",
+        "picks_exact_count",
+        "evalGoal_exact",
+        "greaterRun_exact",
+        "update_attempts",
+        "scan_attempts",
+        "flag_attempts",
+        "runFlags_attempts",
+        "runCones_attempts",
+        "actual_cones_flags_combinations"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "CramerMeter73",
+        "Mathlib.Data.List.Sublists"
+      ]
+    },
+    "CandidateCost73": {
+      "path": "research/trajectory_integrated14/CandidateCost73.lean",
+      "sha256": "89f9f304aa5ac2e97459780e36fedc21d0a9c2b8827654c2cced2f9504ffeceb",
+      "public": [
+        "combine_bound",
+        "clear_bound",
+        "prep_bound",
+        "dot_bound",
+        "solve_bound",
+        "solve_visits",
+        "row_bound",
+        "all_check_bound",
+        "candidate_bound",
+        "candidate_visits",
+        "pick_bound",
+        "pick_visits",
+        "score_bound",
+        "score_visits",
+        "update_bound",
+        "update_visits",
+        "scan_bound",
+        "scan_visits",
+        "flag_bound",
+        "flag_visits",
+        "flags_bound",
+        "flags_visits",
+        "cones_bound",
+        "cones_visits",
+        "actual_loop_bit_budget"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "CandidateLoop73"
+      ]
+    },
+    "CandidateSpace73": {
+      "path": "research/trajectory_integrated14/CandidateSpace73.lean",
+      "sha256": "a6fbda456c4a16d02fd90d199d8f10abd84b9c6dd6f049eafc54e18f524ad5ee",
+      "public": [
+        "chooseFold_same",
+        "scan_fold",
+        "scanStream_same",
+        "frames_le",
+        "width_of_abs_lt",
+        "rawBits_bound",
+        "raw_width_from_determinants",
+        "actual_candidate_retained_bits",
+        "liveStep_same",
+        "liveStep_mono",
+        "liveStep_candidate",
+        "liveFold_state",
+        "liveFold_mono",
+        "liveScan_same",
+        "liveScan_mono"
+      ],
+      "private": [],
+      "kind": "new",
+      "remote": false,
+      "imports": [
+        "CandidateCost73"
+      ]
+    },
+    "CramerWidth73": {
+      "path": "research/trajectory_integrated12/CramerWidth73.lean",
+      "sha256": "e85713f7d81254c5620e556ac5187d5126378ce436924f58146e0565e090500d",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "FlagCount73",
+        "Mathlib.LinearAlgebra.Matrix.AbsoluteValue",
+        "Mathlib.Data.Nat.Log"
+      ]
+    },
+    "CombinationVertices73": {
+      "path": "research/trajectory_integrated12/CombinationVertices73.lean",
+      "sha256": "3d23efbf036d4778468f8896b6ae36551459f61a3d339f58116cacff91c25355",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "VertexTable73",
+        "Mathlib.Data.Finset.Sort",
+        "Mathlib.Data.Finset.Powerset"
+      ]
+    },
+    "BitPrimitives500": {
+      "path": "research/trajectory_integrated11/BitPrimitives500.lean",
+      "sha256": "a889de08b1ab91f2d6593a939b42173d08ee0489f89377d80b76083dcf29549c",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Binary"
+      ]
+    },
+    "Binary": {
+      "path": "research/transfer_compact/Binary.lean",
+      "sha256": "b28a90fdc25ae90189e4689af7fe01bb0c33954c7284f9e1f3f78f057492b9da",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Delta",
+        "Heads"
+      ]
+    },
+    "VertexTable73": {
+      "path": "research/trajectory_integrated11/VertexTable73.lean",
+      "sha256": "c25848b81e6a14ff432b533486b1c99b9fdef45066b3b8b43f85edc6d549be5d",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "RationalConsistency73"
+      ]
+    },
+    "FlagCount73": {
+      "path": "research/trajectory_integrated12/FlagCount73.lean",
+      "sha256": "19649ae168787eeb68287f1942623d05cd373553eb50db16caf4f4a33f359591",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "CombinationVertices73"
+      ]
+    },
+    "Heads": {
+      "path": "research/transfer_refinement/Heads.lean",
+      "sha256": "e959ad0cd62848768c326311e1077a26beb084b1cf0a71a82b404c5884ee05b5",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Kernel",
+        "Stair"
+      ]
+    },
+    "Delta": {
+      "path": "research/transfer_refinement/Delta.lean",
+      "sha256": "ea6c9f3bbee9055478fe9dbe75f3ee0bd279cee6b5466fb03483de29e77bd840",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Teacher"
+      ]
+    },
+    "RationalConsistency73": {
+      "path": "research/trajectory_integrated11/RationalConsistency73.lean",
+      "sha256": "b0fd94bd5698fc894f07febd6ddc820e75769f6a91177be928502c6e540e1988",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "AllowedCone73"
+      ]
+    },
+    "Teacher": {
+      "path": "research/transfer_math/Teacher.lean",
+      "sha256": "dbaf8525415fa1144ba56d75b6a872740e0af2b8f759615d6b7f5bac401016f5",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Compiler"
+      ]
+    },
+    "Stair": {
+      "path": "research/transfer_refinement/Stair.lean",
+      "sha256": "95a02aa3e00f24e71d973feb35226dc6dc488267bda2ff939f2bd5a4f8030218",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Frozen"
+      ]
+    },
+    "Kernel": {
+      "path": "research/transfer_refinement/Kernel.lean",
+      "sha256": "9e52c8d19e75f242a8f6013e73d2b536de557c9850085ebbff655387d1fcd256",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Frozen"
+      ]
+    },
+    "AllowedCone73": {
+      "path": "research/trajectory_integrated11/AllowedCone73.lean",
+      "sha256": "9f1bb583bc88fafaf7b08362022876eb24974124e7d38a57d4a7522fd9841ced",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "AxisCandidate73"
+      ]
+    },
+    "Compiler": {
+      "path": "research/transfer_math/Compiler.lean",
+      "sha256": "274a76360493b87d577530bed759c0607dcec4c7ee63f340ff20a285cdf2f307",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Inverse",
+        "Rate",
+        "Program"
+      ]
+    },
+    "AxisCandidate73": {
+      "path": "research/trajectory_integrated11/AxisCandidate73.lean",
+      "sha256": "7e51a43b7f88762d0ba9bce4a2d09942e29786cee4f0548a4dfe930964421fd0",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "DAGWitness73"
+      ]
+    },
+    "Frozen": {
+      "path": "research/transfer_refinement/Frozen.lean",
+      "sha256": "fc4dd36a88fd4b0e862ef9147ea666abff47e25721edc0376091aa2f1c74deb0",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Mixed"
+      ]
+    },
+    "Rate": {
+      "path": "research/transfer_math/Rate.lean",
+      "sha256": "1c5383becec66ecad614e2ae643baa5118f03e424754855747d2e8a6512abe94",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Capacity"
+      ]
+    },
+    "Program": {
+      "path": "research/transfer_math/Program.lean",
+      "sha256": "559b634989280e57ad288017a83e256b317315473dd31491a63637f37428f780",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Contracts",
+        "Capacity"
+      ]
+    },
+    "Mixed": {
+      "path": "research/transfer_refinement/Mixed.lean",
+      "sha256": "0a1c90ad16f5637ce3bb6103d4446c5025967c43f66cb8ddd62701e0a417549f",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Cover"
+      ]
+    },
+    "DAGWitness73": {
+      "path": "research/trajectory_integrated9/DAGWitness73.lean",
+      "sha256": "9dec6f13038ba29a294d3cfbb3788c30c1201bcb0908817d208001832bd88cf9",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "QCone73"
+      ]
+    },
+    "Inverse": {
+      "path": "research/transfer_math/Inverse.lean",
+      "sha256": "b0ffd567e3245ac4d5f3c08c5c209892aaec937145ab791241a7e1d624f7257b",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Controlled",
+        "AnonMathVerify.DistillationBound"
+      ]
+    },
+    "AnonMathVerify.DistillationBound": {
+      "path": "research/trajectory_integrated3/AnonMathVerify/DistillationBound.lean",
+      "sha256": "471f2f6f69f351246812437c9ac685b4b0bd13dac258200f99ae62e3d0d7adb1",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": []
+    },
+    "Capacity": {
+      "path": "research/capacity/Capacity.lean",
+      "sha256": "02700bb821101cac5e5790de04f835ee759da1652f26ca48a6537168349dc900",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "AnonMathVerify.DistillationBound"
+      ]
+    },
+    "Controlled": {
+      "path": "research/controlled/Controlled.lean",
+      "sha256": "8c3c82986318964525f1bb2cc6cbbe35de2db93d6b4253acef526ab410686e3e",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Std"
+      ]
+    },
+    "QCone73": {
+      "path": "research/trajectory_integrated9/QCone73.lean",
+      "sha256": "bc2062277490bee4a8379baaf2b3c2a307a293d5a1f262faea6dbad3f1effc6a",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "BoxVertices73",
+        "DirectionalCone"
+      ]
+    },
+    "Cover": {
+      "path": "research/transfer_refinement/Cover.lean",
+      "sha256": "85e7b6685b7b312ead1515a6e8ea83e77773cc8e46281ff3101b1f3cc62a5b19",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Fast"
+      ]
+    },
+    "Contracts": {
+      "path": "research/controlled/Contracts.lean",
+      "sha256": "442d35001e73bcd8d4bc6075c51c5c526407a242d596b72ad50d4b4044eb9711",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Controlled"
+      ]
+    },
+    "Fast": {
+      "path": "research/transfer_refinement/Fast.lean",
+      "sha256": "273fad8fa28c4b822fc985ae522db340dc198944e77e47f2b7dadd41354be66e",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Release",
+        "Wiring",
+        "Lattice"
+      ]
+    },
+    "BoxVertices73": {
+      "path": "research/trajectory_integrated9/BoxVertices73.lean",
+      "sha256": "e6481309e17b8bf133d8d1efb9595d8be0410dadd22a66150da955a93699e891",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "RationalVertices73",
+        "Mathlib.Data.Fintype.BigOperators"
+      ]
+    },
+    "DirectionalCone": {
+      "path": "research/trajectory_real5/DirectionalCone.lean",
+      "sha256": "ad99fa8cbedc05cf8ca4a8967837736dd4a5f4d374912460df0cf1347548b505",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "DirectionalDAG"
+      ]
+    },
+    "Wiring": {
+      "path": "research/transfer_refinement/Wiring.lean",
+      "sha256": "9d8f0e745e4025cd4ca6ba2fa2f4ea627e5272c1596f5dd75e38717eb01016e4",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Teacher",
+        "Recover"
+      ]
+    },
+    "DirectionalDAG": {
+      "path": "research/trajectory_real2/DirectionalDAG.lean",
+      "sha256": "31424290d01092043b6e41705e9659df7011af5cfca5b2ed6de5d3ebac54a301",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "JetBound28",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Algebra.Order.Group.MinMax",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.FieldSimp"
+      ]
+    },
+    "RationalVertices73": {
+      "path": "research/trajectory_integrated9/RationalVertices73.lean",
+      "sha256": "9756ec62e5d3f4a1abf7050b4fa602ca9eb13eb261b5763969ff0d9edc8e939a",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "PolytopeVertices73",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.LinearAlgebra.Dimension.StrongRankCondition",
+        "Mathlib.Data.Rat.Cast.Order",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    "Release": {
+      "path": "research/transfer_math/Release.lean",
+      "sha256": "d645b6cf284cd15593848a223dd9d8ec45bdbe7daa92ef8f87a84614e8276a85",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Meter"
+      ]
+    },
+    "Lattice": {
+      "path": "research/transfer_refinement/Lattice.lean",
+      "sha256": "72d2c253504ccae48532b01f0dce1553b05030534f93a0a7fa4a2ea5ee6aebe1",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Delta"
+      ]
+    },
+    "Recover": {
+      "path": "research/transfer_refinement/Recover.lean",
+      "sha256": "c9d048ccd0ae33a8f75d4d498b4c02219a94a95fcd6bbadfb92a223b25ae8664",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Program"
+      ]
+    },
+    "PolytopeVertices73": {
+      "path": "research/trajectory_integrated9/PolytopeVertices73.lean",
+      "sha256": "b722c6c515a53000d5b9cf45ed8fc71a02e49fa485e9464602f58020ccf36f9e",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Mathlib.Analysis.Convex.KreinMilman",
+        "Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.LinearAlgebra.Dimension.Constructions",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity"
+      ]
+    },
+    "JetBound28": {
+      "path": "research/trajectory_night1/JetBound28.lean",
+      "sha256": "0269e0ed9e4ca81cf015c409b73833abe4980c1f81998f3f48133ed4daa49261",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Std"
+      ]
+    },
+    "Meter": {
+      "path": "research/transfer_math/Meter.lean",
+      "sha256": "cd9d42d26e76a6dfd0f7621cf2a471427c9f42f9446cf517fbbf3dafe8b8a2a9",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Total"
+      ]
+    },
+    "Total": {
+      "path": "research/transfer_math/Total.lean",
+      "sha256": "6272b53d0a57c833c8f6db68900cc0ca74dc273a44528d6aac0a425f02fb97f5",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Finite",
+        "Teacher",
+        "Assets"
+      ]
+    },
+    "Finite": {
+      "path": "research/transfer_math/Finite.lean",
+      "sha256": "fc78e938fd43722c681250979b7f90d61f8bc38ab78ee995b72d3b1d67d43f5d",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Interpreter"
+      ]
+    },
+    "Assets": {
+      "path": "research/transfer_math/Assets.lean",
+      "sha256": "41a0fdd23d39f0a5869af97866373df7fc9010bc42b3cb70833e89d55be61c58",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Interfaces"
+      ]
+    },
+    "Interpreter": {
+      "path": "research/transfer_math/Interpreter.lean",
+      "sha256": "8ee82240ddd685efeaef68a6b1e86dcdcbf1955aade42da2a703f97c34434e14",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Evolution"
+      ]
+    },
+    "Interfaces": {
+      "path": "research/transfer_math/Interfaces.lean",
+      "sha256": "6d37f42b9311c26666e87df1a6ebae94fbf4342e8505cd6b48510951bfd7e14d",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "EndToEnd",
+        "Gain"
+      ]
+    },
+    "EndToEnd": {
+      "path": "research/transfer_math/EndToEnd.lean",
+      "sha256": "a1d38c78bc770ed70925ed7ab1d8ed15449284291e13de7207d21e0940f09864",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Flow"
+      ]
+    },
+    "Gain": {
+      "path": "research/transfer_math/Gain.lean",
+      "sha256": "a9342347909cc33faf03864b34b69f704a5da0c931c8d9f66397f0fa32b349db",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Flow"
+      ]
+    },
+    "Evolution": {
+      "path": "research/transfer_math/Evolution.lean",
+      "sha256": "46e84a2f28111bdecaf6353110045467862f2cdb0afc685f0b52840a27352893",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Interfaces"
+      ]
+    },
+    "Flow": {
+      "path": "research/transfer_math/Flow.lean",
+      "sha256": "e3da5eeb5872030ade42aac0a736e4a46ea637535262a1e44fb542d7f59853c3",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Compiler",
+        "SystemProof",
+        "Dynamics"
+      ]
+    },
+    "Dynamics": {
+      "path": "research/transfer_math/Dynamics.lean",
+      "sha256": "a85575bfc45c65f410b5bf8d582440a395c9a8f1dab076e5659beca3a4fc2007",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Trajectory"
+      ]
+    },
+    "SystemProof": {
+      "path": "research/transfer_math/SystemProof.lean",
+      "sha256": "4a88c9cb0ff7c1d99250340b45dc4688d86ebe776c1fe2bccbb166f4d3da23a9",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Program"
+      ]
+    },
+    "Trajectory": {
+      "path": "research/controlled/Trajectory.lean",
+      "sha256": "a1bcb46d85cce41a8f040cc9b42f34985dd2878544111a17d170991ad212814c",
+      "public": [],
+      "private": [],
+      "kind": "dependency",
+      "remote": true,
+      "imports": [
+        "Std"
+      ]
+    }
+  },
+  "totals": {
+    "new": 131,
+    "private": 0
+  }
+}
